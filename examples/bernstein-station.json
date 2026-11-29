@@ -1,0 +1,42 @@
+{
+  "station": "patefona-bernstein-example",
+  "tz": "Europe/Moscow",
+  "epoch": "2026-12-01",
+  "catalog": "bernstein-catalog.json",
+  "jingles": "jingles.json",
+  "rules": {
+    "item_rest_min": 15,
+    "collection_rest_slots": 1,
+    "creator_rest_slots": 1,
+    "jingle_rest_min": 15,
+    "min_item_s": 40,
+    "max_item_s": 600,
+    "top_of_hour": true
+  },
+  "xfade": {
+    "item_item": 1.5,
+    "item_jingle": 0.6,
+    "jingle_item": 0.6,
+    "default": 0.5,
+    "curve": "qsin"
+  },
+  "clocks": {
+    "standard": ["station_id", "item", "item", "sweeper", "item", "liner", "item"],
+    "night": ["station_id", "item", "item", "sweeper", "item"]
+  },
+  "programs": {
+    "nocturne_chamber": {
+      "pools": ["lit_chamber"],
+      "clock": "night",
+      "night_guard": "nocturne"
+    },
+    "literary_day": {
+      "pools": ["lit_all"],
+      "clock": "standard"
+    }
+  },
+  "grid": [
+    {"days": "*", "from": "00:00", "to": "06:00", "program": "nocturne_chamber"},
+    {"days": "*", "from": "06:00", "to": "24:00", "program": "literary_day"}
+  ]
+}

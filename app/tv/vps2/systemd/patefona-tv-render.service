@@ -1,0 +1,14 @@
+[Unit]
+Description=Patefona TV offline render queue (playlist.json -> stream-ready segments)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -u /srv/patefona-tv/bin/tv-render.py
+Nice=19
+IOSchedulingClass=idle
+CPUWeight=10
+MemoryMax=900M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes

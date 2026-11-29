@@ -1,0 +1,42 @@
+{
+ "marks": [
+  {
+   "dur": 0.6,
+   "file": "jingles/time/hour.flac",
+   "id": "time:hour",
+   "kind": "time_hour",
+   "lufs": -33.4,
+   "ref": "pip",
+   "sha256": "3551513fb40d4689daac33ae4931511c3da2047104077da63d1f47f20a4d5794"
+  },
+  {
+   "dur": 10.531,
+   "file": "jingles/time/half.flac",
+   "id": "time:half",
+   "kind": "time_half",
+   "lufs": -30.2,
+   "ref": "chime",
+   "sha256": "1f891949be6107caac4abde315dd018f009c1db4159a89bc072f516508ce807c"
+  },
+  {
+   "dur": 33.0,
+   "file": "jingles/time/tick.flac",
+   "id": "time:tick",
+   "kind": "time_tick",
+   "lead_s": 3.0,
+   "lufs": -45.4,
+   "ref": "tick",
+   "sha256": "7da2f61823835ef22bd3dc57944d80be3a6e38d5fc406fe3799b9dd48a67a078"
+  },
+  {
+   "dur": 37.0,
+   "file": "jingles/time/tick_hour.flac",
+   "id": "time:tick_hour",
+   "kind": "time_tick_hour",
+   "lead_s": 7.0,
+   "lufs": -45.4,
+   "ref": "tick",
+   "sha256": "e1e73c1488907f5c8b24e1c5dc0e60d7afee9be268703b6733f83329321e4e82"
+  }
+ ]
+}

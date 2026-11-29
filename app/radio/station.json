@@ -1,0 +1,490 @@
+{
+ "station": "patefona-radio",
+ "tz": "Europe/Moscow",
+ "epoch": "2026-11-29",
+ "rules": {
+  "video_rest_min": 300,
+  "book_rest_slots": 2,
+  "author_rest_slots": 1,
+  "lost_rest_min": 1440,
+  "jingle_rest_min": 20,
+  "min_track_s": 40,
+  "max_track_s": 1200,
+  "lost_dur_s": 0,
+  "top_of_hour": true,
+  "imaging_gap_s": 480,
+  "imaging_min_gap_s": 240
+ },
+ "jingles": "../site/jingles/jingles.json",
+ "clocks": {
+  "standard": [
+   "station_id",
+   "music",
+   "music",
+   "sweeper",
+   "music",
+   "music",
+   "liner",
+   "music",
+   "music"
+  ],
+  "talky": [
+   "station_id",
+   "music",
+   "liner",
+   "music",
+   "music",
+   "sweeper",
+   "music"
+  ],
+  "night": [
+   "station_id",
+   "music",
+   "music",
+   "music",
+   "sweeper",
+   "music",
+   "music"
+  ]
+ },
+ "programs": {
+  "nep": {
+   "name": {
+    "ru": "Граммофон нэпа",
+    "en": "NEP Gramophone"
+   },
+   "pools": [
+    "MIX4",
+    "OST1",
+    "OST2",
+    "OST16",
+    "S78-nep"
+   ],
+   "clock": "standard",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "road": {
+   "name": {
+    "ru": "Поезд дальше не идёт",
+    "en": "End of the Line"
+   },
+   "pools": [
+    "MIX10",
+    "OST3",
+    "OST20",
+    "S78-road"
+   ],
+   "clock": "standard",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "night_guard": "anti_jolt",
+   "max_track_s": 480
+  },
+  "fools": {
+   "name": {
+    "ru": "Идиот и горжусь",
+    "en": "Proud to Be an Idiot"
+   },
+   "pools": [
+    "MIX2",
+    "MIX8",
+    "OST4",
+    "OST17",
+    "S78-fools"
+   ],
+   "clock": "talky",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "march": {
+   "name": {
+    "ru": "Не в ногу",
+    "en": "Out of Step"
+   },
+   "pools": [
+    "MIX1",
+    "OST4",
+    "OST5",
+    "S78-march"
+   ],
+   "clock": "standard",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "jazz": {
+   "name": {
+    "ru": "Джаз на рёбрах",
+    "en": "Jazz on Bones"
+   },
+   "pools": [
+    "MIX5",
+    "OST7",
+    "S78-jazz"
+   ],
+   "clock": "standard",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "night_guard": "anti_jolt",
+   "max_track_s": 480
+  },
+  "kommunal": {
+   "name": {
+    "ru": "Классика в коммуналке",
+    "en": "Classics in the Kommunalka"
+   },
+   "pools": [
+    "MIX6",
+    "OST6",
+    "OST19",
+    "S78-kommunal"
+   ],
+   "clock": "standard",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "watched": {
+   "name": {
+    "ru": "Песни под надзором",
+    "en": "Songs Under Surveillance"
+   },
+   "pools": [
+    "MIX3",
+    "MIX9",
+    "OST5",
+    "OST18",
+    "S78-watched"
+   ],
+   "clock": "night",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 100
+   },
+   "night_guard": "nocturne"
+  },
+  "spooky": {
+   "name": {
+    "ru": "Чур меня",
+    "en": "Keep Away"
+   },
+   "pools": [
+    "MIX7",
+    "OST4",
+    "S78-spooky"
+   ],
+   "clock": "night",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 100
+   },
+   "night_guard": "nocturne"
+  },
+  "murakami": {
+   "name": {
+    "ru": "Кот, виски и пластинки",
+    "en": "Cats, Whisky and Records"
+   },
+   "pools": [
+    "OST8",
+    "OST9",
+    "OST10",
+    "S78-murakami"
+   ],
+   "clock": "standard",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "highway": {
+   "name": {
+    "ru": "Ночная трасса",
+    "en": "Night Highway"
+   },
+   "pools": [
+    "OST11",
+    "OST12",
+    "MIX5",
+    "S78-highway"
+   ],
+   "clock": "standard",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "mountain": {
+   "name": {
+    "ru": "Волшебная гора",
+    "en": "The Magic Mountain"
+   },
+   "pools": [
+    "OST13",
+    "OST14",
+    "MIX6",
+    "S78-mountain"
+   ],
+   "clock": "standard",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "sheep": {
+   "name": {
+    "ru": "Электроовцы",
+    "en": "Electric Sheep"
+   },
+   "pools": [
+    "OST15",
+    "MIX9",
+    "OST5",
+    "S78-sheep"
+   ],
+   "clock": "night",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 100
+   },
+   "night_guard": "nocturne"
+  },
+  "shelf": {
+   "name": {
+    "ru": "Вся полка",
+    "en": "The Whole Shelf"
+   },
+   "pools": [
+    "*"
+   ],
+   "clock": "standard",
+   "max_track_s": 480
+  }
+ },
+ "grid": [
+  {
+   "days": "*",
+   "from": "00:00",
+   "to": "02:00",
+   "program": "watched"
+  },
+  {
+   "days": "*",
+   "from": "02:00",
+   "to": "04:00",
+   "program": "spooky"
+  },
+  {
+   "days": "*",
+   "from": "04:00",
+   "to": "06:00",
+   "program": "sheep"
+  },
+  {
+   "days": "*",
+   "from": "06:00",
+   "to": "08:00",
+   "program": "road"
+  },
+  {
+   "days": "*",
+   "from": "08:00",
+   "to": "10:00",
+   "program": "kommunal"
+  },
+  {
+   "days": "*",
+   "from": "10:00",
+   "to": "12:00",
+   "program": "mountain"
+  },
+  {
+   "days": "*",
+   "from": "12:00",
+   "to": "14:00",
+   "program": "nep"
+  },
+  {
+   "days": "*",
+   "from": "14:00",
+   "to": "16:00",
+   "program": "fools"
+  },
+  {
+   "days": "*",
+   "from": "16:00",
+   "to": "18:00",
+   "program": "murakami"
+  },
+  {
+   "days": "*",
+   "from": "18:00",
+   "to": "20:00",
+   "program": "march"
+  },
+  {
+   "days": "*",
+   "from": "20:00",
+   "to": "22:00",
+   "program": "highway"
+  },
+  {
+   "days": "*",
+   "from": "22:00",
+   "to": "24:00",
+   "program": "jazz"
+  },
+  {
+   "days": [
+    "sat",
+    "sun"
+   ],
+   "from": "12:00",
+   "to": "18:00",
+   "program": "shelf"
+  }
+ ],
+ "dsp": {
+  "target_lufs": -17.0,
+  "jingle_lu": 0.0,
+  "max_limit_db": 3.0,
+  "program_dsp": {
+   "watched": {
+    "target_lufs": -20.5,
+    "limit_db": -3.0,
+    "max_limit_db": 2.0,
+    "max_gain_db": 13.5,
+    "jingle_lu": -2.5,
+    "soft_ceiling_db": -3.0
+   },
+   "spooky": {
+    "target_lufs": -21.0,
+    "limit_db": -3.0,
+    "max_limit_db": 2.0,
+    "max_gain_db": 13.5,
+    "jingle_lu": -2.5,
+    "soft_ceiling_db": -3.0
+   },
+   "sheep": {
+    "target_lufs": -20.5,
+    "limit_db": -3.0,
+    "max_limit_db": 2.0,
+    "max_gain_db": 13.5,
+    "jingle_lu": -2.5,
+    "soft_ceiling_db": -3.0
+   },
+   "jazz": {
+    "target_lufs": -18.8,
+    "limit_db": -2.5,
+    "max_limit_db": 2.5,
+    "max_gain_db": 11.5,
+    "jingle_lu": -1.5,
+    "soft_ceiling_db": -2.5
+   },
+   "road": {
+    "target_lufs": -18.8,
+    "limit_db": -2.5,
+    "max_limit_db": 2.5,
+    "max_gain_db": 11.5,
+    "jingle_lu": -1.5,
+    "soft_ceiling_db": -2.5
+   }
+  }
+ },
+ "xfade": {
+  "music_music": 1.5,
+  "music_jingle": 1.2,
+  "jingle_music": 0.6,
+  "jingle_jingle": 0.6,
+  "music_tick": 1.5,
+  "music_lost": 1.0,
+  "lost_music": 1.0,
+  "default": 0.5,
+  "curve": "qsin",
+  "outro": true
+ },
+ "time_marks": {
+  "every_s": 1800,
+  "manifest": "jingles/time/time.json",
+  "gaps": [
+   1.5,
+   3,
+   6,
+   12
+  ],
+  "min_left_s": 150,
+  "late_s": 2,
+  "lu": {
+   "time_hour": -3,
+   "time_half": -8,
+   "time_tick": -15,
+   "time_tick_hour": -15
+  }
+ }
+}

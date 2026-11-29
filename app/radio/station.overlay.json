@@ -1,0 +1,228 @@
+{
+ "dsp": {
+  "target_lufs": -17.0,
+  "jingle_lu": 0.0,
+  "max_limit_db": 3.0,
+  "program_dsp": {
+   "watched": {
+    "target_lufs": -20.5,
+    "limit_db": -3.0,
+    "max_limit_db": 2.0,
+    "max_gain_db": 13.5,
+    "jingle_lu": -2.5,
+    "soft_ceiling_db": -3.0
+   },
+   "spooky": {
+    "target_lufs": -21.0,
+    "limit_db": -3.0,
+    "max_limit_db": 2.0,
+    "max_gain_db": 13.5,
+    "jingle_lu": -2.5,
+    "soft_ceiling_db": -3.0
+   },
+   "sheep": {
+    "target_lufs": -20.5,
+    "limit_db": -3.0,
+    "max_limit_db": 2.0,
+    "max_gain_db": 13.5,
+    "jingle_lu": -2.5,
+    "soft_ceiling_db": -3.0
+   },
+   "jazz": {
+    "target_lufs": -18.8,
+    "limit_db": -2.5,
+    "max_limit_db": 2.5,
+    "max_gain_db": 11.5,
+    "jingle_lu": -1.5,
+    "soft_ceiling_db": -2.5
+   },
+   "road": {
+    "target_lufs": -18.8,
+    "limit_db": -2.5,
+    "max_limit_db": 2.5,
+    "max_gain_db": 11.5,
+    "jingle_lu": -1.5,
+    "soft_ceiling_db": -2.5
+   }
+  }
+ },
+ "xfade": {
+  "music_music": 1.5,
+  "music_jingle": 1.2,
+  "jingle_music": 0.6,
+  "jingle_jingle": 0.6,
+  "music_tick": 1.5,
+  "music_lost": 1.0,
+  "lost_music": 1.0,
+  "default": 0.5,
+  "curve": "qsin",
+  "outro": true
+ },
+ "clocks": {
+  "standard": ["station_id", "music", "music", "sweeper", "music", "music", "liner", "music", "music"],
+  "talky": ["station_id", "music", "liner", "music", "music", "sweeper", "music"],
+  "night": ["station_id", "music", "music", "music", "sweeper", "music", "music"]
+ },
+ "programs": {
+  "nep": {
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "road": {
+   "night_guard": "anti_jolt",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "fools": {
+   "max_track_s": 480,
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   }
+  },
+  "march": {
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "jazz": {
+   "night_guard": "anti_jolt",
+   "max_track_s": 480,
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   }
+  },
+  "kommunal": {
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "watched": {
+   "night_guard": "nocturne",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 100
+   }
+  },
+  "spooky": {
+   "night_guard": "nocturne",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 100
+   }
+  },
+  "murakami": {
+   "max_track_s": 480,
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   }
+  },
+  "highway": {
+   "max_track_s": 480,
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   }
+  },
+  "mountain": {
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 20
+   },
+   "max_track_s": 480
+  },
+  "sheep": {
+   "night_guard": "nocturne",
+   "wide": {
+    "share": 0.4,
+    "pools": [
+     "*"
+    ],
+    "max": 0.5,
+    "epoch": 100
+   }
+  },
+  "shelf": {
+   "max_track_s": 480
+  }
+ },
+ "rules": {
+  "lost_dur_s": 0,
+  "imaging_gap_s": 480,
+  "imaging_min_gap_s": 240
+ },
+ "time_marks": {
+  "every_s": 1800,
+  "manifest": "jingles/time/time.json",
+  "gaps": [
+   1.5,
+   3,
+   6,
+   12
+  ],
+  "min_left_s": 150,
+  "late_s": 2,
+  "lu": {
+   "time_hour": -3,
+   "time_half": -8,
+   "time_tick": -15,
+   "time_tick_hour": -15
+  }
+ }
+}

@@ -1,0 +1,108 @@
+# Edge Caddyfile fragment for patefona.com
+# Cloudflare-proxied (zone ssl=strict, Authenticated Origin Pulls on): ACME HTTP-01 via the edge on :80,
+# tls-alpn off, and cf_origin_pull refuses any :443 handshake without Cloudflare's client cert —
+# same stanza as every other public vhost on this host. Remove cf_origin_pull if the name is ever un-proxied.
+(patefona_tls) {
+  tls {
+    issuer acme {
+      disable_tlsalpn_challenge
+    }
+    import cf_origin_pull
+  }
+}
+
+patefona.com {
+  import patefona_tls
+  header {
+    ?Strict-Transport-Security "max-age=15552000"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    -Server
+  }
+
+  # Live audio mounts: unbuffered pass-through to icecast_entry.py (which handles CF-IPCountry geo-routing,
+  # Vary: CF-IPCountry, HEAD requests, and open CORS headers).
+  @stream path /radio.mp3 /radio-warm.mp3 /radio-eu.mp3 /radio-eu-warm.mp3 /radio-world.mp3 /radio-world-warm.mp3 /radio-kids.mp3 /radio-kids-warm.mp3
+  handle @stream {
+    header Cache-Control "no-store"
+    header Access-Control-Allow-Origin "*"
+    reverse_proxy patefona-icecast:8000 {
+      flush_interval -1
+      header_down -Access-Control-Allow-Origin
+      transport http {
+        dial_timeout 5s
+        response_header_timeout 15s
+      }
+    }
+  }
+
+  handle /status-json.xsl {
+    header Cache-Control "no-store"
+    header Access-Control-Allow-Origin "*"
+    reverse_proxy patefona-icecast:8000 {
+      header_down -Access-Control-Allow-Origin
+    }
+  }
+
+  # Stateless MCP JSON-RPC 2.0 endpoint on main origin as well as mcp.patefona.com
+  @mcp path /mcp /mcp/ /api/mcp /api/mcp/
+  handle @mcp {
+    request_body {
+      max_size 32KB
+    }
+    reverse_proxy patefona-mixer:8787 {
+      transport http {
+        dial_timeout 3s
+        response_header_timeout 15s
+      }
+    }
+  }
+
+  # AI mixer & Resend double opt-in: small JSON API, per-IP limits enforced in app from CF-Connecting-IP
+  # (trusted only because cf_origin_pull guarantees the request came through Cloudflare).
+  @api path /api/mix* /api/subscribe*
+  handle @api {
+    request_body {
+      max_size 4KB
+    }
+    reverse_proxy patefona-mixer:8787 {
+      transport http {
+        dial_timeout 3s
+        response_header_timeout 70s
+      }
+    }
+  }
+
+  handle {
+    encode zstd gzip
+    reverse_proxy patefona-web:8080 {
+      transport http {
+        dial_timeout 5s
+      }
+    }
+  }
+}
+
+mcp.patefona.com {
+  import patefona_tls
+  header {
+    ?Strict-Transport-Security "max-age=15552000"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    -Server
+  }
+  request_body {
+    max_size 32KB
+  }
+  reverse_proxy patefona-mixer:8787 {
+    transport http {
+      dial_timeout 3s
+      response_header_timeout 15s
+    }
+  }
+}
+
+www.patefona.com {
+  import patefona_tls
+  redir https://patefona.com{uri} permanent
+}

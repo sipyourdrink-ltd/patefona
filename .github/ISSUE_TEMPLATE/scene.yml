@@ -1,0 +1,102 @@
+name: "1. Literary Scene Match / Музыкальная сцена из книги"
+description: "Propose a chapter and literary scene paired with an archival public-domain or open-licensed recording (no Git required)."
+title: "[Scene] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **No programming experience needed.** You can fill this form out by hand or draft the fields with an AI assistant using [patefona.com/#studio](https://patefona.com/#studio) and [patefona.com/SKILL.md](https://patefona.com/SKILL.md).
+        **Important:** Paste public archival HTTPS catalogue links only — **never upload audio or video files**, and **do not include personal data**. **AI-generated music is refused.**
+  - type: dropdown
+    id: proposal_type
+    attributes:
+      label: Proposal type
+      options:
+        - Scene match
+    validations:
+      required: true
+  - type: input
+    id: book_and_chapter
+    attributes:
+      label: Book and chapter
+      description: "Author, book title, and chapter/part where the piece is heard or named."
+      placeholder: "Илья Ильф, Евгений Петров — Золотой телёнок, гл. 6 / Ilf & Petrov — The Little Golden Calf, ch. 6"
+    validations:
+      required: true
+  - type: input
+    id: book_first_publication_year
+    attributes:
+      label: Book first publication year
+      description: "4-digit year of first publication (US books cutoff: <= 1930 in 2026; <= 1931 from 2027-01-01)."
+      placeholder: "1931"
+    validations:
+      required: true
+  - type: input
+    id: latest_creator_death_year
+    attributes:
+      label: Latest creator death year
+      description: "4-digit death year of the latest-dying author, composer, or lyricist (EU stream life+70 cutoff: <= 1955 in 2026; <= 1956 from 2027-01-01)."
+      placeholder: "1942"
+    validations:
+      required: true
+  - type: textarea
+    id: scene_note
+    attributes:
+      label: Scene context (factual summary — quote prose only if the work and translation are in the public domain for the target stream)
+      description: "One or two sentences on how the music appears in the scene."
+    validations:
+      required: true
+  - type: input
+    id: recording_title_and_performer
+    attributes:
+      label: Recording title and performer
+      placeholder: "J. S. Bach — Air on the G String (Mischa Elman, violin, Victor 74292)"
+    validations:
+      required: true
+  - type: input
+    id: recording_year
+    attributes:
+      label: Recording first publication year
+      description: "4-digit year the recording was first published (US recordings / World stream cutoff: <= 1925 in 2026; <= 1926 from 2027-01-01)."
+      placeholder: "1912"
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence (contribution list only)
+      options:
+        - PD
+        - PDM-1.0
+        - US-PD-pre1926
+        - CC0-1.0
+        - CC-BY-4.0
+    validations:
+      required: true
+  - type: dropdown
+    id: target_stream_scope
+    attributes:
+      label: Target stream scope
+      options:
+        - world
+        - eu
+        - kids
+    validations:
+      required: true
+  - type: input
+    id: archival_source_url
+    attributes:
+      label: Archival source URL
+      description: "HTTPS catalogue page on Internet Archive (Great 78 Project), Library of Congress National Jukebox, Wikimedia Commons, or Musopen."
+      placeholder: "https://archive.org/details/78_..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights_and_public_notice
+    attributes:
+      label: Rights & public-submission confirmation
+      options:
+        - label: "I understand this submission is public on GitHub and contains no personal data."
+          required: true
+        - label: "The proposed recording falls under one of the contribution-list licences (PD, PDM-1.0, US-PD-pre1926, CC0-1.0, CC-BY-4.0) and is not AI-generated music (AI-generated music is refused)."
+          required: true

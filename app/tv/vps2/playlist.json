@@ -1,0 +1,14 @@
+{
+ "comment": "Patefona TV playlist. Order = air order (loops). film+track go through the full 1948 chain (render_segment.sh fx); segment length = track length. Optional source=prerendered + video=<mp4>: effects already baked, re-encode only. t1-t3 = reference test pairs, film offsets recovered with find_offset.py (corr 0.93-0.96). Test material only: PD Commons films 1902-1906 + PD/CC radio tracks in /srv/tvtest.",
+ "items": [
+  {"id": "t1-william-tell-train-1903", "title": "William Tell / The Great Train Robbery (1903)", "film": "/srv/tvtest/src/train1903.webm", "film_ss": 60, "track": "/srv/tvtest/tracks/cfd102e7721.ogg"},
+  {"id": "t2-rachmaninoff-moon-1902", "title": "Rachmaninoff / Le Voyage dans la Lune (1902)", "film": "/srv/tvtest/src/moon1902.webm", "film_ss": 30, "track": "/srv/tvtest/tracks/c5506b0a35c.oga"},
+  {"id": "t3-la-danza-market-1906", "title": "La Danza / A Trip Down Market Street (1906)", "film": "/srv/tvtest/src/market1906.webm", "film_ss": 20, "track": "/srv/tvtest/tracks/c31f705e3aa.mp3"},
+  {"id": "t4-la-danza-train-1903", "title": "La Danza / The Great Train Robbery (1903)", "film": "/srv/tvtest/src/train1903.webm", "film_ss": 330, "track": "/srv/tvtest/tracks/c31f705e3aa.mp3"},
+  {"id": "t5-william-tell-moon-1902", "title": "William Tell / Le Voyage dans la Lune (1902)", "film": "/srv/tvtest/src/moon1902.webm", "film_ss": 300, "track": "/srv/tvtest/tracks/cfd102e7721.ogg"},
+  {"id": "t6-rachmaninoff-market-1906", "title": "Rachmaninoff / A Trip Down Market Street (1906)", "film": "/srv/tvtest/src/market1906.webm", "film_ss": 200, "track": "/srv/tvtest/tracks/c5506b0a35c.oga"},
+  {"id": "t7-rachmaninoff-train-1903", "title": "Rachmaninoff / The Great Train Robbery (1903)", "film": "/srv/tvtest/src/train1903.webm", "film_ss": 500, "track": "/srv/tvtest/tracks/c5506b0a35c.oga"},
+  {"id": "t8-la-danza-moon-1902", "title": "La Danza / Le Voyage dans la Lune (1902)", "film": "/srv/tvtest/src/moon1902.webm", "film_ss": 480, "track": "/srv/tvtest/tracks/c31f705e3aa.mp3"},
+  {"id": "t9-william-tell-market-1906", "title": "William Tell / A Trip Down Market Street (1906)", "film": "/srv/tvtest/src/market1906.webm", "film_ss": 290, "track": "/srv/tvtest/tracks/cfd102e7721.ogg"}
+ ]
+}

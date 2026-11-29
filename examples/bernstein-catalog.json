@@ -1,0 +1,58 @@
+{
+  "items": {
+    "pd01": {
+      "title": "J. S. Bach — Cello Suite No. 1 in G major, BWV 1007: I. Prélude",
+      "duration_s": 167,
+      "creator": "Johann Sebastian Bach",
+      "collection": "The Master and Margarita",
+      "origin": "archival",
+      "rights_scope": "world",
+      "lufs": -21.4,
+      "lra": 7.4
+    },
+    "pd02": {
+      "title": "Camille Saint-Saëns — The Carnival of the Animals: VII. Aquarium",
+      "duration_s": 148,
+      "creator": "Camille Saint-Saëns",
+      "collection": "The Magic Mountain",
+      "origin": "archival",
+      "rights_scope": "world",
+      "lufs": -22.8,
+      "lra": 9.1
+    },
+    "pd03": {
+      "title": "Frédéric Chopin — Nocturne in E-flat major, Op. 9 No. 2",
+      "duration_s": 214,
+      "creator": "Frédéric Chopin",
+      "collection": "The Black Monk",
+      "origin": "archival",
+      "rights_scope": "world",
+      "lufs": -23.5,
+      "lra": 9.8
+    },
+    "pd04": {
+      "title": "Pyotr Ilyich Tchaikovsky — Dance of the Sugar Plum Fairy",
+      "duration_s": 118,
+      "creator": "Pyotr Ilyich Tchaikovsky",
+      "collection": "The Nutcracker and the Mouse King",
+      "origin": "archival",
+      "rights_scope": "world",
+      "lufs": -20.6,
+      "lra": 8.2
+    },
+    "pd05": {
+      "title": "Nikolai Rimsky-Korsakov — Sadko: Song of the Indian Guest",
+      "duration_s": 196,
+      "creator": "Nikolai Rimsky-Korsakov",
+      "collection": "The Twelve Chairs",
+      "origin": "archival",
+      "rights_scope": "world",
+      "lufs": -21.9,
+      "lra": 8.7
+    }
+  },
+  "pools": {
+    "lit_chamber": ["pd01", "pd02", "pd03"],
+    "lit_all": ["pd01", "pd02", "pd03", "pd04", "pd05"]
+  }
+}

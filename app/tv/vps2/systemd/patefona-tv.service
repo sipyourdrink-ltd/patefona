@@ -1,0 +1,23 @@
+[Unit]
+Description=Patefona TV playout (HLS origin + optional YouTube RTMP), stream copy
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /srv/patefona-tv/bin/tv-playout.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=15
+CPUWeight=200
+MemoryMax=300M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

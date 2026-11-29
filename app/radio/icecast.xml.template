@@ -1,0 +1,137 @@
+<icecast>
+    <location>Earth</location>
+    <admin>nobody@localhost</admin>
+    <limits>
+        <clients>9375</clients>
+        <sources>12</sources>
+        <queue-size>524288</queue-size>
+        <client-timeout>30</client-timeout>
+        <header-timeout>15</header-timeout>
+        <source-timeout>10</source-timeout>
+        <burst-on-connect>1</burst-on-connect>
+        <burst-size>196608</burst-size>
+    </limits>
+    <authentication>
+        <source-password>{{SOURCE_PW}}</source-password>
+        <relay-password>{{RELAY_PW}}</relay-password>
+        <admin-user>admin</admin-user>
+        <admin-password>{{ADMIN_PW}}</admin-password>
+    </authentication>
+    <hostname>localhost</hostname>
+    <directory>
+        <yp-url-timeout>15</yp-url-timeout>
+        <yp-url>http://127.0.0.1:8002/yp-cgi</yp-url>
+    </directory>
+    <listen-socket>
+        <port>{{PORT}}</port>
+        <bind-address>127.0.0.1</bind-address>
+    </listen-socket>
+    <http-headers>
+        <header name="Access-Control-Allow-Origin" value="*" />
+    </http-headers>
+    <!-- internal ultra-quiet gramophone surface standby so playout restarts never drop active listener TCP sockets -->
+    <mount type="normal">
+        <mount-name>/radio-fallback.mp3</mount-name>
+        <stream-name>Patefona · standby</stream-name>
+        <public>0</public>
+        <hidden>1</hidden>
+        <charset>UTF-8</charset>
+    </mount>
+    <!-- legacy / local single-instance mounts -->
+    <mount type="normal">
+        <mount-name>{{MOUNT}}</mount-name>
+        <stream-name>Patefona</stream-name>
+        <stream-description>Music from books: public-domain and free-licence recordings</stream-description>
+        <fallback-mount>/radio-fallback.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <public>0</public>
+        <charset>UTF-8</charset>
+    </mount>
+    <mount type="normal">
+        <mount-name>/radio-warm.mp3</mount-name>
+        <stream-name>Patefona · ламповый</stream-name>
+        <stream-description>Music from books, warm valve-style sound</stream-description>
+        <fallback-mount>/radio-fallback.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <public>0</public>
+        <charset>UTF-8</charset>
+    </mount>
+    <!-- EU / EEA stream (1926-1962 EU-PD + World PD/CC) -->
+    <mount type="normal">
+        <mount-name>/radio-eu.mp3</mount-name>
+        <stream-name>Patefona (EU)</stream-name>
+        <stream-description>Music from books: EU &amp; global public-domain and CC recordings</stream-description>
+        <fallback-mount>/radio-fallback.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <public>0</public>
+        <charset>UTF-8</charset>
+    </mount>
+    <mount type="normal">
+        <mount-name>/radio-eu-warm.mp3</mount-name>
+        <stream-name>Patefona · ламповый (EU)</stream-name>
+        <stream-description>Music from books, warm valve-style sound (EU)</stream-description>
+        <fallback-mount>/radio-fallback.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <public>0</public>
+        <charset>UTF-8</charset>
+    </mount>
+    <!-- World stream (US 17 USC 1401 <= 1925 PD + global CC/PD; registered on Icecast YP as main public mounts) -->
+    <mount type="normal">
+        <mount-name>/radio-world.mp3</mount-name>
+        <stream-name>Patefona</stream-name>
+        <stream-description>Music from books: worldwide public-domain and CC recordings</stream-description>
+        <stream-url>https://patefona.com</stream-url>
+        <genre>Classical Literary Vintage</genre>
+        <fallback-mount>/radio-fallback.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <public>1</public>
+        <charset>UTF-8</charset>
+    </mount>
+    <mount type="normal">
+        <mount-name>/radio-world-warm.mp3</mount-name>
+        <stream-name>Patefona · ламповый</stream-name>
+        <stream-description>Music from books, warm valve-style sound</stream-description>
+        <stream-url>https://patefona.com</stream-url>
+        <genre>Classical Literary Vintage</genre>
+        <fallback-mount>/radio-fallback.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <public>1</public>
+        <charset>UTF-8</charset>
+    </mount>
+    <!-- Kids stream (0+ whitelist-only World PD instrumental classical, music box & bedtime lullabies) -->
+    <mount type="normal">
+        <mount-name>/radio-kids.mp3</mount-name>
+        <stream-name>Patefona · Music Box 0+</stream-name>
+        <stream-description>Gentle public-domain classical, fairy-tale suites, and bedtime lullabies</stream-description>
+        <fallback-mount>/radio-fallback.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <public>0</public>
+        <charset>UTF-8</charset>
+    </mount>
+    <mount type="normal">
+        <mount-name>/radio-kids-warm.mp3</mount-name>
+        <stream-name>Patefona · Music Box 0+ (ламповый)</stream-name>
+        <stream-description>Gentle public-domain classical, warm music-box sound</stream-description>
+        <fallback-mount>/radio-fallback.mp3</fallback-mount>
+        <fallback-override>1</fallback-override>
+        <public>0</public>
+        <charset>UTF-8</charset>
+    </mount>
+    <fileserve>1</fileserve>
+    <paths>
+        <basedir>/private/tmp/ra-icecast</basedir>
+        <logdir>{{LOGDIR}}</logdir>
+        <webroot>{{WEBROOT}}</webroot>
+        <adminroot>{{ADMINROOT}}</adminroot>
+        <alias source="/" destination="/status.xsl"/>
+    </paths>
+    <logging>
+        <accesslog>access.log</accesslog>
+        <errorlog>error.log</errorlog>
+        <loglevel>3</loglevel>
+        <logsize>10000</logsize>
+    </logging>
+    <security>
+        <chroot>0</chroot>
+    </security>
+</icecast>

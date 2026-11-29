@@ -1,0 +1,135 @@
+{
+ "station": "patefona-radio-kids",
+ "tz": "Europe/Moscow",
+ "epoch": "2026-11-29",
+ "jingles": "none.json",
+ "rules": {
+  "video_rest_min": 120,
+  "book_rest_slots": 1,
+  "author_rest_slots": 1,
+  "lost_rest_min": 1440,
+  "jingle_rest_min": 30,
+  "min_track_s": 42,
+  "max_track_s": 420,
+  "lost_dur_s": 0,
+  "top_of_hour": true,
+  "imaging_gap_s": 900,
+  "imaging_min_gap_s": 480
+ },
+ "clocks": {
+  "kids_day": [
+   "station_id",
+   "music",
+   "music",
+   "music",
+   "music",
+   "sweeper",
+   "music",
+   "music",
+   "music"
+  ],
+  "kids_night": [
+   "station_id",
+   "music",
+   "music",
+   "music",
+   "music",
+   "music",
+   "music"
+  ]
+ },
+ "programs": {
+  "morning_tales": {
+   "name": {
+    "ru": "Утренняя сказка",
+    "en": "Morning Playroom"
+   },
+   "pools": [
+    "KIDS-DAY"
+   ],
+   "clock": "kids_day",
+   "max_track_s": 360
+  },
+  "music_box": {
+   "name": {
+    "ru": "Музыкальная шкатулка",
+    "en": "Music Box"
+   },
+   "pools": [
+    "KIDS-DAY"
+   ],
+   "clock": "kids_day",
+   "max_track_s": 420
+  },
+  "bedtime": {
+   "name": {
+    "ru": "Колыбельная",
+    "en": "Bedtime Lullabies"
+   },
+   "pools": [
+    "KIDS-SLEEP"
+   ],
+   "clock": "kids_night",
+   "night_guard": "anti_jolt",
+   "max_track_s": 420
+  }
+ },
+ "grid": [
+  {
+   "days": "*",
+   "from": "00:00",
+   "to": "07:00",
+   "program": "bedtime"
+  },
+  {
+   "days": "*",
+   "from": "07:00",
+   "to": "13:00",
+   "program": "morning_tales"
+  },
+  {
+   "days": "*",
+   "from": "13:00",
+   "to": "20:00",
+   "program": "music_box"
+  },
+  {
+   "days": "*",
+   "from": "20:00",
+   "to": "24:00",
+   "program": "bedtime"
+  }
+ ],
+ "dsp": {
+  "target_lufs": -18.0,
+  "max_limit_db": 2.0
+ },
+ "xfade": {
+  "music_music": 2.0,
+  "music_jingle": 1.0,
+  "jingle_music": 0.8,
+  "jingle_jingle": 0.6,
+  "music_tick": 1.5,
+  "default": 0.6,
+  "curve": "qsin",
+  "outro": true
+ },
+ "time_marks": {
+  "every_s": 1800,
+  "manifest": "jingles/time/time.json",
+  "gaps": [
+   1.5,
+   3,
+   6,
+   12
+  ],
+  "min_left_s": 150,
+  "late_s": 2,
+  "lu": {
+   "time_hour": -6,
+   "time_half": -10,
+   "time_tick": -17,
+   "time_tick_hour": -17
+  }
+ }
+}

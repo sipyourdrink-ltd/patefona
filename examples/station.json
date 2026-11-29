@@ -1,0 +1,51 @@
+{
+  "station": "patefona-example",
+  "tz": "Europe/Moscow",
+  "epoch": "2026-12-01",
+  "jingles": "jingles.json",
+  "rules": {
+    "video_rest_min": 15,
+    "book_rest_slots": 1,
+    "author_rest_slots": 1,
+    "lost_rest_min": 1440,
+    "jingle_rest_min": 15,
+    "min_track_s": 40,
+    "max_track_s": 600,
+    "lost_dur_s": 0,
+    "top_of_hour": true
+  },
+  "xfade": {
+    "music_music": 1.5,
+    "music_jingle": 0.6,
+    "jingle_music": 0.6,
+    "default": 0.5,
+    "curve": "qsin"
+  },
+  "dsp": {
+    "target_lufs": -17.0,
+    "limit_db": -1.5,
+    "max_limit_db": 3.0,
+    "warm": true
+  },
+  "clocks": {
+    "standard": ["station_id", "music", "music", "sweeper", "music", "liner", "music"],
+    "night": ["station_id", "music", "music", "sweeper", "music"]
+  },
+  "programs": {
+    "nocturne_chamber": {
+      "name": {"ru": "Ночной салон", "en": "Nocturne Salon"},
+      "pools": ["LIT_CHAMBER"],
+      "clock": "night",
+      "night_guard": "nocturne"
+    },
+    "literary_day": {
+      "name": {"ru": "Книжная полка", "en": "Literary Shelf"},
+      "pools": ["*"],
+      "clock": "standard"
+    }
+  },
+  "grid": [
+    {"days": "*", "from": "00:00", "to": "06:00", "program": "nocturne_chamber"},
+    {"days": "*", "from": "06:00", "to": "24:00", "program": "literary_day"}
+  ]
+}

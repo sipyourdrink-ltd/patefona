@@ -1,0 +1,49 @@
+name: "3. Program Hour & Clockwheel / Идея часа эфира (клок-колесо)"
+description: "Propose a 60-minute broadcast clockwheel in the spirit of Michael Keith's Program Director craft."
+title: "[Clock] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In radio craft, a **clockwheel** maps the rhythm of a 60-minute broadcast hour (`:00` time signal, opening scene, contrast, `:30` half-hour bell, deep cut) in `app/radio/station.json`.
+        **Do not include personal data.** **AI-generated music is refused.**
+  - type: dropdown
+    id: proposal_type
+    attributes:
+      label: Proposal type
+      options:
+        - Program clockwheel
+    validations:
+      required: true
+  - type: input
+    id: hour_theme
+    attributes:
+      label: Hour theme & proposed UTC / station window
+      placeholder: "Midnight Odessa & NEP Tangos (23:00–00:00)"
+    validations:
+      required: true
+  - type: textarea
+    id: slot_pattern
+    attributes:
+      label: Slot pattern across the 60-minute wheel
+      description: "Describe the sequence of moods, eras, or book pools (or paste a JSON snippet drafted with an AI assistant via https://patefona.com/#studio)."
+      placeholder: |
+        :00 Paris 1911 time signal -> upbeat 1920s foxtrot -> lyrical aria -> :30 chime -> chamber nocturne
+    validations:
+      required: true
+  - type: textarea
+    id: candidate_books
+    attributes:
+      label: Anchor books or existing Patefona pools
+      placeholder: "Bulgakov, Ilf & Petrov, Babel, Kuprin"
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights_and_public_notice
+    attributes:
+      label: Rights & public-submission confirmation
+      options:
+        - label: "I understand this submission is public on GitHub and contains no personal data."
+          required: true
+        - label: "Any music proposed for this clockwheel uses only contribution-list licences (PD, PDM-1.0, US-PD-pre1926, CC0-1.0, CC-BY-4.0) and is not AI-generated music (AI-generated music is refused)."
+          required: true

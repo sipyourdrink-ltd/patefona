@@ -1,0 +1,52 @@
+{
+  "station": "patefona",
+  "tz": "Europe/Moscow",
+  "epoch": "2026-11-29",
+  "rules": {
+    "video_rest_min": 300,
+    "book_rest_slots": 2,
+    "author_rest_slots": 1,
+    "lost_rest_min": 1440,
+    "jingle_rest_min": 20,
+    "min_track_s": 40,
+    "max_track_s": 1200,
+    "lost_dur_s": 24,
+    "top_of_hour": true
+  },
+  "jingles": "../site/jingles/jingles.json",
+  "clocks": {
+    "standard": ["station_id", "music", "music", "sweeper", "music", "music", "liner", "music", "lost", "music"],
+    "talky":    ["station_id", "music", "liner", "music", "lost", "music", "sweeper", "music"],
+    "night":    ["station_id", "music", "music", "music", "sweeper", "music", "music", "lost"]
+  },
+  "programs": {
+    "nep":      {"name": {"ru": "Граммофон нэпа", "en": "NEP Gramophone"}, "pools": ["MIX4", "OST1", "OST2", "OST16"], "clock": "standard", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "road":     {"name": {"ru": "Поезд дальше не идёт", "en": "End of the Line"}, "pools": ["MIX10", "OST3", "OST20"], "clock": "standard", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "fools":    {"name": {"ru": "Идиот и горжусь", "en": "Proud to Be an Idiot"}, "pools": ["MIX2", "MIX8", "OST4", "OST17"], "clock": "talky", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "march":    {"name": {"ru": "Не в ногу", "en": "Out of Step"}, "pools": ["MIX1", "OST4", "OST5"], "clock": "standard", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "jazz":     {"name": {"ru": "Джаз на рёбрах", "en": "Jazz on Bones"}, "pools": ["MIX5", "OST7"], "clock": "standard", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "kommunal": {"name": {"ru": "Классика в коммуналке", "en": "Classics in the Kommunalka"}, "pools": ["MIX6", "OST6", "OST19"], "clock": "standard", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "watched":  {"name": {"ru": "Песни под надзором", "en": "Songs Under Surveillance"}, "pools": ["MIX3", "MIX9", "OST5", "OST18"], "clock": "night", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "spooky":   {"name": {"ru": "Чур меня", "en": "Keep Away"}, "pools": ["MIX7", "OST4"], "clock": "night", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "murakami": {"name": {"ru": "Кот, виски и пластинки", "en": "Cats, Whisky and Records"}, "pools": ["OST8", "OST9", "OST10"], "clock": "standard", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "highway":  {"name": {"ru": "Ночная трасса", "en": "Night Highway"}, "pools": ["OST11", "OST12", "MIX5"], "clock": "standard", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "mountain": {"name": {"ru": "Волшебная гора", "en": "The Magic Mountain"}, "pools": ["OST13", "OST14", "MIX6"], "clock": "standard", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "sheep":    {"name": {"ru": "Электроовцы", "en": "Electric Sheep"}, "pools": ["OST15", "MIX9", "OST5"], "clock": "night", "wide": {"share": "auto", "pools": ["*"], "max": 0.5}},
+    "shelf":    {"name": {"ru": "Вся полка", "en": "The Whole Shelf"}, "pools": ["*"], "clock": "standard"}
+  },
+  "grid": [
+    {"days": "*", "from": "00:00", "to": "02:00", "program": "watched"},
+    {"days": "*", "from": "02:00", "to": "04:00", "program": "spooky"},
+    {"days": "*", "from": "04:00", "to": "06:00", "program": "sheep"},
+    {"days": "*", "from": "06:00", "to": "08:00", "program": "road"},
+    {"days": "*", "from": "08:00", "to": "10:00", "program": "kommunal"},
+    {"days": "*", "from": "10:00", "to": "12:00", "program": "mountain"},
+    {"days": "*", "from": "12:00", "to": "14:00", "program": "nep"},
+    {"days": "*", "from": "14:00", "to": "16:00", "program": "fools"},
+    {"days": "*", "from": "16:00", "to": "18:00", "program": "murakami"},
+    {"days": "*", "from": "18:00", "to": "20:00", "program": "march"},
+    {"days": "*", "from": "20:00", "to": "22:00", "program": "highway"},
+    {"days": "*", "from": "22:00", "to": "24:00", "program": "jazz"},
+    {"days": ["sat", "sun"], "from": "12:00", "to": "18:00", "program": "shelf"}
+  ]
+}

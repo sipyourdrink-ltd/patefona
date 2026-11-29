@@ -1,0 +1,50 @@
+name: "4. Human Station ID / Живой голосовой позывной (без ИИ-клонов)"
+description: "Propose a 10–20 s real human spoken station ID or time announcement under our zero-voice-cloning pledge."
+title: "[Voice ID] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Patefona wants real human spoken station IDs to replace its clearly labelled synthetic ones.
+        **Zero-cloning pledge:** Your recording is never cloned and never used to train or drive a voice model. It is aired as you recorded it, apart from the station's ordinary level, fade and tone processing.
+        Host your 10–20 s lossless/MP3 take on a public HTTPS link (Wikimedia Commons, Internet Archive, or personal site) — **do not upload binaries into GitHub Issues** and **do not include extra personal data** (apart from your voice recording and any credit name you choose to give). To have it taken off air, write to concerns@patefona.com. **AI-generated music and AI-cloned voices are refused.**
+  - type: dropdown
+    id: proposal_type
+    attributes:
+      label: Proposal type
+      options:
+        - Human Voice ID
+    validations:
+      required: true
+  - type: input
+    id: spoken_line_and_language
+    attributes:
+      label: Spoken line & language
+      placeholder: "«Вы слушаете Патефону — музыку, которую слышат герои книг.» (RU)"
+    validations:
+      required: true
+  - type: input
+    id: archival_source_url
+    attributes:
+      label: Public HTTPS link to your spoken recording
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence (new human voice recordings)
+      options:
+        - CC0-1.0
+        - CC-BY-4.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights_and_public_notice
+    attributes:
+      label: Rights & public-submission confirmation
+      options:
+        - label: "I am 18 or older. I understand this submission is public on GitHub; apart from my voice recording and any credit name I choose to give, it contains no personal data."
+          required: true
+        - label: "I recorded this spoken line with my own natural human voice (not AI-generated or cloned), under CC0-1.0 or CC-BY-4.0, and grant Patefona non-exclusive permission to broadcast and archive it. AI-generated music is refused."
+          required: true

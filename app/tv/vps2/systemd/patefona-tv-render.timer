@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Patefona TV render queue every 15 min
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=15min
+Persistent=false
+
+[Install]
+WantedBy=timers.target

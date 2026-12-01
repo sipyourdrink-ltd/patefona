@@ -1,0 +1,2128 @@
+// Patefona — station UI v3 (Restrained Rams/Braun/Editorial system).
+// Preserves all live data contracts (catalog, schedule, lexicon, radio.json, radio-credits, mixer) while adding:
+//   · 3 restrained cabinet variants (atelier [recommended], console, editorial) + 3 era modes (tr1948, ap1926, plain)
+//   · Complete EN/RU localization (UI chrome, 31 playlists, 88 authors, 123 book titles, chapter labels)
+//   · Live working oscillograph (triggered audio trace on Radio, 50 Hz sync reference on TV, resting beam when idle)
+//   · 6-stage Sony-style «Background Mode» psychoacoustic Web Audio EQ (Off / My Room / Living Room / Cafe)
+//   · Gapless Dual-Deck Hot-Standby Crossfader for Clean ↔ Valve/AM stream switching (0 ms dead silence)
+//   · About, Pricing, Terms & Privacy, Custom 404, Resend double opt-in
+//   · Android TV 10-foot D-pad & remote media key navigation + WebGL CRT filter for controlled <video> feeds.
+
+import { rank, norm, decadeOf } from "./rank.js?v=2026-11-30o";
+import config from "./config.js?v=2026-11-30o";
+import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-11-30o";
+import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-11-30o";
+import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-11-30o";
+import { slider, radiogroup } from "./js/controls.js?v=2026-11-30o";
+import { initSpatial } from "./js/spatial.js?v=2026-11-30o";
+import { Radio } from "./js/radio.js?v=2026-11-30o";
+import { TvHls } from "./js/tv-hls.js?v=2026-11-30o";
+import { Instruments } from "./js/instruments.js?v=2026-11-30o";
+import { attachFilm } from "./js/film.js?v=2026-11-30o";
+import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-11-30o";
+import { drawStation } from "./js/screenfx.js?v=2026-11-30o";
+import * as card from "./js/cards.js?v=2026-11-30o";
+import {
+  bindSubscribeForm,
+  bindStreamsActions,
+  bindCopyActions,
+  bindPrivacyActions,
+  renderAboutHtml,
+  renderPricingHtml,
+  renderStreamsHtml,
+  renderMcpHtml,
+  renderTermsHtml,
+  renderPrivacyHtml,
+  renderTelemetrySlipHtml,
+  renderNotFoundHtml,
+  renderSharedFooter,
+} from "./js/pages.js?v=2026-11-30o";
+
+const { esc, icon } = card;
+const $ = (s, r = document) => r.querySelector(s);
+const html = document.documentElement;
+
+/* ------------------------------------------------------------------ flags, prefs, clock */
+const DEMO = params.has("demo") ? params.get("demo") || "on" : null;
+let lang = params.get("lang") || load("lang", "ru");
+if (!I18N[lang]) lang = "ru";
+const T = () => I18N[lang];
+
+html.dataset.perf = lowPerf() ? "low" : "auto";
+if (config.fxOverVideo || (DEMO && params.get("fx") === "on")) html.dataset.fx = "on";
+if (!SKINS.includes(html.dataset.skin)) html.dataset.skin = "tr1948";
+if (!VARIANTS.includes(html.dataset.variant)) html.dataset.variant = "atelier";
+
+const pinned = params.get("t") ? Date.parse(params.get("t")) : DEMO ? Date.parse("2026-11-29T21:16:30+02:00") : NaN;
+const clockOffset = Number.isFinite(pinned) ? pinned - Date.now() : 0;
+const nowS = () => (Date.now() + clockOffset) / 1000;
+const hhmm = (t) => { const d = new Date(t * 1000); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const hours = (s) => T().hours(Math.floor(s / 3600), Math.round((s % 3600) / 60));
+
+/* ------------------------------------------------------------------ state */
+const bootHashTab = location.hash.replace(/^#/, "").split(/[/?]/)[0];
+const bootChRaw = ["kids", "radio", "tv1948"].includes(bootHashTab)
+  ? bootHashTab
+  : (params.get("channel") || load("channel", "tv"));
+
+const state = {
+  catalog: null, lexicon: null, index: null, days: new Map(), credits: null,
+  sceneById: new Map(), scenesByVid: new Map(), playlistByKey: new Map(),
+  mode: "idle",                     // idle | live | queue
+  channel: CHANNELS.includes(bootChRaw) ? bootChRaw : "tv",
+  paused: false, projector: false,
+  air: null,
+  queue: [], qpos: 0, current: null, liveTimer: 0, airTimer: 0, lastFind: null,
+  shown: null,
+  tv: false,
+  crtFx: null,
+  adultRadioCfg: { ...config.radio },
+};
+let wake = null;
+
+const isAudioChannel = (ch = state.channel) => ch === "radio" || ch === "kids";
+window.__pfKidsActive = state.channel === "kids" || window.__pfKidsActive === true;
+
+const radio = new Radio({ ...(state.channel === "kids" ? config.radioKids : config.radio), demo: !!DEMO, lang });
+radio.lamp = load("lamp", "warm");
+radio.bgMode = BG_MODES.includes(load("bg", "off")) ? load("bg", "off") : "off";
+radio.setVolume(load("volume", 80) / 100);
+
+const tvHls = new TvHls(config.tvHls);
+tvHls.setBgMode(radio.bgMode);
+tvHls.setVolume(load("volume", 80) / 100);
+
+const set = $("#set"), screenCard = $("#screenCard"), telemetrySlip = $("#telemetrySlip");
+const meters = new Instruments(set);
+const announce = (() => {
+  const n = document.createElement("p");
+  n.className = "vh";
+  n.setAttribute("aria-live", "polite");
+  document.body.append(n);
+  return (t) => { n.textContent = t; };
+})();
+
+/* ------------------------------------------------------------------ ethical 2nd-visit Umami telemetry (ePrivacy Art. 5(3) G-2A) */
+// Passive Visit 1 writes ZERO localStorage/sessionStorage keys.
+// `isReturning` is evaluated once on boot before any user interaction sets `patefona:session`.
+const isReturningSessionOnBoot = isReturningEngagedSession();
+
+const getTelemetry = () => {
+  const v = load("telemetry", null);
+  return v === "granted" || v === "declined" || v === "dismissed" ? v : null;
+};
+
+const getAnalyticsOff = () => {
+  try {
+    if (localStorage.getItem("umami:disabled") === "true" || localStorage.getItem("umami.disabled") === "1") return true;
+  } catch {}
+  return Boolean(load("analytics_off", false));
+};
+
+const ALLOWED_ENUM_KEYS = new Set([
+  "channel", "skin", "variant", "lamp", "bg", "lang", "theme",
+  "control", "from", "to", "value", "bucket", "mode", "playlist", "kind", "grade", "view", "preview",
+  "dwell_s", "after_s", "heard_s", "scene_hits", "archive_hits",
+]);
+
+function sanitizeTelemetryProps(raw = {}) {
+  const clean = {};
+  for (const [k, v] of Object.entries(raw || {})) {
+    if (!ALLOWED_ENUM_KEYS.has(k)) continue;
+    if (typeof v === "boolean") clean[k] = v;
+    else if (typeof v === "number" && Number.isFinite(v)) clean[k] = Math.round(v);
+    else if (typeof v === "string" && /^[a-zA-Z0-9_+<>:-]{1,32}$/.test(v)) clean[k] = v;
+  }
+  return clean;
+}
+
+window.__telemetryLog = [];
+function trackTelemetry(name, data = {}) {
+  // COPPA / GDPR-K guard: zero Umami events while Channel III · Kids (0+) is active
+  if (state.channel === "kids" || window.__pfKidsActive) return false;
+  if (getTelemetry() !== "granted" || isAnalyticsOff()) return false;
+  const safe = sanitizeTelemetryProps(data);
+  window.__telemetryLog.push({ name, data: safe, ts: Date.now() });
+  try { window.umami?.track?.(name, safe); } catch {}
+  return true;
+}
+
+const dwellBucket = (s) => (s < 30 ? "<30s" : s < 180 ? "30s-3m" : s < 900 ? "3-15m" : s < 3600 ? "15-60m" : "60m+");
+const telSession = { listenStartMs: 0, listenChannel: null, trackStartMs: 0, viewName: null, viewStartMs: 0, filterTimers: new Map() };
+
+function startListenTelemetry(ch = state.channel) {
+  if (ch === "kids") {
+    telSession.listenStartMs = 0;
+    telSession.listenChannel = null;
+    return;
+  }
+  telSession.listenStartMs = Date.now();
+  telSession.listenChannel = ch;
+  telSession.trackStartMs = Date.now();
+  trackTelemetry("listen-start", {
+    channel: ch,
+    skin: html.dataset.skin,
+    variant: html.dataset.variant,
+    lamp: radio.lamp,
+    bg: radio.bgMode,
+  });
+}
+
+function flushListenDwell() {
+  if (!telSession.listenStartMs) return 0;
+  const dwell_s = Math.max(0, Math.round((Date.now() - telSession.listenStartMs) / 1000));
+  const ch = telSession.listenChannel || state.channel;
+  telSession.listenStartMs = 0;
+  telSession.listenChannel = null;
+  if (ch !== "kids" && dwell_s >= 1) {
+    trackTelemetry("listen-dwell", {
+      channel: ch,
+      lamp: radio.lamp,
+      bg: radio.bgMode,
+      dwell_s,
+      bucket: dwellBucket(dwell_s),
+    });
+  }
+  return dwell_s;
+}
+
+function noteFilterChange(control, from, to) {
+  if (from === to) return;
+  trackTelemetry("filter-change", { control, from, to });
+  const prev = telSession.filterTimers.get(control);
+  if (prev) clearTimeout(prev);
+  const timer = setTimeout(() => {
+    telSession.filterTimers.delete(control);
+    trackTelemetry("filter-keep", { control, value: to });
+  }, 10000);
+  telSession.filterTimers.set(control, timer);
+}
+
+function renderPrivacyView() {
+  if (views.privacy.hidden) return;
+  views.privacy.innerHTML = renderPrivacyHtml(lang, T(), {
+    published: config.legalPublished,
+    isPreview,
+    telemetryState: getTelemetry(),
+    analyticsOff: getAnalyticsOff(),
+    dntActive: isDoNotTrackSignal(),
+  });
+  bindPrivacyActions(views.privacy, { getTelemetry, setTelemetry, getAnalyticsOff, setAnalyticsOff });
+}
+
+function setTelemetry(val) {
+  markEngaged();
+  save("telemetry", val);
+  renderTelemetrySlip();
+  renderPrivacyView();
+}
+
+function setAnalyticsOff(off) {
+  markEngaged();
+  if (off) {
+    save("analytics_off", true);
+    try { localStorage.setItem("umami:disabled", "true"); } catch {}
+  } else {
+    remove("analytics_off");
+    try {
+      localStorage.removeItem("umami:disabled");
+      localStorage.removeItem("umami.disabled");
+    } catch {}
+  }
+  renderTelemetrySlip();
+  renderPrivacyView();
+}
+
+function renderTelemetrySlip() {
+  if (!telemetrySlip) return;
+  const isSecondVisit = isReturningSessionOnBoot || params.get("visit") === "2";
+  const shouldShow = isSecondVisit && getTelemetry() === null && !isAnalyticsOff() && !state.tv && state.channel !== "kids";
+  telemetrySlip.hidden = !shouldShow;
+  if (!shouldShow) { telemetrySlip.innerHTML = ""; return; }
+  telemetrySlip.innerHTML = renderTelemetrySlipHtml(T());
+}
+
+telemetrySlip?.addEventListener("click", (e) => {
+  if (e.target.closest("[data-tel-dismiss]")) {
+    setTelemetry("dismissed");
+    return;
+  }
+  const btn = e.target.closest("[data-tel-choice]");
+  if (!btn) return;
+  setTelemetry(btn.dataset.telChoice === "granted" ? "granted" : "declined");
+});
+
+/* ------------------------------------------------------------------ data */
+async function getJSON(url) {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  return r.json();
+}
+
+async function loadCore() {
+  const [catalog, lexicon] = await Promise.all([
+    getJSON("data/catalog.json"),
+    getJSON("data/lexicon.json").catch(() => ({ aliases: {}, themes: [] })),
+  ]);
+  state.catalog = catalog;
+  state.lexicon = lexicon;
+  for (const s of catalog.scenes) {
+    state.sceneById.set(s.id, s);
+    if (s.vid) (state.scenesByVid.get(s.vid) || state.scenesByVid.set(s.vid, []).get(s.vid)).push(s);
+  }
+  for (const p of catalog.playlists) state.playlistByKey.set(p.key, p);
+  try { state.index = await getJSON("data/schedule/index.json"); } catch { state.index = null; }
+  try {
+    const c = await getJSON("data/radio.json");
+    if (c && typeof c.stream === "string" && c.stream) {
+      state.adultRadioCfg = {
+        clean: c.stream,
+        warm: c.stream_warm || c.stream.replace(/\.mp3$/, "-warm.mp3"),
+        status: c.status || config.radio.status,
+        nowUrl: config.radio.nowUrl,
+      };
+      if (state.channel !== "kids") radio.setStation(state.adultRadioCfg);
+    }
+  } catch { /* config.radio fallback */ }
+  if (DEMO) {
+    radio.statusUrl = null;
+    try { radio.title = (await getJSON("data/radio-nowplaying.sample.json")).title; } catch {}
+  }
+}
+
+const dayFile = (date) => { if (!state.days.has(date)) state.days.set(date, getJSON(`data/schedule/${date}.json`)); return state.days.get(date); };
+
+async function itemAt(t) {
+  if (!state.index) return null;
+  const d = state.index.days.find((x) => x.start <= t && t < x.end);
+  if (!d) return null;
+  let day;
+  try { day = await dayFile(d.date); } catch { return null; }
+  let lo = 0, hi = day.items.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (day.items[mid].t <= t) lo = mid; else hi = mid - 1; }
+  return { day, idx: lo, item: day.items[lo] };
+}
+
+async function upcoming(t, n) {
+  const out = [];
+  let at = await itemAt(t);
+  while (at && out.length < n) {
+    const { day, idx } = at;
+    for (let i = idx + 1; i < day.items.length && out.length < n; i++) {
+      if (day.items[i].k !== "jingle" && state.sceneById.has(day.items[i].s)) out.push(day.items[i]);
+    }
+    if (out.length >= n) break;
+    const nx = state.index.days.find((x) => x.start === day.end);
+    if (!nx) break;
+    try { at = { day: await dayFile(nx.date), idx: -1 }; } catch { break; }
+  }
+  return out;
+}
+
+function blockOf(day, idx) {
+  let a = idx, b = idx;
+  const p = day.items[idx].p;
+  while (a > 0 && day.items[a - 1].p === p) a--;
+  while (b < day.items.length - 1 && day.items[b + 1].p === p) b++;
+  return [day.items[a].t, day.items[b].t + day.items[b].d, p];
+}
+
+async function airNow(t) {
+  const at = await itemAt(t);
+  if (!at) return null;
+  const { day, idx, item } = at;
+  let show = item;
+  if (show.k === "jingle" || !state.sceneById.has(show.s)) show = (await upcoming(t, 1))[0] || item;
+  return { it: item, show, s: state.sceneById.get(show.s), off: Math.max(0, t - item.t), block: blockOf(day, idx), day, idx };
+}
+
+const author = (s) => localizeAuthor(s.author, lang);
+function sceneText(s) {
+  const en = lang === "en" && s.en ? s.en : {};
+  const book = localizeBook(s.book, en.book, lang);
+  const scene = en.scene || s.scene || "";
+  const music = en.music || s.music || "";
+  return {
+    book,
+    scene,
+    music,
+    chapter: localizeChapter(s.chapter, lang),
+    sceneTranslated: lang !== "en" || !!en.scene || !hasCyrillic(scene),
+    musicTranslated: lang !== "en" || !!en.music || !hasCyrillic(music),
+  };
+}
+const bookLine = (s) => { const b = sceneText(s).book; return b ? `${author(s)} · ${b}` : author(s); };
+function musicParts(s) {
+  const [main, ...note] = sceneText(s).music.split(";");
+  const segs = main.split(" — ").map((x) => x.trim());
+  return segs.length > 1
+    ? { title: segs.slice(0, -1).join(" — "), performer: segs.at(-1), note: note.join(";").trim() }
+    : { title: segs[0], performer: "", note: note.join(";").trim() };
+}
+const programName = (pid) => (PROGRAMS[pid] ? PROGRAMS[pid][lang === "ru" ? 0 : 1] : pid);
+const KIDS_DAYPARTS = [
+  { time: "07:00", p: "morning_tales", pos: 20 },
+  { time: "13:00", p: "music_box", pos: 50 },
+  { time: "20:00", p: "bedtime", pos: 80 },
+];
+function kidsProgramNow(sec = nowS()) {
+  const hr = new Date(sec * 1000).getHours();
+  return hr >= 7 && hr < 13 ? "morning_tales" : hr >= 13 && hr < 20 ? "music_box" : "bedtime";
+}
+const grade = (s) => card.confidence(GRADE_LEVEL[s.grade] || 1, T().grades[s.grade] || s.grade);
+const ruTag = (s) => (lang === "en" && !sceneText(s).musicTranslated ? `<span class="lang-tag" lang="en">RU</span>` : "");
+const playable = (vid) => { const v = vid && state.catalog.videos[vid]; return !!v && v.playable !== false; };
+
+function sceneFor(vid, playlist) {
+  const list = state.scenesByVid.get(vid) || [];
+  if (playlist && playlist.kind === "OST") {
+    const hit = list.find((s) => s.book && playlist.about.includes(s.book.replace(/«|»/g, "").split(",")[0]));
+    if (hit) return hit;
+  }
+  return list[0] || null;
+}
+
+const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+const decode = (s) => { const x = document.createElement("textarea"); x.innerHTML = String(s ?? ""); return x.value; };
+const normRec = (x) => String(x || "").replace(/\.[a-z0-9]{2,4}$/i, "").replace(/\s+[—–-]\s+/g, " - ").trim().toLowerCase();
+
+async function loadCredits() {
+  if (!state.credits) {
+    let data = null;
+    try { data = await getJSON("data/radio-credits.json"); } catch {}
+    const list = (data && Array.isArray(data.credits) ? data.credits : []).map((c) =>
+      c && c.id && CREDIT_FIXUPS[c.id] ? { ...c, ...CREDIT_FIXUPS[c.id] } : c
+    );
+    state.credits = { ...(data || {}), credits: list };
+    state.creditByRec = new Map(state.credits.credits.filter((c) => c.file).map((c) => [normRec(c.file), c]));
+    state.creditById = new Map(state.credits.credits.filter((c) => c.id).map((c) => [c.id, c]));
+  }
+  return state.credits;
+}
+
+function radioMeta() {
+  const m = radio.meta;
+  const c = (radio.ref && state.creditById?.get(radio.ref)) || (m.rec && state.creditByRec?.get(normRec(m.rec)));
+  if (state.channel === "kids") {
+    return {
+      ...m,
+      rec: m.rec,
+      artist: m.artist || m.book || "",
+      book: "",
+      licence: m.licence || c?.licence || "",
+      licenceUrl: safeUrl(c?.licence_url),
+      page: safeUrl(c?.page),
+      year: "",
+      scene: null,
+    };
+  }
+  if (!c) return { ...m, book: localizeBook(m.book, "", lang) };
+  const rawBook = decode(c.book || "") || m.book;
+  return {
+    ...m,
+    rec: decode(c.music) || m.rec,
+    artist: c.artist ? decode(String(c.artist).split("\n")[0]) : m.artist,
+    book: localizeBook(rawBook, "", lang),
+    licence: c.licence || m.licence,
+    licenceUrl: safeUrl(c.licence_url),
+    page: safeUrl(c.page),
+    year: c.work_year || "",
+    scene: typeof c.scene === "number" ? state.sceneById.get(c.scene) || null : null,
+  };
+}
+
+/* ------------------------------------------------------------------ chrome: language, variants, skins, tabs */
+function syncLensLabel() {
+  const ll = $(".lens-label");
+  if (!ll) return;
+  ll.textContent = state.channel === "tv1948" && html.dataset.skin === "ap1926" ? T().lensLabelCinema : T().lensLabel;
+}
+
+function syncMetersState() {
+  const scopeLabel = $("#scopeLabel");
+  syncLensLabel();
+  if (state.channel === "tv1948" && tvHls.state === "playing" && tvHls.analyser) {
+    meters.attach(tvHls.analyser);
+    if (scopeLabel) scopeLabel.textContent = T().scope;
+  } else if (radio.state === "playing" && (isAudioChannel() || state.projector)) {
+    meters.attach(radio.analyser);
+    if (scopeLabel) scopeLabel.textContent = T().scope;
+  } else if (state.channel === "tv" && state.mode === "live" && !state.paused && set.dataset.screen === "video") {
+    meters.attachCarrier();
+    if (scopeLabel) scopeLabel.textContent = T().scopeSync;
+  } else {
+    meters.detach();
+    if (scopeLabel) scopeLabel.textContent = T().scope;
+  }
+}
+
+function applyLang() {
+  const t = T();
+  html.lang = lang;
+  radio.lang = lang;
+  document.title = t.docTitle;
+  const desc = $('meta[name="description"]');
+  if (desc) desc.setAttribute("content", t.docDesc);
+  $("#wordmark")?.setAttribute("aria-label", t.stationName);
+  const np = $("#nameplateText");
+  if (np) np.textContent = t.stationName.toUpperCase();
+
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    const v = t[el.dataset.i18n];
+    if (typeof v === "string") el.textContent = v;
+  }
+  for (const el of document.querySelectorAll("[data-tube]")) el.textContent = t.tubesLabel[+el.dataset.tube];
+  const plate = $(".plate");
+  if (plate) plate.innerHTML = esc(t.plate).replace("\n", "<br>");
+
+  const lb = $("#lang");
+  lb.textContent = t.langBtn;
+  lb.setAttribute("aria-label", t.langAria);
+  $("#nav").setAttribute("aria-label", t.sections);
+  $("#stage").setAttribute("aria-label", t.playerAria);
+  $("#lamp").setAttribute("aria-label", t.lamp);
+  for (const b of $("#lamp").querySelectorAll("[role=radio]")) b.setAttribute("aria-label", t["lamp_" + b.dataset.v]);
+  $("#bgEq").setAttribute("aria-label", t.bgAria);
+  for (const b of $("#bgEq").querySelectorAll("[role=radio]")) b.setAttribute("aria-label", t["bg_" + b.dataset.v]);
+  $("#volume").setAttribute("aria-label", t.volume);
+  $("#tuner").setAttribute("aria-label", t.tuner);
+
+  const ch = $("#channel");
+  ch.setAttribute("aria-label", t.channelAria);
+  for (const b of ch.querySelectorAll("[role=radio]")) {
+    const v = b.dataset.v;
+    const label = v === "tv1948" ? t.tv1948 : v === "radio" ? t.radio : v === "kids" ? t.kids : t.tv;
+    b.innerHTML = `${icon(v)}${esc(label)}`;
+    b.setAttribute("aria-label", v === "kids" ? t.kidsFull : label);
+  }
+
+  $("#tabs").innerHTML = ["air", "shelf", "find", "about"].map((k) => `<a href="#${k}" data-tab="${k}">${icon(k)}<span>${esc(t["tab" + k[0].toUpperCase() + k.slice(1)])}</span></a>`).join("");
+  $("#tabs").setAttribute("aria-label", t.sections);
+
+  renderSharedFooter($("#siteFooter"), { lang, t, legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids" });
+  renderTelemetrySlip();
+
+  renderVariants();
+  renderSkins();
+  renderThemes();
+  volumeCtl?.set(volumeCtl.get());
+  tunerCtl?.set(tunerCtl.get());
+  syncMetersState();
+}
+
+/* ------------------------------------------------------------------ AuDHD dark theme, 3-way pill & analog lamp pull-cord */
+const darkMql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+let themeMode = THEMES.includes(params.get("theme") || load("theme", "system"))
+  ? (params.get("theme") || load("theme", "system"))
+  : "system";
+
+function resolvedTheme(mode = themeMode) {
+  return mode === "system" ? (darkMql?.matches ? "dark" : "light") : mode;
+}
+
+function syncThemeDom() {
+  const eff = resolvedTheme(themeMode);
+  html.dataset.themeMode = themeMode;
+  html.dataset.theme = eff;
+  const metaTheme = $('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", eff === "dark" ? "#191918" : "#EFE5CF");
+  renderThemes();
+  requestAnimationFrame(() => meters.refresh());
+}
+
+let themeCtl = null;
+function renderThemes() {
+  const box = $("#themeSwitch"), cord = $("#pullCord");
+  const t = T();
+  if (box) {
+    const iconFor = { system: "monitor", light: "sun", dark: "moon" };
+    box.setAttribute("aria-label", t.themeAria);
+    box.dataset.value = themeMode;
+    box.innerHTML = THEMES.map((m) => {
+      const label = t["theme_" + m];
+      return `<button type="button" role="radio" data-v="${m}" aria-checked="${m === themeMode}" tabindex="${m === themeMode ? 0 : -1}" aria-label="${esc(label)}" title="${esc(label)}">${icon(iconFor[m])}</button>`;
+    }).join("");
+    themeCtl?.set?.(themeMode);
+  }
+  if (cord) {
+    const isDark = html.dataset.theme === "dark";
+    const cordLabel = isDark ? t.lampCordToLight : t.lampCordToDark;
+    cord.setAttribute("aria-label", cordLabel);
+    cord.setAttribute("title", cordLabel);
+    cord.dataset.lampState = isDark ? "off" : "on";
+  }
+}
+
+function setThemeMode(mode) {
+  if (!THEMES.includes(mode)) return;
+  const prev = themeMode;
+  themeMode = mode;
+  markEngaged();
+  save("theme", mode);
+  syncThemeDom();
+  if (prev !== mode) noteFilterChange("theme", prev, mode);
+}
+
+darkMql?.addEventListener?.("change", () => {
+  if (themeMode === "system") syncThemeDom();
+});
+
+window.__lampClicks = 0;
+function playLampCordClick(turningOn) {
+  window.__lampClicks += 1;
+  try {
+    const ctx = audioCtx();
+    ctx.resume?.().catch?.(() => {});
+    const sr = ctx.sampleRate;
+    const t0 = ctx.currentTime + 0.004;
+
+    const makeNoise = (durS) => {
+      const len = Math.max(16, Math.round(sr * durS));
+      const b = ctx.createBuffer(1, len, sr);
+      const d = b.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.34));
+      return b;
+    };
+
+    // Stage 1 (0 ms, chain pawl catch): 4 ms band-passed transient (~2.4 kHz, -22 dBFS ≈ 0.079)
+    const s1 = ctx.createBufferSource();
+    s1.buffer = makeNoise(0.0045);
+    const bp1 = ctx.createBiquadFilter();
+    bp1.type = "bandpass";
+    bp1.frequency.value = 2400;
+    bp1.Q.value = 3.2;
+    const g1 = ctx.createGain();
+    g1.gain.setValueAtTime(0.079, t0);
+    g1.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.005);
+    s1.connect(bp1); bp1.connect(g1); g1.connect(ctx.destination);
+    s1.start(t0); s1.stop(t0 + 0.006);
+
+    // Stage 2 (38 ms, canopy rotary snap): 9 ms warm mechanical snap (~950 Hz woody body + ~3.6 kHz brass contact, -18 dBFS ≈ 0.126)
+    const t2 = t0 + 0.038;
+    const pitchMul = turningOn ? 1.07 : 0.92;
+
+    const bodyOsc = ctx.createOscillator();
+    bodyOsc.type = "triangle";
+    bodyOsc.frequency.setValueAtTime(950 * pitchMul, t2);
+    bodyOsc.frequency.exponentialRampToValueAtTime(420 * pitchMul, t2 + 0.009);
+    const gBody = ctx.createGain();
+    gBody.gain.setValueAtTime(0.11, t2);
+    gBody.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.010);
+    bodyOsc.connect(gBody); gBody.connect(ctx.destination);
+    bodyOsc.start(t2); bodyOsc.stop(t2 + 0.012);
+
+    const s2 = ctx.createBufferSource();
+    s2.buffer = makeNoise(0.009);
+    const bp2 = ctx.createBiquadFilter();
+    bp2.type = "bandpass";
+    bp2.frequency.value = 3600 * pitchMul;
+    bp2.Q.value = 4.0;
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.126, t2);
+    g2.gain.exponentialRampToValueAtTime(0.0008, t2 + 0.0095);
+    s2.connect(bp2); bp2.connect(g2); g2.connect(ctx.destination);
+    s2.start(t2); s2.stop(t2 + 0.011);
+  } catch {}
+}
+
+function triggerLampCordPull() {
+  const cord = $("#pullCord");
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  playLampCordClick(next === "light");
+  if (cord && !reducedMotion()) {
+    cord.style.setProperty("--cord-y", "12px");
+    clearTimeout(triggerLampCordPull._t);
+    triggerLampCordPull._t = setTimeout(() => cord.style.setProperty("--cord-y", "0px"), 140);
+  }
+  setThemeMode(next);
+}
+
+syncThemeDom();
+themeCtl = radiogroup($("#themeSwitch"), { value: themeMode, onChange: setThemeMode });
+
+(() => {
+  const cord = $("#pullCord");
+  if (!cord) return;
+  let drag = null;
+  cord.addEventListener("pointerdown", (e) => {
+    if (e.button && e.button !== 0) return;
+    drag = { id: e.pointerId, startY: e.clientY, pulled: false, moved: false };
+    cord.classList.add("is-dragging");
+    try { cord.setPointerCapture(e.pointerId); } catch {}
+  });
+  cord.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = Math.max(0, Math.min(14, e.clientY - drag.startY));
+    if (dy > 2) drag.moved = true;
+    if (!reducedMotion()) cord.style.setProperty("--cord-y", `${dy.toFixed(1)}px`);
+    if (dy >= 10 && !drag.pulled) {
+      drag.pulled = true;
+      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      playLampCordClick(next === "light");
+      setThemeMode(next);
+    }
+  });
+  const finish = (e) => {
+    if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+    const wasPulled = drag.pulled;
+    const wasMoved = drag.moved;
+    drag = null;
+    cord.classList.remove("is-dragging");
+    cord.style.setProperty("--cord-y", "0px");
+    if (!wasPulled && !wasMoved && e.type === "pointerup") {
+      cord._handledPointer = true;
+      triggerLampCordPull();
+    }
+  };
+  cord.addEventListener("pointerup", finish);
+  cord.addEventListener("pointercancel", finish);
+  cord.addEventListener("click", () => {
+    if (cord._handledPointer) { cord._handledPointer = false; return; }
+    triggerLampCordPull();
+  });
+})();
+
+function renderVariants() {
+  const box = $("#variants");
+  if (!box) return;
+  box.hidden = false;
+  const cur = html.dataset.variant, t = T();
+  box.setAttribute("aria-label", t.variantAria);
+  box.innerHTML = VARIANTS.map((v) => `<button type="button" role="radio" data-v="${v}" aria-checked="${v === cur}" tabindex="${v === cur ? 0 : -1}" title="${esc(t["variantNote_" + v])}">${esc(t["variant_" + v])}</button>`).join("");
+}
+
+function setVariant(v) {
+  const prev = html.dataset.variant;
+  if (!VARIANTS.includes(v) || prev === v) return;
+  html.dataset.variant = v;
+  markEngaged();
+  save("variant", v);
+  noteFilterChange("variant", prev, v);
+  renderVariants();
+  renderTvCtl();
+  requestAnimationFrame(() => meters.refresh());
+}
+
+/* ------------------------------------------------------------------ PWA: Chrome App installability & Service Worker */
+let deferredInstallPrompt = null;
+const installBtn = $("#installApp");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (installBtn) installBtn.hidden = false;
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (installBtn) installBtn.hidden = true;
+});
+installBtn?.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  try { await deferredInstallPrompt.userChoice; } catch {}
+  deferredInstallPrompt = null;
+  installBtn.hidden = true;
+});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname))) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js?v=2026-11-30o").catch(() => {});
+  });
+}
+
+function renderSkins() {
+  const cur = html.dataset.skin, t = T();
+  $("#skins").setAttribute("aria-label", t.skinsAria);
+  $("#skins").innerHTML = SKINS.map((k) => `<button type="button" role="radio" data-v="${k}" aria-checked="${k === cur}" tabindex="${k === cur ? 0 : -1}" title="${esc(t["skin_" + k])}">${esc(t["skinShort_" + k])}${t["skinSub_" + k] ? `<small>${esc(t["skinSub_" + k])}</small>` : ""}</button>`).join("");
+  $("#skinSheet").setAttribute("aria-label", t.skinsAria);
+  $("#skinSheet").innerHTML = SKINS.map((k) => `<button type="button" role="radio" data-v="${k}" aria-checked="${k === cur}" tabindex="${k === cur ? 0 : -1}"><b>${esc(t["skin_" + k])}</b><span>${esc(t["skinNote_" + k])}</span></button>`).join("");
+  $("#skinPick").innerHTML = `${esc(t["skinShort_" + cur])}${icon("down")}`;
+  $("#skinPick").setAttribute("aria-label", `${t.skinsAria}: ${t["skin_" + cur]}`);
+}
+
+function setSkin(k) {
+  const prev = html.dataset.skin;
+  if (!SKINS.includes(k) || prev === k) return;
+  html.dataset.skin = k;
+  markEngaged();
+  save("skin", k);
+  noteFilterChange("skin", prev, k);
+  renderSkins();
+  if (state.shown) showCard(state.shown.kind, state.shown.data);
+  if (state.crtFx) {
+    state.crtFx.canvas.hidden = k === "plain";
+    if (k !== "plain") state.crtFx.setKind(k === "ap1926" ? "baird" : "kinescope");
+  }
+  tvHls.syncSkin(k);
+  syncMetersState();
+  requestAnimationFrame(() => meters.refresh());
+  renderTvCtl();
+}
+
+radiogroup($("#variants"), { value: html.dataset.variant, onChange: setVariant });
+radiogroup($("#skins"), { value: html.dataset.skin, onChange: setSkin });
+radiogroup($("#skinSheet"), { value: html.dataset.skin, onChange: (k) => { setSkin(k); toggleSheet(false); } });
+
+function toggleSheet(open = $("#skinSheet").hidden) {
+  $("#skinSheet").hidden = !open;
+  $("#skinPick").setAttribute("aria-expanded", String(open));
+  if (open) $("#skinSheet [aria-checked=true]")?.focus();
+}
+$("#skinPick").addEventListener("click", () => toggleSheet());
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#skinSheet").hidden) { toggleSheet(false); $("#skinPick").focus(); } });
+document.addEventListener("click", (e) => { if (!$("#skinSheet").hidden && !e.target.closest("#skinSheet, #skinPick")) toggleSheet(false); });
+
+$("#lang").addEventListener("click", () => {
+  lang = lang === "ru" ? "en" : "ru";
+  markEngaged();
+  save("lang", lang);
+  applyLang();
+  route();
+});
+
+/* ------------------------------------------------------------------ the set: controls */
+let volumeCtl = null, tunerCtl = null;
+volumeCtl = slider($("#volume"), {
+  value: load("volume", 80), step: 5,
+  text: (v) => (isIOS && !radio.nodes ? T().volumeIos : `${Math.round(v)}%`),
+  render: (v) => {
+    $("#volFill").style.width = `${v}%`;
+    $("#volThumb").style.left = `${v}%`;
+    const ro = $("#volReadout");
+    if (ro) ro.textContent = `${Math.round(v)}%`;
+  },
+  onInput: (v) => { markEngaged(); radio.setVolume(v / 100); tvHls.setVolume(v / 100); player?.setVolume?.(v); save("volume", Math.round(v)); },
+});
+
+const tunerPos = (ch) => (ch === "kids" ? 90 : ch === "radio" ? 65 : ch === "tv1948" ? 38 : 12);
+tunerCtl = slider($("#tuner"), {
+  value: tunerPos(state.channel), detents: [12, 38, 65, 90], step: 26,
+  text: (v) => (v <= 22 ? T().tv : v >= 80 ? T().kids : v >= 55 ? T().radio : v >= 30 && v <= 48 ? T().tv1948 : T().tunerBetween),
+  render: (v) => {
+    const d = $("#tunerDial");
+    if (d) d.style.transform = `rotate(${(50 - v) * 2.4}deg)`;
+    $("#tuner").dataset.station = v <= 22 ? "tv" : v >= 80 ? "kids" : v >= 55 ? "radio" : v >= 30 && v <= 48 ? "tv1948" : "";
+    radio.setDetune(Math.min(Math.abs(v - 12), Math.abs(v - 38), Math.abs(v - 65), Math.abs(v - 90)) / 22);
+  },
+  onInput: (v) => {
+    if (v === 12) setChannel("tv");
+    else if (v === 38) setChannel("tv1948");
+    else if (v === 65) setChannel("radio");
+    else if (v === 90) setChannel("kids");
+  },
+});
+
+const lampCtl = radiogroup($("#lamp"), {
+  value: radio.lamp,
+  onChange: (v) => {
+    const prev = radio.lamp;
+    if (!radio.setLamp(v)) { lampCtl.set(radio.lamp); announce(T().amNoAirplay); return; }
+    markEngaged();
+    save("lamp", v);
+    noteFilterChange("lamp", prev, v);
+    renderCaption();
+    if (state.shown?.kind === "radio") showCard("radio");
+    syncMetersState();
+  },
+});
+
+const bgCtl = radiogroup($("#bgEq"), {
+  value: radio.bgMode,
+  onChange: (v) => {
+    const prev = radio.bgMode;
+    if (!radio.setBgMode(v)) { bgCtl.set(radio.bgMode); announce(T().bgNoAirplay); return; }
+    tvHls.setBgMode(v);
+    markEngaged();
+    save("bg", v);
+    noteFilterChange("bg", prev, v);
+    renderOnair();
+    renderTvCtl();
+    syncMetersState();
+  },
+});
+
+const channelCtl = radiogroup($("#channel"), { value: state.channel, onChange: (v) => setChannel(v) });
+$("#airplay").addEventListener("click", () => radio.showAirPlay());
+
+/* ------------------------------------------------------------------ screen cards & WebGL CRT video */
+let film = null;
+function clearScreenFx() { meters.unmountScreen(); film?.destroy(); film = null; }
+
+function powerOn() {
+  if (screenCard.classList.contains("is-power")) {
+    screenCard.classList.remove("is-power");
+    requestAnimationFrame(() => requestAnimationFrame(() => screenCard.classList.add("is-power")));
+  } else screenCard.classList.add("is-power");
+  clearTimeout(powerOn.t);
+  powerOn.t = setTimeout(() => screenCard.classList.remove("is-power"), 650);
+}
+
+function projectorText(data) {
+  const t = T();
+  const playing = radio.busy;
+  return {
+    label: playing ? t.projectorLabel : t.projectorNoRadio,
+    note: [data.reason === "gone" ? t.projGone : t.projBlocked, data.skip ? t.projSkip : data.until ? t.projNext(hhmm(data.until)) : "", playing || data.skip ? "" : t.projStatic].filter(Boolean).join(". "),
+    action: !playing && !data.skip && state.mode === "live" && radio.urls.clean ? t.projRadioBtn : "",
+  };
+}
+
+function showCard(kind, data = {}) {
+  const was = set.dataset.screen;
+  state.shown = { kind, data };
+  const t = T(), skin = html.dataset.skin;
+  clearScreenFx();
+  let h = "";
+  if (kind === "ident") {
+    h = state.channel === "kids"
+      ? card.ident(t.kidsFull, t.kidsSting, `${t.stingSub} · ${programName(data.p || radio.program || kidsProgramNow())}`)
+      : card.ident(t.identTag, t.stings[(data.seed || 0) % t.stings.length], `${t.stingSub} · ${programName(data.p || state.air?.block[2])}`);
+  }
+  else if (kind === "lost") h = card.bookOnly({ label: t.bookOnly, text: sceneText(data.s).scene, music: sceneText(data.s).music, book: bookLine(data.s) });
+  else if (kind === "projector") {
+    const s = data.s, x = s ? sceneText(s) : null;
+    h = card.projector({ chapter: x?.chapter || (s ? author(s) : ""), text: x ? x.scene : "", music: s ? musicParts(s).title : "", ...projectorText(data) });
+  } else if (kind === "radio") {
+    const m = radioMeta();
+    const isKids = state.channel === "kids";
+    const cardTag = isKids ? t.kidsCardTag(t["lamp_" + radio.lamp]) : t.radioCardTag(t["lamp_" + radio.lamp]);
+    const fallbackTitle = isKids ? t.kidsFull : t.radio;
+    const subParts = isKids
+      ? [m.artist || m.book, programName(radio.program || kidsProgramNow())].filter(Boolean)
+      : [m.artist, m.book].filter(Boolean);
+    h = skin === "ap1926" ? card.baird(t.bairdLabel)
+      : card.radioCard({ tag: cardTag, title: m.rec || fallbackTitle, sub: subParts.join(" · "), tube: skin === "tr1948" });
+  } else if (kind === "nosignal") h = card.noSignal(t.noSignal, data.sub || t.retryIn(data.wait || 10));
+  else if (kind === "warmup") h = card.warmup(t.warmup);
+  screenCard.innerHTML = h;
+  set.dataset.screen = kind === "standby" ? "off" : "card";
+  if (kind === "standby") {
+    if (state.channel === "kids") {
+      screenCard.innerHTML = card.ident(t.kidsFull, t.kidsSting, `${t.stingSub} · ${programName(radio.program || kidsProgramNow())}`);
+    } else if (state.channel === "tv1948") {
+      screenCard.innerHTML = card.ident(t.identTag, t.tv1948Note, `${t.stingSub} · ${t.tv1948}`);
+    } else {
+      screenCard.innerHTML = card.ident(t.identTag, t.stings[0], `${t.stingSub} · ${programName(state.air?.block[2])}`);
+    }
+  }
+  if (kind === "projector") film = attachFilm($(".projector", screenCard));
+  if (kind === "radio") {
+    if (skin === "ap1926") meters.mountScreen($(".baird30", screenCard), "baird");
+    else if (skin === "tr1948") meters.mountScreen($(".radiocard", screenCard), "kinescope");
+  }
+  if (was === "off" && kind !== "standby") powerOn();
+  syncMetersState();
+}
+
+function showVideo() {
+  clearScreenFx();
+  state.shown = null;
+  screenCard.innerHTML = "";
+  set.dataset.screen = "video";
+  syncMetersState();
+}
+
+screenCard.addEventListener("click", (e) => { if (e.target.closest("[data-pj-radio]")) radio.play(); });
+
+/* ------------------------------------------------------------------ on-air card, why, next, dial, caption */
+function renderOnair() {
+  const a = state.air, t = T();
+  const live = state.mode === "live" && !state.paused;
+  const stamp = $("#stamp");
+  stamp.className = "stamp" + (state.paused ? " stamp--paused" : live ? " stamp--live" : "");
+  stamp.textContent = state.paused ? t.paused : live ? t.live : t.now;
+  if (state.channel === "kids") {
+    $("#onairEyebrow").textContent = `${t.onairNow} · 0+`;
+    $("#h-onair").textContent = programName(radio.program || kidsProgramNow());
+  } else if (state.channel === "tv1948") {
+    $("#onairEyebrow").textContent = `${t.onairNow} · 1948`;
+    $("#h-onair").textContent = t.tv1948;
+  } else {
+    $("#onairEyebrow").textContent = a ? `${t.onairNow} · ${hhmm(a.block[0])}–${hhmm(a.block[1])}` : t.onairNow;
+    $("#h-onair").textContent = a ? programName(a.block[2]) : state.index ? "—" : t.onairNow;
+  }
+
+  const btn = $("#tuneBtn");
+  const busy = (isAudioChannel() && radio.state === "loading") || (state.channel === "tv1948" && tvHls.state === "loading");
+  btn.removeAttribute("aria-busy");
+  if (state.mode === "queue") { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("live")}${esc(t.backLive)}`; btn.setAttribute("aria-label", t.backLive); }
+  else if (busy) { btn.className = "btn btn--ghost btn--xl"; btn.innerHTML = esc(t.tuning); btn.setAttribute("aria-busy", "true"); btn.setAttribute("aria-label", t.tuning); }
+  else if (live) { btn.className = "btn btn--ghost btn--xl"; btn.innerHTML = `${icon("pause")}${esc(t.pause)}`; btn.setAttribute("aria-label", t.pause); }
+  else if (state.paused && state.channel === "tv") { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("live")}${esc(t.backLive)}`; btn.setAttribute("aria-label", t.backLive); }
+  else { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("play")}${esc(t.tuneIn)}`; btn.setAttribute("aria-label", t.tuneIn); }
+  btn.disabled = !a && state.mode !== "queue" && state.channel === "tv";
+
+  const hint = $("#onairHint");
+  if (DEMO === "crtvideo" && state.channel === "tv") {
+    hint.hidden = false;
+    hint.textContent = t.crtVideoBadge;
+  } else if (state.channel === "tv" && radio.bgMode !== "off") {
+    hint.hidden = false;
+    hint.textContent = t.bgHintTv;
+  } else {
+    hint.hidden = true;
+    hint.textContent = "";
+  }
+
+  const now = $("#onairNow");
+  if (state.channel === "tv1948") {
+    const curTitle = tvHls.now?.title || "";
+    now.innerHTML = `<p class="kicker">${esc(t.playingTv1948)}</p>` + (curTitle
+      ? `<p class="onair__music">${esc(curTitle)}</p><p class="scene__book">${esc(t.tv1948Note)}</p>`
+      : `<p class="onair__hint">${esc(tvHls.state === "off" ? t.tv1948Off : t.tv1948Idle)}</p><p class="scene__book">${esc(t.tv1948Note)}</p>`);
+  } else if (state.channel === "kids") {
+    const m = radioMeta();
+    const prog = radio.program ? programName(radio.program) : "";
+    const lic = m.licence ? (m.licenceUrl ? `<a class="licence-badge" href="${esc(m.licenceUrl)}" rel="noopener">${esc(m.licence)}</a>` : `<span class="licence-badge">${esc(m.licence)}</span>`) : "";
+    now.innerHTML = `<p class="kicker">${esc(t.playingKids)}${prog ? ` · ${esc(prog)}` : ""}</p>` + (m.rec
+      ? `<p class="onair__music">${esc(m.rec)}</p>${m.artist || m.book ? `<p class="performer">${esc(m.artist || m.book)}</p>` : ""}
+         ${lic || m.page ? `<p class="licence">${lic} ${m.page ? `<a href="${esc(m.page)}" rel="noopener">${esc(t.source)}</a> · ` : ""}<a href="#credits">${esc(t.credits)}</a></p>` : ""}
+         <p class="scene__book">${esc(t.kidsNote)}</p>`
+      : `<p class="onair__hint">${esc(radio.state === "off" ? t.kidsOff : t.kidsIdle)}</p><p class="scene__book">${esc(t.kidsNote)}</p>`);
+  } else if (state.channel === "radio") {
+    const m = radioMeta();
+    const lic = m.licence ? (m.licenceUrl ? `<a class="licence-badge" href="${esc(m.licenceUrl)}" rel="noopener">${esc(m.licence)}</a>` : `<span class="licence-badge">${esc(m.licence)}</span>`) : "";
+    now.innerHTML = `<p class="kicker">${esc(t.playingRadio)}</p>` + (m.rec
+      ? `<p class="onair__music">${esc(m.rec)}</p>${m.artist ? `<p class="performer">${esc(m.artist)}</p>` : ""}
+         <p class="licence">${lic} ${m.page ? `<a href="${esc(m.page)}" rel="noopener">${esc(t.source)}</a> · ` : ""}<a href="#credits">${esc(t.credits)}</a></p>
+         ${m.book ? `<p class="scene__book">${esc(m.book)}${m.year ? ` · ${esc(m.year)}` : m.label ? ` · ${esc(m.label)}` : ""}</p>` : ""}`
+      : `<p class="onair__hint">${esc(radio.state === "off" ? t.radioOff : t.radioIdle)}</p>`);
+  } else if (state.mode === "queue" && state.queue[state.qpos]) {
+    const s = state.queue[state.qpos].scene, mp = musicParts(s);
+    now.innerHTML = `<p class="kicker">${esc(t.playingTv)} · ${esc(t.queueOf(state.qpos + 1, state.queue.length))}</p><p class="onair__music">${esc(mp.title)}${ruTag(s)}</p>${mp.performer ? `<p class="performer">${esc(mp.performer)}</p>` : ""}<p class="scene__book">${esc(bookLine(s))}</p>${grade(s)}`;
+  } else if (a?.s) {
+    const s = a.s, mp = musicParts(s);
+    const lost = a.show.k === "lost";
+    now.innerHTML = `<p class="kicker">${esc(a.it.k === "jingle" ? t.jingle + " · " + t.upNext.toLowerCase() : t.playingTv)}</p>
+      <p class="onair__music">${esc(mp.title)}${ruTag(s)}</p>${mp.performer ? `<p class="performer">${esc(mp.performer)}</p>` : ""}
+      ${lost ? `<p class="onair__hint">${esc(t.bookOnly)}</p>` : ""}<p class="scene__book">${esc(bookLine(s))}</p>${grade(s)}`;
+  } else if (a) {
+    now.innerHTML = `<p class="kicker">${esc(t.jingle)}</p><p class="onair__hint">${esc(t.stingSub)}</p>`;
+  } else {
+    now.innerHTML = `<p class="onair__hint">${esc(state.index ? t.scheduleGone : t.netError)}</p>`;
+  }
+}
+
+function renderWhy() {
+  const el = $("#why"), t = T();
+  if (state.channel === "kids") {
+    el.innerHTML = `<h3 class="section-title" id="h-why">${esc(t.kidsFull)}</h3><p class="why__note">${esc(t.kidsNote)}</p>`;
+    return;
+  }
+  if (state.channel === "tv1948") {
+    el.innerHTML = `<h3 class="section-title" id="h-why">${esc(t.tv1948)}</h3><p class="why__note">${esc(t.tv1948Note)}</p>`;
+    return;
+  }
+  const rm = state.channel === "radio" ? radioMeta() : null;
+  const s = rm ? rm.scene : state.mode === "queue" ? state.queue[state.qpos]?.scene : state.air?.s;
+  if (!s) {
+    el.innerHTML = rm ? `<h3 class="section-title" id="h-why">${esc(t.why)}</h3><p class="why__note">${esc(rm.book ? `${rm.book}${rm.label ? " · " + rm.label : ""}` : t.metersIdle)}</p>` : "";
+    return;
+  }
+  const x = sceneText(s);
+  const qTag = lang === "en" && !x.sceneTranslated ? `<span class="lang-tag" lang="en">RU</span>` : "";
+  el.innerHTML = `<h3 class="section-title" id="h-why">${esc(t.why)}</h3>
+    <p class="scene__book">${esc(bookLine(s))}</p>${x.chapter ? `<p class="scene__chapter">${esc(x.chapter)}</p>` : ""}
+    <blockquote class="scene__quote" lang="${x.sceneTranslated ? lang : "ru"}">${esc(x.scene)}${qTag}</blockquote>${grade(s)}
+    <p class="why__note">${esc(t.whyNote[s.grade] || "")}</p>`;
+}
+
+async function renderNext() {
+  const t = T(), el = $("#next"), proof = $("#proof");
+  if (state.channel === "kids") {
+    el.hidden = false;
+    const activeP = radio.program || kidsProgramNow();
+    el.innerHTML = `<h3 class="section-title" id="h-next">${esc(t.kidsScheduleTitle)}</h3><ol class="next__list">${KIDS_DAYPARTS.map((d) => `<li class="next__item${d.p === activeP ? " next__item--active" : ""}"><span class="next__time">${esc(d.time)}</span>
+      <div><div class="next__music">${esc(programName(d.p))}</div>
+      <div class="next__book">${esc(t["kidsDaypartDesc_" + d.p])}</div></div></li>`).join("")}</ol>`;
+    proof.innerHTML = `${esc(t.kidsProof)}${radio.hash ? ` · <code>#${esc(radio.hash.slice(0, 12))}</code>` : ""}`;
+    return;
+  }
+  if (state.channel === "tv1948") {
+    el.hidden = true;
+    el.innerHTML = "";
+    proof.innerHTML = esc(t.tv1948Proof);
+    return;
+  }
+  const list = state.index ? await upcoming(nowS(), 5) : [];
+  if (state.channel === "kids" || state.channel === "tv1948") return;
+  el.hidden = false;
+  el.innerHTML = `<h3 class="section-title" id="h-next">${esc(t.upNext)}</h3><ol class="next__list">${list.map((it) => {
+    const s = state.sceneById.get(it.s);
+    if (!s) return "";
+    const mp = musicParts(s);
+    return `<li class="next__item${it.k === "lost" ? " next__item--lost" : ""}"><span class="next__time">${hhmm(it.t)}</span>
+      <div><div class="next__music">${esc(mp.title)}${mp.performer ? ` — ${esc(mp.performer)}` : ""}${mp.note ? `<span class="music-note">${esc(mp.note)}</span>` : ""}</div>
+      <div class="next__book">${esc(bookLine(s))}${it.k === "lost" ? ` · ${esc(t.lostShort)}` : ""}</div></div>${grade(s)}</li>`;
+  }).join("")}</ol>`;
+  const day = state.air?.day;
+  proof.innerHTML = (day ? `${esc(t.proof)} <a ${config.sourceRepo ? `href="${esc(config.sourceRepo)}"` : ""}>#${esc(day.head.slice(0, 12))}</a> · ${esc(t.proofHow)}: <code>python3 -I rotator/rotator.py verify</code><br>` : "") + esc(t.aiLabel);
+}
+
+async function renderDial() {
+  const el = $("#dial"), t = T();
+  if (state.channel === "kids") {
+    const activeP = radio.program || kidsProgramNow();
+    const activeMark = KIDS_DAYPARTS.find((d) => d.p === activeP) || KIDS_DAYPARTS[1];
+    el.setAttribute("aria-label", `${t.kidsFull}, ${programName(activeP)}`);
+    el.innerHTML = KIDS_DAYPARTS.map((m, i) => `<span class="dial__mark${i % 2 ? " dial__mark--low" : ""}${m.p === activeP ? " dial__mark--now" : ""}" style="left:${m.pos}%"><i>${esc(programName(m.p))}</i><b>${esc(m.time)}</b></span>`).join("")
+      + `<span class="dial__ptr" style="left:${activeMark.pos}%"></span>`;
+    return;
+  }
+  if (state.channel === "tv1948") {
+    el.setAttribute("aria-label", `${t.tv1948}, 24/7`);
+    el.innerHTML = `<span class="dial__mark dial__mark--now" style="left:80%"><i>${esc(t.tv1948)}</i><b>24/7</b></span><span class="dial__ptr" style="left:80%"></span>`;
+    return;
+  }
+  const a = state.air;
+  if (!a) { el.innerHTML = ""; return; }
+  const span = 16 * 3600, start = nowS() - span * 0.8;
+  const marks = [];
+  const day = a.day;
+  let lastP = null;
+  for (let i = 0; i < day.items.length; i++) {
+    const it = day.items[i];
+    if (it.p === lastP) continue;
+    lastP = it.p;
+    const pos = ((it.t - start) / span) * 100;
+    if (pos < 10 || pos > 90) continue;
+    marks.push({ pos, p: it.p, t: it.t });
+  }
+  el.setAttribute("aria-label", `${programName(a.block[2])}, ${hhmm(a.block[0])}–${hhmm(a.block[1])}`);
+  el.innerHTML = marks.map((m, i) => `<span class="dial__mark${i % 2 ? " dial__mark--low" : ""}${m.p === a.block[2] && m.t === a.block[0] ? " dial__mark--now" : ""}" style="left:${m.pos.toFixed(1)}%"><i>${esc(programName(m.p))}</i><b>${hhmm(m.t)}</b></span>`).join("")
+    + `<span class="dial__ptr" style="left:80%"></span>`;
+}
+
+function renderCaption() {
+  const t = T(), el = $("#setTrack"), m = radioMeta();
+  const sw = radio.switching ? ` · <span class="muted">${esc(t.lampSwitching)}</span>` : "";
+  if (state.channel === "tv1948") {
+    el.innerHTML = tvHls.now?.title ? `<b>${esc(t.tv1948)}:</b> ${esc(tvHls.now.title)}` : esc(tvHls.state === "off" ? t.tv1948Off : t.tv1948Idle);
+  } else if (state.channel === "kids") {
+    el.innerHTML = (m.rec ? `<b>${esc(t.kidsFull)}:</b> ${esc(m.rec)}${m.artist || m.book ? ` — ${esc(m.artist || m.book)}` : ""}` : esc(radio.state === "off" ? t.kidsOff : t.kidsIdle)) + sw;
+  } else if (state.channel === "radio") {
+    el.innerHTML = (m.rec ? `<b>${esc(t.radio)}:</b> ${esc(m.rec)}${m.artist ? ` — ${esc(m.artist)}` : ""}${m.licence ? ` · ${esc(m.licence)}` : ""}` : esc(radio.state === "off" ? t.radioOff : t.radioIdle)) + sw;
+  } else {
+    el.innerHTML = m.rec ? `<b>${esc(t.radioNow)}:</b> ${esc(m.rec)}${m.licence ? ` · ${esc(m.licence)}` : ""}` : `<span class="muted">${esc(t.metersIdle)}</span>`;
+  }
+  const ap = $("#airplay");
+  ap.hidden = !(canAirPlay && (radio.airplay.available || DEMO));
+  ap.innerHTML = `${icon("cast")}${esc(t.airplay)}`;
+  ap.setAttribute("aria-label", radio.airplay.active ? t.airplayOn : t.airplayAria);
+  ap.setAttribute("aria-pressed", String(radio.airplay.active));
+  for (const b of $("#lamp").querySelectorAll("[data-v=am]")) {
+    if (radio.airplay.active) { b.setAttribute("aria-disabled", "true"); b.title = t.amNoAirplay; } else { b.removeAttribute("aria-disabled"); b.removeAttribute("title"); }
+  }
+  for (const b of $("#bgEq").querySelectorAll('[role=radio]:not([data-v="off"])')) {
+    if (radio.airplay.active) { b.setAttribute("aria-disabled", "true"); b.title = t.bgNoAirplay; } else { b.removeAttribute("aria-disabled"); b.removeAttribute("title"); }
+  }
+}
+
+function renderAir() {
+  renderOnair();
+  renderWhy();
+  renderNext();
+  renderDial();
+  renderCaption();
+  renderTvRail();
+  renderTvCtl();
+  updateWake();
+}
+
+async function updateWake() {
+  const want = state.tv && !document.hidden && "wakeLock" in navigator && ((state.mode === "live" && !state.paused) || state.mode === "queue");
+  if (want && !wake) {
+    try { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } catch { wake = null; }
+  } else if (!want && wake) { const w = wake; wake = null; w.release?.().catch(() => {}); }
+}
+document.addEventListener("visibilitychange", () => {
+  updateWake();
+  if (document.hidden && telSession.listenStartMs) flushListenDwell();
+  else if (!document.hidden && ((state.mode === "live" && !state.paused) || state.mode === "queue") && !telSession.listenStartMs) {
+    startListenTelemetry(state.channel);
+  }
+});
+
+/* ------------------------------------------------------------------ sounds: static and stings */
+let ac = null;
+const audioCtx = () => (ac ||= new (window.AudioContext || window.webkitAudioContext)());
+let staticNode = null, jingleEl = null;
+function stopSounds() {
+  if (staticNode) { try { staticNode.stop(); } catch {} staticNode = null; }
+  if (jingleEl) { jingleEl.pause(); jingleEl = null; }
+}
+function syntheticSting() {
+  const ctx = audioCtx(), t0 = ctx.currentTime + 0.05;
+  const gain = ctx.createGain(); gain.gain.value = 0.16; gain.connect(ctx.destination);
+  const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400; lp.connect(gain);
+  [[523.25, 0, 0.16], [659.25, 0.18, 0.16], [392.0, 0.38, 0.55]].forEach(([f, at, dur]) => {
+    const o = ctx.createOscillator(); o.type = "triangle"; o.frequency.value = f;
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(1, t0 + at + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t0 + at + dur);
+    o.connect(g); g.connect(lp); o.start(t0 + at); o.stop(t0 + at + dur + 0.05);
+  });
+}
+let noiseBuf = null;
+function quietStatic(seconds) {
+  const ctx = audioCtx(), dur = Math.max(1, Math.min(seconds, 60));
+  if (!noiseBuf || noiseBuf.sampleRate !== ctx.sampleRate) {
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const ch = noiseBuf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  }
+  const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+  const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 0.7;
+  const g = ctx.createGain(), t = ctx.currentTime;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.03, t + 0.6); g.gain.setValueAtTime(0.03, t + Math.max(0.7, dur - 0.8)); g.gain.linearRampToValueAtTime(0, t + dur);
+  src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(); src.stop(t + dur);
+  staticNode = src;
+}
+const jingleFile = (ref) => fetch("jingles/jingles.json").then((r) => (r.ok ? r.json() : { jingles: [] })).then((m) => (m.jingles || []).find((j) => j.id === ref)).catch(() => null);
+
+/* ------------------------------------------------------------------ YouTube & Controlled <video> CRT */
+let ytReady = null, player = null;
+function loadYT() {
+  if (ytReady) return ytReady;
+  ytReady = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("yt-timeout")), 9000);
+    window.onYouTubeIframeAPIReady = () => { clearTimeout(timer); resolve(window.YT); };
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = () => { clearTimeout(timer); reject(new Error("yt-blocked")); };
+    document.head.append(s);
+  });
+  ytReady.catch(() => { ytReady = null; });
+  return ytReady;
+}
+
+function demoPlayer() {
+  if (DEMO === "crtvideo") {
+    const srcCanvas = document.createElement("canvas");
+    srcCanvas.width = 480;
+    srcCanvas.height = 270;
+    const g = srcCanvas.getContext("2d");
+    const box = $("#playerBox");
+    box.innerHTML = "";
+    const kind = html.dataset.skin === "ap1926" ? "baird" : "kinescope";
+    state.crtFx = attachWebglCrt(srcCanvas, {
+      kind,
+      isLive: () => !state.paused,
+      before: (ts) => drawStation(g, srcCanvas.width, srcCanvas.height, ts, { lit: true, level: 0.78, title: "PATEFONA TV · CRT" }),
+    });
+    state.crtFx.canvas.hidden = html.dataset.skin === "plain";
+    box.append(srcCanvas, state.crtFx.canvas);
+    state.crtFx.kick();
+    return {
+      loadVideoById() { setTimeout(() => onYtState({ data: 1 }), 120); },
+      playVideo() { onYtState({ data: 1 }); state.crtFx?.kick(); },
+      pauseVideo() { onYtState({ data: 2 }); },
+      stopVideo() {},
+      setVolume() {},
+      getPlayerState: () => (state.paused ? 2 : 1),
+    };
+  }
+  $("#playerBox").innerHTML = `<img src="img/still-record.jpg" alt="${esc(T().frameAlt)}">`;
+  return {
+    loadVideoById() { setTimeout(() => onYtState({ data: DEMO === "projector" ? -9 : 1 }), 250); if (DEMO === "projector") setTimeout(() => onYtError({ data: 150 }), 300); },
+    playVideo() { onYtState({ data: 1 }); }, pauseVideo() {}, stopVideo() {}, setVolume() {}, getPlayerState: () => 1,
+  };
+}
+
+async function getPlayer() {
+  if (player) return player;
+  if (DEMO) return (player = demoPlayer());
+  const YT = await loadYT();
+  await new Promise((resolve, reject) => {
+    const readyTimer = setTimeout(() => reject(new Error("yt-ready-timeout")), 9000);
+    player = new YT.Player("yt", {
+      host: "https://www.youtube-nocookie.com",
+      playerVars: { playsinline: 1, rel: 0, iv_load_policy: 3 },
+      events: {
+        onReady: () => { clearTimeout(readyTimer); resolve(); },
+        onStateChange: onYtState,
+        onError: onYtError,
+      },
+    });
+  }).catch((err) => {
+    player = null;
+    throw err;
+  });
+  player.setVolume?.(volumeCtl.get());
+  return player;
+}
+
+let ytWarmupTimer = 0;
+function onYtState(e) {
+  if (e.data === 1 || e.data === 3 || e.data === 5) clearTimeout(ytWarmupTimer);
+  if (e.data === 1 || e.data === 5) {
+    showVideo();
+    if (state.projector) projectorOff();
+    if (state.paused && e.data === 1) { state.paused = false; set.dataset.state = ""; renderOnair(); }
+    syncMetersState();
+    renderTvCtl();
+  }
+  if (e.data === 2 && state.mode === "live" && !state.paused) {
+    state.paused = true; set.dataset.state = "paused"; syncMetersState(); renderOnair(); renderTvCtl();
+  }
+  if (e.data !== 0) return;
+  if (state.mode === "queue") playQueueAt(state.qpos + 1);
+  else if (state.mode === "live") showCard("ident", { seed: 1 });
+}
+
+function onYtError(e) {
+  console.info("yt-error", e && e.data);
+  player?.stopVideo?.();
+  if (state.mode === "queue") {
+    const at = state.qpos;
+    showCard("projector", { s: state.queue[at]?.scene, reason: "gone", skip: true });
+    announce(T().projSkip);
+    setTimeout(() => { if (state.mode === "queue" && state.qpos === at) playQueueAt(at + 1); }, 2600);
+    return;
+  }
+  if (state.mode === "live") projectorOn("gone");
+}
+
+function projectorOn(reason = "blocked") {
+  state.projector = true;
+  player?.stopVideo?.();
+  const until = state.air ? state.air.it.t + state.air.it.d : 0;
+  if (radio.urls.clean && !radio.busy && radio.state !== "off") radio.play();
+  else if (!radio.busy && state.air) quietStatic(Math.min(30, Math.max(2, until - nowS())));
+  showCard("projector", { s: state.air?.s, reason, until });
+  announce(T().projectorLabel);
+}
+
+function projectorOff() {
+  if (!state.projector) return;
+  state.projector = false;
+  if (state.channel === "tv" && radio.busy) radio.pause();
+}
+
+/* ------------------------------------------------------------------ live: TV, TV 1948 (HLS), & Radio channels */
+async function tuneIn({ auto = false } = {}) {
+  if (!auto) markEngaged();
+  state.paused = false;
+  set.dataset.state = "";
+  try { await audioCtx().resume(); } catch {}
+  state.mode = "live";
+  trackTelemetry("stream-play", { channel: state.channel });
+  startListenTelemetry(state.channel);
+  if (isAudioChannel()) { await startRadio(); return; }
+  if (state.channel === "tv1948") { await startTv1948(); return; }
+  if (radio.busy) radio.pause();
+  if (tvHls.busy) { tvHls.pause(); delete set.dataset.hls; }
+  await liveStep();
+}
+
+async function startTv1948() {
+  player?.stopVideo?.();
+  if (radio.busy) radio.pause();
+  stopSounds();
+  state.mode = "live";
+  set.dataset.hls = "on";
+  showCard("warmup");
+  await tvHls.play($(".set__tube"));
+  renderAir();
+}
+
+async function liveStep() {
+  clearTimeout(state.liveTimer);
+  if (state.mode !== "live") return;
+  const a = await airNow(nowS());
+  state.air = a;
+  if (!a) { stop(); renderAir(); return; }
+  if (isAudioChannel() || state.channel === "tv1948") { renderAir(); state.liveTimer = setTimeout(liveStep, Math.max(500, (a.it.t + a.it.d - nowS()) * 1000 + 200)); return; }
+  const { it, s, off } = a;
+  stopSounds();
+  if (state.projector) projectorOff();
+  const force = DEMO === "lost" ? "lost" : DEMO === "ident" ? "jingle" : DEMO === "crtvideo" ? "music" : null;
+  const kind = force || it.k;
+  if (kind === "music") {
+    if (set.dataset.screen !== "video") showCard("warmup");
+    try {
+      const p = await getPlayer();
+      if (state.paused) return;
+      p.loadVideoById({ videoId: it.ref, startSeconds: Math.floor(off) });
+      clearTimeout(ytWarmupTimer);
+      ytWarmupTimer = setTimeout(() => {
+        if (state.mode === "live" && state.channel === "tv" && !state.paused && set.dataset.screen !== "video") showVideo();
+      }, 2800);
+    } catch { projectorOn(); }
+  } else {
+    player?.stopVideo?.();
+    if (kind === "lost" && s) { showCard("lost", { s }); quietStatic(Math.max(1, it.d - off)); }
+    else {
+      showCard("ident", { seed: Number.parseInt(String(it.h || "0").slice(0, 6), 16) || 0, p: it.p });
+      const j = /^(synthetic|time):/.test(String(it.ref || "")) ? null : await jingleFile(it.ref);
+      if (j) { jingleEl = new Audio(j.file); jingleEl.volume = 0.8; jingleEl.currentTime = off; jingleEl.play().catch(() => {}); }
+      else if (off < 1 && !DEMO) syntheticSting();
+    }
+  }
+  renderAir();
+  state.liveTimer = setTimeout(liveStep, Math.max(500, (it.t + it.d - nowS()) * 1000 + 200));
+}
+
+function pauseLive() {
+  flushListenDwell();
+  if (isAudioChannel()) { radio.pause(); state.mode = "idle"; announce(T().pausedNote); syncMetersState(); renderAir(); return; }
+  if (state.channel === "tv1948") { tvHls.pause(); delete set.dataset.hls; state.mode = "idle"; showCard("standby"); announce(T().pausedNote); syncMetersState(); renderAir(); return; }
+  state.paused = true;
+  set.dataset.state = "paused";
+  clearTimeout(state.liveTimer);
+  player?.pauseVideo?.();
+  stopSounds();
+  announce(T().pausedNote);
+  syncMetersState();
+  renderAir();
+}
+
+function stop() {
+  flushListenDwell();
+  state.mode = "idle";
+  state.paused = false;
+  set.dataset.state = "";
+  delete set.dataset.hls;
+  clearTimeout(state.liveTimer);
+  stopSounds();
+  player?.stopVideo?.();
+  if (radio.busy) radio.pause();
+  if (tvHls.busy) tvHls.pause();
+  meters.detach();
+  showCard("standby");
+  renderAir();
+}
+
+async function startRadio() {
+  player?.stopVideo?.();
+  if (tvHls.busy) tvHls.pause();
+  delete set.dataset.hls;
+  stopSounds();
+  state.mode = "live";
+  showCard("radio");
+  await radio.play();
+  renderAir();
+}
+
+async function setChannel(ch, { fromRoute = false } = {}) {
+  if (!CHANNELS.includes(ch)) return;
+  const prevCh = state.channel;
+  const was = state.mode === "live" && !state.paused;
+  if (prevCh !== ch) {
+    const after_s = was ? flushListenDwell() : 0;
+    // COPPA / GDPR-K guard: never log channel-switch into or out of Kids (0+)
+    if (ch !== "kids" && prevCh !== "kids") {
+      trackTelemetry("channel-switch", {
+        from: prevCh,
+        to: ch,
+        after_s,
+      });
+    }
+  }
+  state.channel = ch;
+  window.__pfKidsActive = ch === "kids";
+  radio.setStation(ch === "kids" ? config.radioKids : state.adultRadioCfg);
+  if (!fromRoute) {
+    markEngaged();
+    save("channel", ch);
+  }
+  channelCtl.set(ch);
+  tunerCtl.set(tunerPos(ch));
+  renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: ch === "kids" });
+  renderTelemetrySlip();
+  if (was) await tuneIn({ auto: fromRoute });
+  else {
+    if (!isAudioChannel(ch) && radio.busy) radio.pause();
+    if (ch !== "tv1948" && tvHls.busy) { tvHls.pause(); delete set.dataset.hls; }
+    syncMetersState();
+    renderAir();
+  }
+}
+
+tvHls.addEventListener("change", () => {
+  if (state.channel === "tv1948" && state.mode === "live") {
+    if (tvHls.state === "playing") showVideo();
+    else if (tvHls.state === "off") showCard("nosignal", { sub: T().tv1948Off });
+  }
+  syncMetersState();
+  updateWake();
+  renderOnair();
+  renderCaption();
+  renderWhy();
+  renderTvRail();
+  renderTvCtl();
+});
+
+radio.addEventListener("change", () => {
+  syncMetersState();
+  if (isAudioChannel() && state.mode === "live") {
+    if (radio.state === "off") showCard("nosignal", { sub: state.channel === "kids" ? T().kidsOff : T().radioOff });
+    else if (state.shown?.kind !== "radio") showCard("radio");
+    else if (html.dataset.skin !== "ap1926" && state.shownTitle !== radio.title) showCard("radio");
+    state.shownTitle = radio.title;
+  }
+  if (state.shown?.kind === "projector") {
+    const p = projectorText(state.shown.data), foot = $(".projector__foot", screenCard);
+    if (foot) foot.innerHTML = `<p class="projector__label">${esc(p.label)}</p>${p.note ? `<p class="projector__note">${esc(p.note)}</p>` : ""}${p.action ? `<button type="button" class="btn btn--ghost projector__radio" data-pj-radio>${esc(p.action)}</button>` : ""}`;
+  }
+  updateWake();
+  renderOnair();
+  renderCaption();
+  renderWhy();
+  renderTvRail();
+  renderTvCtl();
+});
+
+$("#tuneBtn").addEventListener("click", () => {
+  if (state.mode === "queue") { location.hash = "#air"; tuneIn(); return; }
+  const live = state.mode === "live" && !state.paused && !(isAudioChannel() && !radio.busy) && !(state.channel === "tv1948" && !tvHls.busy);
+  if (live) pauseLive(); else tuneIn();
+});
+
+if ("mediaSession" in navigator) {
+  const onKey = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch {} };
+  const hush = () => { if (isAudioChannel() && state.mode === "live") pauseLive(); else radio.pause(); };
+  onKey("play", () => { if (isAudioChannel()) tuneIn(); else radio.play(); });
+  onKey("pause", hush);
+  onKey("stop", hush);
+}
+
+/* ------------------------------------------------------------------ queue (shelf, find) */
+function playQueue(list, start) {
+  if (!list.length) return;
+  markEngaged();
+  if (state.mode === "queue" || (state.mode === "live" && !state.paused)) {
+    const heard_s = telSession.trackStartMs ? Math.max(0, Math.round((Date.now() - telSession.trackStartMs) / 1000)) : 0;
+    trackTelemetry("track-skip", {
+      mode: state.mode,
+      heard_s,
+    });
+    flushListenDwell();
+  }
+  if (radio.busy) radio.pause();
+  if (tvHls.busy) { tvHls.pause(); delete set.dataset.hls; }
+  const wasKids = state.channel === "kids" || window.__pfKidsActive === true;
+  state.mode = "queue";
+  state.channel = "tv";
+  window.__pfKidsActive = false;
+  if (wasKids) {
+    save("channel", "tv");
+    radio.setStation(state.adultRadioCfg);
+    renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: false });
+    renderTelemetrySlip();
+  }
+  channelCtl.set("tv");
+  tunerCtl.set(tunerPos("tv"));
+  clearTimeout(state.liveTimer);
+  stopSounds();
+  state.queue = list;
+  setTab("air");
+  if (!state.tv && location.hash !== "#air") location.hash = "#air";
+  if (set.dataset.screen !== "video") showCard("warmup");
+  startListenTelemetry("tv");
+  playQueueAt(start);
+}
+
+async function playQueueAt(i) {
+  if (i >= state.queue.length) { stop(); return; }
+  state.qpos = i;
+  telSession.trackStartMs = Date.now();
+  const { vid } = state.queue[i];
+  state.current = { vid };
+  try { (await getPlayer()).loadVideoById({ videoId: vid }); } catch {
+    showCard("projector", { s: state.queue[i].scene, reason: "blocked", skip: true });
+    setTimeout(() => { if (state.mode === "queue" && state.qpos === i) playQueueAt(i + 1); }, 2600);
+  }
+  renderAir();
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-tune-radio]")) {
+    location.hash = "#air";
+    setChannel("radio").then(() => tuneIn());
+    return;
+  }
+  const b = e.target.closest("[data-action]");
+  if (!b) return;
+  const [kind, a1, a2] = b.dataset.action.split(":");
+  if (kind === "pl") {
+    const p = state.playlistByKey.get(a1), clicked = p.ids[Number(a2)];
+    const list = p.ids.filter(playable).map((vid) => ({ vid, scene: sceneFor(vid, p) })).filter((x) => x.scene);
+    const idx = Math.max(0, list.findIndex((x) => x.vid === clicked));
+    const picked = list[idx]?.scene;
+    trackTelemetry("shelf-play", {
+      playlist: p.key,
+      grade: picked?.grade || "",
+    });
+    playQueue(list, idx);
+  } else if (kind === "find" && state.lastFind) {
+    const list = state.lastFind.ids.map((id) => state.sceneById.get(id)).filter((s) => s && playable(s.vid)).map((s) => ({ vid: s.vid, scene: s }));
+    playQueue(list, Math.min(Number(a1), Math.max(0, list.length - 1)));
+  }
+});
+
+/* ------------------------------------------------------------------ views: shelf, find, credits, editorial pages */
+const views = {
+  air: $("#view-air"),
+  shelf: $("#view-shelf"),
+  find: $("#view-find"),
+  credits: $("#view-credits"),
+  about: $("#view-about"),
+  pricing: $("#view-pricing"),
+  streams: $("#view-streams"),
+  mcp: $("#view-mcp"),
+  terms: $("#view-terms"),
+  privacy: $("#view-privacy"),
+  "404": $("#view-404"),
+};
+
+function coverHtml(p) {
+  return `<span class="cover" data-cover="${esc(p.key)}"><img src="${esc(p.cover)}" alt="" loading="lazy" width="300" height="300"></span>`;
+}
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (img.tagName !== "IMG" || !img.parentElement?.dataset.cover) return;
+  const p = state.playlistByKey.get(img.parentElement.dataset.cover);
+  if (p) {
+    const lp = localizePlaylist(p, lang);
+    img.parentElement.outerHTML = card.typeCover({ ...p, name: lp.name });
+  }
+}, true);
+
+function renderShelf(key) {
+  const el = views.shelf, t = T();
+  if (key && state.playlistByKey.has(key)) {
+    const p = state.playlistByKey.get(key);
+    trackTelemetry("shelf-open", { playlist: p.key, kind: p.kind });
+    const lp = localizePlaylist(p, lang);
+    const rows = p.ids.map((vid, i) => {
+      const s = sceneFor(vid, p);
+      if (!s) return "";
+      const mp = musicParts(s), x = sceneText(s), v = state.catalog.videos[vid];
+      const ok = playable(vid);
+      const cur = state.mode === "queue" && state.current?.vid === vid;
+      const inner = `<span class="track__num">${i + 1}</span><span><span class="track__what">${esc(mp.title)}${mp.performer ? ` — ${esc(mp.performer)}` : ""}</span>
+        <span class="track__where">${esc(bookLine(s))}${x.chapter ? ` · ${esc(x.chapter)}` : ""}${ok ? "" : ` · <a href="https://www.youtube.com/watch?v=${esc(vid)}" rel="noopener">${esc(t.ytOnly)}</a>`}</span></span>
+        ${grade(s)}<span class="track__dur">${v ? mmss(v.dur) : "—"}</span>`;
+      return `<li>${ok ? `<button type="button" class="track" data-action="pl:${esc(p.key)}:${i}"${cur ? ' aria-current="true"' : ""}>${inner}</button>` : `<div class="track track--off">${inner}</div>`}</li>`;
+    }).join("");
+    el.innerHTML = `<a class="more" href="#shelf">${icon("back")}${esc(t.back)}</a>
+      <div class="pl-head">${coverHtml(p)}<div><p class="eyebrow">${esc(t["kind_" + p.kind] || p.kind)} · ${esc(t.tracks(p.ids.length))} · ${esc(hours(p.dur))}</p>
+        <h1 class="pl-head__name" id="h-shelf">${esc(lp.name)}</h1><p class="pl-head__about">${esc(p.kind === "OST" ? lp.about : [lp.about, lp.authors].filter(Boolean).join(" · "))}</p>
+        <div class="onair__actions"><button type="button" class="btn btn--primary" data-action="pl:${esc(p.key)}:0">${icon("play")}${esc(t.playAll)}</button>
+        ${p.yt ? `<a class="btn btn--ghost" href="https://www.youtube.com/playlist?list=${esc(p.yt)}" rel="noopener">${icon("ext")}${esc(t.openYt)}</a>` : ""}</div></div></div>
+      <ol class="tracks">${rows}</ol>`;
+    return;
+  }
+  el.innerHTML = `<div class="page__head"><div><h1 class="page__title" id="h-shelf">${esc(t.shelfTitle)}</h1><p class="meta">${esc(t.shelfLead)}</p></div></div>
+    <ul class="shelf">${state.catalog.playlists.map((p) => {
+      const lp = localizePlaylist(p, lang);
+      return `<li><a class="tile" href="#shelf/${esc(p.key)}">${coverHtml(p)}
+        <span class="tile__name">${esc(lp.name)}</span><span class="tile__meta">${esc(t["kind_" + p.kind] || p.kind)} · ${esc(t.tracks(p.ids.length))} · ${esc(hours(p.dur))}</span></a></li>`;
+    }).join("")}</ul>`;
+}
+
+function topShelfAuthors(limit = 18) {
+  const counts = new Map();
+  for (const s of state.catalog.scenes) {
+    if (!s.author) continue;
+    counts.set(s.author, (counts.get(s.author) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ru"))
+    .slice(0, limit)
+    .map(([ruAuthor, count]) => ({
+      label: localizeAuthor(ruAuthor, lang),
+      q: lang === "en" ? localizeAuthor(ruAuthor, "en") : ruAuthor,
+      count,
+    }));
+}
+
+function renderFindDirectoryHtml(t) {
+  const conductors = CONDUCTORS_DIR.map((c) => {
+    const label = lang === "ru" ? c.ru : c.en;
+    return `<button type="button" class="chip" data-example="${esc(c.q)}">${esc(label)}</button>`;
+  }).join("");
+  const authors = topShelfAuthors(18).map((a) =>
+    `<button type="button" class="chip" data-example="${esc(a.q)}"><span>${esc(a.label)}</span><span class="muted">· ${a.count}</span></button>`
+  ).join("");
+  const decades = DECADES_DIR.map((d) => {
+    const label = lang === "ru" ? d.ru : d.en;
+    return `<button type="button" class="chip" data-example="${esc(d.q)}">${esc(label)}</button>`;
+  }).join("");
+  return `<div class="find-dir">
+    <section class="find-dir__group" aria-labelledby="h-dir-cond">
+      <h2 class="section-title" id="h-dir-cond">${esc(t.dirConductors)}</h2>
+      <div class="examples">${conductors}</div>
+    </section>
+    <section class="find-dir__group" aria-labelledby="h-dir-auth">
+      <h2 class="section-title" id="h-dir-auth">${esc(t.dirAuthors)}</h2>
+      <div class="examples">${authors}</div>
+    </section>
+    <section class="find-dir__group" aria-labelledby="h-dir-dec">
+      <h2 class="section-title" id="h-dir-dec">${esc(t.dirDecades)}</h2>
+      <div class="examples">${decades}</div>
+    </section>
+  </div>`;
+}
+
+function searchArchiveCredits(query, limit = 10) {
+  const list = state.credits?.credits || [];
+  if (!list.length) return [];
+  const qn = norm(query);
+  if (!qn) return [];
+  const aliasMap = state.lexicon?.aliases || {};
+  const extra = [];
+  for (const [k, v] of Object.entries(aliasMap)) {
+    const kn = norm(k);
+    if (kn && ((" " + qn + " ").includes(" " + kn + " ") || (kn.length >= 5 && qn.includes(kn)))) {
+      extra.push(norm(v));
+    }
+  }
+  const decade = decadeOf(qn);
+  const rawTokens = qn.split(" ").filter((tok) => tok.length >= 3 && !/^(19\d0s?|[2-9]0s|\u0433\u043e\u0434\u044b?)$/.test(tok));
+  const needles = [...new Set([...rawTokens, ...extra])].filter(Boolean);
+  if (!needles.length && !decade) return [];
+
+  const hits = [];
+  for (const c of list) {
+    let score = 0;
+    const hayMusic = norm(c.music);
+    const hayArtist = norm(c.artist);
+    const hayComp = norm(c.composer);
+    const hayBook = norm(c.book) + " " + norm(localizeBook(c.book || "", "", "en"));
+    const yr = Number(c.work_year) || 0;
+
+    if (decade && yr >= decade && yr < decade + 10) score += 4;
+    for (const nd of needles) {
+      if (hayMusic.includes(nd)) score += 5;
+      if (hayArtist.includes(nd) || hayComp.includes(nd)) score += 4;
+      if (hayBook.includes(nd)) score += 3;
+      if (String(yr) === nd) score += 4;
+    }
+    // Require multi-word queries like "Leonard Bernstein" to match all distinct tokens if no alias matched
+    if (rawTokens.length >= 2 && score > 0 && !extra.some((ex) => hayMusic.includes(ex) || hayArtist.includes(ex) || hayBook.includes(ex))) {
+      const fullHay = `${hayMusic} ${hayArtist} ${hayComp} ${hayBook} ${yr}`;
+      if (!rawTokens.every((tok) => fullHay.includes(tok))) score = 0;
+    }
+    if (score > 0) hits.push({ c, score });
+  }
+  hits.sort((a, b) => b.score - a.score);
+  return hits.slice(0, limit).map((h) => h.c);
+}
+
+function renderFind(q = "") {
+  const el = views.find, t = T();
+  const archiveTotal = state.credits?.credits?.length || 4613;
+  el.innerHTML = `<div class="page__head"><h1 class="page__title" id="h-find">${esc(t.findTitle)}</h1></div>
+    <form class="search" id="findForm" role="search"><label for="q">${esc(t.findLabel)}</label>
+      <div class="search__field"><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" value="${esc(q)}" placeholder="${esc(t.findPh)}">
+      <button class="btn" type="submit">${icon("find")}${esc(t.findBtn)}</button></div>
+      <div class="examples">${t.examples.map((x) => `<button type="button" class="chip" data-example="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      <p class="meta" id="findHint">${esc(t.findHint(state.catalog.scenes.length, archiveTotal))}</p></form>
+    <div class="find-grid"><div id="findOut"></div><aside id="aiOut"></aside></div>`;
+  $("#findForm").addEventListener("submit", (e) => { e.preventDefault(); runFind($("#q").value); });
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-example]");
+    if (!b) return;
+    $("#q").value = b.dataset.example;
+    runFind(b.dataset.example);
+  });
+  runFind(q, { keepHash: true, silentTelemetry: !q });
+}
+
+async function runFind(q, { keepHash = false, silentTelemetry = false } = {}) {
+  q = String(q || "").trim();
+  const out = $("#findOut"), ai = $("#aiOut"), t = T();
+  if (!out || !ai) return;
+  if (!q) {
+    state.lastFind = null;
+    if (!keepHash && location.hash !== "#find") history.replaceState(null, "", "#find");
+    out.innerHTML = renderFindDirectoryHtml(t);
+    ai.innerHTML = "";
+    return;
+  }
+  if (!keepHash) history.replaceState(null, "", "#find?q=" + encodeURIComponent(q));
+  const res = rank(q, state.catalog, state.lexicon, { limit: 16 });
+  const ok = res.filter((r) => playable(r.scene.vid));
+  state.lastFind = { q, ids: ok.map((r) => r.scene.id) };
+
+  await loadCredits();
+  const hintEl = $("#findHint");
+  if (hintEl) hintEl.textContent = t.findHint(state.catalog.scenes.length, state.credits?.credits?.length || 4613);
+  const archiveHits = searchArchiveCredits(q, 10);
+
+  if (!silentTelemetry) {
+    trackTelemetry("find-search", {
+      mode: "catalog",
+      scene_hits: res.length,
+      archive_hits: archiveHits.length,
+    });
+  }
+
+  const scenesHtml = !res.length
+    ? (archiveHits.length ? "" : `<p class="notice is-empty">${esc(t.findEmpty(state.catalog.scenes.length))}</p>`)
+    : `<div class="page__head"><p class="section-title">${esc(t.found(res.length))}</p>${ok.length ? `<button type="button" class="btn btn--primary" data-action="find:0">${icon("play")}${esc(t.playFound)}</button>` : ""}</div>
+      <ol class="tracks">${res.map((r) => {
+        const s = r.scene, i = ok.indexOf(r), mp = musicParts(s), x = sceneText(s);
+        const inner = `<span class="track__num">${i >= 0 ? i + 1 : "∅"}</span><span><span class="track__what">${esc(mp.title)}${mp.performer ? ` — ${esc(mp.performer)}` : ""}</span><span class="track__where">${esc(bookLine(s))}${x.chapter ? ` · ${esc(x.chapter)}` : ""}</span></span>${grade(s)}<span class="track__dur"></span>`;
+        return `<li>${i >= 0 ? `<button type="button" class="track" data-action="find:${i}">${inner}</button>` : `<div class="track track--off">${inner}</div>`}</li>`;
+      }).join("")}</ol>`;
+
+  const archiveHtml = archiveHits.length
+    ? `<section class="archive-hits" aria-labelledby="h-arch-hits">
+        <div class="page__head">
+          <h2 class="section-title" id="h-arch-hits">${esc(t.archiveTitle(archiveHits.length))}</h2>
+          <button type="button" class="btn btn--ghost" data-tune-radio>${icon("radio")}${esc(t.archiveTuneBtn)}</button>
+        </div>
+        <ul class="archive-list">${archiveHits.map((c) => {
+          const performer = c.artist ? decode(String(c.artist).split("\n")[0]) : (c.composer || "");
+          const locBook = localizeBook(decode(c.book || ""), "", lang);
+          const metaLine = [performer, locBook, c.work_year].filter(Boolean).map(esc).join(" · ");
+          const licUrl = safeUrl(c.licence_url);
+          const srcUrl = safeUrl(c.page);
+          const licHtml = c.licence
+            ? (licUrl ? `<a class="licence-badge" href="${esc(licUrl)}" rel="noopener">${esc(c.licence)}</a>` : `<span class="licence-badge">${esc(c.licence)}</span>`)
+            : "";
+          return `<li class="archive-item">
+            <div>
+              <p class="track__what">${esc(decode(c.music || c.file || ""))}</p>
+              ${metaLine ? `<p class="track__where">${metaLine}</p>` : ""}
+            </div>
+            <div class="archive-item__meta">
+              ${licHtml}
+              ${srcUrl ? `<a class="more" href="${esc(srcUrl)}" rel="noopener">${esc(t.source)}</a>` : ""}
+            </div>
+          </li>`;
+        }).join("")}</ul>
+      </section>`
+    : "";
+
+  out.innerHTML = scenesHtml + archiveHtml;
+  ai.innerHTML = config.mixerApi ? `<section class="ai"><div class="ai__head">${icon("spark")}<h2 class="section-title">${esc(t.aiTitle)}</h2></div><p class="why__note">${esc(t.aiLead)}</p>
+    <button type="button" class="btn btn--ghost" id="askAi">${icon("spark")}${esc(t.askAi)}</button><div id="aiRes"></div></section>` : "";
+  $("#askAi")?.addEventListener("click", (e) => askAi(q, e.currentTarget));
+}
+
+async function askAi(q, btn) {
+  const t = T(), box = $("#aiRes");
+  btn.setAttribute("aria-busy", "true");
+  btn.disabled = true;
+  trackTelemetry("ai-mix-request", { lang });
+  try {
+    const r = await fetch(config.mixerApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, lang }) });
+    const js = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(String(r.status)); e.apiMessage = typeof js.message === "string" ? js.message : ""; throw e; }
+    const picks = (js.picks || []).map((p) => state.sceneById.get(p.id)).filter((s) => s && s.vid);
+    trackTelemetry("find-search", { mode: "ai", scene_hits: picks.length, archive_hits: (js.wider || []).length });
+    state.lastFind = { q, ids: picks.map((s) => s.id) };
+    box.innerHTML = `${picks.length ? `<h3 class="section-title">${esc(t.aiPicks)}</h3><button type="button" class="btn btn--primary" data-action="find:0">${icon("play")}${esc(t.playFound)}</button>
+      <ol class="tracks">${picks.map((s, i) => { const mp = musicParts(s); return `<li><button type="button" class="track" data-action="find:${i}"><span class="track__num">${i + 1}</span><span><span class="track__what">${esc(mp.title)}</span><span class="track__where">${esc(bookLine(s))}</span></span>${grade(s)}<span></span></button></li>`; }).join("")}</ol>` : ""}
+      ${(js.wider || []).length ? `<h3 class="section-title">${esc(t.aiWider)}</h3><ul class="wider">${js.wider.map((w) => `<li><b>${esc(w.work)} — ${esc(w.artist)}</b><span>${esc(w.why)}${w.grade ? " · " + esc(t.grades[w.grade] || w.grade) : ""}</span>
+        <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(w.artist + " " + w.work)}" rel="noopener">${esc(t.searchYt)}</a></li>`).join("")}</ul>` : ""}`;
+  } catch (e) {
+    box.innerHTML = `<p class="notice">${esc((e && e.apiMessage) || t.aiBusy)}</p>`;
+  } finally { btn.disabled = false; btn.removeAttribute("aria-busy"); }
+}
+
+async function renderCredits() {
+  const el = views.credits, t = T();
+  await loadCredits();
+  const safe = safeUrl;
+  const link = (u, text) => (safe(u) ? `<a href="${esc(safe(u))}" rel="noopener">${esc(text)}</a>` : `<span class="muted">—</span>`);
+  const rows = state.credits.credits.map((c) => {
+    const s = typeof c.scene === "number" ? state.sceneById.get(c.scene) : null;
+    const scene = s ? sceneText(s).scene : typeof c.scene === "string" ? c.scene : "";
+    const locBook = localizeBook(c.book || "", "", lang);
+    return `<li class="credit"><div><p class="credit__what">${esc(c.music)}${c.association ? ` <span class="muted">· ${esc(t.assocL)}</span>` : ""}</p>
+      <p class="credit__where">${[locBook, c.work_year].filter(Boolean).map(esc).join(" · ")}</p>${scene ? `<p class="scene__quote" style="font-size:var(--fs-m)">${esc(scene)}</p>` : ""}</div>
+      <dl class="facts"><div><dt>${esc(t.artistL)}</dt><dd>${c.artist ? esc(String(c.artist).split("\n")[0]) : "—"}</dd></div>
+      <div><dt>${esc(t.licence)}</dt><dd>${c.licence ? (safe(c.licence_url) ? link(c.licence_url, c.licence) : esc(c.licence)) : "—"}</dd></div>
+      <div><dt>${esc(t.source)}</dt><dd>${link(c.page, t.source)}</dd></div>${c.file ? `<div><dt>${esc(t.fileL)}</dt><dd class="mono">${esc(c.file)}</dd></div>` : ""}</dl></li>`;
+  }).join("");
+  const m = radioMeta();
+  el.innerHTML = `<a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a><div class="page__head"><div><h1 class="page__title" id="h-credits">${esc(t.creditsTitle)}</h1><p class="meta">${esc(t.creditsIntro)}</p></div></div>
+    ${rows ? `<ul class="credits">${rows}</ul>` : m.rec ? `<ul class="credits"><li class="credit"><div><p class="credit__what">${esc(m.rec)}</p><p class="credit__where">${esc([m.book, m.label].filter(Boolean).join(" · "))}</p></div>
+      <dl class="facts"><div><dt>${esc(t.artistL)}</dt><dd>${esc(m.artist || "—")}</dd></div><div><dt>${esc(t.licence)}</dt><dd>${m.licence ? `<span class="licence-badge">${esc(m.licence)}</span>` : "—"}</dd></div></dl></li></ul>` : `<p class="notice is-empty">${esc(t.creditsEmpty)}</p>`}`;
+}
+
+function renderAbout() {
+  views.about.innerHTML = renderAboutHtml(lang, T(), {
+    scenes: state.catalog?.scenes?.length || 720,
+    playlists: state.catalog?.playlists?.length || 31,
+    archive: state.credits?.credits?.length || 4613,
+  });
+  bindSubscribeForm(views.about, {
+    api: config.subscribeApi,
+    getLang: () => lang,
+    T,
+    onTrack: (ev, d) => trackTelemetry(ev, d),
+  });
+}
+
+/* ------------------------------------------------------------------ TV: 10-foot rail and D-pad control row */
+function renderTvRail() {
+  if (!state.tv) return;
+  const a = state.air, t = T(), s = state.channel === "tv" ? a?.s : null;
+  const m = radioMeta();
+  const focused = document.activeElement?.dataset?.tv;
+  const chLabel = state.channel === "kids" ? t.playingKids : state.channel === "radio" ? t.playingRadio : state.channel === "tv1948" ? t.playingTv1948 : a?.it.k === "jingle" ? (s ? `${t.jingle} · ${t.upNext.toLowerCase()}` : t.jingle) : t.playingTv;
+  const nowLine = state.channel === "kids" ? (m.rec || t.kidsIdle) : state.channel === "radio" ? (m.rec || t.radioIdle) : state.channel === "tv1948" ? (tvHls.now?.title || t.tv1948Idle) : s ? musicParts(s).title : a ? t.stingSub : "";
+  $("#tvRail").innerHTML = `<div class="tv-rail__top"><span class="tv-rail__station">${esc(t.stationName)}</span><time class="tv-rail__clock">${hhmm(nowS())}</time>${isTvUa ? "" : `<button class="tv-btn tv-rail__exit" data-tv="exit" type="button" aria-label="${esc(t.tvExit)}">${icon("exit")}${esc(t.tvExit)}</button>`}</div>
+    <div class="onair__head"><span class="tv-rail__label">${esc(state.channel === "kids" ? "0+" : state.channel === "tv1948" ? "24/7" : a ? `${hhmm(a.block[0])}–${hhmm(a.block[1])}` : "")}</span><span class="stamp${state.paused ? " stamp--paused" : state.mode === "live" ? " stamp--live" : ""}">${esc(state.paused ? t.paused : state.mode === "live" ? t.live : t.now)}</span></div>
+    <p class="tv-rail__program">${esc(state.channel === "kids" ? programName(radio.program || kidsProgramNow()) : state.channel === "tv1948" ? t.tv1948 : a ? programName(a.block[2]) : "")}</p>
+    <p class="tv-rail__label">${esc(chLabel)}</p>
+    <p class="tv-rail__now">${esc(nowLine)}</p>
+    ${s ? `<p class="tv-rail__book">${esc(bookLine(s))}</p><p class="tv-rail__scene">${esc(sceneText(s).scene)}</p>` : state.channel === "tv1948" ? `<p class="tv-rail__book">${esc(t.tv1948Note)}</p>` : state.channel === "kids" ? `<p class="tv-rail__book">${esc(t.kidsNote)}</p>` : m.licence && state.channel === "radio" ? `<p class="tv-rail__book">${esc([m.artist, m.licence].filter(Boolean).join(" · "))}</p>` : ""}
+    <div class="tv-rail__next" id="tvNext"></div>`;
+  if (focused === "exit") $('#tvRail [data-tv="exit"]')?.focus();
+  const tvNextBox = $("#tvNext");
+  if (state.channel === "kids") {
+    if (tvNextBox) {
+      tvNextBox.innerHTML = `<p class="tv-rail__label">${esc(t.kidsScheduleTitle)}</p>` + KIDS_DAYPARTS.map((d) => `<p><time>${esc(d.time)}</time>${esc(programName(d.p))}</p>`).join("");
+    }
+  } else if (state.channel === "tv1948") {
+    if (tvNextBox) tvNextBox.innerHTML = "";
+  } else {
+    upcoming(nowS(), 2).then((list) => {
+      const box = $("#tvNext");
+      if (!box || state.channel === "kids" || state.channel === "tv1948") return;
+      box.innerHTML = `<p class="tv-rail__label">${esc(t.upNext)}</p>` + list.map((it) => { const sc = state.sceneById.get(it.s); return sc ? `<p><time>${hhmm(it.t)}</time>${esc(musicParts(sc).title)}</p>` : ""; }).join("");
+    });
+  }
+}
+
+function renderTvCtl() {
+  if (!state.tv) return;
+  const t = T(), focused = document.activeElement?.dataset?.tv;
+  const live = state.mode === "live" && !state.paused && !(isAudioChannel() && !radio.busy) && !(state.channel === "tv1948" && !tvHls.busy);
+  const k = html.dataset.skin;
+  const chText = state.channel === "kids" ? t.kids : state.channel === "radio" ? t.radio : state.channel === "tv1948" ? t.tv1948 : t.tv;
+  $("#tvCtl").innerHTML = `
+    <button class="tv-btn tv-btn--primary" data-tv="play" type="button">${live ? `${icon("pause")}${esc(t.pause)}` : `${icon("play")}${esc(state.paused ? t.backLive : t.tuneIn)}`}</button>
+    <button class="tv-btn" data-tv="channel" type="button">${icon(state.channel)}${esc(chText)} <small>${esc(t.tvChannel)}</small></button>
+    <button class="tv-btn" data-tv="look" type="button">${esc(t["skinShort_" + k])} <small>${esc(t.tvLook)}</small></button>
+    <button class="tv-btn" data-tv="lamp" type="button">${esc(t["lamp_" + radio.lamp])} <small>${esc(t.lamp)}</small></button>
+    <button class="tv-btn" data-tv="bg" type="button">${icon("eq")}${esc(t["bgShort_" + radio.bgMode])} <small>${esc(t.tvBg)}</small></button>
+    <div class="tv-btn" data-tv="vol" role="slider" tabindex="0" aria-orientation="vertical" aria-label="${esc(t.volume)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(volumeCtl.get())}" aria-valuetext="${Math.round(volumeCtl.get())}%">${icon("vol")}${Math.round(volumeCtl.get())}% <small>▲▼</small></div>
+    <button class="tv-btn" data-tv="scene" type="button">${icon("book")}${esc(t.tvScene)}</button>
+  `;
+  $("#tvHint").textContent = t.tvHint;
+  if (focused) $(`#tvCtl [data-tv="${focused}"]`)?.focus();
+}
+
+$("#tvRail").addEventListener("click", (e) => { if (e.target.closest('[data-tv="exit"]')) exitTv(); });
+$("#tvCtl").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tv]");
+  if (!b) return;
+  const act = b.dataset.tv;
+  if (act === "play") $("#tuneBtn").click();
+  else if (act === "channel") setChannel(CHANNELS[(CHANNELS.indexOf(state.channel) + 1) % CHANNELS.length]);
+  else if (act === "look") setSkin(SKINS[(SKINS.indexOf(html.dataset.skin) + 1) % SKINS.length]);
+  else if (act === "lamp") {
+    const prev = radio.lamp;
+    const order = ["clean", "warm", "am"];
+    let nx = order[(order.indexOf(radio.lamp) + 1) % 3];
+    if (nx === "am" && radio.airplay.active) nx = "clean";
+    markEngaged();
+    lampCtl.set(nx); radio.setLamp(nx); save("lamp", nx); noteFilterChange("lamp", prev, nx); renderTvCtl();
+  } else if (act === "bg") {
+    const prev = radio.bgMode;
+    let nx = BG_MODES[(BG_MODES.indexOf(radio.bgMode) + 1) % BG_MODES.length];
+    if (nx !== "off" && radio.airplay.active) nx = "off";
+    markEngaged();
+    bgCtl.set(nx); radio.setBgMode(nx); tvHls.setBgMode(nx); save("bg", nx); noteFilterChange("bg", prev, nx); renderTvCtl();
+  } else if (act === "scene") openSceneDialog();
+  else if (act === "exit") exitTv();
+});
+
+$("#tvCtl").addEventListener("keydown", (e) => {
+  const b = e.target.closest('[data-tv="vol"]');
+  if (!b || (e.key !== "ArrowUp" && e.key !== "ArrowDown")) return;
+  e.preventDefault(); e.stopPropagation();
+  const v = Math.max(0, Math.min(100, volumeCtl.get() + (e.key === "ArrowUp" ? 5 : -5)));
+  markEngaged();
+  volumeCtl.set(v); radio.setVolume(v / 100); tvHls.setVolume(v / 100); player?.setVolume?.(v); save("volume", v);
+  renderTvCtl();
+});
+
+function openSceneDialog() {
+  const s = state.channel === "tv" ? state.air?.s : null, t = T();
+  const box = document.createElement("div");
+  box.className = "tv-dialog";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", t.why);
+  box.innerHTML = `<div class="tv-dialog__card"><p class="tv-rail__label">${esc(t.why)}</p>${s ? `<p class="scene__book">${esc(bookLine(s))}</p><blockquote class="scene__quote">${esc(sceneText(s).scene)}</blockquote>${grade(s)}` : `<p>${esc(radioMeta().book || t.metersIdle)}</p>`}
+    <button class="tv-btn tv-btn--primary" type="button" data-close>${esc(t.tvExit)}</button></div>`;
+  $("#air").append(box);
+  $("#tvCtl").inert = true;
+  const close = () => { box.remove(); $("#tvCtl").inert = false; $('#tvCtl [data-tv="scene"]')?.focus(); };
+  box.querySelector("[data-close]").addEventListener("click", close);
+  box.querySelector("[data-close]").focus();
+  state.dialogClose = close;
+}
+
+function enterTv() {
+  state.tv = true;
+  html.dataset.device = "tv";
+  $("#air").classList.add("tv");
+  renderTelemetrySlip();
+  for (const el of document.querySelectorAll("#top, #tabs, #siteFooter, .skip")) el.inert = true;
+  for (const el of document.querySelectorAll("#volume, #tuner, #lamp [role=radio], #bgEq [role=radio]")) el.tabIndex = -1;
+  renderTvRail();
+  renderTvCtl();
+  requestAnimationFrame(() => {
+    meters.refresh();
+    if (state.tv && !document.activeElement?.closest?.("#tvCtl, #tvRail, .tv-dialog")) $('#tvCtl [data-tv="play"]')?.focus();
+  });
+  if (state.mode === "idle") tuneIn({ auto: true }).then(() => renderTvCtl());
+  clearInterval(state.tvClock);
+  state.tvClock = setInterval(() => { const c = $(".tv-rail__clock"); if (c) c.textContent = hhmm(nowS()); }, 15000);
+}
+
+function exitTv() {
+  if (!state.tv || isTvUa) return;
+  state.tv = false;
+  delete html.dataset.device;
+  $("#air").classList.remove("tv");
+  renderTelemetrySlip();
+  for (const el of document.querySelectorAll("#top, #tabs, #siteFooter, .skip")) el.inert = false;
+  $("#volume").tabIndex = 0; $("#tuner").tabIndex = 0;
+  lampCtl.set(radio.lamp);
+  bgCtl.set(radio.bgMode);
+  clearInterval(state.tvClock);
+  if (location.hash === "#tv") history.replaceState(null, "", "#air");
+  updateWake();
+  route();
+}
+
+initSpatial(document, {
+  onBack: () => {
+    if (state.dialogClose && document.querySelector(".tv-dialog")) { state.dialogClose(); state.dialogClose = null; return true; }
+    if (!isTvUa && state.tv) { exitTv(); return true; }
+    return false;
+  },
+  onMediaKey: (key, code) => {
+    if (key === "ChannelUp") {
+      setChannel(CHANNELS[(CHANNELS.indexOf(state.channel) + 1) % CHANNELS.length]);
+      return true;
+    }
+    if (key === "ChannelDown") {
+      setChannel(CHANNELS[(CHANNELS.indexOf(state.channel) - 1 + CHANNELS.length) % CHANNELS.length]);
+      return true;
+    }
+    if (key === "MediaPause" || key === "MediaStop" || code === 127) {
+      pauseLive();
+      return true;
+    }
+    if (key === "MediaPlay" || code === 126) {
+      tuneIn();
+      return true;
+    }
+    $("#tuneBtn").click();
+    return true;
+  },
+});
+
+/* ------------------------------------------------------------------ router (hash + clean pathname + 404) */
+function setTab(name) {
+  if (telSession.viewName && telSession.viewName !== name && telSession.viewStartMs) {
+    const dwell_s = Math.round((Date.now() - telSession.viewStartMs) / 1000);
+    if (dwell_s >= 1) trackTelemetry("section-dwell", { view: telSession.viewName, dwell_s });
+  }
+  if (telSession.viewName !== name) {
+    telSession.viewName = name;
+    telSession.viewStartMs = Date.now();
+  }
+  if (name !== "air" && !views.air.hidden && (state.mode === "queue" || (state.mode === "live" && !isAudioChannel() && !state.paused))) {
+    if (state.mode === "live") pauseLive(); else player?.pauseVideo?.();
+  }
+  for (const [k, el] of Object.entries(views)) el.hidden = k !== name;
+  for (const a of document.querySelectorAll("[data-tab]")) {
+    if (a.dataset.tab === name) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+}
+
+function safeDecodeUri(raw) {
+  try { return decodeURIComponent(raw); } catch { return raw; }
+}
+
+function resolveRouteTarget() {
+  const rawHash = safeDecodeUri(location.hash.slice(1));
+  if (rawHash) return rawHash;
+  const cleanPath = safeDecodeUri(location.pathname).replace(/^\/+|\/+$/g, "");
+  if (!cleanPath || cleanPath === "index.html") return "air";
+  if (views[cleanPath]) return cleanPath;
+  return "404";
+}
+
+async function route() {
+  const h = resolveRouteTarget();
+  const [path, query] = h.split("?");
+  const [tab, sub] = path.split("/");
+  if (tab === "radio") { history.replaceState(null, "", "#air"); setTab("air"); await setChannel("radio", { fromRoute: true }); await refreshAir(); return; }
+  if (tab === "kids") { history.replaceState(null, "", "#air"); setTab("air"); await setChannel("kids", { fromRoute: true }); await refreshAir(); return; }
+  if (tab === "tv1948") { history.replaceState(null, "", "#air"); setTab("air"); await setChannel("tv1948", { fromRoute: true }); await refreshAir(); return; }
+  if (tab === "tv" || (html.dataset.device === "tv" && !state.tv)) { setTab("air"); await refreshAir(); enterTv(); return; }
+  const name = views[tab] ? tab : "404";
+  setTab(name);
+  if (name === "air") await refreshAir();
+  else if (name === "shelf") renderShelf(sub);
+  else if (name === "find") renderFind(query?.startsWith("q=") ? query.slice(2) : undefined);
+  else if (name === "credits") await renderCredits();
+  else if (name === "about") renderAbout();
+  else if (name === "pricing") views.pricing.innerHTML = renderPricingHtml(lang, T());
+  else if (name === "streams") {
+    views.streams.innerHTML = renderStreamsHtml(lang, T());
+    bindStreamsActions(views.streams, { getLang: () => lang, T });
+  }
+  else if (name === "mcp") {
+    views.mcp.innerHTML = renderMcpHtml(lang, T());
+    bindCopyActions(views.mcp, { T });
+  }
+  else if (name === "terms") views.terms.innerHTML = renderTermsHtml(lang, T(), { published: config.legalPublished, isPreview });
+  else if (name === "privacy") renderPrivacyView();
+  else if (name === "404") views["404"].innerHTML = renderNotFoundHtml(lang);
+}
+window.addEventListener("hashchange", () => { route(); if (!state.tv) $("#main").focus({ preventScroll: true }); });
+
+async function refreshAir() {
+  clearTimeout(state.airTimer);
+  state.air = await airNow(nowS());
+  if (state.mode === "idle" && (!state.shown || ["standby", "warmup", "nosignal"].includes(state.shown.kind))) showCard("standby");
+  renderAir();
+  const it = state.air?.it;
+  if (it) state.airTimer = setTimeout(() => { if (state.mode !== "live") refreshAir(); }, Math.max(1000, (it.t + it.d - nowS()) * 1000 + 250));
+}
+
+/* ------------------------------------------------------------------ boot */
+(async function init() {
+  applyLang();
+  showCard("warmup");
+  renderOnair();
+  $("#h-onair").innerHTML = `<span class="skeleton" style="display:block;min-height:1em;width:70%"></span>`;
+  if (DEMO === "warmup") return;
+  let wait = 10;
+  for (;;) {
+    try {
+      if (DEMO === "error") throw new Error("demo");
+      await loadCore();
+      break;
+    } catch {
+      showCard("nosignal", { wait });
+      $("#onairNow").innerHTML = `<p class="notice notice--error is-error">${esc(T().netError)}</p><button class="btn btn--ghost" type="button" id="retryNow">${esc(T().retry)}</button>`;
+      $("#h-onair").textContent = T().noSignal;
+      if (DEMO === "error") return;
+      await new Promise((r) => { const tm = setTimeout(r, wait * 1000); $("#retryNow")?.addEventListener("click", () => { clearTimeout(tm); r(); }); });
+      wait = Math.min(60, wait * 2);
+    }
+  }
+  loadCredits().then(() => { if (isAudioChannel()) renderAir(); });
+  if (!radio.title) radio.poll();
+  if (!tvHls.now) tvHls.poll();
+  await route();
+  if (DEMO === "paused") { await tuneIn(); setTimeout(pauseLive, 600); }
+  else if (DEMO === "radio") { await setChannel("radio"); await tuneIn(); }
+  else if (DEMO === "kids") { await setChannel("kids"); await tuneIn(); }
+  else if (DEMO === "tv1948") { await setChannel("tv1948"); await tuneIn(); }
+  else if (["projector", "lost", "ident", "on", "play", "crtvideo"].includes(DEMO)) await tuneIn();
+})();

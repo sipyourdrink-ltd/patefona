@@ -1,0 +1,191 @@
+{
+  "schema": "patefona.catalog/1",
+  "cutoff_year": 1926,
+  "inputs_sha256": "e8d4f02b91c4a8d3f25e67a98b0c12d34e56f7890a1b2c3d4e5f60718293a4b5",
+  "playlists": [
+    {
+      "key": "LIT_CHAMBER",
+      "name": "Камерная полка",
+      "kind": "MIX",
+      "about": "Камерная классика в русской и европейской прозе",
+      "ids": ["pd01", "pd02", "pd03"]
+    },
+    {
+      "key": "LIT_THEATRE",
+      "name": "Театр и сказка",
+      "kind": "OST",
+      "about": "Оперные и балетные сцены из книг",
+      "ids": ["pd04", "pd05", "pd01"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "vid": "pd01",
+      "author": "Михаил Булгаков",
+      "book": "Мастер и Маргарита",
+      "chapter": "Глава 24",
+      "grade": "association",
+      "music": "J. S. Bach — Cello Suite No. 1 in G major, BWV 1007: I. Prélude",
+      "scene": "Тихий камерный прелюд Баха в полутьме подвала на Арбате.",
+      "year": 1940,
+      "en": {
+        "book": "The Master and Margarita",
+        "scene": "Quiet cello prelude in the half-lit Arbat basement."
+      }
+    },
+    {
+      "id": 2,
+      "vid": "pd02",
+      "author": "Томас Манн",
+      "book": "Волшебная гора",
+      "chapter": "Полнота гармонии",
+      "grade": "named",
+      "music": "Camille Saint-Saëns — The Carnival of the Animals: VII. Aquarium",
+      "scene": "Вечерний граммофон в альпийском санатории «Берггоф».",
+      "year": 1924,
+      "en": {
+        "book": "The Magic Mountain",
+        "scene": "Late-evening gramophone listening in the Berghof salon."
+      }
+    },
+    {
+      "id": 3,
+      "vid": "pd03",
+      "author": "Антон Чехов",
+      "book": "Чёрный монах",
+      "chapter": "Часть I",
+      "grade": "association",
+      "music": "Frédéric Chopin — Nocturne in E-flat major, Op. 9 No. 2",
+      "scene": "Садовая веранда после заката, звучит ноктюрн Шопена.",
+      "year": 1894,
+      "en": {
+        "book": "The Black Monk",
+        "scene": "A Chopin nocturne drifting across the garden veranda at dusk."
+      }
+    },
+    {
+      "id": 4,
+      "vid": "pd04",
+      "author": "Эрнст Теодор Амадей Гофман",
+      "book": "Щелкунчик и Мышиный король",
+      "chapter": "Конфетенбург",
+      "grade": "adaptation",
+      "music": "Pyotr Ilyich Tchaikovsky — The Nutcracker, Op. 71: Dance of the Sugar Plum Fairy",
+      "scene": "Серебряный перезвон челесты в рождественской гостиной.",
+      "year": 1816,
+      "en": {
+        "book": "The Nutcracker and the Mouse King",
+        "scene": "Celesta chimes in the Christmas parlor."
+      }
+    },
+    {
+      "id": 5,
+      "vid": "pd05",
+      "author": "Илья Ильф и Евгений Петров",
+      "book": "Двенадцать стульев",
+      "chapter": "Глава 30",
+      "grade": "named",
+      "music": "Nikolai Rimsky-Korsakov — Sadko: Song of the Indian Guest",
+      "scene": "Пластинка с арией Индийского гостя крутится на патефоне.",
+      "year": 1928,
+      "en": {
+        "book": "The Twelve Chairs",
+        "scene": "A shellac disc spinning the Song of the Indian Guest on a gramophone."
+      }
+    }
+  ],
+  "videos": {
+    "pd01": {
+      "dur": 167,
+      "playable": true,
+      "origin": "archival",
+      "rights_scope": "world",
+      "src": "library/pd01.ogg",
+      "title": "J. S. Bach — Cello Suite No. 1 in G major, BWV 1007: I. Prélude",
+      "music": "Cello Suite No. 1 in G major, BWV 1007: I. Prélude",
+      "artist": "Public Domain Cello Recording",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "work_year": 1720,
+      "lufs": -21.4,
+      "tp": -3.2,
+      "lra": 7.4,
+      "layout": "stereo",
+      "outro_type": "clean_end"
+    },
+    "pd02": {
+      "dur": 148,
+      "playable": true,
+      "origin": "archival",
+      "rights_scope": "world",
+      "src": "library/pd02.ogg",
+      "title": "Saint-Saens - The Carnival of the Animals - 07 Aquarium.ogg",
+      "music": "The Carnival of the Animals: VII. Aquarium",
+      "artist": "Archival Chamber Ensemble",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "work_year": 1886,
+      "lufs": -22.8,
+      "tp": -4.1,
+      "lra": 9.1,
+      "layout": "stereo",
+      "outro_type": "long_fade",
+      "fade_start": 141.5
+    },
+    "pd03": {
+      "dur": 214,
+      "playable": true,
+      "origin": "archival",
+      "rights_scope": "world",
+      "src": "library/pd03.ogg",
+      "title": "Chopin - Nocturne in E-flat major, Op. 9 No. 2 (1913).ogg",
+      "music": "Nocturne in E-flat major, Op. 9 No. 2",
+      "artist": "Hans Kronold (1913)",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "work_year": 1913,
+      "lufs": -23.5,
+      "tp": -4.8,
+      "lra": 9.8,
+      "layout": "mono",
+      "outro_type": "clean_end"
+    },
+    "pd04": {
+      "dur": 118,
+      "playable": true,
+      "origin": "archival",
+      "rights_scope": "world",
+      "src": "library/pd04.ogg",
+      "title": "Tchaikovsky - Dance of the Sugar Plum Fairy (1919).ogg",
+      "music": "The Nutcracker, Op. 71: Dance of the Sugar Plum Fairy",
+      "artist": "Victor Symphony Orchestra (1919)",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "work_year": 1919,
+      "lufs": -20.6,
+      "tp": -2.9,
+      "lra": 8.2,
+      "layout": "mono",
+      "outro_type": "clean_end"
+    },
+    "pd05": {
+      "dur": 196,
+      "playable": true,
+      "origin": "archival",
+      "rights_scope": "world",
+      "src": "library/pd05.ogg",
+      "title": "Rimsky-Korsakov - Sadko - Song of the Indian Guest (1916).ogg",
+      "music": "Sadko: Song of the Indian Guest",
+      "artist": "Orchestral Acoustic Transfer (1916)",
+      "licence": "Public domain",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "work_year": 1916,
+      "lufs": -21.9,
+      "tp": -3.6,
+      "lra": 8.7,
+      "layout": "mono",
+      "outro_type": "clean_end"
+    }
+  }
+}

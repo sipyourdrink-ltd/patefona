@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "Patefona — Literary Broadcasting",
+  "short_name": "Patefona",
+  "description": "Music heard inside books: 24/7 scheduled TV, KVN-49 kinescope, and restored public-domain radio.",
+  "start_url": "/#air",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#EFE5CF",
+  "theme_color": "#EFE5CF",
+  "categories": ["music", "books", "entertainment"],
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/img/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

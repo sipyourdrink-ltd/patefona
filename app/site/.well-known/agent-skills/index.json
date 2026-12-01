@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "patefona",
+      "type": "skill-md",
+      "description": "Stream, search, and set up Patefona (patefona.com) — 24/7 non-profit literary radio & 1948 KVN-49 television — on any TV, Sonos/AirPlay/Cast speaker, Home Assistant, café sound system, or computer via MCP or direct MP3/HLS/.m3u URLs.",
+      "url": "https://patefona.com/SKILL.md",
+      "digest": "sha256:8fcc04a6caef452189b92ed34b07ce6cbb41b6f474ba27978bbb0174721c0e70"
+    }
+  ]
+}

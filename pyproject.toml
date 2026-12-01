@@ -1,0 +1,24 @@
+[project]
+name = "patefona"
+version = "1.0.0"
+description = "24/7 public-domain literary radio, 1948 KVN-49 HLS television, and stateless MCP server (bernstein-broadcast compatible)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Alex Chernysh", email = "73943355+chernistry@users.noreply.github.com" },
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "tests",
+  "app/rotator",
+  "app/radio",
+  "app/mixer",
+]
+pythonpath = [
+  "app/rotator",
+  "app/radio",
+  "app/mixer",
+  "app/deploy",
+]

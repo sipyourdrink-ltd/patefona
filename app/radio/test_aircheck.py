@@ -1,0 +1,92 @@
+"""Unit tests for radio/aircheck.py (silencedetect parsing, Prometheus exposition contract, 7-day retention)."""
+import importlib.util
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("aircheck", Path(__file__).with_name("aircheck.py"))
+ac = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = ac
+spec.loader.exec_module(ac)
+
+
+class AircheckTests(unittest.TestCase):
+    def test_silencedetect_lifecycle_and_jsonl(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            arch = td / "archive"
+            data = td / "data"
+            data.mkdir()
+            (data / "nowplaying-eu.json").write_text(json.dumps({"ref": "g123", "title": "Test Side", "p": "jazz"}))
+            st = ac.StreamState("eu_warm", "/radio-eu-warm.mp3", ["/radio-warm.mp3", "/radio-eu-warm.mp3"],
+                                "eu", "nowplaying-eu.json", connected=True)
+
+            ev1 = ac.parse_silence_line("[silencedetect @ 0x1] silence_start: 42.5", st, 100.0, 1700000000.0, arch, data)
+            self.assertIsNotNone(ev1)
+            self.assertEqual(ev1["event"], "silence_start")
+            self.assertEqual(ev1["nowplaying"]["ref"], "g123")
+            # At t_mono=103.5 (3.5 s after silence_start log, so 5.5 s into the silence): active=1, ~5.5 s accrued
+            active, sec, events, conn = st.snapshot(103.5)
+            self.assertEqual((active, events, conn), (1, 1, True))
+            self.assertAlmostEqual(sec, 5.5, places=2)
+
+            ev2 = ac.parse_silence_line(
+                "[silencedetect @ 0x1] silence_end: 49.0 | silence_duration: 6.5",
+                st, 104.5, 1700000004.5, arch, data
+            )
+            self.assertIsNotNone(ev2)
+            self.assertEqual(ev2["event"], "silence_end")
+            self.assertAlmostEqual(ev2["duration_s"], 6.5)
+            active2, sec2, events2, _ = st.snapshot(110.0)
+            self.assertEqual((active2, events2), (0, 1))
+            self.assertAlmostEqual(sec2, 6.5, places=2)
+
+            rows = [json.loads(x) for x in (arch / "silences.jsonl").read_text().splitlines()]
+            self.assertEqual([r["event"] for r in rows], ["silence_start", "silence_end"])
+
+    def test_prometheus_contract_series(self):
+        states = [ac.StreamState(k, m, lbls, tag, npf, connected=True) for k, m, lbls, tag, npf in ac.STREAMS]
+        ice = {
+            "/radio-eu-warm.mp3": {"up": 1, "listeners": 3},
+            "/radio-eu.mp3": {"up": 1, "listeners": 2},
+            "/radio-world-warm.mp3": {"up": 1, "listeners": 4},
+            "/radio-world.mp3": {"up": 1, "listeners": 1},
+        }
+        text = ac.format_prometheus(states, ice, 1796020000.2, 50.0)
+        for mount in ("/radio-warm.mp3", "/radio-eu-warm.mp3", "/radio.mp3", "/radio-eu.mp3",
+                      "/radio-world.mp3", "/radio-world-warm.mp3"):
+            self.assertIn(f'patefona_stream_silence_active{{mount="{mount}"}} 0', text)
+            self.assertIn(f'patefona_stream_silence_seconds_total{{mount="{mount}"}} 0.00', text)
+            self.assertIn(f'patefona_stream_silence_events_total{{mount="{mount}"}} 0', text)
+            self.assertIn(f'patefona_stream_up{{mount="{mount}"}} 1', text)
+        # Aggregated alias listeners: warm = 3 + 4 = 7, clean = 2 + 1 = 3
+        self.assertIn('patefona_icecast_listeners{mount="/radio-warm.mp3"} 7', text)
+        self.assertIn('patefona_icecast_listeners{mount="/radio.mp3"} 3', text)
+        self.assertIn("patefona_archive_last_segment_timestamp_seconds 1796020000", text)
+
+    def test_prune_old_archives_keeps_7_days(self):
+        with tempfile.TemporaryDirectory() as td:
+            arch = Path(td)
+            old_dir = arch / "2026-11-20"
+            new_dir = arch / "2026-11-30"
+            old_dir.mkdir()
+            new_dir.mkdir()
+            old_f = old_dir / "12-eu.opus"
+            new_f = new_dir / "12-eu.opus"
+            old_f.write_bytes(b"old")
+            new_f.write_bytes(b"new")
+            now = 1796020000.0
+            os.utime(old_f, (now - 8 * 86400, now - 8 * 86400))
+            os.utime(new_f, (now - 3600, now - 3600))
+            removed = ac.prune_old_archives(arch, now)
+            self.assertEqual(removed, 1)
+            self.assertFalse(old_f.exists())
+            self.assertTrue(new_f.exists())
+            self.assertEqual(int(ac.newest_archive_mtime(arch)), int(now - 3600))
+
+
+if __name__ == "__main__":
+    unittest.main()

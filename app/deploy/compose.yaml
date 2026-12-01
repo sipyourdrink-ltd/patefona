@@ -1,0 +1,227 @@
+# Patefona: static site + Icecast + dual EU/World playout + aircheck monitor.
+# Project name `patefona`; nothing publishes a host port.
+# Reverse-proxy edge Caddy (external network ${PATEFONA_EDGE_NETWORK:-patefona_edge}) reaches patefona-web:8080 and patefona-icecast:8000 by name.
+name: patefona
+
+x-common: &common
+  restart: unless-stopped
+  user: "1001:1001"            # host user `deploy`, owner of /srv/patefona
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  init: true                   # tini as PID 1: SIGTERM reaches python at once (no 10 s stop hang)
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+services:
+  web:
+    <<: *common
+    image: nginxinc/nginx-unprivileged:1.27-alpine
+    container_name: patefona-web
+    volumes:
+      - /srv/patefona/site:/usr/share/nginx/html:ro
+      - /srv/patefona/radio/data:/radio-data:ro
+      - /srv/patefona/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [edge]
+    mem_limit: 128m
+
+  icecast:
+    <<: *common
+    image: patefona-radio:1
+    build: .
+    container_name: patefona-icecast
+    command: ["python3", "-I", "/usr/local/bin/icecast_entry.py"]
+    volumes:
+      - /srv/patefona/radio:/app/radio:ro
+      - /srv/patefona/deploy/icecast_entry.py:/usr/local/bin/icecast_entry.py:ro
+      - /srv/patefona/secrets:/private/tmp/ra-icecast
+    networks: [edge]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/status-json.xsl', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  playout:
+    <<: *common
+    image: patefona-radio:1
+    container_name: patefona-playout
+    command:
+      - python3
+      - -I
+      - /app/radio/playout.py
+      - --icecast
+      - --mount
+      - /radio-eu.mp3
+      - --warm-mount
+      - /radio-eu-warm.mp3
+      - --schedule
+      - /app/radio/data/schedule
+      - --nowplaying
+      - /app/radio/data/nowplaying-eu.json
+      - --also-nowplaying
+      - /app/radio/data/nowplaying.json
+      - --stream-name
+      - Patefona
+    depends_on:
+      icecast: { condition: service_healthy }
+    volumes:
+      - /srv/patefona/radio:/app/radio            # rw: playout writes data/nowplaying-eu.json & nowplaying.json
+      - /srv/patefona/site:/app/site:ro           # jingles/jingles.json, referenced by station.json
+      - /srv/patefona/secrets:/private/tmp/ra-icecast:ro
+    networks: [edge]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "python3", "-I", "/app/radio/playout.py", "--health", "--mount", "/radio-eu.mp3"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  playout-world:
+    <<: *common
+    image: patefona-radio:1
+    container_name: patefona-playout-world
+    command:
+      - python3
+      - -I
+      - /app/radio/playout.py
+      - --icecast
+      - --mount
+      - /radio-world.mp3
+      - --warm-mount
+      - /radio-world-warm.mp3
+      - --schedule
+      - /app/radio/data/schedule-world
+      - --nowplaying
+      - /app/radio/data/nowplaying-world.json
+      - --stream-name
+      - Patefona (World)
+      - --yp-public
+    depends_on:
+      icecast: { condition: service_healthy }
+    volumes:
+      - /srv/patefona/radio:/app/radio            # rw: playout-world writes data/nowplaying-world.json
+      - /srv/patefona/site:/app/site:ro
+      - /srv/patefona/secrets:/private/tmp/ra-icecast:ro
+    networks: [edge]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "python3", "-I", "/app/radio/playout.py", "--health", "--mount", "/radio-world.mp3"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  playout-kids:
+    <<: *common
+    image: patefona-radio:1
+    container_name: patefona-playout-kids
+    command:
+      - python3
+      - -I
+      - /app/radio/playout.py
+      - --icecast
+      - --station
+      - /app/radio/station-kids.json
+      - --catalog
+      - /app/radio/data/catalog-kids.json
+      - --schedule
+      - /app/radio/data/schedule-kids
+      - --mount
+      - /radio-kids.mp3
+      - --warm-mount
+      - /radio-kids-warm.mp3
+      - --nowplaying
+      - /app/radio/data/nowplaying-kids.json
+      - --stream-name
+      - Patefona · Kids
+    depends_on:
+      icecast: { condition: service_healthy }
+    volumes:
+      - /srv/patefona/radio:/app/radio            # rw: playout-kids writes data/nowplaying-kids.json
+      - /srv/patefona/site:/app/site:ro
+      - /srv/patefona/secrets:/private/tmp/ra-icecast:ro
+    networks: [edge]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "python3", "-I", "/app/radio/playout.py", "--health", "--mount", "/radio-kids.mp3"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  aircheck:
+    <<: *common
+    image: patefona-radio:1
+    container_name: patefona-aircheck
+    command: ["python3", "-I", "/app/radio/aircheck.py"]
+    depends_on:
+      icecast: { condition: service_healthy }
+    environment:
+      ICECAST_URL: "http://patefona-icecast:8000"
+      VM_IMPORT_URL: "http://observability-victoriametrics:8428/api/v1/import/prometheus"
+      ARCHIVE_DIR: "/archive"
+      RADIO_DATA_DIR: "/app/radio/data"
+    volumes:
+      - /srv/patefona/radio:/app/radio:ro
+      - /srv/patefona/archive:/archive
+    networks: [edge, observability]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "python3", "-I", "/app/radio/aircheck.py", "--health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # Keeps all three schedules (site video + EU radio + World radio) >= 14 days ahead.
+  scheduler:
+    <<: *common
+    image: patefona-radio:1
+    container_name: patefona-scheduler
+    command: ["python3", "-I", "/app/deploy/schedule_keeper.py"]
+    volumes:
+      - /srv/patefona/rotator:/app/rotator:ro
+      - /srv/patefona/deploy:/app/deploy:ro             # a dir, not the file: rsync replaces files by rename
+      - /srv/patefona/site/jingles:/app/site/jingles:ro # the manifest station.json names; without it: synthetic chimes
+      - /srv/patefona/site/data:/app/site/data          # rw: site/data/schedule
+      - /srv/patefona/radio:/app/radio                  # rw: radio/data/schedule & schedule-world
+    network_mode: none
+    mem_limit: 512m
+
+  # AI mixer (free-tier LLM). Secrets live in /srv/patefona/mixer-secrets/mixer.env (0600, created on the
+  # host, never synced). Code/prompt come from the rsynced /srv/patefona/mixer-app; the catalog from the site tree.
+  mixer:
+    <<: *common
+    image: patefona-radio:1
+    container_name: patefona-mixer
+    command: ["python3", "-I", "/app/mixer/server.py", "--bind", "0.0.0.0", "--port", "8787"]
+    env_file: /srv/patefona/mixer-secrets/mixer.env
+    environment:
+      MIXER_TRUST_CF: "1"
+      MIXER_ORIGIN: "https://patefona.com"
+      MIXER_CACHE: /data/cache.jsonl
+      MIXER_MINUTE: "5"
+      MIXER_DAY: "30"
+      MIXER_DAILY_CAP: "400"
+    volumes:
+      - /srv/patefona/mixer-app/mixer:/app/mixer:ro
+      - /srv/patefona/mixer-app/prompts:/app/prompts:ro
+      - /srv/patefona/site:/app/site:ro
+      - /srv/patefona/mixer-data:/data
+    networks: [edge]
+    mem_limit: 192m
+    read_only: true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8787/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  edge:
+    name: ${PATEFONA_EDGE_NETWORK:-patefona_edge}
+    external: true
+  observability:
+    name: observability_default
+    external: true

@@ -1,0 +1,217 @@
+// 24/7 «TV 1948» HLS channel player (https://tv.patefona.com/tv/live.m3u8 + /tv/now.json).
+//   · Safari / iOS: native <video src="...live.m3u8"> (supports AirPlay & PiP natively);
+//   · Chrome / Firefox / Android TV: lazy-loads self-hosted js/vendor/hls.light.min.js (Apache-2.0, zero CDN);
+//   · Audio routed through BackgroundModeGraph + AnalyserNode so Background Mode EQ & Oscillograph work live on TV 1948;
+//   · Server stream already bakes 1948 KVN-49 scanlines, barrel curve, phosphor tint & grain; when skin === "ap1926"
+//     (or ?crt=webgl), client-side attachWebglCrt renders real-time 30-line Baird / WebGL CRT over our own <video>.
+
+import { isIOS, lowPerf, params } from "./prefs.js?v=2026-11-30o";
+import { BackgroundModeGraph } from "./background-eq.js?v=2026-11-30o";
+import { attachWebglCrt } from "./crt-webgl.js?v=2026-11-30o";
+
+const isAppleNativeHls = () =>
+  isIOS || /^((?!chrome|chromium|crios|fxios|edg|opr|android).)*safari/i.test(navigator.userAgent || "");
+
+let hlsScriptPromise = null;
+function loadHlsLib() {
+  if (window.Hls) return Promise.resolve(window.Hls);
+  if (hlsScriptPromise) return hlsScriptPromise;
+  hlsScriptPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "js/vendor/hls.light.min.js?v=2026-11-30o";
+    s.onload = () => resolve(window.Hls);
+    s.onerror = () => { hlsScriptPromise = null; reject(new Error("hls-load-failed")); };
+    document.head.append(s);
+  });
+  return hlsScriptPromise;
+}
+
+export class TvHls extends EventTarget {
+  constructor({ m3u8, nowUrl }) {
+    super();
+    this.m3u8 = m3u8;
+    this.nowUrl = nowUrl;
+    this.state = "idle"; // idle | loading | playing | paused | off
+    this.now = null;     // { id, title, duration }
+    this.volume = 0.8;
+    this.bgMode = "off";
+    this.video = null;
+    this.hls = null;
+    this.ctx = null;
+    this.bg = null;
+    this.outGain = null;
+    this.analyser = null;
+    this.crt = null;
+    this.pollTimer = 0;
+  }
+
+  get busy() { return this.state === "playing" || this.state === "loading"; }
+  emit() { this.dispatchEvent(new Event("change")); }
+
+  ensureElement(host) {
+    if (this.video) return this.video;
+    const v = document.createElement("video");
+    v.className = "hls-video";
+    v.playsInline = true;
+    v.crossOrigin = "anonymous";
+    v.preload = "none";
+    v.hidden = true;
+    v.addEventListener("playing", () => {
+      this.state = "playing";
+      this.syncSkin(document.documentElement.dataset.skin);
+      this.poll();
+      this.emit();
+    });
+    v.addEventListener("waiting", () => { if (this.state === "playing") { this.state = "loading"; this.emit(); } });
+    v.addEventListener("error", () => { if (!v.hidden) this.fail(); });
+    host.append(v);
+    this.video = v;
+    return v;
+  }
+
+  ensureAudio() {
+    if (this.analyser || isIOS || !this.video) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = (this.ctx ||= new AC());
+    const src = ctx.createMediaElementSource(this.video);
+    const bg = new BackgroundModeGraph(ctx, { lowPerf: lowPerf() });
+    bg.setMode(this.bgMode);
+    const out = ctx.createGain();
+    out.gain.value = this.volume;
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = 0.55;
+    src.connect(bg.input);
+    bg.output.connect(out);
+    out.connect(analyser);
+    analyser.connect(ctx.destination);
+    this.video.volume = 1;
+    this.bg = bg;
+    this.outGain = out;
+    this.analyser = analyser;
+  }
+
+  syncSkin(skin) {
+    if (!this.video || this.video.hidden) return;
+    const wantShader = skin === "ap1926" || params.get("crt") === "webgl";
+    if (wantShader) {
+      // Never apply 30-line horizontal quantization (`baird`) over real archival cinema video — use full-detail `cinema1926`!
+      const kind = skin === "ap1926" ? "cinema1926" : "kinescope";
+      if (!this.crt) {
+        this.crt = attachWebglCrt(this.video, { kind, isLive: () => this.state === "playing" });
+        this.video.parentElement?.append(this.crt.canvas);
+      } else {
+        this.crt.setKind?.(kind);
+      }
+      this.crt.canvas.hidden = false;
+      this.crt.kick();
+    } else if (this.crt) {
+      this.crt.canvas.hidden = true;
+    }
+  }
+
+  async play(host) {
+    const v = this.ensureElement(host);
+    v.hidden = false;
+    this.state = "loading";
+    this.emit();
+    this.ensureAudio();
+    try { await this.ctx?.resume?.(); } catch {}
+    if (!this.analyser) v.volume = this.volume;
+
+    // Only real Apple Safari / iOS uses native <video src=".m3u8"> first (for native AirPlay & PiP).
+    // Chromium 142+ / Brave / DevTools mobile UA report `"maybe"` for canPlayType("application/vnd.apple.mpegurl")
+    // without stable live TS playback — always prefer hls.light.min.js over MSE on non-Apple engines, with native fallback!
+    if (isAppleNativeHls() && v.canPlayType("application/vnd.apple.mpegurl")) {
+      this.hls?.destroy();
+      this.hls = null;
+      v.src = this.m3u8;
+      try { await v.play(); return; } catch {}
+    }
+
+    try {
+      const Hls = await loadHlsLib();
+      if (Hls?.isSupported()) {
+        this.hls?.destroy();
+        const hls = new Hls({ liveSyncDurationCount: 3, maxBufferLength: 18, enableWorker: true });
+        this.hls = hls;
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (data?.fatal) {
+            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
+            else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
+            else this.fail();
+          }
+        });
+        hls.loadSource(this.m3u8);
+        hls.attachMedia(v);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => { v.play().catch(() => this.fail()); });
+        return;
+      }
+    } catch {}
+
+    if (v.canPlayType("application/vnd.apple.mpegurl")) {
+      v.src = this.m3u8;
+      try { await v.play(); } catch { this.fail(); }
+      return;
+    }
+    this.fail();
+  }
+
+  pause() {
+    clearTimeout(this.pollTimer);
+    this.hls?.destroy();
+    this.hls = null;
+    if (this.video) {
+      this.video.pause();
+      this.video.removeAttribute("src");
+      this.video.load();
+      this.video.hidden = true;
+    }
+    if (this.crt) this.crt.canvas.hidden = true;
+    this.state = "paused";
+    if (this.ctx?.state === "running") setTimeout(() => { if (!this.busy) this.ctx?.suspend?.().catch(() => {}); }, 250);
+    this.emit();
+  }
+
+  fail() {
+    clearTimeout(this.pollTimer);
+    this.hls?.destroy();
+    this.hls = null;
+    if (this.video) {
+      this.video.pause();
+      this.video.removeAttribute("src");
+      this.video.hidden = true;
+    }
+    if (this.crt) this.crt.canvas.hidden = true;
+    this.state = "off";
+    this.emit();
+  }
+
+  setVolume(v) {
+    this.volume = v;
+    if (this.outGain && this.ctx) this.outGain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03);
+    else if (this.video) this.video.volume = v;
+  }
+
+  setBgMode(mode) {
+    this.bgMode = mode;
+    this.bg?.setMode(mode);
+  }
+
+  async poll() {
+    clearTimeout(this.pollTimer);
+    if (!this.nowUrl) return;
+    try {
+      const r = await fetch(this.nowUrl, { cache: "no-store" });
+      if (r.ok) {
+        const js = await r.json();
+        if (js && js.title && js.title !== this.now?.title) {
+          this.now = js;
+          this.emit();
+        } else if (js) this.now = js;
+      }
+    } catch {}
+    if (this.state === "playing") this.pollTimer = setTimeout(() => this.poll(), 12000);
+  }
+}

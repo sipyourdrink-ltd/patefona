@@ -1,0 +1,12 @@
+{
+ "mode": "yt",
+ "hls": "https://tv.patefona.com/tv/live.m3u8",
+ "yt_video_id": "o6YOuOLrLkc",
+ "yt_channel_id": "UCwFfxiwdI5I2F8X3nbcOXBw",
+ "fallback": "hls",
+ "outputs": [
+  "hls",
+  "yt"
+ ],
+ "updated": "2026-11-30T22:45:12Z"
+}

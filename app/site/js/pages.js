@@ -23,6 +23,18 @@ export function renderNotFoundArtSvg(cls = "nf__art") {
 
 export const NOT_FOUND_SVG = renderNotFoundArtSvg();
 
+const REPO_URL = "https://github.com/sipyourdrink-ltd/patefona";
+// Phosphor Icons v2 "github-logo" (MIT, credited in THIRD_PARTY.md).
+const GITHUB_MARK_SVG = '<svg class="repo-plaque__icon" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,104v8a56.06,56.06,0,0,1-48.44,55.47A39.8,39.8,0,0,1,176,192v40a8,8,0,0,1-8,8H104a8,8,0,0,1-8-8V216H72a40,40,0,0,1-40-40A24,24,0,0,0,8,152a8,8,0,0,1,0-16,40,40,0,0,1,40,40,24,24,0,0,0,24,24H96v-8a39.8,39.8,0,0,1,8.44-24.53A56.06,56.06,0,0,1,56,112v-8a58.14,58.14,0,0,1,7.69-28.32A59.78,59.78,0,0,1,69.07,28,8,8,0,0,1,76,24a59.75,59.75,0,0,1,48,24h24a59.75,59.75,0,0,1,48-24,8,8,0,0,1,6.93,4,59.74,59.74,0,0,1,5.37,47.68A58,58,0,0,1,216,104Z"/></svg>';
+
+export function renderRepoPlaqueHtml(lang = "en", { card = false } = {}) {
+  const aria = lang === "ru"
+    ? "Исходный код на GitHub: sipyourdrink-ltd/patefona, Apache-2.0"
+    : "Source code on GitHub: sipyourdrink-ltd/patefona, Apache-2.0";
+  const cls = card ? "repo-plaque repo-plaque--card" : "repo-plaque";
+  return `<a class="${cls}" href="${REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${GITHUB_MARK_SVG}<span>sipyourdrink-ltd/patefona</span><span class="repo-plaque__sep" aria-hidden="true">·</span><span>Apache-2.0</span></a>`;
+}
+
 export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, isPreview = false, isKids = false }) {
   if (!footerEl) return;
   const credit = SHARED_LEGAL.footer.credit;
@@ -66,8 +78,9 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
 
   const ageBadge = isKids ? t.ageBadgeKids : t.ageBadge;
   const ageNote = isKids ? t.ageNoteKids : t.ageNote;
+  const repoLine = isKids ? "" : `\n  <p class="site-footer__repo">${renderRepoPlaqueHtml(lang)}</p>`;
   footerEl.innerHTML = `<p class="site-footer__note"><span>${esc(loc.prefix)} · </span><a href="${esc(credit.href)}" rel="noopener">${esc(credit.label)}</a><span>. ${esc(loc.suffix)} </span><span class="age-mark" title="${esc(ageNote)}">${esc(ageBadge)}</span></p>
-  <nav class="site-footer__nav" id="footerNav" aria-label="${esc(t.footerNavAria)}">${linksHtml}</nav>`;
+  <nav class="site-footer__nav" id="footerNav" aria-label="${esc(t.footerNavAria)}">${linksHtml}</nav>${repoLine}`;
 }
 
 export function subscribeWidgetHtml(t) {
@@ -147,7 +160,7 @@ export function bindSubscribeForm(root, { api, getLang, T, onTrack }) {
   });
 }
 
-export function renderAboutHtml(lang, t, stats) {
+export function renderAboutHtml(lang, t, stats = {}) {
   const scenesN = stats.scenes || 720;
   const playlistsN = stats.playlists || 31;
   const archiveN = stats.archive || 4613;
@@ -156,6 +169,7 @@ export function renderAboutHtml(lang, t, stats) {
       <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
       <p class="eyebrow">Patefona · Литературное вещание</p>
       <h1 class="prose__h1" id="h-about">Музыка, которую слышат герои книг</h1>
+      <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>
       <p class="prose__lead">Патефона — круглосуточная литературная теле- и радиостанция. Каждая передача и каждая пластинка здесь привязаны к конкретной главе, сцене и цитате из книги.</p>
 
       <div class="prose__stats" role="list">
@@ -203,6 +217,7 @@ export function renderAboutHtml(lang, t, stats) {
     <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
     <p class="eyebrow">Patefona · Literary Broadcasting</p>
     <h1 class="prose__h1" id="h-about">Music the characters heard</h1>
+    <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>
     <p class="prose__lead">Patefona is a 24-hour literary radio and television station. Every broadcast slot and recording is anchored to the exact book, chapter, and scene where that piece of music sounds.</p>
 
     <div class="prose__stats" role="list">
@@ -747,6 +762,7 @@ export function renderMcpHtml(lang, t) {
       <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
       <p class="eyebrow">Model Context Protocol · Streamable HTTP · SKILL.md</p>
       <h1 class="prose__h1" id="h-mcp">Для ИИ-агентов и MCP</h1>
+      <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>
       <p class="prose__lead">Патефону можно подключить к Claude, Cursor, Codex, Antigravity или любому MCP-клиенту одной строкой — без ключей и регистрации. Ваш агент сам найдёт колонки или телевизор в локальной сети, подберёт поток под чтение или кофейню и покажет, какая книга и глава сейчас в эфире.</p>
 
       <section class="stream-card">
@@ -802,6 +818,7 @@ export function renderMcpHtml(lang, t) {
     <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
     <p class="eyebrow">Model Context Protocol · Streamable HTTP · SKILL.md</p>
     <h1 class="prose__h1" id="h-mcp">MCP &amp; AI Agents</h1>
+    <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>
     <p class="prose__lead">Connect Claude, Cursor, Codex, Antigravity, or any MCP-capable agent to Patefona in one click — zero API keys, zero auth. Your agent can discover TVs and speakers on your LAN, launch the late-1940s KVN-49 kinescope or warm shellac stream with 6-stage room EQ, and look up the exact book chapter and quote on air.</p>
 
     <section class="stream-card">

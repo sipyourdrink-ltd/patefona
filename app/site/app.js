@@ -1055,7 +1055,10 @@ async function renderNext() {
       <div class="next__book">${esc(bookLine(s))}${it.k === "lost" ? ` · ${esc(t.lostShort)}` : ""}</div></div>${grade(s)}</li>`;
   }).join("")}</ol>`;
   const day = state.air?.day;
-  proof.innerHTML = (day ? `${esc(t.proof)} <a ${config.sourceRepo ? `href="${esc(config.sourceRepo)}"` : ""}>#${esc(day.head.slice(0, 12))}</a> · ${esc(t.proofHow)}: <code>python3 -I rotator/rotator.py verify</code><br>` : "") + esc(t.aiLabel);
+  const howHtml = config.sourceRepo && state.channel !== "kids"
+    ? `<a href="${esc(config.sourceRepo)}" target="_blank" rel="noopener noreferrer">${esc(t.proofHow)}</a>`
+    : esc(t.proofHow);
+  proof.innerHTML = (day ? `${esc(t.proof)} #${esc(day.head.slice(0, 12))} · ${howHtml}: <code>python3 -I rotator/rotator.py verify</code><br>` : "") + esc(t.aiLabel);
 }
 
 async function renderDial() {

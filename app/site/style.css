@@ -956,6 +956,21 @@
   border: 1px solid var(--line-2); border-radius: var(--r-xs);
   font: 700 var(--fs-xs)/1.2 var(--sans); letter-spacing: .06em; color: var(--ink-2);
 }
+.site-footer__repo { flex: 1 1 100%; display: flex; align-items: center; }
+.repo-plaque {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  color: var(--ink-2); text-decoration: none; font: 400 var(--fs-xs)/1.4 var(--sans); letter-spacing: .02em;
+}
+.repo-plaque:hover { color: var(--ink); }
+.repo-plaque__icon { flex-shrink: 0; opacity: .82; }
+.repo-plaque:hover .repo-plaque__icon { opacity: 1; }
+.repo-plaque__sep { opacity: .55; }
+.prose__plaque { margin: calc(var(--s-2) * -1) 0 var(--s-4); }
+.repo-plaque--card {
+  padding: 4px 10px; border: 1px solid var(--line-2); border-radius: var(--r-xs);
+  background: var(--paper-2);
+}
+.repo-plaque--card:hover { border-color: var(--ink-2); }
 
 /* ============================================================ 12. Android TV 10-foot layout (D-pad, >=56px targets, crisp focus) */
 .tv-rail, .tv-ctl, .tv-hint { display: none; }

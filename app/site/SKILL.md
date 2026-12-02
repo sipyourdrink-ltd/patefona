@@ -5,7 +5,7 @@ description: Stream, search, verify broadcast receipts, and set up Patefona (pat
 
 # Patefona — Literary Broadcasting Skill (`patefona.com`)
 
-Patefona is a 24-hour non-commercial radio station of public-domain 78 rpm records mixed with open-licensed recordings tied to scenes in novels (`4,614` cleared recordings, `1,331` linked across `720` book scenes, `31` curated shelves), plus a late-1940s KVN-49 HLS television channel. Zero ads, zero DRM, zero API keys.
+Patefona is a 24-hour non-commercial radio station of public-domain 78 rpm records mixed with open-licensed recordings tied to scenes in novels (`4,614` cleared recordings, `1,331` linked to book scenes, `720` book scenes in the catalogue, `31` curated shelves), plus a late-1940s KVN-49 HLS television channel. Zero ads, zero DRM, zero API keys.
 
 ## 1. Connect via MCP (Recommended — Stateless Streamable HTTP)
 

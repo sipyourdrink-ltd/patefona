@@ -13,7 +13,7 @@
 </p>
 </div>
 
-24/7 non-commercial radio of public-domain 78 rpm records mixed with music tied to scenes in novels, late-1940s KVN-49 HLS television, and stateless MCP server powering **[patefona.com](https://patefona.com)** (`4,614` cleared recordings, `1,331` of them linked across `720` book scenes, plus `31` curated shelves).
+24/7 non-commercial radio of public-domain 78 rpm records mixed with music tied to scenes in novels, late-1940s KVN-49 HLS television, and stateless MCP server powering **[patefona.com](https://patefona.com)** (`4,614` cleared recordings, `1,331` of them linked to book scenes; the catalogue holds `720` scenes, plus `31` curated shelves).
 
 This repository ships the complete station engine (code, DSP filters, WebGL/WebAudio front-end, deployment units, and a 5-track public-domain fixture under `examples/`). Audio archives and production schedules live outside Git.
 

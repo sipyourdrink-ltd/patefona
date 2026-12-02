@@ -150,7 +150,7 @@ export function bindPassAlongActions(root, { T }) {
         const pageTitle = (typeof document !== "undefined" && document.title) ? document.title : (T().docTitle || "Patefona");
         await navigator.share({ files: [file], title: pageTitle, url: SHARE_URL });
       } catch {
-        // Silent per Compliance Rule 6: report no share event, feature probe, or error anywhere.
+        // Silent by design: no share event, feature probe, or error is reported anywhere.
       }
     }
   });

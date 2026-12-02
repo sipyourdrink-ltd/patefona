@@ -1140,11 +1140,7 @@ async function renderNext() {
         <div><div class="next__music">${esc(programName(b[2]))}</div>
         <div class="next__book">${esc(t.progDesc?.[b[2]] || "")}</div></div></li>`).join("")}</ol>`
       : "";
-    const day = state.air?.day;
-    const howHtml = config.sourceRepo
-      ? `<a href="${esc(config.sourceRepo)}" target="_blank" rel="noopener noreferrer">${esc(t.proofHow)}</a>`
-      : esc(t.proofHow);
-    proof.innerHTML = (day ? `${esc(t.proof)} #${esc(day.head.slice(0, 12))} · ${howHtml}: <code>python3 -I rotator/rotator.py verify</code><br>` : "") + esc(t.aiLabel);
+    proof.innerHTML = esc(t.aiLabel);
     return;
   }
   const list = state.index ? await upcoming(nowS(), 5) : [];

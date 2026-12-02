@@ -1,7 +1,7 @@
 [project]
 name = "patefona"
 version = "1.0.0"
-description = "24/7 public-domain literary radio, 1948 KVN-49 HLS television, and stateless MCP server (bernstein-broadcast compatible)."
+description = "24/7 public-domain 78 rpm & literary radio, late-1940s KVN-49 HLS television, and stateless MCP server (bernstein-broadcast compatible)."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }

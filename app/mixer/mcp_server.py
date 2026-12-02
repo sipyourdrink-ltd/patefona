@@ -9,13 +9,15 @@ Supported JSON-RPC 2.0 methods:
   - initialize               (protocol versions 2025-06-18, 2025-03-26, 2024-11-05)
   - notifications/initialized (returns 202 Accepted empty body per Streamable HTTP spec)
   - ping
-  - tools/list, tools/call   (6 tools: now_playing, list_streams, setup_device, search_archive, get_schedule, curate_for_activity)
+  - tools/list, tools/call   (8 tools: now_playing, list_streams, setup_device, search_archive, get_schedule, curate_for_activity, get_broadcast_receipt, verify_day_receipt)
   - resources/list, resources/read (patefona://skill, patefona://streams.m3u)
   - prompts/list, prompts/get      (tune_my_device, what_is_playing)
 """
 from __future__ import annotations
 
+import base64
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -34,7 +36,10 @@ _EXAMPLE_CATALOG = APP_DIR.parent / "examples" / "catalog.json"
 CATALOG_PATH = _SITE_CATALOG if _SITE_CATALOG.is_file() else _EXAMPLE_CATALOG
 CREDITS_PATH = SITE_DIR / "data" / "radio-credits.json"
 SCHED_DIR = SITE_DIR / "data" / "schedule"
+RECEIPTS_DIR = SCHED_DIR / "receipts"
+JWKS_PATH = SITE_DIR / ".well-known" / "bernstein-keys.json"
 SKILL_PATH = SITE_DIR / "SKILL.md"
+BERNSTEIN_VERIFIER_ORIGIN = "https://mcp.bernstein.run"
 
 SERVER_NAME = "com.patefona/mcp"
 SERVER_TITLE = "Patefona Literary Broadcasting MCP"
@@ -111,7 +116,7 @@ STREAMS = [
         "url": "https://tv.patefona.com/tv/live.m3u8",
         "m3u": "https://tv.patefona.com/tv/patefona-tv.m3u",
         "codec": "H.264 960x720 (4:3) @ 25 fps + AAC-LC 128 kbps HLS",
-        "loudness": "-18 LUFS integrated, baked 1948 KVN-49 scanlines, barrel curve & phosphor tint",
+        "loudness": "-18 LUFS integrated, baked late-1940s KVN-49 scanlines, barrel curve & phosphor tint",
         "region": "global",
         "use": "24/7 public-domain silent cinema & early actualities for Android TVs, Apple TV, Chromecast, or wall projectors.",
     },
@@ -201,7 +206,7 @@ class McpLimiter:
 
 
 class ArchiveStore:
-    """Lazy, memory-light loader over catalog.json (720 scenes, 31 playlists) and radio-credits.json (4,613 tracks)."""
+    """Lazy, memory-light loader over catalog.json (720 scenes, 31 playlists) and radio-credits.json (4,614 tracks)."""
 
     def __init__(self, site_dir: Path = SITE_DIR):
         self.site_dir = site_dir
@@ -844,7 +849,7 @@ def tool_curate_for_activity(args: dict) -> dict:
             "tv_video",
             "living_room",
             "MIX1",
-            "24/7 1948 KVN-49 kinescope silent cinema & actualities (4:3 HLS) for a mute wall projector or TV.",
+            "24/7 late-1940s KVN-49 kinescope silent cinema & actualities (4:3 HLS) for a mute wall projector or TV.",
         ),
     ]
     picked_stream, picked_bg, shelf_key, reason = "warm", "living_room", "MIX1", "Balanced archival valve radio with relaxed living-room spatialisation."
@@ -871,11 +876,390 @@ def tool_curate_for_activity(args: dict) -> dict:
     }
 
 
+def _resolve_receipts_paths() -> tuple[Path, Path]:
+    env_rec = os.environ.get("PATEFONA_RECEIPTS_DIR", "").strip()
+    env_jwks = os.environ.get("PATEFONA_JWKS_PATH", "").strip()
+    rec_dir = Path(env_rec) if env_rec else (STORE.site_dir / "data" / "schedule" / "receipts")
+    jwks_p = Path(env_jwks) if env_jwks else (STORE.site_dir / ".well-known" / "bernstein-keys.json")
+    return rec_dir, jwks_p
+
+
+def _build_verification_guide(receipt_url: str, receipt_sha256: str, jwks_url: str, key_id: str) -> dict:
+    encoded_from = urllib.parse.quote(receipt_url, safe="")
+    web_verify_url = (
+        f"{BERNSTEIN_VERIFIER_ORIGIN}/verify/{receipt_sha256}?from={encoded_from}"
+        if receipt_sha256
+        else f"{BERNSTEIN_VERIFIER_ORIGIN}/verify?from={encoded_from}"
+    )
+    return {
+        "webVerifyUrl": web_verify_url,
+        "mcpVerifierEndpoint": f"{BERNSTEIN_VERIFIER_ORIGIN}/mcp",
+        "jwksUrl": jwks_url,
+        "keyId": key_id,
+        "mcpVerifyReceiptCall": {
+            "endpoint": f"{BERNSTEIN_VERIFIER_ORIGIN}/mcp",
+            "jsonrpc": "2.0",
+            "method": "tools/call",
+            "params": {
+                "name": "verify_receipt",
+                "arguments": {
+                    "receipt_url": receipt_url,
+                    "jwks_url": jwks_url,
+                },
+            },
+        },
+        "mcpVerifyChainCall": {
+            "endpoint": f"{BERNSTEIN_VERIFIER_ORIGIN}/mcp",
+            "jsonrpc": "2.0",
+            "method": "tools/call",
+            "params": {
+                "name": "verify_chain",
+                "arguments": {
+                    "receipt_url": receipt_url,
+                },
+            },
+        },
+        "cliCommand": (
+            f"curl -fsSL {receipt_url} | bernstein-broadcast verify-receipt "
+            f"--receipt - --public-key <(curl -fsSL {jwks_url})"
+        ),
+        "steps": [
+            f"1. Open {web_verify_url} for one-click stateless DSSE + Merkle verification on mcp.bernstein.run.",
+            f"2. Or connect any MCP client to {BERNSTEIN_VERIFIER_ORIGIN}/mcp and invoke `verify_receipt` with `receipt_url` ({receipt_url}) and `jwks_url` ({jwks_url}).",
+            "3. Every receipt binds the compiled broadcast schedule, reconciled as-run playout chain, AI-voice disclosures, and aircheck silence log under an Ed25519 signature.",
+        ],
+    }
+
+
+def _validate_iso_date(val: str) -> str:
+    if not isinstance(val, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", val):
+        raise ValueError("date must be ASCII YYYY-MM-DD")
+    datetime.date.fromisoformat(val)
+    return val
+
+
+def _check_receipt_integrity_local(raw_bytes: bytes, jwks_path: Path) -> dict:
+    """Fail-closed Merkle journal, LineageSpine v2, pinned OKP/Ed25519 JWK, and DSSE signature verifier."""
+    sha256_hex = hashlib.sha256(raw_bytes).hexdigest()
+    try:
+        doc = json.loads(raw_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        return {"ok": False, "receiptSha256": sha256_hex, "error": f"invalid JSON: {exc}"}
+    if not isinstance(doc, dict):
+        return {"ok": False, "receiptSha256": sha256_hex, "error": "receipt root must be a JSON object"}
+
+    expected_type = "https://bernstein.run/attestations/run-receipt/v1"
+    expected_payload_type = "application/vnd.bernstein.run-receipt+json"
+    signing = doc.get("signing")
+    key_id = str(signing.get("key_id") or "") if isinstance(signing, dict) else ""
+    schema_ok = bool(
+        doc.get("receipt_type") == expected_type
+        and doc.get("schema_version") == "1.1.0"
+        and isinstance(doc.get("run_id"), str)
+        and bool(doc.get("run_id"))
+        and isinstance(signing, dict)
+        and signing.get("alg") == "EdDSA"
+        and signing.get("payload_type") == expected_payload_type
+        and bool(key_id)
+    )
+
+    journal_obj = doc.get("journal")
+    events = journal_obj.get("events") if isinstance(journal_obj, dict) else None
+    prev_ev = ""
+    ext_digest = ""
+    meta_keys = {"index", "prev_hash", "payload_hash", "event_hash"}
+    nondet_keys = {"ts", "elapsed_s", "index", "prev_hash", "payload_hash", "event_hash"}
+    journal_ok = bool(isinstance(events, list) and len(events) > 0 and journal_obj.get("event_count") == len(events))
+    if journal_ok:
+        for idx, ev in enumerate(events):
+            if not isinstance(ev, dict) or not isinstance(ev.get("event"), str):
+                journal_ok = False
+                break
+            if ev.get("index") != idx or ev.get("prev_hash") != prev_ev:
+                journal_ok = False
+                break
+            projected = {k: v for k, v in ev.items() if k not in meta_keys and k not in nondet_keys}
+            try:
+                ph = hashlib.sha256(
+                    json.dumps(projected, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                ).hexdigest()
+                pre = json.dumps(
+                    {"event_type": ev.get("event"), "index": idx, "payload_hash": ph, "prev_hash": prev_ev},
+                    ensure_ascii=True,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ).encode("utf-8")
+            except (TypeError, ValueError):
+                journal_ok = False
+                break
+            eh = hashlib.sha256(pre).hexdigest()
+            if ev.get("payload_hash") != ph or ev.get("event_hash") != eh:
+                journal_ok = False
+                break
+            prev_ev = eh
+            if ev.get("event") == "loaded_extension_set":
+                ext_digest = str(ev.get("extension_set_digest") or "")
+        if prev_ev != journal_obj.get("head_hash"):
+            journal_ok = False
+
+    spine_obj = doc.get("spine")
+    entries = spine_obj.get("entries") if isinstance(spine_obj, dict) else None
+    prev_sp = ""
+    req_spine_keys = {"actor", "artifact_path", "content_hash", "model", "prev_hash", "step_id", "timestamp", "entry_hash", "v"}
+    spine_ok = bool(isinstance(entries, list) and len(entries) > 0 and spine_obj.get("entry_count") == len(entries))
+    if spine_ok:
+        for sp in entries:
+            if not isinstance(sp, dict) or not req_spine_keys.issubset(sp.keys()):
+                spine_ok = False
+                break
+            ts_val = sp.get("timestamp")
+            if sp.get("prev_hash") != prev_sp or sp.get("v") != 2 or not isinstance(ts_val, int) or isinstance(ts_val, bool):
+                spine_ok = False
+                break
+            fields = {
+                "actor": sp["actor"],
+                "artifact_path": sp["artifact_path"],
+                "content_hash": sp["content_hash"],
+                "model": sp["model"],
+                "prev_hash": sp["prev_hash"],
+                "step_id": sp["step_id"],
+                "timestamp": ts_val,
+            }
+            try:
+                raw_f = json.dumps(fields, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            except (TypeError, ValueError):
+                spine_ok = False
+                break
+            eh_sp = "sha256:" + hashlib.sha256(b"bernstein:lineage:v2" + raw_f).hexdigest()
+            if sp.get("entry_hash") != eh_sp:
+                spine_ok = False
+                break
+            prev_sp = eh_sp
+        if prev_sp != spine_obj.get("head_hash"):
+            spine_ok = False
+
+    run_id = str(doc.get("run_id") or "")
+    binding = {
+        "extension_set_digest": ext_digest,
+        "journal_event_count": len(events) if isinstance(events, list) else 0,
+        "journal_head": prev_ev,
+        "run_id": run_id,
+        "spine_entry_count": len(entries) if isinstance(entries, list) else 0,
+        "spine_head": prev_sp,
+    }
+    binding_bytes = json.dumps(binding, ensure_ascii=True, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    subj_obj = doc.get("subject")
+    subj_dig = subj_obj.get("digest") if isinstance(subj_obj, dict) else None
+    subject_ok = bool(
+        isinstance(subj_dig, dict) and subj_dig.get("sha256") == hashlib.sha256(binding_bytes).hexdigest()
+    )
+
+    pinned_x = None
+    if key_id and jwks_path.is_file():
+        try:
+            jwks = json.loads(jwks_path.read_text(encoding="utf-8"))
+            if isinstance(jwks, dict) and isinstance(jwks.get("keys"), list):
+                for k in jwks["keys"]:
+                    if (
+                        isinstance(k, dict)
+                        and "d" not in k
+                        and k.get("kty") == "OKP"
+                        and k.get("crv") == "Ed25519"
+                        and k.get("kid") == key_id
+                        and isinstance(k.get("x"), str)
+                        and k.get("x")
+                    ):
+                        pinned_x = k["x"]
+                        break
+        except ValueError:
+            pinned_x = None
+    key_pinned = bool(pinned_x)
+
+    sig_verified = False
+    sig_error = None
+    if schema_ok and pinned_x and isinstance(signing, dict):
+        try:
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+            pad = "=" * ((4 - len(pinned_x) % 4) % 4)
+            pub = Ed25519PublicKey.from_public_bytes(base64.urlsafe_b64decode(pinned_x + pad))
+            pt = str(signing.get("payload_type") or "")
+            pt_b = pt.encode("utf-8")
+            pae = f"DSSEv1 {len(pt_b)} {pt} {len(binding_bytes)} ".encode() + binding_bytes
+            sig = base64.b64decode(str(signing.get("signature_b64") or ""), validate=True)
+            pub.verify(sig, pae)
+            sig_verified = True
+        except ImportError:
+            sig_verified = False
+            sig_error = "cryptography package is required for Ed25519 verification"
+        except Exception:
+            sig_verified = False
+            sig_error = "invalid Ed25519 signature"
+
+    overall_ok = bool(schema_ok and journal_ok and spine_ok and subject_ok and key_pinned and sig_verified is True)
+    result = {
+        "ok": overall_ok,
+        "receiptSha256": sha256_hex,
+        "schemaValid": schema_ok,
+        "journalChainValid": journal_ok,
+        "spineChainValid": spine_ok,
+        "subjectDigestValid": subject_ok,
+        "keyPinnedInJwks": key_pinned,
+        "signatureVerified": sig_verified,
+    }
+    if sig_error:
+        result["error"] = sig_error
+    return result
+
+
+def tool_get_broadcast_receipt(args: dict, *, verify_local: bool = False) -> dict:
+    allowed_scopes = ("eu", "world", "kids")
+    scope = str(args.get("scope") or "eu").strip().lower()
+    if scope not in allowed_scopes:
+        scope = "eu"
+    req_date = str(args.get("date") or "").strip()
+    if req_date:
+        req_date = _validate_iso_date(req_date)
+
+    rec_dir, jwks_path = _resolve_receipts_paths()
+    rec_dir_resolved = rec_dir.resolve()
+    jwks_url = "https://patefona.com/.well-known/bernstein-keys.json"
+    latest_path = rec_dir_resolved / "latest.json"
+    latest_doc = None
+    if latest_path.is_file():
+        try:
+            latest_doc = json.loads(latest_path.read_text(encoding="utf-8"))
+        except ValueError:
+            latest_doc = None
+
+    resolved_date = req_date
+    summary_hint = None
+    if not resolved_date and isinstance(latest_doc, dict):
+        scopes_map = latest_doc.get("scopes") if isinstance(latest_doc.get("scopes"), dict) else {}
+        if isinstance(scopes_map.get(scope), dict):
+            cand_hint = scopes_map[scope]
+            try:
+                resolved_date = _validate_iso_date(str(cand_hint.get("date") or ""))
+                summary_hint = cand_hint
+            except ValueError:
+                resolved_date = ""
+        elif isinstance(latest_doc.get("latest"), dict) and not args.get("scope"):
+            cand_hint = latest_doc["latest"]
+            cand_scope = str(cand_hint.get("scope") or scope).strip().lower()
+            if cand_scope in allowed_scopes:
+                try:
+                    resolved_date = _validate_iso_date(str(cand_hint.get("date") or ""))
+                    scope = cand_scope
+                    summary_hint = cand_hint
+                except ValueError:
+                    resolved_date = ""
+
+    if not resolved_date and (rec_dir_resolved / scope).is_dir():
+        for cand_p in reversed(sorted((rec_dir_resolved / scope).glob("20*.receipt.json"))):
+            stem = cand_p.name.removesuffix(".receipt.json")
+            try:
+                resolved_date = _validate_iso_date(stem)
+                break
+            except ValueError:
+                continue
+
+    if not resolved_date:
+        placeholder_url = f"https://patefona.com/data/schedule/receipts/{scope}/latest.receipt.json"
+        return {
+            "available": False,
+            "scope": scope,
+            "date": req_date or None,
+            "station": "readaudiotistia-radio",
+            "jwksUrl": jwks_url,
+            "latestIndexUrl": "https://patefona.com/data/schedule/receipts/latest.json",
+            "message": f"No published broadcast receipt found yet for scope '{scope}'.",
+            "verification": _build_verification_guide(placeholder_url, "", jwks_url, ""),
+        }
+
+    resolved_date = _validate_iso_date(resolved_date)
+    if scope not in allowed_scopes:
+        raise ValueError("invalid broadcast scope")
+    receipt_file = (rec_dir_resolved / scope / f"{resolved_date}.receipt.json").resolve()
+    if not receipt_file.is_relative_to(rec_dir_resolved):
+        raise ValueError("receipt path escapes receipts directory")
+    receipt_url = f"https://patefona.com/data/schedule/receipts/{scope}/{resolved_date}.receipt.json"
+    if not receipt_file.is_file():
+        if summary_hint and not verify_local:
+            sha_h = str(summary_hint.get("receipt_sha256") or "")
+            kid_h = str(summary_hint.get("key_id") or "")
+            return {
+                "available": True,
+                "receipt": summary_hint,
+                "verification": _build_verification_guide(receipt_url, sha_h, jwks_url, kid_h),
+            }
+        return {
+            "available": False,
+            "scope": scope,
+            "date": resolved_date,
+            "jwksUrl": jwks_url,
+            "message": f"Receipt {scope}/{resolved_date} is not present on disk.",
+            "verification": _build_verification_guide(receipt_url, "", jwks_url, ""),
+        }
+
+    raw_bytes = receipt_file.read_bytes()
+    receipt_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    doc = json.loads(raw_bytes.decode("utf-8"))
+    if not isinstance(doc, dict):
+        raise ValueError("receipt JSON root must be an object")
+    journal_obj = doc.get("journal") if isinstance(doc.get("journal"), dict) else {}
+    spine_obj = doc.get("spine") if isinstance(doc.get("spine"), dict) else {}
+    events = journal_obj.get("events") if isinstance(journal_obj.get("events"), list) else []
+    opened = next((e for e in events if isinstance(e, dict) and e.get("event") == "broadcast_day_opened"), {})
+    reconciled = next((e for e in events if isinstance(e, dict) and e.get("event") == "broadcast_day_reconciled"), {})
+    signing = doc.get("signing") if isinstance(doc.get("signing"), dict) else {}
+    key_id = str(signing.get("key_id") or "")
+
+    recon_clean = {
+        k: v
+        for k, v in reconciled.items()
+        if k not in {"event", "index", "prev_hash", "payload_hash", "event_hash"}
+    }
+    subj_obj = doc.get("subject") if isinstance(doc.get("subject"), dict) else {}
+    subj_dig = subj_obj.get("digest") if isinstance(subj_obj.get("digest"), dict) else {}
+    payload: dict = {
+        "available": True,
+        "receipt": {
+            "runId": doc.get("run_id"),
+            "date": resolved_date,
+            "scope": scope,
+            "station": opened.get("station", "readaudiotistia-radio"),
+            "receiptType": doc.get("receipt_type"),
+            "schemaVersion": doc.get("schema_version"),
+            "receiptSha256": receipt_sha256,
+            "subjectSha256": subj_dig.get("sha256"),
+            "producer": doc.get("producer"),
+            "journalHead": journal_obj.get("head_hash"),
+            "journalEvents": journal_obj.get("event_count"),
+            "spineHead": spine_obj.get("head_hash"),
+            "spineEntries": spine_obj.get("entry_count"),
+            "aiGeneratedDisclosedItems": opened.get("ai_generated_items", 0),
+            "reconciliation": recon_clean,
+            "signing": {
+                "alg": signing.get("alg"),
+                "keyId": key_id,
+                "payloadType": signing.get("payload_type"),
+                "jwksUrl": jwks_url,
+            },
+            "receiptUrl": receipt_url,
+            "latestIndexUrl": "https://patefona.com/data/schedule/receipts/latest.json",
+        },
+        "verification": _build_verification_guide(receipt_url, receipt_sha256, jwks_url, key_id),
+    }
+    if verify_local:
+        payload["localCheck"] = _check_receipt_integrity_local(raw_bytes, jwks_path)
+    return payload
+
+
 TOOLS_SPEC = [
     {
         "name": "now_playing",
         "title": "Now Playing on Patefona",
-        "description": "Returns the live track on Radio I (EU or World pre-1926 PD), Radio II / TV 1948 KVN-49 kinescope, and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds).",
+        "description": "Returns the live track on Radio I (EU or World pre-1926 PD), Radio II / TV 1948 late-1940s KVN-49 kinescope, and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds).",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
@@ -892,7 +1276,7 @@ TOOLS_SPEC = [
     {
         "name": "list_streams",
         "title": "List Direct Broadcast Streams",
-        "description": "Lists all direct Icecast MP3, HLS AAC/H.264, and .m3u playlist URLs for Patefona (Radio I Valve/Clean/World-PD, Radio II Cinema 1948 Audio, TV 1948 KVN-49 Video) with codecs and LUFS loudness.",
+        "description": "Lists all direct Icecast MP3, HLS AAC/H.264, and .m3u playlist URLs for Patefona (Radio I Valve/Clean/World-PD, Radio II Cinema 1948 Audio, TV 1948 late-1940s KVN-49 Video) with codecs and LUFS loudness.",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
@@ -926,7 +1310,7 @@ TOOLS_SPEC = [
     {
         "name": "search_archive",
         "title": "Search Literary Music Archive",
-        "description": "Searches Patefona's 4,613 archival recordings and 720 literary book scenes/quotes by author, book title, composer, performer, keyword, decade, or radio programme.",
+        "description": "Searches Patefona's 4,614 cleared recordings and 720 literary book scenes/quotes by author, book title, composer, performer, keyword, decade, or radio programme.",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
@@ -965,6 +1349,42 @@ TOOLS_SPEC = [
                 "activity_or_mood": {"type": "string", "description": "What you are doing or the space (e.g. 'deep reading', 'morning café', 'late night coding', 'wall projector')."}
             },
             "required": ["activity_or_mood"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_broadcast_receipt",
+        "title": "Get Signed Broadcast Receipt (Bernstein run-receipt/v1)",
+        "description": "Returns Patefona's latest (or date-specific) Ed25519-signed Bernstein `run-receipt/v1` broadcast attestation summary, schedule/as-run reconciliation stats, public JWKS URL, and one-click / MCP verification instructions for `https://mcp.bernstein.run`.",
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "date": {"type": "string", "description": "Optional broadcast date YYYY-MM-DD (defaults to latest sealed receipt)."},
+                "scope": {
+                    "type": "string",
+                    "enum": ["eu", "world", "kids"],
+                    "description": "Broadcast stream scope: 'eu' (default), 'world' (pre-1926 PD), or 'kids'.",
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "verify_day_receipt",
+        "title": "Verify Daily Broadcast Receipt",
+        "description": "Verifies a Patefona daily `run-receipt/v1` Merkle journal, LineageSpine v2 chain, and pinned Ed25519 JWK signature on-box, and returns independent remote verification calls for `https://mcp.bernstein.run`.",
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "date": {"type": "string", "description": "Optional broadcast date YYYY-MM-DD (defaults to latest sealed receipt)."},
+                "scope": {
+                    "type": "string",
+                    "enum": ["eu", "world", "kids"],
+                    "description": "Broadcast stream scope: 'eu' (default), 'world', or 'kids'.",
+                },
+            },
             "additionalProperties": False,
         },
     },
@@ -1068,9 +1488,9 @@ def _handle_one(msg: dict, fetcher=_fetch_json) -> dict | None:
                     "version": SERVER_VERSION,
                 },
                 "instructions": (
-                    "Patefona is a 24/7 non-profit literary radio & 1948 KVN-49 television station (https://patefona.com). "
+                    "Patefona is a 24/7 non-profit literary radio & late-1940s KVN-49 television station (https://patefona.com). "
                     "Use `setup_device` to configure playback on a user's TV, Sonos/AirPlay/Cast speaker, Home Assistant, or computer; "
-                    "`now_playing` to inspect live tracks & book quotes; and `search_archive` / `curate_for_activity` to explore 4,613 archival recordings and 720 book scenes."
+                    "`now_playing` to inspect live tracks & book quotes; and `search_archive` / `curate_for_activity` to explore 4,614 cleared recordings and 720 book scenes."
                 ),
             },
         )
@@ -1103,6 +1523,10 @@ def _handle_one(msg: dict, fetcher=_fetch_json) -> dict | None:
                 if not arguments.get("activity_or_mood"):
                     return _rpc_err(req_id, -32602, "Missing required argument: 'activity_or_mood'.")
                 payload = tool_curate_for_activity(arguments)
+            elif name == "get_broadcast_receipt":
+                payload = tool_get_broadcast_receipt(arguments, verify_local=False)
+            elif name == "verify_day_receipt":
+                payload = tool_get_broadcast_receipt(arguments, verify_local=True)
             else:
                 return _rpc_err(req_id, -32602, f"Unknown tool: {name}")
         except Exception as exc:
@@ -1214,7 +1638,7 @@ def render_mcp_landing_html() -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mcp.patefona.com · Patefona MCP &amp; Agent Skill</title>
-<meta name="description" content="Stateless Streamable HTTP MCP server and SKILL.md for Patefona 24/7 literary radio and 1948 KVN-49 television.">
+<meta name="description" content="Stateless Streamable HTTP MCP server and SKILL.md for Patefona 24/7 literary radio and late-1940s KVN-49 television.">
 <meta name="theme-color" content="#EFE5CF">
 <link rel="icon" href="https://patefona.com/img/icon.svg" type="image/svg+xml">
 <style>
@@ -1278,7 +1702,7 @@ def render_mcp_landing_html() -> str:
       <li><code>now_playing(region?)</code> — live track on Radio I, Cinema 1948 audio/video, and current literary book quote &amp; chapter.</li>
       <li><code>list_streams()</code> — direct MP3, HLS, and <code>.m3u</code> URLs with codecs and LUFS loudness.</li>
       <li><code>setup_device(device, stream?, background_mode?)</code> — executable LAN discovery &amp; setup commands for Android TV, Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TVs, and macOS/Linux/Windows CLI (with 6-stage FFmpeg <code>-af</code> Background Mode).</li>
-      <li><code>search_archive(query, decade?, program?, limit?)</code> — search 4,613 recordings and 720 book scenes.</li>
+      <li><code>search_archive(query, decade?, program?, limit?)</code> — search 4,614 cleared recordings and 720 book scenes.</li>
       <li><code>get_schedule(hours?, program?)</code> — upcoming broadcast clock &amp; programmes.</li>
       <li><code>curate_for_activity(activity_or_mood)</code> — stream + room EQ + shelf recommendation.</li>
     </ul>

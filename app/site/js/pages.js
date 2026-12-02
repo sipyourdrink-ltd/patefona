@@ -272,9 +272,9 @@ export function renderPricingHtml(lang, t) {
       </section>
 
       <section class="prose__sec">
-        <h2 class="prose__h2">Как поучаствовать делом</h2>
-        <p class="prose__p">Если вы владеете инфраструктурой, CDN, ИИ или хотя бы собственными руками и хотели бы сделать вклад в развитие проекта, разместив у себя какие-то его мощности или помогая радио делом, мы будем рады рассмотреть ваши предложения. Если у вас студия саунд-продакшна (или вы пишете живые / VST-сведённые подложки, джинглы и лайнеры), поставим ваш пакет одежды эфира в ротацию вместе со звуковой подписью вашей студии — условий два (юристы, возможно, насчитают двадцать): без вранья и в тон музыкальному ансамблю станции. По вопросам инфраструктуры, прав и официальных обращений работает адрес <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>. Если же, наконец, вы хотите сделать творческий вклад, предложить музыку или прислать весточку, пишите Алексу на <a href="mailto:studio@patefona.com">studio@patefona.com</a>.</p>
-        <p class="prose__p">Для кафе, баров, книжных и арт-пространств открыты прямые потоки в разделе <a href="#streams">${esc(t.navStreams)}</a> (включая тёплый тракт <code>radio-warm.mp3</code>, кинескоп <code>live.m3u8</code> и канал III «Детская шкатулка» 0+ <code>radio-kids-warm.mp3</code>). Если Патефона играет у вас в зале, пришлите фотографию Алексу на <a href="mailto:studio@patefona.com">studio@patefona.com</a>. Будьте добры.</p>
+        <h2 class="prose__h2">Как помочь</h2>
+        <p class="prose__p">Открыть PR или issue на <a href="https://github.com/sipyourdrink-ltd/patefona" target="_blank" rel="noopener">GitHub</a>, предложить книжную сцену, в которой звучит музыка, или подсказать архивную запись в общественном достоянии (или под лицензией CC0). Написать напрямую Алексу можно на <a href="mailto:studio@patefona.com">studio@patefona.com</a>, а по вопросам авторских прав, атрибуции, запросов на удаление и официальных обращений работает адрес <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
+        <p class="prose__p">Для кафе, книжных магазинов, галерей и читальных залов открыты прямые потоки общественного достояния и свободных лицензий в разделе <a href="#streams">${esc(t.navStreams)}</a> (включая тёплый тракт <code>radio-warm.mp3</code>, пре-1926 поток <code>radio-world-warm.mp3</code>, кинескоп <code>live.m3u8</code> и канал III «Детская шкатулка» 0+ <code>radio-kids-warm.mp3</code>; права проверяются по регионам, а за лицензирование публичного исполнения в заведении отвечает само заведение). Если Патефона звучит у вас в зале, пришлите фотографию Алексу на <a href="mailto:studio@patefona.com">studio@patefona.com</a>. Будьте добры.</p>
       </section>
     </article>`;
   }
@@ -302,9 +302,9 @@ export function renderPricingHtml(lang, t) {
     </section>
 
     <section class="prose__sec">
-      <h2 class="prose__h2">Contributing in kind</h2>
-      <p class="prose__p">If you command infrastructure, a CDN, AI capacity, or at least a pair of capable hands and would like to contribute to the station, by hosting part of its workload or pitching in directly, we'd be happy to consider your proposals. If you run a sound-production studio (or produce live / VST air beds, jingles, and liners), we will put your station-imaging package into rotation alongside an on-air signature for your studio — two conditions (Legal may count twenty): keep it honest, and keep it in tune with the station's ensemble. For infrastructure/in-kind support, rights inquiries, and takedowns: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>. And if, finally, you'd like to make a creative contribution, share archival music, or send a photo of a café playing the station, write to Alex at <a href="mailto:studio@patefona.com">studio@patefona.com</a>.</p>
-      <p class="prose__p">Direct public-domain &amp; free-licensed streams for cafés, bookshops, galleries, and reading rooms live on <a href="#streams">${esc(t.navStreams)}</a> (including <code>radio-warm.mp3</code>, <code>live.m3u8</code>, and Channel III Kids Music Box 0+ <code>radio-kids-warm.mp3</code>). Be kind.</p>
+      <h2 class="prose__h2">How to help</h2>
+      <p class="prose__p">Open a pull request or issue on <a href="https://github.com/sipyourdrink-ltd/patefona" target="_blank" rel="noopener">GitHub</a>, suggest a book scene where music plays, or point us to a public-domain or CC0 archival recording. You can also write directly to Alex at <a href="mailto:studio@patefona.com">studio@patefona.com</a>; for copyright inquiries, attribution, takedowns, and formal notices, use <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
+      <p class="prose__p">Direct public-domain &amp; free-licensed streams for cafés, bookshops, galleries, and reading rooms live on <a href="#streams">${esc(t.navStreams)}</a> (including <code>radio-warm.mp3</code>, pre-1926 <code>radio-world-warm.mp3</code>, <code>live.m3u8</code>, and Channel III Kids Music Box 0+ <code>radio-kids-warm.mp3</code>; rights are checked per region, and venues remain responsible for their own public-performance licensing). If the station is playing in your space, feel free to send a photo to Alex at <a href="mailto:studio@patefona.com">studio@patefona.com</a>. Be kind.</p>
     </section>
   </article>`;
 }
@@ -782,14 +782,16 @@ export function renderMcpHtml(lang, t) {
       </section>
 
       <section class="prose__sec">
-        <h2 class="prose__h2">Шесть инструментов сервера</h2>
+        <h2 class="prose__h2">Восемь инструментов сервера</h2>
         <dl class="cost-ledger">
           <div><dt><code>now_playing(region?)</code> — живой трек на Радио I, фильм на «ТВ 1948» и текущая книжная цитата с главой</dt><dd>Read-only</dd></div>
           <div><dt><code>setup_device(device, stream?, background_mode?)</code> — команды автопоиска в LAN и запуска на Android TV (ADB), Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TV и macOS/Linux/Windows (с 6-каскадным FFmpeg <code>-af</code> Фоновым режимом)</dt><dd>10 платформ</dd></div>
           <div><dt><code>list_streams()</code> — все прямые MP3, HLS и <code>.m3u</code> потоки с кодеками и громкостью LUFS</dt><dd>6 потоков</dd></div>
-          <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — поиск по архиву записей и книжных сцен</dt><dd>4 613 треков · 720 сцен</dd></div>
+          <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — поиск по архиву записей и книжных сцен</dt><dd>4 614 треков · 720 сцен</dd></div>
           <div><dt><code>get_schedule(hours?, program?)</code> — расписание передач и номеров на ближайшие часы</dt><dd>24 / 7</dd></div>
           <div><dt><code>curate_for_activity(activity_or_mood)</code> — рекомендация потока, комнатного пресета EQ и книжной полки под занятие</dt><dd>Куратор</dd></div>
+          <div><dt><code>get_broadcast_receipt(date?, scope?)</code> — криптографическая квитанция суточного эфира <code>run-receipt/v1</code> и ссылка проверки</dt><dd>Ed25519</dd></div>
+          <div><dt><code>verify_day_receipt(date?, scope?)</code> — независимая сверка хеш-цепочек и подписи квитанции по публичному ключу</dt><dd>DSSE</dd></div>
         </dl>
         <p class="prose__p">Машиночитаемые карточки обнаружения: <a href="/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a>, <a href="/.well-known/agent-skills/index.json"><code>/.well-known/agent-skills/index.json</code></a>, <a href="/SKILL.md"><code>/SKILL.md</code></a> и <a href="/llms.txt"><code>/llms.txt</code></a>.</p>
       </section>
@@ -800,7 +802,7 @@ export function renderMcpHtml(lang, t) {
     <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
     <p class="eyebrow">Model Context Protocol · Streamable HTTP · SKILL.md</p>
     <h1 class="prose__h1" id="h-mcp">MCP &amp; AI Agents</h1>
-    <p class="prose__lead">Connect Claude, Cursor, Codex, Antigravity, or any MCP-capable agent to Patefona in one click — zero API keys, zero auth. Your agent can discover TVs and speakers on your LAN, launch the 1948 kinescope or warm shellac stream with 6-stage room EQ, and look up the exact book chapter and quote on air.</p>
+    <p class="prose__lead">Connect Claude, Cursor, Codex, Antigravity, or any MCP-capable agent to Patefona in one click — zero API keys, zero auth. Your agent can discover TVs and speakers on your LAN, launch the late-1940s KVN-49 kinescope or warm shellac stream with 6-stage room EQ, and look up the exact book chapter and quote on air.</p>
 
     <section class="stream-card">
       <div class="stream-card__head">
@@ -835,14 +837,16 @@ export function renderMcpHtml(lang, t) {
     </section>
 
     <section class="prose__sec">
-      <h2 class="prose__h2">Six Tools Exposed</h2>
+      <h2 class="prose__h2">Eight Tools Exposed</h2>
       <dl class="cost-ledger">
         <div><dt><code>now_playing(region?)</code> — live track on Radio I, silent film on TV 1948, and the active book chapter &amp; quote</dt><dd>Read-only</dd></div>
         <div><dt><code>setup_device(device, stream?, background_mode?)</code> — LAN discovery &amp; launch commands for Android TV (ADB), Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TVs, and macOS/Linux/Windows CLI (with real-time 6-stage FFmpeg <code>-af</code> Background Mode)</dt><dd>10 platforms</dd></div>
         <div><dt><code>list_streams()</code> — all direct MP3, HLS, and <code>.m3u</code> feeds with codecs and LUFS loudness</dt><dd>6 feeds</dd></div>
-        <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — search archival recordings and literary scenes</dt><dd>4,613 tracks · 720 scenes</dd></div>
+        <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — search archival recordings and literary scenes</dt><dd>4,614 tracks · 720 scenes</dd></div>
         <div><dt><code>get_schedule(hours?, program?)</code> — upcoming deterministic broadcast clock &amp; shows</dt><dd>24 / 7</dd></div>
         <div><dt><code>curate_for_activity(activity_or_mood)</code> — stream, Background Mode room preset, and shelf recommendation</dt><dd>Curator</dd></div>
+        <div><dt><code>get_broadcast_receipt(date?, scope?)</code> — signed daily <code>run-receipt/v1</code> attestation metadata and Bernstein verifier URL</dt><dd>Ed25519</dd></div>
+        <div><dt><code>verify_day_receipt(date?, scope?)</code> — cryptographic hash-chain and DSSE signature check against published JWKS</dt><dd>DSSE</dd></div>
       </dl>
       <p class="prose__p">Machine-readable discovery endpoints: <a href="/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a>, <a href="/.well-known/agent-skills/index.json"><code>/.well-known/agent-skills/index.json</code></a>, <a href="/SKILL.md"><code>/SKILL.md</code></a>, and <a href="/llms.txt"><code>/llms.txt</code></a>.</p>
     </section>

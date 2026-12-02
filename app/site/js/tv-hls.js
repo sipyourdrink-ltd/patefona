@@ -2,7 +2,7 @@
 //   · Safari / iOS: native <video src="...live.m3u8"> (supports AirPlay & PiP natively);
 //   · Chrome / Firefox / Android TV: lazy-loads self-hosted js/vendor/hls.light.min.js (Apache-2.0, zero CDN);
 //   · Audio routed through BackgroundModeGraph + AnalyserNode so Background Mode EQ & Oscillograph work live on TV 1948;
-//   · Server stream already bakes 1948 KVN-49 scanlines, barrel curve, phosphor tint & grain; when skin === "ap1926"
+//   · Server stream already bakes late-1940s KVN-49 scanlines, barrel curve, phosphor tint & grain; when skin === "ap1926"
 //     (or ?crt=webgl), client-side attachWebglCrt renders real-time 30-line Baird / WebGL CRT over our own <video>.
 
 import { isIOS, lowPerf, params } from "./prefs.js?v=2026-11-30o";

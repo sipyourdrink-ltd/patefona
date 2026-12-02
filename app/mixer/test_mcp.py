@@ -41,13 +41,27 @@ class TestMcpJsonRpc(unittest.TestCase):
         self.assertEqual(code, 202)
         self.assertIsNone(resp)
 
-    def test_tools_list_exposes_all_six_tools(self):
+    def test_tools_list_exposes_all_eight_tools(self):
         resp = self.rpc("tools/list")
         names = [t["name"] for t in resp["result"]["tools"]]
         self.assertEqual(
             names,
-            ["now_playing", "list_streams", "setup_device", "search_archive", "get_schedule", "curate_for_activity"],
+            [
+                "now_playing",
+                "list_streams",
+                "setup_device",
+                "search_archive",
+                "get_schedule",
+                "curate_for_activity",
+                "get_broadcast_receipt",
+                "verify_day_receipt",
+            ],
         )
+        empty_rec = self.rpc("tools/call", {"name": "get_broadcast_receipt", "arguments": {"scope": "eu"}})["result"][
+            "structuredContent"
+        ]
+        self.assertFalse(empty_rec["available"])
+        self.assertIn("https://mcp.bernstein.run", empty_rec["verification"]["mcpVerifierEndpoint"])
 
     def test_now_playing_resolves_radio_credit_scene_and_tv(self):
         resp = self.rpc("tools/call", {"name": "now_playing", "arguments": {"region": "eu"}})

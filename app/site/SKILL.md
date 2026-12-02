@@ -1,11 +1,11 @@
 ---
 name: patefona
-description: Stream, search, and set up Patefona (patefona.com) — 24/7 non-profit literary radio & 1948 KVN-49 television — on any TV, Sonos/AirPlay/Cast speaker, Home Assistant, café sound system, or computer via MCP (https://mcp.patefona.com/mcp) or direct MP3/HLS/.m3u URLs.
+description: Stream, search, verify broadcast receipts, and set up Patefona (patefona.com) — 24/7 non-commercial radio of public-domain 78 rpm records & literary scenes plus late-1940s KVN-49 television — on any TV, Sonos/AirPlay/Cast speaker, Home Assistant, café sound system, or computer via MCP (https://mcp.patefona.com/mcp) or direct MP3/HLS/.m3u URLs.
 ---
 
 # Patefona — Literary Broadcasting Skill (`patefona.com`)
 
-Patefona is a 24-hour non-profit literary radio and 1948 KVN-49 television station where every broadcast slot and archival 78 rpm / Creative Commons recording is anchored to the exact book, chapter, and scene where that music sounds (`4,613` recordings, `720` book quotes, `31` curated shelves). Zero ads, zero DRM, zero API keys.
+Patefona is a 24-hour non-commercial radio station of public-domain 78 rpm records mixed with open-licensed recordings tied to scenes in novels (`4,614` cleared recordings, `1,331` linked across `720` book scenes, `31` curated shelves), plus a late-1940s KVN-49 HLS television channel. Zero ads, zero DRM, zero API keys.
 
 ## 1. Connect via MCP (Recommended — Stateless Streamable HTTP)
 
@@ -27,13 +27,15 @@ claude mcp add --transport http patefona https://mcp.patefona.com/mcp
 }
 ```
 
-### MCP Tools
+### MCP Tools (8)
 - `now_playing(region?: "eu"|"world")` — live track on Radio I, Cinema 1948 (`tv/now.json`), and current deterministic literary clock slot (book, chapter, quote, remaining seconds).
 - `list_streams()` — all direct Icecast MP3, HLS AAC/H.264, and `.m3u` URLs with codecs and LUFS loudness.
 - `setup_device(device, stream?, background_mode?)` — exact LAN discovery + launch commands for `android_tv` / `google_tv` / `fire_tv`, `chromecast` / `nest_hub`, `apple_tv` / `homepod` / `airplay`, `sonos` / `wiim` / `dlna`, `home_assistant`, `samsung_tizen` / `lg_webos`, and `macos` / `linux` / `windows` / `terminal` (including real-time 6-stage FFmpeg `-af` Background Mode).
-- `search_archive(query, decade?, program?, limit?)` — search `4,613` tracks and `720` book scenes/quotes.
+- `search_archive(query, decade?, program?, limit?)` — search `4,614` cleared recordings and `720` book scenes/quotes.
 - `get_schedule(hours?, program?)` — upcoming broadcast clock & shows.
 - `curate_for_activity(activity_or_mood)` — recommends the right stream, Background Mode room preset, and book shelf.
+- `get_broadcast_receipt(date?, scope?)` — returns the latest or requested day's signed Ed25519 `run-receipt/v1` attestation metadata and Bernstein verifier URL.
+- `verify_day_receipt(date?, scope?)` — verifies the cryptographic hash chains and Ed25519 signature of a published broadcast day receipt against `/.well-known/bernstein-keys.json`.
 
 ## 2. Direct Streams (Zero MCP Required)
 
@@ -42,7 +44,7 @@ claude mcp add --transport http patefona https://mcp.patefona.com/mcp
 - **Radio I · Clean (128k MP3, reference/DSP):** `https://patefona.com/radio.mp3`
 - **Radio I (World) · Pre-1926 Public Domain (128k MP3, cafés/venues):** `https://patefona.com/radio-world-warm.mp3`
 - **Radio II · Cinema 1948 Audio-only (128k AAC HLS):** `https://tv.patefona.com/tv/audio.m3u8`
-- **TV 1948 · KVN-49 Kinescope Video (4:3 H.264+AAC HLS):** `https://tv.patefona.com/tv/live.m3u8`
+- **TV 1948 · Late-1940s KVN-49 Kinescope Video (4:3 H.264+AAC HLS):** `https://tv.patefona.com/tv/live.m3u8`
 - **Channel III · Kids Music Box (`0+`, `-18 LUFS` gentle classical & lullabies):** `https://patefona.com/radio-kids-warm.mp3` (clean: `/radio-kids.mp3`, `.m3u`: `/patefona-kids.m3u`)
 
 ## 3. Quick Device Recipes (When Asked to "Play Patefona on My …")
@@ -74,5 +76,5 @@ claude mcp add --transport http patefona https://mcp.patefona.com/mcp
    `media_content_id: https://patefona.com/radio-warm.mp3`, `media_content_type: music`.
 
 ## 4. Attribution & Contact
-- Creative ideas, custom players (we thank contributors on air — not in an AI voice!), and café photos: `studio@patefona.com` (to Alex).
-- Rights, attribution, privacy, or in-kind infrastructure: `concerns@patefona.com`.
+- Book/music discoveries, GitHub contributions (`https://github.com/sipyourdrink-ltd/patefona`), and café photos: `studio@patefona.com` (to Alex).
+- Rights, attribution, takedowns, or privacy inquiries: `concerns@patefona.com`.

@@ -6,7 +6,6 @@ export default {
   mixerApi: local ? "http://127.0.0.1:8787/api/mix" : "/api/mix",
   subscribeApi: "/api/mix/subscribe",
   sourceRepo: "https://github.com/sipyourdrink-ltd/patefona",
-  version: "1.0.0",
   // Canonical v1 legal package synced from sipyourdrink-ltd/legal@13da0a057f77898eded9b37979405daff68fa3dc.
   legalPublished: true,
   // 24/7 KVN-49 kinescope stream (https://tv.patefona.com/tv/* has CORS: * enabled on VPS2).

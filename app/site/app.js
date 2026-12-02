@@ -500,7 +500,7 @@ function applyLang() {
   $("#tabs").innerHTML = ["air", "shelf", "find", "about"].map((k) => `<a href="#${k}" data-tab="${k}">${icon(k)}<span>${esc(t["tab" + k[0].toUpperCase() + k.slice(1)])}</span></a>`).join("");
   $("#tabs").setAttribute("aria-label", t.sections);
 
-  renderSharedFooter($("#siteFooter"), { lang, t, legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids", version: config.version });
+  renderSharedFooter($("#siteFooter"), { lang, t, legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids" });
   renderTelemetrySlip();
 
   renderVariants();
@@ -1055,7 +1055,10 @@ async function renderNext() {
       <div class="next__book">${esc(bookLine(s))}${it.k === "lost" ? ` · ${esc(t.lostShort)}` : ""}</div></div>${grade(s)}</li>`;
   }).join("")}</ol>`;
   const day = state.air?.day;
-  proof.innerHTML = (day ? `${esc(t.proof)} <a ${config.sourceRepo ? `href="${esc(config.sourceRepo)}" target="_blank" rel="noopener"` : ""}>#${esc(day.head.slice(0, 12))}</a> · ${esc(t.proofHow)}: <code>python3 -I rotator/rotator.py verify</code><br>` : "") + esc(t.aiLabel);
+  const howHtml = config.sourceRepo && state.channel !== "kids"
+    ? `<a href="${esc(config.sourceRepo)}" target="_blank" rel="noopener noreferrer">${esc(t.proofHow)}</a>`
+    : esc(t.proofHow);
+  proof.innerHTML = (day ? `${esc(t.proof)} #${esc(day.head.slice(0, 12))} · ${howHtml}: <code>python3 -I rotator/rotator.py verify</code><br>` : "") + esc(t.aiLabel);
 }
 
 async function renderDial() {
@@ -1425,7 +1428,7 @@ async function setChannel(ch, { fromRoute = false } = {}) {
   }
   channelCtl.set(ch);
   tunerCtl.set(tunerPos(ch));
-  renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: ch === "kids", version: config.version });
+  renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: ch === "kids" });
   renderTelemetrySlip();
   if (was) await tuneIn({ auto: fromRoute });
   else {
@@ -1505,7 +1508,7 @@ function playQueue(list, start) {
   if (wasKids) {
     save("channel", "tv");
     radio.setStation(state.adultRadioCfg);
-    renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: false, version: config.version });
+    renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: false });
     renderTelemetrySlip();
   }
   channelCtl.set("tv");
@@ -1848,7 +1851,6 @@ function renderAbout() {
     scenes: state.catalog?.scenes?.length || 720,
     playlists: state.catalog?.playlists?.length || 31,
     archive: state.credits?.credits?.length || 4613,
-    version: config.version,
   });
   bindSubscribeForm(views.about, {
     api: config.subscribeApi,
@@ -2077,7 +2079,7 @@ async function route() {
     bindStreamsActions(views.streams, { getLang: () => lang, T });
   }
   else if (name === "mcp") {
-    views.mcp.innerHTML = renderMcpHtml(lang, T(), { version: config.version });
+    views.mcp.innerHTML = renderMcpHtml(lang, T());
     bindCopyActions(views.mcp, { T });
   }
   else if (name === "terms") views.terms.innerHTML = renderTermsHtml(lang, T(), { published: config.legalPublished, isPreview });

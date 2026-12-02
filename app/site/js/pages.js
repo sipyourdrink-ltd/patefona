@@ -35,6 +35,127 @@ export function renderRepoPlaqueHtml(lang = "en", { card = false } = {}) {
   return `<a class="${cls}" href="${REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="${esc(aria)}">${GITHUB_MARK_SVG}<span>sipyourdrink-ltd/patefona</span><span class="repo-plaque__sep" aria-hidden="true">·</span><span>Apache-2.0</span></a>`;
 }
 
+export const SHARE_URL = "https://patefona.com";
+export const SHARE_STRINGS = {
+  en: {
+    x: "Patefona: a free 24/7 radio station of 78 rpm records, mixed with music tied to scenes in novels, plus a late-1940s KVN-49 TV channel. No model picks the music. No ads, no sign-up.",
+    threads: "Patefona is a free, non-commercial 24/7 radio station of 78 rpm records, mixed with music tied to scenes in novels. There is also a TV channel styled after a late-1940s KVN-49 set. No model picks the music. No ads, no sign-up: https://patefona.com",
+    igCaption: "Patefona: a free, non-commercial 24/7 radio station of 78 rpm records, mixed with music tied to scenes in novels, plus a TV channel styled after a late-1940s KVN-49 set. No model picks the music. No ads, no sign-up.",
+  },
+  ru: {
+    x: "Patefona: бесплатное радио 24/7 на пластинках 78 оборотов вперемешку с музыкой, связанной со сценами из книг, и телеканал под КВН-49 конца 1940-х. Музыку выбирает не модель. Без рекламы и регистрации.",
+    threads: "Patefona: бесплатное некоммерческое радио 24/7 на пластинках 78 оборотов. Вперемешку с ними звучит музыка, связанная со сценами из книг. Есть и телеканал под КВН-49 конца сороковых. Музыку выбирает не модель. Без рекламы и регистрации: https://patefona.com",
+    igCaption: "Patefona: бесплатное некоммерческое радио 24/7 на пластинках 78 оборотов вперемешку с музыкой, связанной со сценами из книг, и телеканал под КВН-49 конца сороковых. Музыку выбирает не модель. Без рекламы и регистрации.",
+  },
+};
+
+function browserSupportsFileShare() {
+  try {
+    if (
+      typeof navigator === "undefined" ||
+      typeof navigator.share !== "function" ||
+      typeof navigator.canShare !== "function" ||
+      typeof File === "undefined"
+    ) {
+      return false;
+    }
+    return Boolean(navigator.canShare({ files: [new File([new Uint8Array([0])], "card.png", { type: "image/png" })] }));
+  } catch {
+    return false;
+  }
+}
+
+export function renderPassAlongHtml(lang = "en", t = {}, { idPrefix = "passAlong", isKids = false, card = false } = {}) {
+  if (isKids) return "";
+  const isRu = lang === "ru";
+  const langKey = isRu ? "ru" : "en";
+  const s = SHARE_STRINGS[langKey];
+  const pageTitle = (typeof document !== "undefined" && document.title) ? document.title : (t.docTitle || "Patefona");
+  const encUrl = encodeURIComponent(SHARE_URL);
+  const xHref = `https://x.com/intent/post?text=${encodeURIComponent(s.x)}&url=${encUrl}`;
+  const liHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`;
+  const rdHref = `https://www.reddit.com/submit?url=${encUrl}&title=${encodeURIComponent(pageTitle)}`;
+  const fbHref = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}`;
+  const thHref = `https://www.threads.net/intent/post?text=${encodeURIComponent(s.threads)}`;
+
+  const panelId = `${idPrefix}IgPanel`;
+  const cardSrc = `/img/share-ig-1080x1350-${langKey}.png`;
+  const cardDownloadName = `patefona-1080x1350-${langKey}.png`;
+  const regionLabel = isRu ? "Поделиться станцией" : "Share the station";
+  const rowLabel = isRu ? "Поделиться:" : "Share:";
+  const shareAria = (net) => (isRu ? `Поделиться в ${net}` : `Share on ${net}`);
+  const igAria = isRu ? "Поделиться в Instagram: подпись и карточка" : "Share on Instagram: caption and card";
+  const copyBtnLabel = isRu ? "Скопировать подпись" : "Copy caption";
+  const dlBtnLabel = isRu ? "Скачать карточку (1080×1350)" : "Download card (1080×1350)";
+  const nativeBtnLabel = isRu ? "Поделиться карточкой…" : "Share card…";
+  const nativeBtnHtml = browserSupportsFileShare()
+    ? `<button type="button" class="btn btn--ghost" data-ig-native-share data-card-src="${esc(cardSrc)}" data-card-name="${esc(cardDownloadName)}"><span>${esc(nativeBtnLabel)}</span></button>`
+    : "";
+
+  const links = [
+    ["X", xHref],
+    ["LinkedIn", liHref],
+    ["Reddit", rdHref],
+    ["Facebook", fbHref],
+    ["Threads", thHref],
+  ]
+    .map(([name, href]) => `<a class="pass-along__link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(shareAria(name))}">${esc(name)}</a>`)
+    .join('<span class="pass-along__sep" aria-hidden="true">·</span>');
+
+  const cls = card ? "pass-along pass-along--card" : "pass-along";
+  return `<div class="${cls}" role="region" aria-label="${esc(regionLabel)}">
+    <div class="pass-along__row">
+      <span class="pass-along__label">${esc(rowLabel)}</span>
+      ${links}<span class="pass-along__sep" aria-hidden="true">·</span><button type="button" class="pass-along__btn" data-ig-toggle aria-expanded="false" aria-controls="${esc(panelId)}" aria-label="${esc(igAria)}">Instagram</button>
+    </div>
+    <div class="pass-along__panel" id="${esc(panelId)}" hidden>
+      <p class="pass-along__caption">${esc(s.igCaption)}</p>
+      <p class="pass-along__url"><code>patefona.com</code></p>
+      <div class="pass-along__actions">
+        <button type="button" class="btn btn--ghost" data-copy-text="${esc(s.igCaption)}"><span>${esc(copyBtnLabel)}</span></button>
+        <a class="btn btn--ghost" href="${esc(cardSrc)}" download="${esc(cardDownloadName)}"><span>${esc(dlBtnLabel)}</span></a>
+        ${nativeBtnHtml}
+      </div>
+    </div>
+  </div>`;
+}
+
+export function bindPassAlongActions(root, { T }) {
+  if (!root) return;
+  bindCopyActions(root, { T });
+  if (root._passAlongBound) return;
+  root._passAlongBound = true;
+  root.addEventListener("click", async (e) => {
+    const toggleBtn = e.target.closest("[data-ig-toggle]");
+    if (toggleBtn) {
+      const panelId = toggleBtn.getAttribute("aria-controls");
+      const panel = panelId ? root.querySelector(`#${typeof CSS !== "undefined" && CSS.escape ? CSS.escape(panelId) : panelId}`) : null;
+      if (!panel) return;
+      const nextOpen = panel.hidden;
+      panel.hidden = !nextOpen;
+      toggleBtn.setAttribute("aria-expanded", String(nextOpen));
+      return;
+    }
+    const shareBtn = e.target.closest("[data-ig-native-share]");
+    if (shareBtn) {
+      const src = shareBtn.dataset.cardSrc;
+      const name = shareBtn.dataset.cardName || "patefona.png";
+      if (!src) return;
+      try {
+        const resp = await fetch(src, { credentials: "same-origin" });
+        if (!resp.ok) return;
+        const blob = await resp.blob();
+        const file = new File([blob], name, { type: "image/png" });
+        if (!navigator.canShare || !navigator.canShare({ files: [file] })) return;
+        const pageTitle = (typeof document !== "undefined" && document.title) ? document.title : (T().docTitle || "Patefona");
+        await navigator.share({ files: [file], title: pageTitle, url: SHARE_URL });
+      } catch {
+        // Silent per Compliance Rule 6: report no share event, feature probe, or error anywhere.
+      }
+    }
+  });
+}
+
 export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, isPreview = false, isKids = false }) {
   if (!footerEl) return;
   const credit = SHARED_LEGAL.footer.credit;
@@ -209,6 +330,8 @@ export function renderAboutHtml(lang, t, stats = {}) {
         <p class="prose__p">Идеи, книги, пластинки и фотографии из кафе: <a href="mailto:studio@patefona.com">studio@patefona.com</a> (для Алекса). По вопросам авторских прав, атрибуции и приватности: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
       </section>
 
+      ${renderPassAlongHtml(lang, t, { idPrefix: "aboutPassAlong", card: true })}
+
       ${subscribeWidgetHtml(t)}
     </article>`;
   }
@@ -256,6 +379,8 @@ export function renderAboutHtml(lang, t, stats = {}) {
       <p class="prose__p">Listening stays free, without ad-tech tracking or subscriptions.</p>
       <p class="prose__p">Creative ideas, book or record suggestions, and café photos: <a href="mailto:studio@patefona.com">studio@patefona.com</a> (to Alex). Rights, attribution, and privacy enquiries: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
     </section>
+
+    ${renderPassAlongHtml(lang, t, { idPrefix: "aboutPassAlong", card: true })}
 
     ${subscribeWidgetHtml(t)}
   </article>`;

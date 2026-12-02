@@ -972,6 +972,39 @@
 }
 .repo-plaque--card:hover { border-color: var(--ink-2); }
 
+/* Calm first-party pass-along row (zero external scripts/counters/animations) */
+.pass-along {
+  display: flex; flex-direction: column; gap: var(--s-2);
+  padding-top: var(--s-3); margin-top: var(--s-3); border-top: 1px solid var(--line);
+  font: 400 var(--fs-xs)/1.45 var(--sans); letter-spacing: .03em; color: var(--ink-2);
+}
+.pass-along--card {
+  padding: var(--s-4); margin: var(--s-5) 0;
+  border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface);
+}
+.pass-along__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.pass-along__label { color: var(--ink-2); margin-right: 2px; }
+.pass-along__link, .pass-along__btn {
+  display: inline-flex; align-items: center; padding: 2px 4px;
+  border: 0; border-radius: var(--r-xs); background: transparent;
+  color: var(--ink-2); font: inherit; letter-spacing: inherit;
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.pass-along__link:hover, .pass-along__btn:hover { color: var(--ink); }
+.pass-along__btn[aria-expanded="true"] { color: var(--ink); font-weight: 700; }
+.pass-along__sep { opacity: .5; user-select: none; }
+.pass-along__panel {
+  display: flex; flex-direction: column; gap: var(--s-2);
+  padding: var(--s-3); margin-top: var(--s-1);
+  border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--paper);
+}
+.pass-along__panel[hidden] { display: none; }
+.pass-along__caption { font: 400 var(--fs-s)/1.45 var(--serif); letter-spacing: 0; color: var(--ink); margin: 0; }
+.pass-along__url { margin: 0; font: 400 var(--fs-xs)/1.4 var(--mono); color: var(--ink-2); }
+.pass-along__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.pass-along__actions .btn { min-height: 34px; padding: 0 var(--s-3); font-size: var(--fs-xs); }
+[data-device="tv"] .pass-along, .tv .pass-along { display: none !important; }
+
 /* ============================================================ 12. Android TV 10-foot layout (D-pad, >=56px targets, crisp focus) */
 .tv-rail, .tv-ctl, .tv-hint { display: none; }
 [data-device="tv"] .pf, .pf[data-device="tv"] { background: var(--room); color: var(--room-ink); overflow: hidden; }

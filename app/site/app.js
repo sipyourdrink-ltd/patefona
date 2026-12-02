@@ -26,8 +26,10 @@ import {
   bindSubscribeForm,
   bindStreamsActions,
   bindCopyActions,
+  bindPassAlongActions,
   bindPrivacyActions,
   renderAboutHtml,
+  renderPassAlongHtml,
   renderPricingHtml,
   renderStreamsHtml,
   renderMcpHtml,
@@ -501,6 +503,7 @@ function applyLang() {
   $("#tabs").setAttribute("aria-label", t.sections);
 
   renderSharedFooter($("#siteFooter"), { lang, t, legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids" });
+  syncOnairPassAlong(state.channel === "kids");
   renderTelemetrySlip();
 
   renderVariants();
@@ -1429,6 +1432,7 @@ async function setChannel(ch, { fromRoute = false } = {}) {
   channelCtl.set(ch);
   tunerCtl.set(tunerPos(ch));
   renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: ch === "kids" });
+  syncOnairPassAlong(ch === "kids");
   renderTelemetrySlip();
   if (was) await tuneIn({ auto: fromRoute });
   else {
@@ -1509,6 +1513,7 @@ function playQueue(list, start) {
     save("channel", "tv");
     radio.setStation(state.adultRadioCfg);
     renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: false });
+    syncOnairPassAlong(false);
     renderTelemetrySlip();
   }
   channelCtl.set("tv");
@@ -1846,12 +1851,26 @@ async function renderCredits() {
       <dl class="facts"><div><dt>${esc(t.artistL)}</dt><dd>${esc(m.artist || "—")}</dd></div><div><dt>${esc(t.licence)}</dt><dd>${m.licence ? `<span class="licence-badge">${esc(m.licence)}</span>` : "—"}</dd></div></dl></li></ul>` : `<p class="notice is-empty">${esc(t.creditsEmpty)}</p>`}`;
 }
 
+function syncOnairPassAlong(isKids) {
+  const box = $("#onairPassAlong");
+  if (!box) return;
+  if (isKids) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = renderPassAlongHtml(lang, T(), { idPrefix: "airPassAlong", isKids: false });
+  box.hidden = false;
+  bindPassAlongActions(box, { T });
+}
+
 function renderAbout() {
   views.about.innerHTML = renderAboutHtml(lang, T(), {
     scenes: state.catalog?.scenes?.length || 720,
     playlists: state.catalog?.playlists?.length || 31,
     archive: state.credits?.credits?.length || 4613,
   });
+  bindPassAlongActions(views.about, { T });
   bindSubscribeForm(views.about, {
     api: config.subscribeApi,
     getLang: () => lang,

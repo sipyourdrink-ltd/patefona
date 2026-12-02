@@ -65,6 +65,33 @@ SOFTWARE.
 - Source: https://github.com/video-dev/hls.js (`v1.5.17`, `dist/hls.light.min.js`), self-hosted at `js/vendor/hls.light.min.js` and loaded lazily only when tuning into the `TV 1948` HLS channel (`tv.patefona.com/tv/live.m3u8`) on browsers without native HLS `<video>` support.
 - Copyright (c) 2017 Dailymotion (http://www.dailymotion.com), licensed under the Apache License, Version 2.0 (`http://www.apache.org/licenses/LICENSE-2.0`).
 
+### Phosphor Icons v2 — MIT
+- Source: https://github.com/phosphor-icons/core (`@phosphor-icons/core`, Regular/Fill SVG paths in `js/cards.js` and `js/pages.js`).
+
+```
+MIT License
+
+Copyright (c) 2020 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ### Ideas only, no code copied
 - `js/film.js` (the standby projector's film) follows the common old-film recipe: sepia, grain, vertical scratches, lamp flicker and vignette. That recipe is also behind `OldFilmFilter` in pixijs/filters (MIT). It is written from scratch on Canvas 2D; no shader or other code was taken.
 - `js/background-eq.js` implements a standard 6-stage psychoacoustic externalization & distance simulation chain (Mid/Side matrix, ITD + head-shadow crossfeed, air-absorption shelf, early reflections, velvet-noise room IR convolution, gentle bus compression) using native Web Audio API nodes.

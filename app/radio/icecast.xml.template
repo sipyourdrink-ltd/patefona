@@ -2,7 +2,7 @@
     <location>Earth</location>
     <admin>nobody@localhost</admin>
     <limits>
-        <clients>400</clients>
+        <clients>9375</clients>
         <sources>12</sources>
         <queue-size>524288</queue-size>
         <client-timeout>30</client-timeout>

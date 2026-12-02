@@ -3,7 +3,7 @@
   "name": "com.patefona/mcp",
   "title": "Patefona Literary Broadcasting MCP Server",
   "version": "1.0.0",
-  "description": "24/7 non-commercial radio of public-domain 78 rpm records mixed with music tied to scenes in novels, plus late-1940s KVN-49 HLS television: live now-playing quotes, 4,614 cleared recordings (1,331 linked across 720 book scenes), Ed25519 broadcast receipts, and 1-call setup for TVs, Sonos/AirPlay/Cast speakers, Home Assistant, and computers.",
+  "description": "24/7 non-commercial radio of public-domain 78 rpm records mixed with music tied to scenes in novels, plus late-1940s KVN-49 HLS television: live now-playing quotes, 4,614 cleared recordings (1,331 linked to book scenes; 720 scenes in the catalogue), Ed25519 broadcast receipts, and 1-call setup for TVs, Sonos/AirPlay/Cast speakers, Home Assistant, and computers.",
   "websiteUrl": "https://patefona.com",
   "remotes": [
     {

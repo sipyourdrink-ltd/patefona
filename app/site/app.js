@@ -330,6 +330,30 @@ function blockOf(day, idx) {
   return [day.items[a].t, day.items[b].t + day.items[b].d, p];
 }
 
+async function upcomingBlocks(t, n) {
+  const out = [];
+  let at = await itemAt(t);
+  while (at && out.length < n) {
+    const { day } = at;
+    let i = at.idx;
+    while (i < day.items.length && out.length < n) {
+      const blk = blockOf(day, i);
+      const prev = out[out.length - 1];
+      if (prev && prev[2] === blk[2] && Math.abs(blk[0] - prev[1]) <= 60) {
+        prev[1] = blk[1];
+      } else if (!prev || prev[2] !== blk[2] || prev[0] !== blk[0]) {
+        out.push(blk);
+      }
+      while (i < day.items.length && day.items[i].p === blk[2]) i++;
+    }
+    if (out.length >= n) break;
+    const nx = state.index.days.find((x) => x.start === day.end);
+    if (!nx) break;
+    try { at = { day: await dayFile(nx.date), idx: 0 }; } catch { break; }
+  }
+  return out;
+}
+
 async function airNow(t) {
   const at = await itemAt(t);
   if (!at) return null;
@@ -415,11 +439,30 @@ function radioMeta() {
       licence: m.licence || c?.licence || "",
       licenceUrl: safeUrl(c?.licence_url),
       page: safeUrl(c?.page),
-      year: "",
+      year: c?.work_year || "",
+      composer: c?.composer ? decode(c.composer) : "",
+      label: "",
+      catalogNo: "",
+      matrix: "",
+      source: "",
+      program: radio.program || "",
+      isPressing: false,
       scene: null,
     };
   }
-  if (!c) return { ...m, book: localizeBook(m.book, "", lang) };
+  if (!c) {
+    return {
+      ...m,
+      book: localizeBook(m.book, "", lang),
+      composer: "",
+      catalogNo: "",
+      matrix: "",
+      source: "",
+      program: radio.program || "",
+      isPressing: false,
+      scene: null,
+    };
+  }
   const rawBook = decode(c.book || "") || m.book;
   return {
     ...m,
@@ -430,6 +473,13 @@ function radioMeta() {
     licenceUrl: safeUrl(c.licence_url),
     page: safeUrl(c.page),
     year: c.work_year || "",
+    composer: c.composer ? decode(c.composer) : "",
+    label: c.label ? decode(c.label) : m.label || "",
+    catalogNo: c.catalog_no ? decode(String(c.catalog_no)) : "",
+    matrix: c.matrix ? decode(String(c.matrix)) : "",
+    source: c.source ? decode(c.source) : "",
+    program: radio.program || "",
+    isPressing: Boolean((c.id && String(c.id).startsWith("g")) || c.matrix || c.catalog_no),
     scene: typeof c.scene === "number" ? state.sceneById.get(c.scene) || null : null,
   };
 }
@@ -1005,28 +1055,63 @@ function renderOnair() {
   }
 }
 
-function renderWhy() {
-  const el = $("#why"), t = T();
+function whyBodyHtml({ includeLinks = true } = {}) {
+  const t = T();
   if (state.channel === "kids") {
-    el.innerHTML = `<h3 class="section-title" id="h-why">${esc(t.kidsFull)}</h3><p class="why__note">${esc(t.kidsNote)}</p>`;
-    return;
+    const activeP = radio.program || kidsProgramNow();
+    const rm = radioMeta();
+    const trackLine = [rm.rec, rm.artist, rm.licence].filter(Boolean).join(" · ");
+    return `<p class="scene__book">${esc(t.kidsFull)} · ${esc(programName(activeP))}</p>
+      <p class="why__note">${esc(t["kidsDaypartDesc_" + activeP] || "")}</p>
+      ${trackLine ? `<p class="scene__chapter">${esc(trackLine)}</p>` : ""}
+      <p class="why__note">${esc(t.kidsNote)}</p>`;
   }
   if (state.channel === "tv1948") {
-    el.innerHTML = `<h3 class="section-title" id="h-why">${esc(t.tv1948)}</h3><p class="why__note">${esc(t.tv1948Note)}</p>`;
-    return;
+    const curTitle = tvHls.now?.title || "";
+    return `<p class="scene__book">${esc(t.tv1948)}</p>
+      ${curTitle ? `<p class="scene__chapter">${esc(curTitle)}</p>` : ""}
+      <p class="why__note">${esc(t.whyTv1948Note)}</p>`;
   }
   const rm = state.channel === "radio" ? radioMeta() : null;
   const s = rm ? rm.scene : state.mode === "queue" ? state.queue[state.qpos]?.scene : state.air?.s;
-  if (!s) {
-    el.innerHTML = rm ? `<h3 class="section-title" id="h-why">${esc(t.why)}</h3><p class="why__note">${esc(rm.book ? `${rm.book}${rm.label ? " · " + rm.label : ""}` : t.metersIdle)}</p>` : "";
-    return;
+  if (s) {
+    const x = sceneText(s);
+    const qTag = lang === "en" && !x.sceneTranslated ? `<span class="lang-tag" lang="en">RU</span>` : "";
+    return `<p class="scene__book">${esc(bookLine(s))}</p>${x.chapter ? `<p class="scene__chapter">${esc(x.chapter)}</p>` : ""}
+      <blockquote class="scene__quote" lang="${x.sceneTranslated ? lang : "ru"}">${esc(x.scene)}${qTag}</blockquote>${grade(s)}
+      <p class="why__note">${esc(t.whyNote[s.grade] || "")}</p>`;
   }
-  const x = sceneText(s);
-  const qTag = lang === "en" && !x.sceneTranslated ? `<span class="lang-tag" lang="en">RU</span>` : "";
-  el.innerHTML = `<h3 class="section-title" id="h-why">${esc(t.why)}</h3>
-    <p class="scene__book">${esc(bookLine(s))}</p>${x.chapter ? `<p class="scene__chapter">${esc(x.chapter)}</p>` : ""}
-    <blockquote class="scene__quote" lang="${x.sceneTranslated ? lang : "ru"}">${esc(x.scene)}${qTag}</blockquote>${grade(s)}
-    <p class="why__note">${esc(t.whyNote[s.grade] || "")}</p>`;
+  if (rm) {
+    if (!rm.rec) return `<p class="why__note">${esc(t.whyRadioIdle)}</p>`;
+    const progKey = rm.program || state.air?.block?.[2] || "";
+    const progTitle = progKey ? programName(progKey) : "";
+    const tag = rm.isPressing ? t.whyPressingTag : t.whyArchiveTag;
+    const kicker = [progTitle, tag].filter(Boolean).join(" · ");
+    const note = rm.isPressing ? t.whyRadioPressing(progTitle) : t.whyRadioArchive(progTitle);
+    const facts = [];
+    if (rm.composer) {
+      facts.push(`<div class="why__fact"><dt>${esc(t.whyFactComposer)}</dt><dd>${esc(rm.composer)}</dd></div>`);
+    }
+    const pressingLine = [rm.label, rm.catalogNo, rm.matrix ? `mx ${rm.matrix}` : "", rm.year].filter(Boolean).join(" · ");
+    if (pressingLine) {
+      facts.push(`<div class="why__fact"><dt>${esc(t.whyFactPressing)}</dt><dd>${esc(pressingLine)}</dd></div>`);
+    }
+    if (rm.source || rm.page) {
+      const srcVal = includeLinks
+        ? `${rm.page ? `<a href="${esc(rm.page)}" target="_blank" rel="noopener noreferrer">${esc(rm.source || t.source)}</a>` : esc(rm.source)} · <a href="#credits">${esc(t.credits)}</a>`
+        : esc(rm.source || t.source);
+      facts.push(`<div class="why__fact"><dt>${esc(t.whyFactSource)}</dt><dd>${srcVal}</dd></div>`);
+    }
+    return `<p class="scene__book">${esc(kicker)}</p>${rm.book ? `<p class="scene__chapter">${esc(rm.book)}</p>` : ""}
+      <p class="why__note">${esc(note)}</p>${facts.length ? `<dl class="why__facts">${facts.join("")}</dl>` : ""}`;
+  }
+  return "";
+}
+
+function renderWhy() {
+  const el = $("#why"), t = T();
+  const body = whyBodyHtml({ includeLinks: true });
+  el.innerHTML = body ? `<h3 class="section-title" id="h-why">${esc(t.why)}</h3>${body}` : "";
 }
 
 async function renderNext() {
@@ -1046,8 +1131,24 @@ async function renderNext() {
     proof.innerHTML = esc(t.tv1948Proof);
     return;
   }
+  if (state.channel === "radio") {
+    const blocks = state.index ? await upcomingBlocks(nowS(), 5) : [];
+    if (state.channel !== "radio") return;
+    el.hidden = !blocks.length;
+    el.innerHTML = blocks.length
+      ? `<h3 class="section-title" id="h-next">${esc(t.radioScheduleTitle)}</h3><ol class="next__list">${blocks.map((b, i) => `<li class="next__item${i === 0 ? " next__item--active" : ""}"><span class="next__time">${hhmm(b[0])}</span>
+        <div><div class="next__music">${esc(programName(b[2]))}</div>
+        <div class="next__book">${esc(t.progDesc?.[b[2]] || "")}</div></div></li>`).join("")}</ol>`
+      : "";
+    const day = state.air?.day;
+    const howHtml = config.sourceRepo
+      ? `<a href="${esc(config.sourceRepo)}" target="_blank" rel="noopener noreferrer">${esc(t.proofHow)}</a>`
+      : esc(t.proofHow);
+    proof.innerHTML = (day ? `${esc(t.proof)} #${esc(day.head.slice(0, 12))} · ${howHtml}: <code>python3 -I rotator/rotator.py verify</code><br>` : "") + esc(t.aiLabel);
+    return;
+  }
   const list = state.index ? await upcoming(nowS(), 5) : [];
-  if (state.channel === "kids" || state.channel === "tv1948") return;
+  if (state.channel !== "tv") return;
   el.hidden = false;
   el.innerHTML = `<h3 class="section-title" id="h-next">${esc(t.upNext)}</h3><ol class="next__list">${list.map((it) => {
     const s = state.sceneById.get(it.s);
@@ -1893,7 +1994,7 @@ function renderTvRail() {
     <p class="tv-rail__program">${esc(state.channel === "kids" ? programName(radio.program || kidsProgramNow()) : state.channel === "tv1948" ? t.tv1948 : a ? programName(a.block[2]) : "")}</p>
     <p class="tv-rail__label">${esc(chLabel)}</p>
     <p class="tv-rail__now">${esc(nowLine)}</p>
-    ${s ? `<p class="tv-rail__book">${esc(bookLine(s))}</p><p class="tv-rail__scene">${esc(sceneText(s).scene)}</p>` : state.channel === "tv1948" ? `<p class="tv-rail__book">${esc(t.tv1948Note)}</p>` : state.channel === "kids" ? `<p class="tv-rail__book">${esc(t.kidsNote)}</p>` : m.licence && state.channel === "radio" ? `<p class="tv-rail__book">${esc([m.artist, m.licence].filter(Boolean).join(" · "))}</p>` : ""}
+    ${s ? `<p class="tv-rail__book">${esc(bookLine(s))}</p><p class="tv-rail__scene">${esc(sceneText(s).scene)}</p>` : state.channel === "tv1948" ? `<p class="tv-rail__book">${esc(t.tv1948Note)}</p>` : state.channel === "kids" ? `<p class="tv-rail__book">${esc(t.kidsNote)}</p>` : state.channel === "radio" && m.scene ? `<p class="tv-rail__book">${esc(bookLine(m.scene))}</p><p class="tv-rail__scene">${esc(sceneText(m.scene).scene)}</p>` : state.channel === "radio" && m.rec ? `<p class="tv-rail__book">${esc([m.composer || m.artist, m.label, m.year, m.licence].filter(Boolean).join(" · "))}</p>` : ""}
     <div class="tv-rail__next" id="tvNext"></div>`;
   if (focused === "exit") $('#tvRail [data-tv="exit"]')?.focus();
   const tvNextBox = $("#tvNext");
@@ -1903,10 +2004,18 @@ function renderTvRail() {
     }
   } else if (state.channel === "tv1948") {
     if (tvNextBox) tvNextBox.innerHTML = "";
+  } else if (state.channel === "radio") {
+    upcomingBlocks(nowS(), 3).then((blocks) => {
+      const box = $("#tvNext");
+      if (!box || state.channel !== "radio") return;
+      box.innerHTML = blocks.length
+        ? `<p class="tv-rail__label">${esc(t.radioScheduleTitle)}</p>` + blocks.map((b) => `<p><time>${hhmm(b[0])}</time>${esc(programName(b[2]))}</p>`).join("")
+        : "";
+    });
   } else {
     upcoming(nowS(), 2).then((list) => {
       const box = $("#tvNext");
-      if (!box || state.channel === "kids" || state.channel === "tv1948") return;
+      if (!box || state.channel !== "tv") return;
       box.innerHTML = `<p class="tv-rail__label">${esc(t.upNext)}</p>` + list.map((it) => { const sc = state.sceneById.get(it.s); return sc ? `<p><time>${hhmm(it.t)}</time>${esc(musicParts(sc).title)}</p>` : ""; }).join("");
     });
   }
@@ -1967,13 +2076,14 @@ $("#tvCtl").addEventListener("keydown", (e) => {
 });
 
 function openSceneDialog() {
-  const s = state.channel === "tv" ? state.air?.s : null, t = T();
+  const t = T();
+  const body = whyBodyHtml({ includeLinks: false });
   const box = document.createElement("div");
   box.className = "tv-dialog";
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
   box.setAttribute("aria-label", t.why);
-  box.innerHTML = `<div class="tv-dialog__card"><p class="tv-rail__label">${esc(t.why)}</p>${s ? `<p class="scene__book">${esc(bookLine(s))}</p><blockquote class="scene__quote">${esc(sceneText(s).scene)}</blockquote>${grade(s)}` : `<p>${esc(radioMeta().book || t.metersIdle)}</p>`}
+  box.innerHTML = `<div class="tv-dialog__card"><p class="tv-rail__label">${esc(t.why)}</p>${body || `<p>${esc(t.whyRadioIdle)}</p>`}
     <button class="tv-btn tv-btn--primary" type="button" data-close>${esc(t.tvExit)}</button></div>`;
   $("#air").append(box);
   $("#tvCtl").inert = true;

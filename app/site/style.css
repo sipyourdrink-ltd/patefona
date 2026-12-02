@@ -400,9 +400,15 @@
 
 .why { display: grid; gap: var(--s-3); align-content: start; }
 .why__note { font: 400 var(--fs-s)/1.5 var(--sans); color: var(--ink-2); max-width: 62ch; }
+.why__facts { display: grid; gap: var(--s-1); margin: 0; padding: var(--s-2) 0 var(--s-2) var(--s-4); border-left: 2px solid var(--line-2); max-width: 62ch; }
+.why__fact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); font: 400 var(--fs-s)/1.45 var(--sans); color: var(--ink-2); }
+.why__fact dt { font: 700 var(--fs-xs)/1.3 var(--sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-2); min-width: 96px; }
+.why__fact dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
 
 .next__list { border-top: 1px solid var(--line); }
 .next__item { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; padding: var(--s-3) var(--s-1); border-bottom: 1px solid var(--line); }
+.next__item--active { border-left: 2px solid var(--accent); padding-left: var(--s-3); }
+.next__item--active .next__time { color: var(--accent); }
 .next__time { font: 700 var(--fs-s)/1.3 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .next__music { font: 700 var(--fs-m)/1.32 var(--serif); overflow-wrap: break-word; }
 .next__book, .music-note { display: block; font: 400 var(--fs-s)/1.35 var(--sans); color: var(--ink-2); margin-top: 2px; }

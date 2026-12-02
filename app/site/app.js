@@ -1869,6 +1869,7 @@ function renderAbout() {
     scenes: state.catalog?.scenes?.length || 720,
     playlists: state.catalog?.playlists?.length || 31,
     archive: state.credits?.credits?.length || 4613,
+    isKids: state.channel === "kids" || window.__pfKidsActive === true,
   });
   bindPassAlongActions(views.about, { T });
   bindSubscribeForm(views.about, {
@@ -2098,7 +2099,7 @@ async function route() {
     bindStreamsActions(views.streams, { getLang: () => lang, T });
   }
   else if (name === "mcp") {
-    views.mcp.innerHTML = renderMcpHtml(lang, T());
+    views.mcp.innerHTML = renderMcpHtml(lang, T(), { isKids: state.channel === "kids" || window.__pfKidsActive === true });
     bindCopyActions(views.mcp, { T });
   }
   else if (name === "terms") views.terms.innerHTML = renderTermsHtml(lang, T(), { published: config.legalPublished, isPreview });

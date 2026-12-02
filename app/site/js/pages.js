@@ -285,12 +285,14 @@ export function renderAboutHtml(lang, t, stats = {}) {
   const scenesN = stats.scenes || 720;
   const playlistsN = stats.playlists || 31;
   const archiveN = stats.archive || 4613;
+  const isKids = Boolean(stats.isKids || (typeof window !== "undefined" && window.__pfKidsActive === true));
+  const plaqueRu = isKids ? "" : `\n      <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>`;
+  const plaqueEn = isKids ? "" : `\n    <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>`;
   if (lang === "ru") {
     return `<article class="prose">
       <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
       <p class="eyebrow">Patefona · Литературное вещание</p>
-      <h1 class="prose__h1" id="h-about">Музыка, которую слышат герои книг</h1>
-      <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>
+      <h1 class="prose__h1" id="h-about">Музыка, которую слышат герои книг</h1>${plaqueRu}
       <p class="prose__lead">Патефона — круглосуточная литературная теле- и радиостанция. Каждая передача и каждая пластинка здесь привязаны к конкретной главе, сцене и цитате из книги.</p>
 
       <div class="prose__stats" role="list">
@@ -330,7 +332,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
         <p class="prose__p">Идеи, книги, пластинки и фотографии из кафе: <a href="mailto:studio@patefona.com">studio@patefona.com</a> (для Алекса). По вопросам авторских прав, атрибуции и приватности: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
       </section>
 
-      ${renderPassAlongHtml(lang, t, { idPrefix: "aboutPassAlong", card: true })}
+      ${renderPassAlongHtml(lang, t, { idPrefix: "aboutPassAlong", card: true, isKids })}
 
       ${subscribeWidgetHtml(t)}
     </article>`;
@@ -339,8 +341,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
   return `<article class="prose">
     <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
     <p class="eyebrow">Patefona · Literary Broadcasting</p>
-    <h1 class="prose__h1" id="h-about">Music the characters heard</h1>
-    <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>
+    <h1 class="prose__h1" id="h-about">Music the characters heard</h1>${plaqueEn}
     <p class="prose__lead">Patefona is a 24-hour literary radio and television station. Every broadcast slot and recording is anchored to the exact book, chapter, and scene where that piece of music sounds.</p>
 
     <div class="prose__stats" role="list">
@@ -380,7 +381,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
       <p class="prose__p">Creative ideas, book or record suggestions, and café photos: <a href="mailto:studio@patefona.com">studio@patefona.com</a> (to Alex). Rights, attribution, and privacy enquiries: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
     </section>
 
-    ${renderPassAlongHtml(lang, t, { idPrefix: "aboutPassAlong", card: true })}
+    ${renderPassAlongHtml(lang, t, { idPrefix: "aboutPassAlong", card: true, isKids })}
 
     ${subscribeWidgetHtml(t)}
   </article>`;
@@ -870,8 +871,11 @@ export function bindPrivacyActions(root, { getTelemetry, setTelemetry, getAnalyt
   }
 }
 
-export function renderMcpHtml(lang, t) {
+export function renderMcpHtml(lang, t, { isKids = false } = {}) {
   const isRu = lang === "ru";
+  const kidsActive = Boolean(isKids || (typeof window !== "undefined" && window.__pfKidsActive === true));
+  const plaqueRu = kidsActive ? "" : `\n      <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>`;
+  const plaqueEn = kidsActive ? "" : `\n    <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>`;
   const mcpEndpoint = "https://mcp.patefona.com/mcp";
   const claudeCmd = "claude mcp add --transport http patefona https://mcp.patefona.com/mcp";
   const cursorCfg = encodeURIComponent(JSON.stringify({ url: mcpEndpoint }));
@@ -886,8 +890,7 @@ export function renderMcpHtml(lang, t) {
     return `<article class="prose">
       <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
       <p class="eyebrow">Model Context Protocol · Streamable HTTP · SKILL.md</p>
-      <h1 class="prose__h1" id="h-mcp">Для ИИ-агентов и MCP</h1>
-      <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>
+      <h1 class="prose__h1" id="h-mcp">Для ИИ-агентов и MCP</h1>${plaqueRu}
       <p class="prose__lead">Патефону можно подключить к Claude, Cursor, Codex, Antigravity или любому MCP-клиенту одной строкой — без ключей и регистрации. Ваш агент сам найдёт колонки или телевизор в локальной сети, подберёт поток под чтение или кофейню и покажет, какая книга и глава сейчас в эфире.</p>
 
       <section class="stream-card">
@@ -942,8 +945,7 @@ export function renderMcpHtml(lang, t) {
   return `<article class="prose">
     <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
     <p class="eyebrow">Model Context Protocol · Streamable HTTP · SKILL.md</p>
-    <h1 class="prose__h1" id="h-mcp">MCP &amp; AI Agents</h1>
-    <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>
+    <h1 class="prose__h1" id="h-mcp">MCP &amp; AI Agents</h1>${plaqueEn}
     <p class="prose__lead">Connect Claude, Cursor, Codex, Antigravity, or any MCP-capable agent to Patefona in one click — zero API keys, zero auth. Your agent can discover TVs and speakers on your LAN, launch the late-1940s KVN-49 kinescope or warm shellac stream with 6-stage room EQ, and look up the exact book chapter and quote on air.</p>
 
     <section class="stream-card">

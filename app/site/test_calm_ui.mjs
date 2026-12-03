@@ -174,4 +174,24 @@ const llmsRaw = fs.readFileSync(path.join(HERE, "llms.txt"), "utf-8");
   console.log("PASS 6: inline Privacy fallback follows the page (no return-visit card)");
 }
 
+// 7. The analytics script is fetched only after consent
+{
+  const idxRaw = fs.readFileSync(path.join(HERE, "index.html"), "utf-8");
+  const appSrc = fs.readFileSync(path.join(HERE, "app.js"), "utf-8");
+  assert.doesNotMatch(idxRaw, /<script[^>]+analytics\.alexchernysh\.com/, "index.html must not load the analytics script before consent");
+  assert.match(idxRaw, /window\.patefonaBeforeSend = function/, "the send hook stays in index.html");
+  const nfRaw = fs.readFileSync(path.join(HERE, "404.html"), "utf-8");
+  assert.doesNotMatch(nfRaw, /<script[^>]+src="https:\/\/analytics\.alexchernysh\.com/, "404.html must not load the analytics script before consent");
+  assert.match(nfRaw, /patefona:telemetry"\) \|\| "null"\) !== "granted"\) return;/, "404.html adds the script only after consent");
+  assert.match(nfRaw, /qsCh === "kids"/, "404.html loader also refuses ?channel=kids");
+  const start = appSrc.indexOf("function maybeLoadUmami()");
+  assert.ok(start > 0, "app.js must define maybeLoadUmami()");
+  const body = appSrc.slice(start, appSrc.indexOf("\nmaybeLoadUmami();", start));
+  for (const guard of ['getTelemetry() !== "granted"', "isAnalyticsOff()", 'state.channel === "kids"', "__pfKidsActive"]) {
+    assert.ok(body.includes(guard), `maybeLoadUmami() must check ${guard}`);
+  }
+  assert.match(appSrc, /function setTelemetry\(val\) \{[\s\S]{0,160}maybeLoadUmami\(\);/, "granting consent loads the script");
+  console.log("PASS 7: analytics script is fetched only after consent (never on Kids, with GPC/DNT or after an opt-out)");
+}
+
 console.log("✅ test_calm_ui PASSED: all calm-UI unit invariants verified.");

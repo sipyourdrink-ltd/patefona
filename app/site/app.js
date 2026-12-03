@@ -487,6 +487,21 @@ function trackTelemetry(name, data = {}) {
   return true;
 }
 
+/* Umami tracker script: fetched only after explicit consent (ePrivacy Art. 5(3)), never on Kids 0+, and never when Global Privacy
+   Control, Do Not Track or an opt-out flag is set. `patefonaBeforeSend` (index.html) still gates every send. */
+function maybeLoadUmami() {
+  if (document.getElementById("umamiScript")) return;
+  if (state.channel === "kids" || window.__pfKidsActive) return;
+  if (getTelemetry() !== "granted" || isAnalyticsOff()) return;
+  const s = document.createElement("script");
+  s.id = "umamiScript";
+  s.defer = true;
+  s.src = "https://analytics.alexchernysh.com/script.js";
+  Object.assign(s.dataset, { websiteId: "67a15905-3b22-40b5-997a-233c7032f6c8", domains: "patefona.com", excludeSearch: "true", excludeHash: "true", doNotTrack: "true", beforeSend: "patefonaBeforeSend" });
+  document.head.appendChild(s);
+}
+maybeLoadUmami();
+
 const dwellBucket = (s) => (s < 30 ? "<30s" : s < 180 ? "30s-3m" : s < 900 ? "3-15m" : s < 3600 ? "15-60m" : "60m+");
 const telSession = { listenStartMs: 0, listenChannel: null, trackStartMs: 0, viewName: null, viewStartMs: 0, filterTimers: new Map() };
 
@@ -553,6 +568,7 @@ function renderPrivacyView() {
 function setTelemetry(val) {
   markEngaged();
   save("telemetry", val);
+  maybeLoadUmami();
   renderTelemetrySlip();
   renderPrivacyView();
 }
@@ -569,6 +585,7 @@ function setAnalyticsOff(off) {
       localStorage.removeItem("umami.disabled");
     } catch {}
   }
+  maybeLoadUmami();
   renderTelemetrySlip();
   renderPrivacyView();
 }
@@ -2267,6 +2284,7 @@ async function setChannel(ch, { fromRoute = false } = {}) {
   if (ch !== "tv") silenceYt();
   state.queueHash = null;
   window.__pfKidsActive = ch === "kids";
+  maybeLoadUmami();
   const emailRow = $("#reportEmailRow"), emailIn = $("#reportEmail");
   if (emailRow) emailRow.hidden = ch === "kids";
   if (ch === "kids" && emailIn) emailIn.value = "";
@@ -2484,6 +2502,7 @@ function playQueue(list, start, { clipHash = null, fromRoute = false } = {}) {
   set.dataset.channel = "tv";
   state.queueHash = clipHash;
   window.__pfKidsActive = false;
+  maybeLoadUmami();
   const emailRow = $("#reportEmailRow");
   if (emailRow) emailRow.hidden = false;
   if (wasKids) {

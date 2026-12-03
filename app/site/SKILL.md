@@ -42,7 +42,7 @@ claude mcp add --transport http patefona https://mcp.patefona.com/mcp
 - **Combined M3U Playlist (all channels):** `https://tv.patefona.com/tv/patefona-streams.m3u`
 - **Radio I · Valve / Warm (128k MP3, room speakers):** `https://patefona.com/radio-warm.mp3`
 - **Radio I · Clean (128k MP3, reference/DSP):** `https://patefona.com/radio.mp3`
-- **Radio I (World) · Pre-1926 Public Domain (128k MP3, cafés/venues):** `https://patefona.com/radio-world-warm.mp3`
+- **Radio I (World) · Pre-1926 recordings (128k MP3, warm room voicing):** `https://patefona.com/radio-world-warm.mp3`
 - **Radio II · Cinema 1948 Audio-only (128k AAC HLS):** `https://tv.patefona.com/tv/audio.m3u8`
 - **TV 1948 · Late-1940s KVN-49 Kinescope Video (4:3 H.264+AAC HLS):** `https://tv.patefona.com/tv/live.m3u8`
 - **Channel III · Kids Music Box (`0+`, `-18 LUFS` gentle classical & lullabies):** `https://patefona.com/radio-kids-warm.mp3` (clean: `/radio-kids.mp3`, `.m3u`: `/patefona-kids.m3u`)

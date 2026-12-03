@@ -206,7 +206,7 @@ class McpLimiter:
 
 
 class ArchiveStore:
-    """Lazy, memory-light loader over catalog.json (720 scenes, 31 playlists) and radio-credits.json (4,614 tracks)."""
+    """Lazy, memory-light loader over catalog.json (720 scenes, 31 playlists) and radio-credits.json (admitted recordings)."""
 
     def __init__(self, site_dir: Path = SITE_DIR):
         self.site_dir = site_dir
@@ -1164,16 +1164,20 @@ def tool_get_broadcast_receipt(args: dict, *, verify_local: bool = False) -> dic
                 continue
 
     if not resolved_date:
-        placeholder_url = f"https://patefona.com/data/schedule/receipts/{scope}/latest.receipt.json"
+        latest_index_url = "https://patefona.com/data/schedule/receipts/latest.json"
         return {
             "available": False,
             "scope": scope,
             "date": req_date or None,
             "station": "readaudiotistia-radio",
             "jwksUrl": jwks_url,
-            "latestIndexUrl": "https://patefona.com/data/schedule/receipts/latest.json",
+            "latestIndexUrl": latest_index_url,
             "message": f"No published broadcast receipt found yet for scope '{scope}'.",
-            "verification": _build_verification_guide(placeholder_url, "", jwks_url, ""),
+            "verification": {
+                "mcpVerifierEndpoint": "https://mcp.bernstein.run",
+                "jwksUrl": jwks_url,
+                "latestIndexUrl": latest_index_url,
+            },
         }
 
     resolved_date = _validate_iso_date(resolved_date)
@@ -1310,7 +1314,7 @@ TOOLS_SPEC = [
     {
         "name": "search_archive",
         "title": "Search Literary Music Archive",
-        "description": "Searches Patefona's 4,614 cleared recordings and 720 literary book scenes/quotes by author, book title, composer, performer, keyword, decade, or radio programme.",
+        "description": "Searches Patefona's admitted recordings and 720 literary book scenes/quotes by author, book title, composer, performer, keyword, decade, or radio programme.",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
@@ -1488,9 +1492,9 @@ def _handle_one(msg: dict, fetcher=_fetch_json) -> dict | None:
                     "version": SERVER_VERSION,
                 },
                 "instructions": (
-                    "Patefona is a 24/7 non-profit literary radio & late-1940s KVN-49 television station (https://patefona.com). "
+                    "Patefona is a 24/7 non-commercial radio & late-1940s KVN-49 television station (https://patefona.com). "
                     "Use `setup_device` to configure playback on a user's TV, Sonos/AirPlay/Cast speaker, Home Assistant, or computer; "
-                    "`now_playing` to inspect live tracks & book quotes; and `search_archive` / `curate_for_activity` to explore 4,614 cleared recordings and 720 book scenes."
+                    "`now_playing` to inspect live tracks & book quotes; and `search_archive` / `curate_for_activity` to explore admitted recordings and 720 book scenes."
                 ),
             },
         )
@@ -1702,7 +1706,7 @@ def render_mcp_landing_html() -> str:
       <li><code>now_playing(region?)</code> — live track on Radio I, Cinema 1948 audio/video, and current literary book quote &amp; chapter.</li>
       <li><code>list_streams()</code> — direct MP3, HLS, and <code>.m3u</code> URLs with codecs and LUFS loudness.</li>
       <li><code>setup_device(device, stream?, background_mode?)</code> — executable LAN discovery &amp; setup commands for Android TV, Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TVs, and macOS/Linux/Windows CLI (with 6-stage FFmpeg <code>-af</code> Background Mode).</li>
-      <li><code>search_archive(query, decade?, program?, limit?)</code> — search 4,614 cleared recordings and 720 book scenes.</li>
+      <li><code>search_archive(query, decade?, program?, limit?)</code> — search admitted recordings and 720 book scenes.</li>
       <li><code>get_schedule(hours?, program?)</code> — upcoming broadcast clock &amp; programmes.</li>
       <li><code>curate_for_activity(activity_or_mood)</code> — stream + room EQ + shelf recommendation.</li>
     </ul>

@@ -129,6 +129,57 @@ class ExamplesFixtureTests(unittest.TestCase):
         skill_sha = hashlib.sha256((ROOT / "app/site/SKILL.md").read_bytes()).hexdigest()
         self.assertEqual(skills_idx["skills"][0]["digest"], f"sha256:{skill_sha}")
 
+    def test_issue_1_mcp_instructions_and_empty_receipt_fallback(self) -> None:
+        import os
+
+        code, init_resp = mcp_server.handle_mcp_post(
+            json.dumps(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "initialize",
+                    "params": {"protocolVersion": "2025-06-18", "clientInfo": {"name": "test", "version": "1.0"}},
+                }
+            ).encode("utf-8"),
+            fetcher=lambda _url, timeout=2.5: None,
+        )
+        self.assertEqual(code, 200)
+        instr = init_resp["result"]["instructions"]
+        self.assertIn("24/7 non-commercial radio", instr)
+        self.assertNotIn("non-profit", instr.lower())
+        self.assertNotIn("cleared", instr.lower())
+
+        with tempfile.TemporaryDirectory() as td:
+            old_rec = os.environ.get("PATEFONA_RECEIPTS_DIR")
+            os.environ["PATEFONA_RECEIPTS_DIR"] = str(Path(td) / "empty-receipts")
+            try:
+                code, rec_resp = mcp_server.handle_mcp_post(
+                    json.dumps(
+                        {
+                            "jsonrpc": "2.0",
+                            "id": 3,
+                            "method": "tools/call",
+                            "params": {"name": "get_broadcast_receipt", "arguments": {"scope": "eu"}},
+                        }
+                    ).encode("utf-8"),
+                    fetcher=lambda _url, timeout=2.5: None,
+                )
+            finally:
+                if old_rec is None:
+                    os.environ.pop("PATEFONA_RECEIPTS_DIR", None)
+                else:
+                    os.environ["PATEFONA_RECEIPTS_DIR"] = old_rec
+        self.assertEqual(code, 200)
+        sc = rec_resp["result"]["structuredContent"]
+        self.assertFalse(sc["available"])
+        self.assertEqual(sc["latestIndexUrl"], "https://patefona.com/data/schedule/receipts/latest.json")
+        self.assertNotIn("latest.receipt.json", json.dumps(sc))
+
+        for rel in ("README.md", "app/site/SKILL.md", "app/site/llms.txt", "app/site/.well-known/mcp.json"):
+            txt = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("music tied to scenes in novels", txt, rel)
+            self.assertNotIn("cleared", txt.lower(), rel)
+
 
 if __name__ == "__main__":
     unittest.main()

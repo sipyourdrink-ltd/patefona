@@ -89,6 +89,10 @@ window.__pfKidsActive = state.channel === "kids" || window.__pfKidsActive === tr
 const radio = new Radio({ ...(state.channel === "kids" ? config.radioKids : config.radio), demo: !!DEMO, lang });
 radio.lamp = load("lamp", "warm");
 radio.bgMode = BG_MODES.includes(load("bg", "off")) ? load("bg", "off") : "off";
+if (!radio.mayGraph()) {
+  if (radio.lamp === "am") radio.lamp = "warm";
+  if (radio.bgMode !== "off") radio.bgMode = "off";
+}
 radio.setVolume(load("volume", 80) / 100);
 
 const tvHls = new TvHls(config.tvHls);
@@ -864,11 +868,18 @@ tunerCtl = slider($("#tuner"), {
   },
 });
 
+function dspUnavailableReason(kind) {
+  const t = T();
+  if (radio.airplay.active) return kind === "am" ? t.amNoAirplay : t.bgNoAirplay;
+  if (!radio.mayGraph()) return kind === "am" ? t.amNoSafari : t.bgNoSafari;
+  return "";
+}
+
 const lampCtl = radiogroup($("#lamp"), {
   value: radio.lamp,
   onChange: (v) => {
     const prev = radio.lamp;
-    if (!radio.setLamp(v)) { lampCtl.set(radio.lamp); announce(T().amNoAirplay); return; }
+    if (!radio.setLamp(v)) { lampCtl.set(radio.lamp); announce(dspUnavailableReason("am")); return; }
     markEngaged();
     save("lamp", v);
     noteFilterChange("lamp", prev, v);
@@ -882,7 +893,7 @@ const bgCtl = radiogroup($("#bgEq"), {
   value: radio.bgMode,
   onChange: (v) => {
     const prev = radio.bgMode;
-    if (!radio.setBgMode(v)) { bgCtl.set(radio.bgMode); announce(T().bgNoAirplay); return; }
+    if (!radio.setBgMode(v)) { bgCtl.set(radio.bgMode); announce(dspUnavailableReason("bg")); return; }
     tvHls.setBgMode(v);
     markEngaged();
     save("bg", v);
@@ -1212,11 +1223,13 @@ function renderCaption() {
   ap.innerHTML = `${icon("cast")}${esc(t.airplay)}`;
   ap.setAttribute("aria-label", radio.airplay.active ? t.airplayOn : t.airplayAria);
   ap.setAttribute("aria-pressed", String(radio.airplay.active));
+  const amReason = dspUnavailableReason("am");
   for (const b of $("#lamp").querySelectorAll("[data-v=am]")) {
-    if (radio.airplay.active) { b.setAttribute("aria-disabled", "true"); b.title = t.amNoAirplay; } else { b.removeAttribute("aria-disabled"); b.removeAttribute("title"); }
+    if (amReason) { b.setAttribute("aria-disabled", "true"); b.title = amReason; } else { b.removeAttribute("aria-disabled"); b.removeAttribute("title"); }
   }
+  const bgReason = dspUnavailableReason("bg");
   for (const b of $("#bgEq").querySelectorAll('[role=radio]:not([data-v="off"])')) {
-    if (radio.airplay.active) { b.setAttribute("aria-disabled", "true"); b.title = t.bgNoAirplay; } else { b.removeAttribute("aria-disabled"); b.removeAttribute("title"); }
+    if (bgReason) { b.setAttribute("aria-disabled", "true"); b.title = bgReason; } else { b.removeAttribute("aria-disabled"); b.removeAttribute("title"); }
   }
 }
 

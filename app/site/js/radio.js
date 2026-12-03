@@ -10,7 +10,7 @@
 //   · 6-stage Sony-style «Background Mode» psychoacoustic chain (Off / My Room / Living Room / Cafe) downstream;
 //   · Regional now-playing: prefers /nowplaying.json (routed by CF-IPCountry: eu | world) with fallback to /status-json.xsl.
 
-import { isIOS, canAirPlay, lowPerf } from "./prefs.js?v=2026-11-30o";
+import { isIOS, isSafari, canAirPlay, lowPerf } from "./prefs.js?v=2026-11-30o";
 import { BackgroundModeGraph, BG_MODES } from "./background-eq.js?v=2026-11-30o";
 
 function cleanTrackRec(raw) {
@@ -227,7 +227,7 @@ export class Radio extends EventTarget {
   }
 
   mayGraph() {
-    return !this.airplay.active && (this.demo || !isIOS || this.lamp === "am" || this.bgMode !== "off");
+    return !this.airplay.active && (this.demo || !isSafari);
   }
 
   ensureGraph() {
@@ -491,7 +491,7 @@ export class Radio extends EventTarget {
   }
 
   setLamp(l) {
-    if (l === "am" && this.airplay.active) return false;
+    if (l === "am" && !this.mayGraph()) return false;
     this.lamp = l;
     if (l === "am" || this.bgMode !== "off") {
       this.ensureGraph();
@@ -523,7 +523,7 @@ export class Radio extends EventTarget {
 
   setBgMode(mode) {
     if (!BG_MODES.includes(mode)) return false;
-    if (mode !== "off" && this.airplay.active) return false;
+    if (mode !== "off" && !this.mayGraph()) return false;
     this.bgMode = mode;
     if (mode !== "off") {
       this.ensureGraph();

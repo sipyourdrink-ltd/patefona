@@ -62,14 +62,22 @@ console.log("PASS 1: #studio renders 12-wedge clockwheel, 4 contribution doors, 
 const fakeFooterAdult = { innerHTML: "" };
 renderSharedFooter(fakeFooterAdult, { lang: "ru", t: I18N.ru, isKids: false, isTv: false });
 assert.match(fakeFooterAdult.innerHTML, /href="#studio"/);
+assert.match(fakeFooterAdult.innerHTML, /href="#showcase"/);
 
 const fakeFooterKids = { innerHTML: "" };
 renderSharedFooter(fakeFooterKids, { lang: "ru", t: I18N.ru, isKids: true, isTv: false });
 assert.doesNotMatch(fakeFooterKids.innerHTML, /href="#studio"/);
+assert.doesNotMatch(fakeFooterKids.innerHTML, /href="#showcase"/);
 
 const fakeFooterTv = { innerHTML: "" };
 renderSharedFooter(fakeFooterTv, { lang: "en", t: I18N.en, isKids: false, isTv: true });
 assert.doesNotMatch(fakeFooterTv.innerHTML, /href="#studio"/);
+assert.match(fakeFooterTv.innerHTML, /href="#showcase"/);
+{
+  const appSrc = (await import("node:fs")).readFileSync(new URL("./app.js", import.meta.url), "utf-8");
+  assert.ok(appSrc.includes('name === "showcase" && state.channel === "kids"'), "Showcase route must be guarded for Kids 0+");
+  assert.ok(appSrc.includes("!views.showcase?.hidden"), "Switching to Kids must leave the Showcase view");
+}
 
 const indexHtml = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const navBlock = indexHtml.match(/<nav class="nav" id="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";

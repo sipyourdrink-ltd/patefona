@@ -2,7 +2,7 @@
 // and caches static station shell & Shelf catalog for resilient offline browsing without ever intercepting
 // live audio/HLS streams (/radio*.mp3, *.m3u8, *.ts) or third-party YouTube embeds.
 
-const CACHE_NAME = "patefona-shell-v3-20261203d";
+const CACHE_NAME = "patefona-shell-v3-20261203e";
 const SHELL_ASSETS = [
   "/",
   "/index.html",

@@ -8,21 +8,21 @@
 //   · About, Pricing, Terms & Privacy, Custom 404, Resend double opt-in
 //   · Android TV 10-foot D-pad & remote media key navigation + WebGL CRT filter for controlled <video> feeds.
 
-import { rank, norm, decadeOf } from "./rank.js?v=2026-12-03d";
-import config from "./config.js?v=2026-12-03d";
-import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-03d";
-import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-03d";
-import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-03d";
-import { slider, radiogroup } from "./js/controls.js?v=2026-12-03d";
-import { initSpatial } from "./js/spatial.js?v=2026-12-03d";
-import { Radio } from "./js/radio.js?v=2026-12-03d";
-import { TvHls } from "./js/tv-hls.js?v=2026-12-03d";
-import { Instruments } from "./js/instruments.js?v=2026-12-03d";
-import { attachFilm } from "./js/film.js?v=2026-12-03d";
-import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-03d";
-import { drawStation } from "./js/screenfx.js?v=2026-12-03d";
-import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-03d";
-import * as card from "./js/cards.js?v=2026-12-03d";
+import { rank, norm, decadeOf } from "./rank.js?v=2026-12-03e";
+import config from "./config.js?v=2026-12-03e";
+import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-03e";
+import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-03e";
+import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-03e";
+import { slider, radiogroup } from "./js/controls.js?v=2026-12-03e";
+import { initSpatial } from "./js/spatial.js?v=2026-12-03e";
+import { Radio } from "./js/radio.js?v=2026-12-03e";
+import { TvHls } from "./js/tv-hls.js?v=2026-12-03e";
+import { Instruments } from "./js/instruments.js?v=2026-12-03e";
+import { attachFilm } from "./js/film.js?v=2026-12-03e";
+import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-03e";
+import { drawStation } from "./js/screenfx.js?v=2026-12-03e";
+import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-03e";
+import * as card from "./js/cards.js?v=2026-12-03e";
 import {
   bindSubscribeForm,
   bindStreamsActions,
@@ -39,7 +39,7 @@ import {
   renderTelemetrySlipHtml,
   renderNotFoundHtml,
   renderSharedFooter,
-} from "./js/pages.js?v=2026-12-03d";
+} from "./js/pages.js?v=2026-12-03e";
 import {
   renderSceneLinksHtml,
   sceneGlossaryKeys,
@@ -49,8 +49,8 @@ import {
   initRearPanel,
   renderShowcaseHtml,
   bindShowcaseActions,
-} from "./js/cabinet-extras.js?v=2026-12-03d";
-import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-03d";
+} from "./js/cabinet-extras.js?v=2026-12-03e";
+import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-03e";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);
@@ -1164,7 +1164,7 @@ installBtn?.addEventListener("click", async () => {
 });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname))) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=2026-12-03d").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=2026-12-03e").catch(() => {});
   });
 }
 
@@ -2187,7 +2187,7 @@ async function setChannel(ch, { fromRoute = false } = {}) {
   channelCtl.set(ch);
   tunerCtl.set(tunerPos(ch));
   renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: ch === "kids", isTv: Boolean(state.tv || html.dataset.device === "tv") });
-  if (ch === "kids" && !views.studio?.hidden) { setTab("air"); syncUrlState(); }
+  if (ch === "kids" && (!views.studio?.hidden || !views.showcase?.hidden)) { setTab("air"); syncUrlState(); }
   syncOnairPassAlong(ch === "kids");
   renderTelemetrySlip();
   if (!fromRoute) syncUrlState();
@@ -2664,7 +2664,7 @@ function searchArchiveCredits(query, limit = 10) {
 
 function renderFind(q = "") {
   const el = views.find, t = T();
-  const archiveTotal = state.credits?.credits?.length || 4613;
+  const archiveTotal = state.credits?.credits?.length;
   el.innerHTML = `<div class="page__head"><h1 class="page__title" id="h-find">${esc(t.findTitle)}</h1></div>
     <form class="search" id="findForm" role="search"><label for="q">${esc(t.findLabel)}</label>
       <div class="search__field"><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" value="${esc(q)}" placeholder="${esc(t.findPh)}">
@@ -2700,7 +2700,7 @@ async function runFind(q, { keepHash = false, silentTelemetry = false } = {}) {
 
   await loadCredits();
   const hintEl = $("#findHint");
-  if (hintEl) hintEl.textContent = t.findHint(state.catalog.scenes.length, state.credits?.credits?.length || 4613);
+  if (hintEl) hintEl.textContent = t.findHint(state.catalog.scenes.length, state.credits?.credits?.length);
   const archiveHits = searchArchiveCredits(q, 10);
 
   if (!silentTelemetry) {
@@ -2866,7 +2866,7 @@ function renderAbout() {
   views.about.innerHTML = renderAboutHtml(lang, T(), {
     scenes: state.catalog?.scenes?.length || 720,
     playlists: state.catalog?.playlists?.length || 31,
-    archive: state.credits?.credits?.length || 4613,
+    archive: state.credits?.credits?.length,
     isKids: state.channel === "kids" || window.__pfKidsActive === true,
   });
   bindPassAlongActions(views.about, { T });
@@ -3112,7 +3112,7 @@ async function route() {
   if (tab === "tv1948") { setTab("air"); await setChannel("tv1948", { fromRoute: true }); await refreshAir(); syncUrlState(); return; }
   if (tab === "tv" || (html.dataset.device === "tv" && !state.tv)) { setTab("air"); await refreshAir(); enterTv(); syncUrlState(); return; }
   const name = views[tab] ? tab : "404";
-  if (name === "studio" && (state.channel === "kids" || state.tv || html.dataset.device === "tv")) {
+  if ((name === "studio" && (state.channel === "kids" || state.tv || html.dataset.device === "tv")) || (name === "showcase" && state.channel === "kids")) {
     setTab("air");
     await refreshAir();
     syncUrlState();

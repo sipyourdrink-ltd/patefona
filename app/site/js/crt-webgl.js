@@ -3,7 +3,7 @@
 // Shader math adapted from gingerbeardman/webgl-crt-shader (MIT) + Patefona's 1948 / 1926 tone curves.
 // Automatically falls back to attachScreenFx (2D Canvas) if WebGL is unavailable or [data-perf="low"] is active.
 
-import { attachScreenFx } from "./screenfx.js?v=2026-12-03d";
+import { attachScreenFx } from "./screenfx.js?v=2026-12-03e";
 
 const VERT_SRC = `
 attribute vec2 a_pos;

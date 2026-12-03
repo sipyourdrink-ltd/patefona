@@ -5,9 +5,9 @@
 //   · Server stream already bakes late-1940s KVN-49 scanlines, barrel curve, phosphor tint & grain; when skin === "ap1926"
 //     (or ?crt=webgl), client-side attachWebglCrt renders real-time 30-line Baird / WebGL CRT over our own <video>.
 
-import { isIOS, isSafari, lowPerf, params } from "./prefs.js?v=2026-12-03d";
-import { BackgroundModeGraph } from "./background-eq.js?v=2026-12-03d";
-import { attachWebglCrt } from "./crt-webgl.js?v=2026-12-03d";
+import { isIOS, isSafari, lowPerf, params } from "./prefs.js?v=2026-12-03e";
+import { BackgroundModeGraph } from "./background-eq.js?v=2026-12-03e";
+import { attachWebglCrt } from "./crt-webgl.js?v=2026-12-03e";
 
 const isAppleNativeHls = () => isSafari;
 
@@ -17,7 +17,7 @@ function loadHlsLib() {
   if (hlsScriptPromise) return hlsScriptPromise;
   hlsScriptPromise = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = "js/vendor/hls.light.min.js?v=2026-12-03d";
+    s.src = "js/vendor/hls.light.min.js?v=2026-12-03e";
     s.onload = () => resolve(window.Hls);
     s.onerror = () => { hlsScriptPromise = null; reject(new Error("hls-load-failed")); };
     document.head.append(s);

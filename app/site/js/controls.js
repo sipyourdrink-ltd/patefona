@@ -54,15 +54,36 @@ export function slider(el, o) {
     set(next);
   });
 
+  const trackEl = el.querySelector?.(".slider__track") || null;
+  const valueFromTrackX = (clientX) => {
+    if (!trackEl?.getBoundingClientRect) return null;
+    const rect = trackEl.getBoundingClientRect();
+    if (!(rect.width > 0)) return null;
+    return min + ((clientX - rect.left) / rect.width) * (max - min);
+  };
+
   let drag = null;
   el.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, v: value };
-    el.setPointerCapture(e.pointerId);
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    const useTrack = Boolean(trackEl && (e.target === trackEl || trackEl.contains?.(e.target) || !e.target?.classList?.contains?.("ctl__label")));
+    drag = { x: e.clientX, y: e.clientY, v: value, useTrack };
+    try { el.setPointerCapture?.(e.pointerId); } catch {}
     el.classList.add("is-dragging");
+    if (useTrack) {
+      const next = valueFromTrackX(e.clientX);
+      if (next !== null) set(next);
+    }
   });
   el.addEventListener("pointermove", (e) => {
     if (!drag) return;
+    if (drag.useTrack) {
+      const next = valueFromTrackX(e.clientX);
+      if (next !== null) {
+        set(next);
+        return;
+      }
+    }
     const delta = (e.clientX - drag.x) - (e.clientY - drag.y); // right or up raises
     set(drag.v + (delta / 160) * (max - min));
   });
@@ -70,7 +91,7 @@ export function slider(el, o) {
     if (!drag) return;
     drag = null;
     el.classList.remove("is-dragging");
-    try { el.releasePointerCapture(e.pointerId); } catch {}
+    try { el.releasePointerCapture?.(e.pointerId); } catch {}
     if (o.detents?.length) set(value, { snap: true });
   };
   el.addEventListener("pointerup", end);

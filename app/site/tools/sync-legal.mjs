@@ -6,7 +6,7 @@
  *   - `sipyourdrink-ltd/legal` holds published legal texts and shared footer/404 metadata.
  *   - Pulled at build time over public HTTPS — zero CI secrets, zero runtime third-party requests.
  *   - Commits a hermetic local snapshot (`app/site/js/shared-legal.js` + `.json`) so offline builds stay hermetic.
- *   - Terms/Privacy body texts remain gated when `legalPending` is true.
+ *   - Terms/Privacy bodies are embedded only when both documents carry an `effectiveDate` (`legalPublished`).
  *
  * Usage:
  *   SYNC_LEGAL=1 node app/site/tools/sync-legal.mjs

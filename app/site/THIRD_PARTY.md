@@ -66,7 +66,7 @@ SOFTWARE.
 - Copyright (c) 2017 Dailymotion (http://www.dailymotion.com), licensed under the Apache License, Version 2.0 (`http://www.apache.org/licenses/LICENSE-2.0`).
 
 ### Phosphor Icons v2 — MIT
-- Source: https://github.com/phosphor-icons/core (`@phosphor-icons/core`, Regular/Fill SVG paths in `js/cards.js` and `js/pages.js`).
+- Source: https://github.com/phosphor-icons/core (`@phosphor-icons/core`, Regular/Fill SVG paths in `js/cards.js` and `js/syd-icons.js`).
 
 ```
 MIT License

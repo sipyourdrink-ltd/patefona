@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/PT_Serif-Web-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PT_Sans-Narrow-Web-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ?v=: Cloudflare gives .js/.css a 4 h browser TTL over nginx's no-cache; bump on every code deploy -->
-<link rel="stylesheet" href="style.css?v=2026-11-30o">
+<link rel="stylesheet" href="style.css?v=2026-12-03d">
 <script>
   window.patefonaBeforeSend = function (type, payload) {
     try {
@@ -75,7 +75,7 @@
   })();
 </script>
 <script defer src="https://analytics.alexchernysh.com/script.js" data-website-id="67a15905-3b22-40b5-997a-233c7032f6c8" data-domains="patefona.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="patefonaBeforeSend"></script>
-<script type="module" src="app.js?v=2026-11-30o"></script>
+<script type="module" src="app.js?v=2026-12-03d"></script>
 </head>
 <body class="pf">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -188,9 +188,11 @@
               </div>
               <p class="plate" aria-hidden="true">PATEFONA</p>
             </div>
+            <div class="set__rear" id="setRear" hidden></div>
 
             <div class="set__caption">
               <p class="set__track" id="setTrack" aria-live="polite"></p>
+              <button class="rack-flip" id="flipSetBtn" type="button" aria-pressed="false" aria-controls="setRear"><span data-flip-label data-i18n="flipRearBtn">Rear panel</span><kbd class="rack-flip__kbd" aria-hidden="true">Tab</kbd></button>
               <a class="more" href="#credits" id="creditsLink" data-i18n="credits">Credits and licences</a>
               <button class="airplay" id="airplay" type="button" aria-label="AirPlay" hidden></button>
             </div>
@@ -203,7 +205,10 @@
         <article class="onair onair--card" id="onair" aria-labelledby="h-onair">
           <div class="onair__head">
             <span class="eyebrow" id="onairEyebrow" data-i18n="onairNow">On air now</span>
-            <span class="stamp" id="stamp" data-i18n="now">Scheduled</span>
+            <div class="onair__head-end">
+              <span class="stamp" id="stamp" data-i18n="now">Scheduled</span>
+              <button class="icon-btn" id="copyChannelLink" type="button" aria-label="Copy link" title="Copy link"></button>
+            </div>
           </div>
           <h2 class="onair__program" id="h-onair">…</h2>
           <div class="onair__actions">
@@ -218,6 +223,10 @@
           <p class="onair__hint" id="onairHint" hidden></p>
           <hr class="rule">
           <div class="onair__now" id="onairNow"></div>
+          <div class="onair__tools" id="onairTools">
+            <button class="report-trigger" id="reportBtn" type="button" aria-expanded="false" aria-controls="reportPop" data-i18n-aria="reportBtn">Something off on air?</button>
+          </div>
+          <div class="report-pop" id="reportPop" hidden></div>
           <div id="onairPassAlong" hidden></div>
         </article>
         <section class="next" id="next" aria-labelledby="h-next"></section>
@@ -235,6 +244,7 @@
   <section id="view-find" class="view page" hidden aria-labelledby="h-find"></section>
   <section id="view-credits" class="view page" hidden aria-labelledby="h-credits"></section>
   <section id="view-studio" class="view page" hidden aria-labelledby="h-studio"></section>
+  <section id="view-showcase" class="view page" hidden aria-labelledby="h-showcase"></section>
   <section id="view-about" class="view page" hidden aria-labelledby="h-about"></section>
   <section id="view-pricing" class="view page" hidden aria-labelledby="h-pricing"></section>
   <section id="view-streams" class="view page" hidden aria-labelledby="h-streams"></section>
@@ -252,6 +262,7 @@
   </p>
   <nav class="site-footer__nav" id="footerNav" aria-label="Information and legal">
     <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#showcase" data-i18n="navShowcase">IDs &amp; Clocks</a>
     <a href="#streams" data-i18n="navStreams">For Cafés &amp; Spaces</a>
     <a href="#mcp" data-i18n="navMcp">MCP</a>
     <a href="#pricing" data-i18n="navPricing">Pricing</a>
@@ -262,6 +273,7 @@
   </nav>
 </footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 <noscript><p class="notice">Patefona requires JavaScript to run the broadcast clock and shelf. / Станции нужен JavaScript для работы расписания и полки.</p></noscript>
 </body>

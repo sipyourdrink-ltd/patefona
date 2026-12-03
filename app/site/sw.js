@@ -2,7 +2,7 @@
 // and caches static station shell & Shelf catalog for resilient offline browsing without ever intercepting
 // live audio/HLS streams (/radio*.mp3, *.m3u8, *.ts) or third-party YouTube embeds.
 
-const CACHE_NAME = "patefona-shell-v3-20261130o";
+const CACHE_NAME = "patefona-shell-v3-20261203d";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
@@ -41,8 +41,8 @@ self.addEventListener("fetch", (event) => {
 
   // Never buffer or cache live streams, status endpoints, or API calls
   if (
-    /^\/(radio|status-json\.xsl|nowplaying(?:-[a-z0-9]+)?\.json|api\/|tv-proxy\/)/.test(url.pathname) ||
-    /\.(mp3|m3u8?|ts|wav)$/i.test(url.pathname)
+    /^\/(radio|idents\/|status-json\.xsl|nowplaying(?:-[a-z0-9]+)?\.json|api\/|tv-proxy\/)/.test(url.pathname) ||
+    /\.(mp3|mp4|m3u8?|ts|wav)$/i.test(url.pathname)
   ) {
     return;
   }

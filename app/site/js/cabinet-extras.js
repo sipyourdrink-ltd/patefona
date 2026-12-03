@@ -6,8 +6,8 @@
 //   4. CC0-1.0 Book->Scene->Music dataset download card & Station IDs / Historic IANA Clocks / Bumpers Showcase.
 // Zero hardcoded Cyrillic literals in this module (enforced by test_i18n.mjs; all copy lives in js/i18n.js).
 
-import { esc, icon } from "./cards.js?v=2026-12-04a";
-import { reducedMotion } from "./prefs.js?v=2026-12-04a";
+import { esc, icon } from "./cards.js?v=2026-12-04b";
+import { reducedMotion } from "./prefs.js?v=2026-12-04b";
 
 const ANGLOPHONE_PD_AUTHOR_RE = /\b(Orwell|Joyce|Fitzgerald)\b/i;
 export const GLOSS_KEYS = ["newspeak", "nadsat", "cityspeak"];

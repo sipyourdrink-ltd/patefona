@@ -7,8 +7,8 @@
 //     calm 50 Hz horizontal sync reference wave (`attachCarrier`) while live, and settles to a flat beam when paused/idle;
 //   · Strictly zero animation frames (`0 fps`) under `prefers-reduced-motion: reduce` or when idle & settled.
 
-import { reducedMotion } from "./prefs.js?v=2026-12-04a";
-import { attachScreenFx, drawStation } from "./screenfx.js?v=2026-12-04a";
+import { reducedMotion } from "./prefs.js?v=2026-12-04b";
+import { attachScreenFx, drawStation } from "./screenfx.js?v=2026-12-04b";
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const q6 = (x) => Math.max(0, Math.min(5, Math.round(x * 5)));

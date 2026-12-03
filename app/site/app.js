@@ -8,21 +8,21 @@
 //   · About, Pricing, Terms & Privacy, Custom 404, Resend double opt-in
 //   · Android TV 10-foot D-pad & remote media key navigation + WebGL CRT filter for controlled <video> feeds.
 
-import { rank, norm, decadeOf } from "./rank.js?v=2026-12-04a";
-import config from "./config.js?v=2026-12-04a";
-import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-04a";
-import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-04a";
-import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-04a";
-import { slider, radiogroup } from "./js/controls.js?v=2026-12-04a";
-import { initSpatial } from "./js/spatial.js?v=2026-12-04a";
-import { Radio } from "./js/radio.js?v=2026-12-04a";
-import { TvHls } from "./js/tv-hls.js?v=2026-12-04a";
-import { Instruments } from "./js/instruments.js?v=2026-12-04a";
-import { attachFilm } from "./js/film.js?v=2026-12-04a";
-import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-04a";
-import { drawStation } from "./js/screenfx.js?v=2026-12-04a";
-import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-04a";
-import * as card from "./js/cards.js?v=2026-12-04a";
+import { rank, norm, decadeOf } from "./rank.js?v=2026-12-04b";
+import config from "./config.js?v=2026-12-04b";
+import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-04b";
+import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-04b";
+import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-04b";
+import { slider, radiogroup } from "./js/controls.js?v=2026-12-04b";
+import { initSpatial } from "./js/spatial.js?v=2026-12-04b";
+import { Radio } from "./js/radio.js?v=2026-12-04b";
+import { TvHls } from "./js/tv-hls.js?v=2026-12-04b";
+import { Instruments } from "./js/instruments.js?v=2026-12-04b";
+import { attachFilm } from "./js/film.js?v=2026-12-04b";
+import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-04b";
+import { drawStation } from "./js/screenfx.js?v=2026-12-04b";
+import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-04b";
+import * as card from "./js/cards.js?v=2026-12-04b";
 import {
   bindSubscribeForm,
   bindStreamsActions,
@@ -38,7 +38,7 @@ import {
   renderPrivacyHtml,
   renderNotFoundHtml,
   renderSharedFooter,
-} from "./js/pages.js?v=2026-12-04a";
+} from "./js/pages.js?v=2026-12-04b";
 import {
   renderSceneLinksHtml,
   sceneGlossaryKeys,
@@ -48,8 +48,8 @@ import {
   initRearPanel,
   renderShowcaseHtml,
   bindShowcaseActions,
-} from "./js/cabinet-extras.js?v=2026-12-04a";
-import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-04a";
+} from "./js/cabinet-extras.js?v=2026-12-04b";
+import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-04b";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);
@@ -1172,7 +1172,7 @@ installBtn?.addEventListener("click", async () => {
 });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname))) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=2026-12-04a").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=2026-12-04b").catch(() => {});
   });
 }
 

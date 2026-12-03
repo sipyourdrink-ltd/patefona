@@ -6,9 +6,9 @@
 //      and copyable AI contributor prompt.
 // Zero hardcoded Cyrillic literals in this module (enforced by test_i18n.mjs; all copy lives in js/i18n.js).
 
-import { esc, icon } from "./cards.js?v=2026-12-04a";
-import { PROGRAMS } from "./i18n.js?v=2026-12-04a";
-import { resolveBroadcastReceiptLinks } from "./receipt-links.js?v=2026-12-04a";
+import { esc, icon } from "./cards.js?v=2026-12-04b";
+import { PROGRAMS } from "./i18n.js?v=2026-12-04b";
+import { resolveBroadcastReceiptLinks } from "./receipt-links.js?v=2026-12-04b";
 
 export const REPO_URL = "https://github.com/sipyourdrink-ltd/patefona";
 

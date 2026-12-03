@@ -554,7 +554,7 @@ export function renderStreamsHtml(lang, t) {
       <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
       <p class="eyebrow">Прямые потоки · VLC · Sonos · Проектор</p>
       <h1 class="prose__h1" id="h-streams">В кафе, книжную лавку и зал</h1>
-      <p class="prose__lead">Потоки открытого достояния и свободных лицензий — без рекламы, без DRM и без разговорных перебивок поверх чтения. Вставьте ссылку в VLC, сетевой ресивер, Raspberry Pi или проектор.</p>
+      <p class="prose__lead">Потоки открытого достояния и свободных лицензий — без рекламы и без DRM. Вставьте ссылку в VLC, сетевой ресивер, Raspberry Pi или проектор.</p>
 
       <p><a class="btn btn--primary" href="${esc(COMBINED_M3U_URL)}" download="patefona-streams.m3u">${icon("dl")}${esc(t.downloadAllM3u)}</a></p>
 

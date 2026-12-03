@@ -3,17 +3,28 @@
 // Guarantees UI surfaces NEVER link to `/data/schedule/receipts/latest.json` (the index itself).
 
 const VERIFY_URL_RE = /^https:\/\/mcp\.bernstein\.run\/verify\/[0-9a-f]{64}(?:\?[^\s]*)?$/;
-const RECEIPT_URL_RE = /^(?:https?:\/\/[^/\s]+)?\/[^\s]*\.receipt\.json(?:[?#][^\s]*)?$/i;
+const RECEIPT_HOST_ORIGIN = "https://patefona.com";
+const RECEIPT_URL_RE = /^(?:https:\/\/patefona\.com)?\/data\/schedule\/receipts\/(?:(?:eu|world|kids)\/)?[0-9]{4}-[0-9]{2}-[0-9]{2}\.receipt\.json$/;
 const INDEX_URL_RE = /(?:^|\/)latest\.json(?:[?#]|$)/i;
 
+const CONTROL_CHAR_RE = /[\x00-\x1f\x7f]/;
+
 const cleanVerify = (u) => {
-  const s = typeof u === "string" ? u.trim() : "";
+  if (typeof u !== "string" || CONTROL_CHAR_RE.test(u)) return "";
+  const s = u.trim();
   return VERIFY_URL_RE.test(s) && !INDEX_URL_RE.test(s) ? s : "";
 };
 
 const cleanReceipt = (u) => {
-  const s = typeof u === "string" ? u.trim() : "";
+  if (typeof u !== "string" || CONTROL_CHAR_RE.test(u)) return "";
+  const s = u.trim();
   return RECEIPT_URL_RE.test(s) && !INDEX_URL_RE.test(s) ? s : "";
+};
+
+const cleanReceiptPath = (u) => {
+  const s = cleanReceipt(u);
+  if (!s) return "";
+  return s.startsWith(RECEIPT_HOST_ORIGIN) ? s.slice(RECEIPT_HOST_ORIGIN.length) : s;
 };
 
 export function resolveBroadcastReceiptLinks(doc, scope = "eu") {
@@ -31,8 +42,8 @@ export function resolveBroadcastReceiptLinks(doc, scope = "eu") {
     cleanReceipt(scoped?.receipt_url || scoped?.receipt_path)
     || cleanReceipt(latest?.receipt_url || latest?.receipt_path);
   const receiptFetchPath =
-    cleanReceipt(scoped?.receipt_path || scoped?.receipt_url)
-    || cleanReceipt(latest?.receipt_path || latest?.receipt_url);
+    cleanReceiptPath(scoped?.receipt_path || scoped?.receipt_url)
+    || cleanReceiptPath(latest?.receipt_path || latest?.receipt_url);
   const href = verifyUrl || receiptUrl;
   const active = (scoped && (cleanVerify(scoped.verify_url) || cleanReceipt(scoped.receipt_url || scoped.receipt_path))) ? scoped : latest;
 

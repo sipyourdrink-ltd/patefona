@@ -474,8 +474,8 @@ export const DIRECT_STREAMS = [
     id: "radio-world-warm",
     url: "https://patefona.com/radio-world-warm.mp3",
     spec: "128 kbps MP3 · Pre-1926 PD",
-    en: { title: "Radio I (World) · Pre-1926 Public Domain", note: "Strictly pre-1926 public-domain shellac transfers with warm room voicing — simplest choice for public venues." },
-    ru: { title: "Радио I (Мир) · До 1926 г. (PD)", note: "Строго общественное достояние (записи до 1926 г.) с тёплым окрасом — самый спокойный выбор для заведений." },
+    en: { title: "Radio I (World) · Pre-1926 Public Domain", note: "Pre-1926 archival recordings and open-licensed works with warm room voicing — writers are checked against the applicable copyright term; report any error to concerns@patefona.com." },
+    ru: { title: "Радио I (Мир) · До 1926 г. (PD)", note: "Архивные записи до 1926 г. и открытые лицензии с тёплым окрасом — авторы проверяются по сроку охраны; о любой неточности пишите на concerns@patefona.com." },
   },
   {
     id: "tv-audio",
@@ -548,7 +548,7 @@ export function renderStreamsHtml(lang, t) {
 
       <section class="prose__sec">
         <h2 class="prose__h2">Памятка для залов и заведений</h2>
-        <p class="prose__p">Все прямые потоки состоят из записей в общественном достоянии и музыки под открытыми лицензиями, без рекламных вставок и без DRM (подробная атрибуция — в разделе <a href="#credits">${esc(t.credits)}</a>). Это не является универсальной юридической гарантией для любой юрисдикции: правила публичного исполнения в коммерческих помещениях различаются по странам — пожалуйста, используйте поток записей в общественном достоянии до 1926 г. (<code>radio-world-warm.mp3</code>) или сверяйтесь с правилами местных авторских обществ (PRO), где это применимо.</p>
+        <p class="prose__p">В прямых потоках авторы каждого произведения проверяются по сроку охраны, а открытые лицензии и источники указаны в разделе <a href="#credits">${esc(t.credits)}</a> (без рекламы и без DRM; о любой неточности пишите на <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Это не является универсальной юридической гарантией для любой юрисдикции: правила публичного исполнения в коммерческих помещениях различаются по странам — пожалуйста, используйте поток записей до 1926 г. (<code>radio-world-warm.mp3</code>) или сверяйтесь с правилами местных авторских обществ (PRO), где это применимо.</p>
         <p class="prose__p">Если Патефона звучит у вас в кофейне, книжном магазине, мастерской или читальном зале — пришлите, пожалуйста, одну фотографию на <a href="mailto:studio@patefona.com">studio@patefona.com</a> (для Алекса). Нам будет очень тепло знать, где крутятся эти пластинки. Будьте добры.</p>
         <p class="prose__p">Правовые вопросы, атрибуция и поддержка инфраструктурой: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
       </section>
@@ -572,7 +572,7 @@ export function renderStreamsHtml(lang, t) {
 
     <section class="prose__sec">
       <h2 class="prose__h2">A gentle note on public spaces</h2>
-      <p class="prose__p">These are public-domain &amp; open-licensed streams, with no ads and no DRM (individual recording licences are listed on <a href="#credits">${esc(t.credits)}</a>). Because public-performance rules vary by country, we do not offer a blanket legal warranty across jurisdictions — venues should use the pre-1926 public-domain feed (<code>radio-world-warm.mp3</code>) or check local performing-rights (PRO) rules where applicable.</p>
+      <p class="prose__p">On direct streams, each work's writers are checked against the applicable copyright term and open licences are listed on <a href="#credits">${esc(t.credits)}</a> (no ads, no DRM; report any mistake to <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Because public-performance rules vary by country, we do not offer a blanket legal warranty across jurisdictions — venues should use the pre-1926 feed (<code>radio-world-warm.mp3</code>) or check local performing-rights (PRO) rules where applicable.</p>
       <p class="prose__p">If you put Patefona on in your café, bookshop, gallery, or reading room, we would love to see a photo — send a note to <a href="mailto:studio@patefona.com">studio@patefona.com</a> (to Alex). Be kind.</p>
       <p class="prose__p">Rights, attribution, or in-kind infrastructure enquiries: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
     </section>
@@ -687,7 +687,7 @@ export function renderTermsHtml(lang, t, { published = false, isPreview = false 
       <section class="prose__sec">
         <h2 class="prose__h2">Медиаконтент и авторские права</h2>
         <p class="prose__p">Видеоролики в режиме «ТВ» и на «Полке» воспроизводятся напрямую через официальный встроенный плеер YouTube (<code>youtube-nocookie.com</code>) в строгом соответствии с правилами YouTube API без проксирования, скачивания или наложения модифицирующих слоёв поверх плеера. Все права на видео принадлежат их правообладателям.</p>
-        <p class="prose__p">Собственный радиопоток станции состоит исключительно из записей в общественном достоянии (включая реставрации пластинок 78 об/мин) и произведений под свободными лицензиями Creative Commons. Полная атрибуция опубликована в разделе <a href="#credits">${esc(t.credits)}</a>. Краткие литературные цитаты приводятся исключительно в библиографических и справочно-просветительских целях.</p>
+        <p class="prose__p">В собственных радиопотоках авторы каждого произведения проверяются по сроку охраны, а источники и открытые лицензии опубликованы в разделе <a href="#credits">${esc(t.credits)}</a> (о любой неточности можно сообщить на <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Краткие литературные цитаты приводятся в библиографических и справочно-просветительских целях. Голоса дикторов и звуковые эффекты синтезированы (ElevenLabs), танго-позывные — Suno, а 17 коротких эфирных заставок «ТВ 1948» используют сгенерированные ИИ видео, голос и звуковые эффекты (помечены как таковые).</p>
       </section>
 
       <section class="prose__sec">
@@ -706,13 +706,13 @@ export function renderTermsHtml(lang, t, { published = false, isPreview = false 
 
     <section class="prose__sec">
       <h2 class="prose__h2">Scope</h2>
-      <p class="prose__p">These terms cover <strong>patefona.com</strong>, a non-profit cultural station operated by Alex Chernysh (Haifa, Israel), including its web player, public-domain/open-licensed radio streams (<code>/radio.mp3</code>, <code>/radio-warm.mp3</code>), published schedules, shelf search (<code>/api/mix</code>), and optional email updates (<code>/api/subscribe</code>).</p>
+      <p class="prose__p">These terms cover <strong>patefona.com</strong>, a non-commercial cultural station operated by Alex Chernysh (Haifa, Israel), including its web player, public-domain/open-licensed radio streams (<code>/radio.mp3</code>, <code>/radio-warm.mp3</code>), published schedules, shelf search (<code>/api/mix</code>), and optional email updates (<code>/api/subscribe</code>).</p>
     </section>
 
     <section class="prose__sec">
       <h2 class="prose__h2">Media & copyright</h2>
       <p class="prose__p">TV channel and Shelf videos play directly via the official YouTube embed player (<code>youtube-nocookie.com</code>) without proxying, downloading, or placing modifying overlays over the video frame. Rights to embedded videos remain with their respective owners.</p>
-      <p class="prose__p">Our own radio stream airs public-domain recordings and works under Creative Commons or equivalent free licences, attributed individually on <a href="#credits">${esc(t.credits)}</a>. Short book excerpts appear strictly for bibliographic and critical context. Station announcer voices and SFX are AI-synthesised (ElevenLabs); tango IDs are AI-synthesised (Suno).</p>
+      <p class="prose__p">On our own radio streams, each work's writers are checked against the applicable copyright term and open-licensed sources are listed on <a href="#credits">${esc(t.credits)}</a> (report any mistake to <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Short book excerpts appear for bibliographic and critical context. Station announcer voices and SFX are AI-synthesised (ElevenLabs), tango IDs are AI-synthesised (Suno), and 17 short TV 1948 station bumpers use AI-generated picture, voice, and SFX (labelled as such).</p>
     </section>
 
     <section class="prose__sec">

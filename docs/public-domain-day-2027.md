@@ -10,7 +10,7 @@ Each **1 January**, statutory copyright terms roll forward by one calendar year 
 | **US books (`pub+95`, US books)** | First published `<= 1930` | **First published `<= 1931` (US books)** | **Ilf & Petrov — *The Little Golden Calf* («Золотой телёнок», 1931 Russian original only, US books; English translations carry later dates)**, **Virginia Woolf — *The Waves* (1931, US books)** |
 | **US sound recordings (MMA `+100`, US recordings / on the World stream)** | First published `<= 1925` | **First published `<= 1926` (US recordings / on the World stream)** | Early **1926 electrical 78 rpm releases** (Western Electric / Victor Orthophonic / Columbia Viva-Tonal — US recordings first published in 1926, eligible on the World stream once underlying compositions also meet the stream's cutoff) |
 
-> **Scope note:** Each stream enforces its own statutory rule. Works entering the public domain in US books (`pub+95`) are not automatically in the public domain in the EU (`life+70`), and EU states with longer statutory terms (such as Spain's `life+80` for pre-1987 deaths) are routed separately from the `life+70` EU stream. **AI-generated music is refused across all streams.**
+> **Scope note:** Each stream enforces its own statutory rule. Works entering the public domain in US books (`pub+95`) are not automatically in the public domain in the EU (`life+70`), and some EU states have longer terms. **AI-generated music is refused across all streams.**
 
 ---
 

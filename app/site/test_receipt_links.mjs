@@ -86,6 +86,7 @@ const SAMPLE_INDEX = {
   }, "eu");
   assert.equal(receiptOnly.ok, true);
   assert.equal(receiptOnly.href, "https://patefona.com/data/schedule/receipts/eu/2026-12-01.receipt.json");
+  assert.equal(receiptOnly.receiptFetchPath, "/data/schedule/receipts/eu/2026-12-01.receipt.json");
   assert.equal(receiptOnly.verifyUrl, "");
   console.log("PASS 1: resolveBroadcastReceiptLinks resolves scopes[mount].verify_url -> latest.verify_url -> receipt_url");
 }
@@ -114,11 +115,29 @@ const SAMPLE_INDEX = {
     { latest: { verify_url: `https://mcp.bernstein.run/verify/${VALID_HEX}#frag` } },
     { latest: { verify_url: `https://mcp.bernstein.run/verify/${VALID_HEX}?from=a b` } },
     { latest: { verify_url: `https://mcp.bernstein.run/verify/${VALID_HEX}?from=https://patefona.com/latest.json` } },
+    // RECEIPT_URL_RE host/scheme/path pinning negative cases
+    { latest: { receipt_url: "http://patefona.com/data/schedule/receipts/eu/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "https://evil.example/data/schedule/receipts/eu/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "//evil.example/data/schedule/receipts/eu/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "https://patefona.com.evil.com/data/schedule/receipts/eu/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "https://user@patefona.com/data/schedule/receipts/eu/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "https://patefona.com:8443/data/schedule/receipts/eu/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "https://PATEFONA.COM/data/schedule/receipts/eu/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "https://patefona.com/other/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "/data/schedule/receipts/eu/../2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "/data/schedule/receipts/other/2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "/data/schedule/receipts/eu/2026-12-01.receipt.json?x=1" } },
+    { latest: { receipt_url: "/data/schedule/receipts/eu/2026-12-01.receipt.json#frag" } },
+    { latest: { receipt_url: "/data/schedule/receipts/eu/2026-12-01.RECEIPT.JSON" } },
+    { latest: { receipt_url: "/data/schedule/receipts/eu/2026-12-01.receipt.json\n" } },
+    { latest: { receipt_url: "https://patefona.com\\data\\schedule\\receipts\\eu\\2026-12-01.receipt.json" } },
+    { latest: { receipt_url: "/data/schedule/receipts/latest.json" } },
   ]) {
     const res = resolveBroadcastReceiptLinks(bad, "eu");
     assert.equal(res.ok, false, `Expected ok=false for ${JSON.stringify(bad)}`);
     assert.equal(res.verifyUrl, "");
     assert.equal(res.receiptUrl, "");
+    assert.equal(res.receiptFetchPath, "");
   }
 
   // Bad receipt_url is dropped while valid verify_url still works

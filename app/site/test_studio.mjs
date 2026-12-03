@@ -131,6 +131,7 @@ const pae = buildDssePae("application/vnd.bernstein.run-receipt+json", bindingBy
 const sigBuf = await globalThis.crypto.subtle.sign({ name: "Ed25519" }, kp.privateKey, pae);
 
 const validReceipt = {
+  receipt_type: "https://bernstein.run/attestations/run-receipt/v1",
   run_id: runId,
   subject: { digest: { sha256: bindingSha } },
   journal: {
@@ -147,7 +148,9 @@ const validReceipt = {
     entries: [{ ...spFields, entry_hash: spHash, v: 2 }],
   },
   signing: {
+    alg: "EdDSA",
     key_id: kid,
+    payload_type: "application/vnd.bernstein.run-receipt+json",
     signature_b64: Buffer.from(sigBuf).toString("base64"),
   },
 };
@@ -172,4 +175,19 @@ tamperedSig.signing.signature_b64 = badBytes.toString("base64");
 const badS = await verifyRunReceiptPayload(tamperedSig, jwksDoc);
 assert.equal(badS.ok, false);
 assert.match(badS.reason, /Ed25519 DSSE signature invalid/);
+
+// Schema/type fail-closed checks: receipt_type, signing.alg, payload_type, non-object spine entry, non-integer float
+for (const [label, mutate, expectRe] of [
+  ["wrong receipt_type", (r) => { r.receipt_type = "https://evil.example/v1"; }, /Unsupported receipt_type/],
+  ["wrong signing.alg", (r) => { r.signing.alg = "RS256"; }, /Unsupported signing algorithm/],
+  ["wrong payload_type", (r) => { r.signing.payload_type = "application/json"; }, /Unsupported signing payload_type/],
+  ["null spine entry", (r) => { r.spine.entries[0] = null; }, /Spine link mismatch/],
+  ["non-integer float", (r) => { r.journal.events[1].ratio = 1.5; }, /Unsupported non-integer number/],
+]) {
+  const clone = structuredClone(validReceipt);
+  mutate(clone);
+  const res = await verifyRunReceiptPayload(clone, jwksDoc);
+  assert.equal(res.ok, false, `Expected failure for ${label}`);
+  assert.match(res.reason, expectRe, `Unexpected reason for ${label}: ${res.reason}`);
+}
 console.log("PASS 3: In-browser WebCrypto Ed25519 + SHA-256 run-receipt/v1 verifier passes valid receipts & rejects tampering");

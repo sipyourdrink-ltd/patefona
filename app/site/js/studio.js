@@ -12,7 +12,9 @@ import { resolveBroadcastReceiptLinks } from "./receipt-links.js?v=2026-11-30o";
 
 export const REPO_URL = "https://github.com/sipyourdrink-ltd/patefona";
 
+const RUN_RECEIPT_TYPE = "https://bernstein.run/attestations/run-receipt/v1";
 const RUN_RECEIPT_PAYLOAD_TYPE = "application/vnd.bernstein.run-receipt+json";
+const EXPECTED_SIGNING_ALG = "EdDSA";
 const SPINE_V2_DOMAIN = "bernstein:lineage:v2";
 const NON_DETERMINISTIC_JOURNAL_KEYS = new Set([
   "ts",
@@ -67,7 +69,13 @@ function escapeAsciiJsonString(str) {
 }
 
 export function canonJson(val, { ascii = false } = {}) {
-  if (val === null || typeof val === "boolean" || typeof val === "number") {
+  if (val === null || typeof val === "boolean") {
+    return JSON.stringify(val);
+  }
+  if (typeof val === "number") {
+    if (!Number.isFinite(val) || !Number.isInteger(val)) {
+      throw new Error("Unsupported non-integer number in canonical JSON");
+    }
     return JSON.stringify(val);
   }
   if (typeof val === "string") {
@@ -131,134 +139,150 @@ export function buildDssePae(payloadType, payloadBytes) {
 }
 
 export async function verifyRunReceiptPayload(receiptDoc, jwksDoc) {
-  if (!receiptDoc || typeof receiptDoc !== "object") {
+  if (!receiptDoc || typeof receiptDoc !== "object" || Array.isArray(receiptDoc)) {
     return { ok: false, reason: "Malformed receipt JSON" };
   }
   const runId = String(receiptDoc.run_id || "");
-  const signing = receiptDoc.signing || {};
+  if (receiptDoc.receipt_type !== RUN_RECEIPT_TYPE) {
+    return { ok: false, runId, keyId: "", reason: `Unsupported receipt_type: ${String(receiptDoc.receipt_type || "none")}` };
+  }
+  const signing = receiptDoc.signing;
+  if (!signing || typeof signing !== "object" || Array.isArray(signing)) {
+    return { ok: false, runId, keyId: "", reason: "Missing signing metadata" };
+  }
   const keyId = String(signing.key_id || "");
+  if (signing.alg !== EXPECTED_SIGNING_ALG) {
+    return { ok: false, runId, keyId, reason: `Unsupported signing algorithm: ${String(signing.alg || "none")}` };
+  }
+  if (signing.payload_type !== RUN_RECEIPT_PAYLOAD_TYPE) {
+    return { ok: false, runId, keyId, reason: `Unsupported signing payload_type: ${String(signing.payload_type || "none")}` };
+  }
   const keys = Array.isArray(jwksDoc?.keys) ? jwksDoc.keys : [];
   const jwk = keyId ? keys.find((k) => k && k.kid === keyId) : null;
   if (!jwk || jwk.kty !== "OKP" || jwk.crv !== "Ed25519" || !jwk.x) {
     return { ok: false, runId, keyId, reason: `Public Ed25519 key not found for kid=${keyId || "none"}` };
   }
 
-  // 1. Recompute journal SHA-256 hash chain
-  const events = receiptDoc.journal?.events;
-  if (!Array.isArray(events) || !events.length) {
-    return { ok: false, runId, keyId, reason: "Missing journal events" };
-  }
-  if (typeof receiptDoc.journal?.event_count === "number" && receiptDoc.journal.event_count !== events.length) {
-    return { ok: false, runId, keyId, reason: "Journal event_count mismatch" };
-  }
-  let prevEv = "";
-  let extDigest = "";
-  for (let idx = 0; idx < events.length; idx++) {
-    const ev = events[idx];
-    if (!ev || typeof ev !== "object" || ev.index !== idx || ev.prev_hash !== prevEv) {
-      return { ok: false, runId, keyId, reason: `Journal link mismatch at event #${idx}` };
+  try {
+    // 1. Recompute journal SHA-256 hash chain
+    const events = receiptDoc.journal?.events;
+    if (!Array.isArray(events) || !events.length) {
+      return { ok: false, runId, keyId, reason: "Missing journal events" };
     }
-    const projected = {};
-    for (const [k, v] of Object.entries(ev)) {
-      if (!NON_DETERMINISTIC_JOURNAL_KEYS.has(k)) {
-        projected[k] = v;
+    if (typeof receiptDoc.journal?.event_count === "number" && receiptDoc.journal.event_count !== events.length) {
+      return { ok: false, runId, keyId, reason: "Journal event_count mismatch" };
+    }
+    let prevEv = "";
+    let extDigest = "";
+    for (let idx = 0; idx < events.length; idx++) {
+      const ev = events[idx];
+      if (!ev || typeof ev !== "object" || Array.isArray(ev) || ev.index !== idx || ev.prev_hash !== prevEv) {
+        return { ok: false, runId, keyId, reason: `Journal link mismatch at event #${idx}` };
+      }
+      const projected = {};
+      for (const [k, v] of Object.entries(ev)) {
+        if (!NON_DETERMINISTIC_JOURNAL_KEYS.has(k)) {
+          projected[k] = v;
+        }
+      }
+      const payloadHash = await sha256Hex(utf8Bytes(canonJson(projected, { ascii: true })));
+      const preimage = canonJson(
+        {
+          event_type: ev.event,
+          index: idx,
+          payload_hash: payloadHash,
+          prev_hash: prevEv,
+        },
+        { ascii: true },
+      );
+      const expected = await sha256Hex(utf8Bytes(preimage));
+      if (ev.payload_hash !== payloadHash || ev.event_hash !== expected) {
+        return { ok: false, runId, keyId, reason: `Journal hash mismatch at event #${idx}` };
+      }
+      prevEv = expected;
+      if (ev.event === "loaded_extension_set") {
+        extDigest = String(ev.extension_set_digest || "");
       }
     }
-    const payloadHash = await sha256Hex(utf8Bytes(canonJson(projected, { ascii: true })));
-    const preimage = canonJson(
-      {
-        event_type: ev.event,
-        index: idx,
-        payload_hash: payloadHash,
-        prev_hash: prevEv,
-      },
-      { ascii: true },
-    );
-    const expected = await sha256Hex(utf8Bytes(preimage));
-    if (ev.payload_hash !== payloadHash || ev.event_hash !== expected) {
-      return { ok: false, runId, keyId, reason: `Journal hash mismatch at event #${idx}` };
+    if (prevEv !== receiptDoc.journal?.head_hash) {
+      return { ok: false, runId, keyId, reason: "Journal head_hash mismatch" };
     }
-    prevEv = expected;
-    if (ev.event === "loaded_extension_set") {
-      extDigest = String(ev.extension_set_digest || "");
-    }
-  }
-  if (prevEv !== receiptDoc.journal?.head_hash) {
-    return { ok: false, runId, keyId, reason: "Journal head_hash mismatch" };
-  }
 
-  // 2. Recompute LineageSpine v2 SHA-256 hash chain
-  const entries = receiptDoc.spine?.entries;
-  if (!Array.isArray(entries) || !entries.length) {
-    return { ok: false, runId, keyId, reason: "Missing spine entries" };
-  }
-  let prevSp = "";
-  const domainBytes = utf8Bytes(SPINE_V2_DOMAIN);
-  for (let idx = 0; idx < entries.length; idx++) {
-    const sp = entries[idx];
-    if (sp.prev_hash !== prevSp || sp.v !== 2) {
-      return { ok: false, runId, keyId, reason: `Spine link mismatch at entry #${idx}` };
+    // 2. Recompute LineageSpine v2 SHA-256 hash chain
+    const entries = receiptDoc.spine?.entries;
+    if (!Array.isArray(entries) || !entries.length) {
+      return { ok: false, runId, keyId, reason: "Missing spine entries" };
     }
-    const fields = {
-      actor: sp.actor,
-      artifact_path: sp.artifact_path,
-      content_hash: sp.content_hash,
-      model: sp.model,
-      prev_hash: sp.prev_hash,
-      step_id: sp.step_id,
-      timestamp: sp.timestamp,
+    let prevSp = "";
+    const domainBytes = utf8Bytes(SPINE_V2_DOMAIN);
+    for (let idx = 0; idx < entries.length; idx++) {
+      const sp = entries[idx];
+      if (!sp || typeof sp !== "object" || Array.isArray(sp) || sp.prev_hash !== prevSp || sp.v !== 2) {
+        return { ok: false, runId, keyId, reason: `Spine link mismatch at entry #${idx}` };
+      }
+      const fields = {
+        actor: sp.actor,
+        artifact_path: sp.artifact_path,
+        content_hash: sp.content_hash,
+        model: sp.model,
+        prev_hash: sp.prev_hash,
+        step_id: sp.step_id,
+        timestamp: sp.timestamp,
+      };
+      const bodyBytes = utf8Bytes(canonJson(fields, { ascii: false }));
+      const expectedSp = "sha256:" + (await sha256Hex(concatBytes(domainBytes, bodyBytes)));
+      if (sp.entry_hash !== expectedSp) {
+        return { ok: false, runId, keyId, reason: `Spine entry_hash mismatch at #${idx}` };
+      }
+      prevSp = expectedSp;
+    }
+    if (prevSp !== receiptDoc.spine?.head_hash) {
+      return { ok: false, runId, keyId, reason: "Spine head_hash mismatch" };
+    }
+
+    // 3. Recompute binding subject digest & verify Ed25519 DSSE signature
+    const binding = {
+      extension_set_digest: extDigest,
+      journal_event_count: events.length,
+      journal_head: prevEv,
+      run_id: runId,
+      spine_entry_count: entries.length,
+      spine_head: prevSp,
     };
-    const bodyBytes = utf8Bytes(canonJson(fields, { ascii: false }));
-    const expectedSp = "sha256:" + (await sha256Hex(concatBytes(domainBytes, bodyBytes)));
-    if (sp.entry_hash !== expectedSp) {
-      return { ok: false, runId, keyId, reason: `Spine entry_hash mismatch at #${idx}` };
+    const bindingBytes = utf8Bytes(canonJson(binding, { ascii: true }));
+    const bindingSha = await sha256Hex(bindingBytes);
+    if (receiptDoc.subject?.digest?.sha256 !== bindingSha) {
+      return { ok: false, runId, keyId, reason: "Subject binding SHA-256 mismatch" };
     }
-    prevSp = expectedSp;
-  }
-  if (prevSp !== receiptDoc.spine?.head_hash) {
-    return { ok: false, runId, keyId, reason: "Spine head_hash mismatch" };
-  }
 
-  // 3. Recompute binding subject digest & verify Ed25519 DSSE signature
-  const binding = {
-    extension_set_digest: extDigest,
-    journal_event_count: events.length,
-    journal_head: prevEv,
-    run_id: runId,
-    spine_entry_count: entries.length,
-    spine_head: prevSp,
-  };
-  const bindingBytes = utf8Bytes(canonJson(binding, { ascii: true }));
-  const bindingSha = await sha256Hex(bindingBytes);
-  if (receiptDoc.subject?.digest?.sha256 !== bindingSha) {
-    return { ok: false, runId, keyId, reason: "Subject binding SHA-256 mismatch" };
-  }
+    const sigBytes = base64ToBytes(signing.signature_b64 || "");
+    const paeBytes = buildDssePae(RUN_RECEIPT_PAYLOAD_TYPE, bindingBytes);
+    const cleanJwk = { kty: "OKP", crv: "Ed25519", x: jwk.x, alg: "EdDSA", ext: true };
+    const cryptoKey = await globalThis.crypto.subtle.importKey(
+      "jwk",
+      cleanJwk,
+      { name: "Ed25519" },
+      false,
+      ["verify"],
+    );
+    const sigValid = await globalThis.crypto.subtle.verify({ name: "Ed25519" }, cryptoKey, sigBytes, paeBytes);
+    if (!sigValid) {
+      return { ok: false, runId, keyId, reason: "Ed25519 DSSE signature invalid" };
+    }
 
-  const sigBytes = base64ToBytes(signing.signature_b64 || "");
-  const paeBytes = buildDssePae(RUN_RECEIPT_PAYLOAD_TYPE, bindingBytes);
-  const cleanJwk = { kty: "OKP", crv: "Ed25519", x: jwk.x, alg: "EdDSA", ext: true };
-  const cryptoKey = await globalThis.crypto.subtle.importKey(
-    "jwk",
-    cleanJwk,
-    { name: "Ed25519" },
-    false,
-    ["verify"],
-  );
-  const sigValid = await globalThis.crypto.subtle.verify({ name: "Ed25519" }, cryptoKey, sigBytes, paeBytes);
-  if (!sigValid) {
-    return { ok: false, runId, keyId, reason: "Ed25519 DSSE signature invalid" };
+    return {
+      ok: true,
+      runId,
+      keyId: jwk.kid || keyId,
+      journalEvents: events.length,
+      spineEntries: entries.length,
+      journalHead: prevEv,
+      spineHead: prevSp,
+      subjectSha256: bindingSha,
+    };
+  } catch (err) {
+    return { ok: false, runId, keyId, reason: err instanceof Error ? err.message : "Canonicalization error" };
   }
-
-  return {
-    ok: true,
-    runId,
-    keyId: jwk.kid || keyId,
-    journalEvents: events.length,
-    spineEntries: entries.length,
-    journalHead: prevEv,
-    spineHead: prevSp,
-    subjectSha256: bindingSha,
-  };
 }
 
 /* ------------------------------------------------------------------ 24-Hour Clockwheel SVG */

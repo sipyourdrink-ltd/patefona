@@ -134,7 +134,7 @@ if (fs.existsSync(credPath)) {
 
 // 5. Verify consistent ?v= cache-buster across index.html, 404.html, sw.js, and ALL local relative ESM imports
 const cssVerMatch = htmlRaw.match(/href="style\.css\?v=([^"]+)"/);
-const appVerMatch = htmlRaw.match(/src="app\.js\?v=([^"]+)"/);
+const appVerMatch = htmlRaw.match(/src="app\.js\?v=([^"&]+)(?:&amp;hotfix=[\w-]+)?"/);
 const verToken = cssVerMatch?.[1] || "";
 if (!verToken || appVerMatch?.[1] !== verToken) {
   fail(`index.html ?v= mismatch: style.css=${cssVerMatch?.[1]} vs app.js=${appVerMatch?.[1]}`);

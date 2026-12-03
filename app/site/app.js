@@ -849,6 +849,7 @@ function radioMeta() {
     program: radio.program || "",
     isPressing: Boolean((c.id && String(c.id).startsWith("g")) || c.matrix || c.catalog_no),
     scene: typeof c.scene === "number" ? state.sceneById.get(c.scene) || null : null,
+    association: c.association === true,
   };
 }
 
@@ -1607,9 +1608,9 @@ function whyBodyHtml({ includeLinks = true } = {}) {
           t,
         })
       : "";
+    const gradeHtml = rm?.association ? "" : `${grade(s)}<p class="why__note">${esc(t.whyNote[s.grade] || "")}</p>`;
     return `<p class="scene__book">${esc(bookLine(s))}</p>${x.chapter ? `<p class="scene__chapter">${esc(x.chapter)}</p>` : ""}
-      <blockquote class="scene__quote" lang="${x.sceneTranslated ? lang : "ru"}">${esc(x.scene)}${qTag}</blockquote>${grade(s)}
-      <p class="why__note">${esc(t.whyNote[s.grade] || "")}</p>${glossHtml}${linksHtml}`;
+      ${rm ? "" : `<blockquote class="scene__quote" lang="${x.sceneTranslated ? lang : "ru"}">${esc(x.scene)}${qTag}</blockquote>`}${gradeHtml}${glossHtml}${linksHtml}`;
   }
   if (rm) {
     if (!rm.rec) return `<p class="why__note">${esc(t.whyRadioIdle)}</p>`;
@@ -2900,11 +2901,9 @@ async function renderCredits() {
   const safe = safeUrl;
   const link = (u, text) => (safe(u) ? `<a href="${esc(safe(u))}" rel="noopener">${esc(text)}</a>` : `<span class="muted">—</span>`);
   const rows = state.credits.credits.map((c) => {
-    const s = typeof c.scene === "number" ? state.sceneById.get(c.scene) : null;
-    const scene = s ? sceneText(s).scene : typeof c.scene === "string" ? c.scene : "";
     const locBook = localizeBook(c.book || "", "", lang);
     return `<li class="credit"><div><p class="credit__what">${esc(c.music)}${c.association ? ` <span class="muted">· ${esc(t.assocL)}</span>` : ""}</p>
-      <p class="credit__where">${[locBook, c.work_year].filter(Boolean).map(esc).join(" · ")}</p>${scene ? `<p class="scene__quote" style="font-size:var(--fs-m)">${esc(scene)}</p>` : ""}</div>
+      <p class="credit__where">${[locBook, c.work_year].filter(Boolean).map(esc).join(" · ")}</p></div>
       <dl class="facts"><div><dt>${esc(t.artistL)}</dt><dd>${c.artist ? esc(String(c.artist).split("\n")[0]) : "—"}</dd></div>
       <div><dt>${esc(t.licence)}</dt><dd>${c.licence ? (safe(c.licence_url) ? link(c.licence_url, c.licence) : esc(c.licence)) : "—"}</dd></div>
       <div><dt>${esc(t.source)}</dt><dd>${link(c.page, t.source)}</dd></div>${c.file ? `<div><dt>${esc(t.fileL)}</dt><dd class="mono">${esc(c.file)}</dd></div>` : ""}</dl></li>`;
@@ -3003,7 +3002,7 @@ function renderTvRail() {
     <p class="tv-rail__program">${esc(state.channel === "kids" ? programName(radio.program || kidsProgramNow()) : state.channel === "tv1948" ? t.tv1948 : a ? programName(a.block[2]) : "")}</p>
     <p class="tv-rail__label">${esc(chLabel)}</p>
     <p class="tv-rail__now">${esc(nowLine)}</p>
-    ${s ? `<p class="tv-rail__book">${esc(bookLine(s))}</p><p class="tv-rail__scene">${esc(sceneText(s).scene)}</p>` : state.channel === "tv1948" ? `<p class="tv-rail__book">${esc(tv1948Sub)}</p>` : state.channel === "kids" ? `<p class="tv-rail__book">${esc(t.kidsNote)}</p>` : state.channel === "radio" && m.scene ? `<p class="tv-rail__book">${esc(bookLine(m.scene))}</p><p class="tv-rail__scene">${esc(sceneText(m.scene).scene)}</p>` : state.channel === "radio" && m.rec ? `<p class="tv-rail__book">${esc([m.composer || m.artist, m.label, m.year, m.licence].filter(Boolean).join(" · "))}</p>` : ""}
+    ${s ? `<p class="tv-rail__book">${esc(bookLine(s))}</p><p class="tv-rail__scene">${esc(sceneText(s).scene)}</p>` : state.channel === "tv1948" ? `<p class="tv-rail__book">${esc(tv1948Sub)}</p>` : state.channel === "kids" ? `<p class="tv-rail__book">${esc(t.kidsNote)}</p>` : state.channel === "radio" && m.scene ? `<p class="tv-rail__book">${esc(bookLine(m.scene))}</p>` : state.channel === "radio" && m.rec ? `<p class="tv-rail__book">${esc([m.composer || m.artist, m.label, m.year, m.licence].filter(Boolean).join(" · "))}</p>` : ""}
     <div class="tv-rail__next" id="tvNext"></div>`;
   if (focused === "exit") $('#tvRail [data-tv="exit"]')?.focus();
   const tvNextBox = $("#tvNext");

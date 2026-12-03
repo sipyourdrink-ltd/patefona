@@ -1,0 +1,54 @@
+name: "4. Human Station ID / Живой голосовой позывной (без ИИ-клонов)"
+description: "Propose a 10–20 s real human spoken station ID or time announcement under our zero-voice-cloning pledge."
+title: "[Voice ID] "
+labels: ["proposal", "desk:listeners"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Patefona airs real human spoken station IDs alongside clearly labelled synthetic continuity spots.
+        **Zero-cloning pledge:** Your spoken recording is aired only as submitted — never cloned, trained on, or altered by voice models.
+        Host your 10–20 s lossless/MP3 take on a public HTTPS link (Wikimedia Commons, Internet Archive, or personal site) — **do not upload binaries into GitHub Issues** and **do not include personal data**. **AI-generated music and AI-cloned voices are refused.**
+  - type: dropdown
+    id: proposal_type
+    attributes:
+      label: Proposal type
+      options:
+        - Human Voice ID
+    validations:
+      required: true
+  - type: input
+    id: spoken_line_and_language
+    attributes:
+      label: Spoken line & language
+      placeholder: "«Вы слушаете Патефону — музыку, которую слышат герои книг.» (RU)"
+    validations:
+      required: true
+  - type: input
+    id: archival_source_url
+    attributes:
+      label: Public HTTPS link to your spoken recording
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence (contribution list only)
+      options:
+        - CC0-1.0
+        - CC-BY-4.0
+        - PD
+        - PDM-1.0
+        - US-PD-pre1926
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights_and_public_notice
+    attributes:
+      label: Rights & public-submission confirmation
+      options:
+        - label: "I understand this submission is public on GitHub and contains no personal data."
+          required: true
+        - label: "I recorded this spoken line with my own natural human voice (not AI-generated or cloned), under one of the contribution-list licences (PD, PDM-1.0, US-PD-pre1926, CC0-1.0, CC-BY-4.0), and grant Patefona non-exclusive permission to broadcast and archive it unchanged. AI-generated music is refused."
+          required: true

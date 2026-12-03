@@ -39,6 +39,7 @@ import {
   renderNotFoundHtml,
   renderSharedFooter,
 } from "./js/pages.js?v=2026-11-30o";
+import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-11-30o";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);
@@ -556,7 +557,7 @@ function applyLang() {
   $("#tabs").innerHTML = ["air", "shelf", "find", "about"].map((k) => `<a href="#${k}" data-tab="${k}">${icon(k)}<span>${esc(t["tab" + k[0].toUpperCase() + k.slice(1)])}</span></a>`).join("");
   $("#tabs").setAttribute("aria-label", t.sections);
 
-  renderSharedFooter($("#siteFooter"), { lang, t, legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids" });
+  renderSharedFooter($("#siteFooter"), { lang, t, legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids", isTv: Boolean(state.tv || html.dataset.device === "tv") });
   syncOnairPassAlong(state.channel === "kids");
   renderTelemetrySlip();
 
@@ -1541,7 +1542,8 @@ async function setChannel(ch, { fromRoute = false } = {}) {
   }
   channelCtl.set(ch);
   tunerCtl.set(tunerPos(ch));
-  renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: ch === "kids" });
+  renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: ch === "kids", isTv: Boolean(state.tv || html.dataset.device === "tv") });
+  if (ch === "kids" && !views.studio?.hidden) { setTab("air"); history.replaceState(null, "", "#air"); }
   syncOnairPassAlong(ch === "kids");
   renderTelemetrySlip();
   if (was) await tuneIn({ auto: fromRoute });
@@ -1622,7 +1624,7 @@ function playQueue(list, start) {
   if (wasKids) {
     save("channel", "tv");
     radio.setStation(state.adultRadioCfg);
-    renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: false });
+    renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: false, isTv: Boolean(state.tv || html.dataset.device === "tv") });
     syncOnairPassAlong(false);
     renderTelemetrySlip();
   }
@@ -1682,6 +1684,7 @@ const views = {
   shelf: $("#view-shelf"),
   find: $("#view-find"),
   credits: $("#view-credits"),
+  studio: $("#view-studio"),
   about: $("#view-about"),
   pricing: $("#view-pricing"),
   streams: $("#view-streams"),
@@ -1974,6 +1977,17 @@ function syncOnairPassAlong(isKids) {
   bindPassAlongActions(box, { T });
 }
 
+function renderStudioView() {
+  if (!views.studio) return;
+  views.studio.innerHTML = renderStudioHtml(lang, T(), {
+    stats: {
+      scenes: state.catalog?.scenes?.length || 720,
+      cc0Rows: 2017,
+    },
+  });
+  bindStudioActions(views.studio, { getLang: () => lang, T });
+}
+
 function renderAbout() {
   views.about.innerHTML = renderAboutHtml(lang, T(), {
     scenes: state.catalog?.scenes?.length || 720,
@@ -2103,9 +2117,11 @@ function openSceneDialog() {
 }
 
 function enterTv() {
+  if (!views.studio?.hidden) setTab("air");
   state.tv = true;
   html.dataset.device = "tv";
   $("#air").classList.add("tv");
+  renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids", isTv: true });
   renderTelemetrySlip();
   for (const el of document.querySelectorAll("#top, #tabs, #siteFooter, .skip")) el.inert = true;
   for (const el of document.querySelectorAll("#volume, #tuner, #lamp [role=radio], #bgEq [role=radio]")) el.tabIndex = -1;
@@ -2125,6 +2141,7 @@ function exitTv() {
   state.tv = false;
   delete html.dataset.device;
   $("#air").classList.remove("tv");
+  renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids", isTv: false });
   renderTelemetrySlip();
   for (const el of document.querySelectorAll("#top, #tabs, #siteFooter, .skip")) el.inert = false;
   $("#volume").tabIndex = 0; $("#tuner").tabIndex = 0;
@@ -2206,11 +2223,18 @@ async function route() {
   if (tab === "tv1948") { history.replaceState(null, "", "#air"); setTab("air"); await setChannel("tv1948", { fromRoute: true }); await refreshAir(); return; }
   if (tab === "tv" || (html.dataset.device === "tv" && !state.tv)) { setTab("air"); await refreshAir(); enterTv(); return; }
   const name = views[tab] ? tab : "404";
+  if (name === "studio" && (state.channel === "kids" || state.tv || html.dataset.device === "tv")) {
+    history.replaceState(null, "", "#air");
+    setTab("air");
+    await refreshAir();
+    return;
+  }
   setTab(name);
   if (name === "air") await refreshAir();
   else if (name === "shelf") renderShelf(sub);
   else if (name === "find") renderFind(query?.startsWith("q=") ? query.slice(2) : undefined);
   else if (name === "credits") await renderCredits();
+  else if (name === "studio") renderStudioView();
   else if (name === "about") renderAbout();
   else if (name === "pricing") views.pricing.innerHTML = renderPricingHtml(lang, T());
   else if (name === "streams") {

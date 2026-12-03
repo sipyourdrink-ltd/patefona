@@ -1,0 +1,77 @@
+name: "2. Archival 78 rpm Record / Находка на шеллаке (78 об/мин)"
+description: "Propose a pre-1926 (or 1926 for Public Domain Day 2027) archival transfer with matrix/label provenance."
+title: "[78 rpm] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a public archival HTTPS link (Internet Archive Great 78 Project, Library of Congress National Jukebox, or Wikimedia Commons). **Do not attach audio files**, and **do not include personal data**. **AI-generated music is refused.**
+  - type: dropdown
+    id: proposal_type
+    attributes:
+      label: Proposal type
+      options:
+        - Archival 78 rpm record
+    validations:
+      required: true
+  - type: input
+    id: recording_title_and_performer
+    attributes:
+      label: Work, performer, label & matrix number
+      placeholder: "Carlos Gardel — Mi noche triste (Disco Nacional 18010, matrix 598)"
+    validations:
+      required: true
+  - type: input
+    id: recording_year
+    attributes:
+      label: Recording first publication year
+      description: "4-digit year the recording was first published (US recordings / World stream cutoff: <= 1925 in 2026; <= 1926 from 2027-01-01)."
+      placeholder: "1917"
+    validations:
+      required: true
+  - type: input
+    id: latest_creator_death_year
+    attributes:
+      label: Latest creator death year
+      description: "Latest death year among composer and lyricist."
+      placeholder: "1935"
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence (contribution list only)
+      options:
+        - PD
+        - PDM-1.0
+        - US-PD-pre1926
+        - CC0-1.0
+        - CC-BY-4.0
+    validations:
+      required: true
+  - type: dropdown
+    id: target_stream_scope
+    attributes:
+      label: Target stream scope
+      options:
+        - world
+        - eu
+        - kids
+    validations:
+      required: true
+  - type: input
+    id: archival_source_url
+    attributes:
+      label: Archival source URL
+      placeholder: "https://archive.org/details/78_..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights_and_public_notice
+    attributes:
+      label: Rights & public-submission confirmation
+      options:
+        - label: "I understand this submission is public on GitHub and contains no personal data."
+          required: true
+        - label: "The proposed recording falls under one of the contribution-list licences (PD, PDM-1.0, US-PD-pre1926, CC0-1.0, CC-BY-4.0) and is not AI-generated music (AI-generated music is refused)."
+          required: true

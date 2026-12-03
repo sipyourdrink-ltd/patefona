@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Open Control Room on patefona.com / Открытая аппаратная"
+    url: https://patefona.com/#studio
+    about: "Live stream status, 24h clockwheel, in-browser Ed25519 receipt verification, and MCP quickstart."
+  - name: "Rights, Attribution & Security Inquiries"
+    url: mailto:concerns@patefona.com
+    about: "Report copyright, attribution, or security issues privately (see SECURITY.md)."

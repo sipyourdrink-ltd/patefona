@@ -156,7 +156,7 @@ export function bindPassAlongActions(root, { T }) {
   });
 }
 
-export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, isPreview = false, isKids = false }) {
+export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, isPreview = false, isKids = false, isTv = false }) {
   if (!footerEl) return;
   const credit = SHARED_LEGAL.footer.credit;
   const loc = credit.locales[lang] || credit.locales.en;
@@ -164,6 +164,7 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
 
   const labelMap = {
     about: t.navAbout,
+    studio: t.navStudio,
     streams: t.navStreams,
     mcp: t.navMcp,
     pricing: t.navPricing,
@@ -174,6 +175,7 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
   };
   const hashHrefMap = {
     about: "#about",
+    studio: "#studio",
     streams: "#streams",
     mcp: "#mcp",
     pricing: "#pricing",
@@ -184,12 +186,15 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
   };
 
   // Start from sipyourdrink-ltd/legal bySite["patefona.com"] (About · Terms · Privacy · 404)
-  // and keep For Cafés & Spaces + MCP + Pricing + Licences alongside About for station navigation.
+  // and keep Control Room (hidden in Kids 0+ and TV mode) + For Cafés & Spaces + MCP + Pricing + Licences alongside About.
   const baseKeys = (SHARED_LEGAL.footer.links.bySite?.["patefona.com"] || SHARED_LEGAL.footer.links.default || []).map((x) => x.key);
   const orderedKeys = [];
   for (const k of baseKeys) {
     orderedKeys.push(k);
-    if (k === "about") orderedKeys.push("streams", "mcp", "pricing", "credits");
+    if (k === "about") {
+      if (!isKids && !isTv) orderedKeys.push("studio");
+      orderedKeys.push("streams", "mcp", "pricing", "credits");
+    }
   }
   const linksHtml = orderedKeys
     .filter((k, idx) => orderedKeys.indexOf(k) === idx)

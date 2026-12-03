@@ -13,7 +13,7 @@
 </p>
 </div>
 
-24/7 non-commercial radio of public-domain 78 rpm records mixed with music tied to scenes in novels, late-1940s KVN-49 HLS television, and stateless MCP server powering **[patefona.com](https://patefona.com)** (`4,614` cleared recordings, `1,331` of them linked to book scenes; the catalogue holds `720` scenes, plus `31` curated shelves).
+24/7 non-commercial radio of public-domain 78 rpm records mixed with music tied to scenes in novels, late-1940s KVN-49 HLS television, and stateless MCP server powering **[patefona.com](https://patefona.com)** (admitted public-domain and open-licensed recordings; the catalogue holds `720` book scenes and `31` curated shelves).
 
 This repository ships the complete station engine (code, DSP filters, WebGL/WebAudio front-end, deployment units, and a 5-track public-domain fixture under `examples/`). Audio archives and production schedules live outside Git.
 
@@ -45,7 +45,7 @@ examples/ or host library
   │
   └─ Web Cabinet & Stateless MCP (app/site/ · app/mixer/)
         ├─ 3 cabinets × 3 eras, WebGL barrel-CRT shader, 6-stage Web Audio Background Mode
-        ├─ Stateless Streamable HTTP MCP (POST /mcp, SEP-1649 /.well-known/mcp.json, stdlib only)
+        ├─ Stateless Streamable HTTP MCP (POST /mcp, SEP-1649 /.well-known/mcp.json, stdlib + cryptography for local Ed25519 verification)
         └─ Quota-guarded literary shelf mixer (/api/mix) + HMAC-SHA256 double opt-in (/api/mix/subscribe)
 ```
 
@@ -57,7 +57,7 @@ examples/ or host library
 | **`-17 LUFS` Master Bus & 1926 Valve Stage** | `app/radio/playout.py`, `app/radio/analyze.py`, `app/radio/timemarks.py` | Pre-measured cue points and integrated loudness (`ebur128`); 4× oversampled true-peak ceiling at `-1.5 dBTP`; parallel sample-aligned asymmetric `tanh` even-harmonic saturation (`+0.05 LU` level-matched); deterministic sine/resonator synthesis for `:00` / `:30` time marks. |
 | **6-Stage Background Mode** | `app/site/js/background-eq.js` | Client-side Web Audio API externalization chain for reading/work: Mid/Side matrix, ITD + head-shadow crossfeed, air-absorption high shelf, early reflections, velvet-noise room IR convolution, and gentle bus compression. |
 | **KVN-49 HLS Television** | `app/tv/vps2/bin/`, `app/site/js/crt-webgl.js`, `app/site/js/tv-hls.js` | Effects are baked offline (`H.264 High@4.0`, closed 2 s GOP, `AAC-LC 128k`) so live `ffmpeg -re -c copy` playout uses `<1%` of one core and survives restarts via `resume.json` + `#EXT-X-DISCONTINUITY`. |
-| **Stateless MCP Server** | `app/mixer/mcp_server.py`, `server.json`, `app/site/.well-known/mcp.json` | Zero-dependency Python stdlib JSON-RPC 2.0 handler (`2025-06-18` / `2025-03-26` / `2024-11-05`) exposing 8 tools (`now_playing`, `list_streams`, `setup_device`, `search_archive`, `get_schedule`, `curate_for_activity`, `get_broadcast_receipt`, `verify_day_receipt`), 2 resources, and 2 prompts. |
+| **Stateless MCP Server** | `app/mixer/mcp_server.py`, `server.json`, `app/site/.well-known/mcp.json` | Python stdlib JSON-RPC 2.0 handler (`2025-06-18` / `2025-03-26` / `2024-11-05`) plus `cryptography` for local Ed25519 receipt verification, exposing 8 tools (`now_playing`, `list_streams`, `setup_device`, `search_archive`, `get_schedule`, `curate_for_activity`, `get_broadcast_receipt`, `verify_day_receipt`), 2 resources, and 2 prompts. |
 
 ---
 

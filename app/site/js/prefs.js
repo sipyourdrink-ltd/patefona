@@ -52,6 +52,7 @@ export const isPreview = q.has("preview") || ["localhost", "127.0.0.1", ""].incl
 const ua = navigator.userAgent || "";
 export const isTvUa = /Android TV|Android.*TV|AFT[A-Z0-9]+|Silk\/|BRAVIA|SmartTV|SMART-TV|GoogleTV|SHIELD|MIBOX|Tizen|Web0S|VIDAA|NetCast|HbbTV|CrKey|TV Bro/i.test(ua);
 export const isIOS = /iP(hone|ad|od)/.test(navigator.platform) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+export const isSafari = isIOS || /^((?!chrome|chromium|crios|fxios|fxa|edg|opr|opios|vivaldi|brave|duckduckgo|yandex|samsungbrowser|ucbrowser|android).)*safari/i.test(ua);
 export const canAirPlay = "WebKitPlaybackTargetAvailabilityEvent" in window;
 export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

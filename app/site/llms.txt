@@ -1,6 +1,6 @@
 # Patefona (patefona.com)
 
-> 24/7 non-commercial radio station of public-domain 78 rpm records mixed with open-licensed recordings tied to scenes in novels (4,614 cleared recordings, 1,331 of them linked to book scenes; 720 book scenes with quotes in the catalogue, 31 curated book & theme shelves), plus a late-1940s KVN-49 HLS television channel. Made by one person (Alex Chernysh). Zero ads, zero DRM.
+> 24/7 non-commercial radio station of public-domain 78 rpm records mixed with music tied to scenes in novels (admitted public-domain and open-licensed recordings, 720 book scenes with quotes in the catalogue, 31 curated book & theme shelves), plus a late-1940s KVN-49 HLS television channel. Made by one person (Alex Chernysh). Zero ads, zero DRM.
 
 ## Agent & MCP Entry Points
 

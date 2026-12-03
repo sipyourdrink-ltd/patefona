@@ -832,8 +832,8 @@ export function renderPrivacyHtml(lang, t, { published = false, isPreview = fals
       </section>
 
       <section class="prose__sec">
-        <h2 class="prose__h2">2. Со следующей сессии: добровольная статистика прослушивания (ст. 6(1)(a) GDPR)</h2>
-        <p class="prose__p">При возвращении в новой сессии внизу страницы спокойно и без блокировки эфира появляется карточка с двумя равновесными кнопками (<code>Да, я не против</code> / <code>Нет, спасибо</code>) и кнопкой закрытия (<code>×</code>). Закрытие карточки не считается согласием и убирает повторные напоминания.</p>
+        <h2 class="prose__h2">2. Добровольная статистика прослушивания (ст. 6(1)(a) GDPR)</h2>
+        <p class="prose__p">Разрешить или отклонить статистику прослушивания можно в любой момент переключателем на странице «Приватность» (<code>#privacy</code>); отдельного запроса сайт не показывает. Без явного выбора ничего не отправляется.</p>
         <p class="prose__p">Только при явном согласии (<code>patefona:telemetry = "granted"</code>) отправляются короткие перечислимые события о режимах плеера: <code>listen-start</code>, <code>listen-dwell</code>, <code>stream-play</code>, <code>channel-switch</code>, <code>track-skip</code>, <code>filter-change</code> / <code>filter-keep</code>, <code>shelf-open</code> / <code>shelf-play</code>, <code>section-dwell</code> и счётчик совпадений <code>find-search</code> / <code>ai-mix-request</code> / <code>subscribe-submit</code> (только короткие коды режимов и числа — <strong>никаких текстов поисковых запросов, свободного текста или адресов почты</strong>).</p>
       </section>
 
@@ -863,8 +863,8 @@ export function renderPrivacyHtml(lang, t, { published = false, isPreview = fals
     </section>
 
     <section class="prose__sec">
-      <h2 class="prose__h2">2. Returning session: optional listening notes (GDPR Art. 6(1)(a))</h2>
-      <p class="prose__p">When you return in a later session, a calm, non-modal listener slip appears above the footer with two equal-weight buttons (<code>Sure, I don't mind</code> / <code>No, thank you</code>) and a close button (<code>×</code>). Closing without accepting is never treated as consent and suppresses further prompts.</p>
+      <h2 class="prose__h2">2. Optional listening notes (GDPR Art. 6(1)(a))</h2>
+      <p class="prose__p">You can enable or decline listening notes at any time with the switch on the Privacy page (<code>#privacy</code>); the site shows no prompt for it. Without an explicit choice nothing is sent.</p>
       <p class="prose__p">Only when explicitly granted (<code>patefona:telemetry = "granted"</code>) do we send short finite enum/count events: <code>listen-start</code>, <code>listen-dwell</code>, <code>stream-play</code>, <code>channel-switch</code>, <code>track-skip</code>, <code>filter-change</code> / <code>filter-keep</code>, <code>shelf-open</code> / <code>shelf-play</code>, <code>section-dwell</code>, and match counts on <code>find-search</code> / <code>ai-mix-request</code> / <code>subscribe-submit</code> (finite mode codes and integer counts only — <strong>never raw search queries, book/scene free text, or email addresses</strong>).</p>
     </section>
 

@@ -166,4 +166,12 @@ const llmsRaw = fs.readFileSync(path.join(HERE, "llms.txt"), "utf-8");
   console.log("PASS 5: CC BY segment music metadata polling verified");
 }
 
+// 6. The inline Privacy fallback no longer describes the retired return-visit card
+{
+  const pagesRaw = fs.readFileSync(path.join(HERE, "js/pages.js"), "utf-8");
+  assert.doesNotMatch(pagesRaw, /listener slip appears above the footer/, "pages.js fallback must not describe the retired card (EN)");
+  assert.doesNotMatch(pagesRaw, /появляется карточка с двумя равновесными кнопками/, "pages.js fallback must not describe the retired card (RU)");
+  console.log("PASS 6: inline Privacy fallback follows the page (no return-visit card)");
+}
+
 console.log("✅ test_calm_ui PASSED: all calm-UI unit invariants verified.");

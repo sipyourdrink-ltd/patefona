@@ -17,6 +17,32 @@ def fake_fetcher(url: str, timeout: float = 2.5):
     return None
 
 
+class TestVerificationGuide(unittest.TestCase):
+    """The verifier's tools take content (`receipt`, `entries`), not URLs; the example must be a sendable request."""
+
+    def test_mcp_verify_calls_are_sendable_jsonrpc_requests(self):
+        g = mcp_server._build_verification_guide(
+            "https://patefona.com/data/schedule/receipts/eu/2026-12-01.receipt.json",
+            "ab" * 32,
+            "https://patefona.com/.well-known/bernstein-keys.json",
+            "patefona-ed25519-20261201",
+        )
+        expected_args = {"mcpVerifyReceiptCall": ("verify_receipt", {"receipt"}), "mcpVerifyChainCall": ("verify_chain", {"entries", "kind"})}
+        for key, (tool, args) in expected_args.items():
+            call = g[key]
+            self.assertEqual(call["endpoint"], "https://mcp.bernstein.run/mcp")
+            req = call["request"]
+            self.assertEqual(set(req), {"jsonrpc", "id", "method", "params"})  # no transport fields in the body
+            self.assertEqual(req["jsonrpc"], "2.0")
+            self.assertIsInstance(req["id"], int)  # without an id it is a notification: no verdict comes back
+            self.assertEqual(req["method"], "tools/call")
+            self.assertEqual(req["params"]["name"], tool)
+            self.assertEqual(set(req["params"]["arguments"]), args)
+            self.assertTrue(set(call["fill"]) <= args)
+            json.dumps(call)
+        self.assertNotIn("receipt_url", json.dumps([g["mcpVerifyReceiptCall"]["request"], g["mcpVerifyChainCall"]["request"]]))
+
+
 class TestMcpJsonRpc(unittest.TestCase):
     def rpc(self, method: str, params=None, req_id=1):
         body = {"jsonrpc": "2.0", "id": req_id, "method": method}

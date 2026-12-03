@@ -3,7 +3,7 @@
 // Shader math adapted from gingerbeardman/webgl-crt-shader (MIT) + Patefona's 1948 / 1926 tone curves.
 // Automatically falls back to attachScreenFx (2D Canvas) if WebGL is unavailable or [data-perf="low"] is active.
 
-import { attachScreenFx } from "./screenfx.js?v=2026-11-30o";
+import { attachScreenFx } from "./screenfx.js?v=2026-12-03d";
 
 const VERT_SRC = `
 attribute vec2 a_pos;
@@ -88,7 +88,7 @@ void main() {
   float g = texture2D(u_tex, uv).g;
   float b = texture2D(u_tex, uv - vec2(fringe, 0.0)).b;
   float luma = 0.299 * r + 0.587 * g + 0.114 * b;
-  // Lift deep shadows slightly (1948 kinescope curve: 0 -> 0.045, midtones preserved)
+  // Lift deep shadows slightly (1948 kinescope look curve: 0 -> 0.045, mid preserved)
   luma = clamp(0.042 + luma * 0.958, 0.0, 1.0);
   luma = clamp((luma - 0.5) * 1.10 + 0.51, 0.0, 1.0);
 

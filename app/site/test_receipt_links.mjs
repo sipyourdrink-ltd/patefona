@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Regression lock for Bug #1 & Issue #1 item (1) (`node app/site/test_receipt_links.mjs`):
+// Regression lock for broadcast-receipt link resolution (`node app/site/test_receipt_links.mjs`):
 //   1. `resolveBroadcastReceiptLinks` extracts `latest.verify_url` & `scopes[scope].verify_url` + `receipt_url`
 //      from `patefona.broadcast-receipts/1` (`latest.json`).
 //   2. Strictly pins `VERIFY_URL_RE` to `^https://mcp\.bernstein\.run/verify/[0-9a-f]{64}(?:\?[^\s]*)?$`.

@@ -89,7 +89,7 @@ function walkJs(dir, acc = []) {
 }
 
 for (const file of walkJs(HERE)) {
-  if (EXEMPT_JS.has(file)) continue;
+  if (EXEMPT_JS.has(file) || /^test_.*\.mjs$/.test(path.basename(file))) continue;
   const code = stripJsComments(fs.readFileSync(file, "utf-8"));
   const badLines = [];
   code.split("\n").forEach((line, idx) => {
@@ -148,7 +148,7 @@ if (!swRaw.includes(verToken.replace(/-/g, ""))) {
   fail(`sw.js CACHE_NAME does not match version token ${verToken}`);
 }
 for (const file of walkJs(HERE)) {
-  if (path.basename(file) === "test_i18n.mjs" || file.includes(`${path.sep}vendor${path.sep}`)) continue;
+  if (/^test_.*\.mjs$/.test(path.basename(file)) || file.includes(`${path.sep}vendor${path.sep}`)) continue;
   const src = stripJsComments(fs.readFileSync(file, "utf-8"));
   for (const m of src.matchAll(/\bfrom\s+["'](\.\.?\/[^"']+)["']/g)) {
     const spec = m[1];

@@ -6,8 +6,8 @@
 //   4. CC0-1.0 Book->Scene->Music dataset download card & Station IDs / Historic IANA Clocks / Bumpers Showcase.
 // Zero hardcoded Cyrillic literals in this module (enforced by test_i18n.mjs; all copy lives in js/i18n.js).
 
-import { esc, icon } from "./cards.js?v=2026-12-03e";
-import { reducedMotion } from "./prefs.js?v=2026-12-03e";
+import { esc, icon } from "./cards.js?v=2026-12-04a";
+import { reducedMotion } from "./prefs.js?v=2026-12-04a";
 
 const ANGLOPHONE_PD_AUTHOR_RE = /\b(Orwell|Joyce|Fitzgerald)\b/i;
 export const GLOSS_KEYS = ["newspeak", "nadsat", "cityspeak"];
@@ -313,9 +313,8 @@ export function renderRearPanelHtml({ t, lamp = "warm", airplayActive = false, d
   const patchBtns = modes.map((m) => {
     const checked = lamp === m;
     const disabled = m === "am" && (airplayActive || dspDisabled);
-    const reason = amReason || t.amNoAirplay;
     const label = t[`lamp_${m}`] || m;
-    return `<button type="button" role="radio" class="rear-jack-btn" data-rear-lamp="${m}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}"${disabled ? ` aria-disabled="true" title="${esc(reason)}"` : ""}>
+    return `<button type="button" role="radio" class="rear-jack-btn" data-rear-lamp="${m}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}"${disabled ? ' aria-disabled="true"' : ""}>
       <span class="rear-jack-btn__dot" aria-hidden="true"></span><span>${esc(label)}</span>
     </button>`;
   }).join("");

@@ -1,9 +1,9 @@
 // Editorial pages (About, Pricing, Terms, Privacy, 404) & Resend Double Opt-In form.
 // Editorial layout pacing (caption -> display H1 -> 65ch body).
 
-import { esc, icon } from "./cards.js?v=2026-12-03e";
-import { SHARED_LEGAL } from "./shared-legal.js?v=2026-12-03e";
-import { renderPostApocNoteHtml, renderCc0DatasetCardHtml } from "./cabinet-extras.js?v=2026-12-03e";
+import { esc, icon } from "./cards.js?v=2026-12-04a";
+import { SHARED_LEGAL } from "./shared-legal.js?v=2026-12-04a";
+import { renderPostApocNoteHtml, renderCc0DatasetCardHtml } from "./cabinet-extras.js?v=2026-12-04a";
 
 const EMAIL_RE = /^[^\s@<>"'/\\]{1,64}@[^\s@<>"'./\\]+\.[^\s@<>"'/\\]{2,}$/;
 
@@ -209,7 +209,8 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
   const ageBadge = isKids ? t.ageBadgeKids : t.ageBadge;
   const ageNote = isKids ? t.ageNoteKids : t.ageNote;
   const repoLine = isKids ? "" : `\n  <p class="site-footer__repo">${renderRepoPlaqueHtml(lang)}</p>`;
-  footerEl.innerHTML = `<p class="site-footer__note"><span>${esc(loc.prefix)} · </span><a href="${esc(credit.href)}" rel="noopener">${esc(credit.label)}</a><span>. ${esc(loc.suffix)} </span><span class="age-mark" title="${esc(ageNote)}">${esc(ageBadge)}</span></p>
+  // credit.locales.*.suffix stays in the generated legal snapshot; the footer renders prefix + link only.
+  footerEl.innerHTML = `<p class="site-footer__note"><span>${esc(loc.prefix)} · </span><a href="${esc(credit.href)}" rel="noopener">${esc(credit.label)}</a> <span class="age-mark" title="${esc(ageNote)}">${esc(ageBadge)}</span></p>
   <nav class="site-footer__nav" id="footerNav" aria-label="${esc(t.footerNavAria)}">${linksHtml}</nav>${repoLine}`;
 }
 
@@ -329,7 +330,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
       <section class="prose__sec">
         <h2 class="prose__h2">Оформление, приложения и собственные плееры</h2>
-        <p class="prose__p">Что до интерфейса — простите, у автора наконец остался ровно один любимый бумажно-книжный шаблон на все его сайты (при всей смене местных корпусов и эпох). Но, как говаривал Козьма Прутков, зри в корень: станция гладко работает как устанавливаемое приложение Google Chrome и на телевизорах Android TV; отдельные нативные приложения для iOS и Android запланированы, но пока ждут свободных рук и ресурсов.</p>
+        <p class="prose__p">В оформлении — один бумажно-книжный шаблон на все сайты автора (при трёх местных вариантах корпуса и трёх эпохах на шкале). Как говаривал Козьма Прутков, зри в корень: станция гладко работает как устанавливаемое приложение Google Chrome и на телевизорах Android TV; отдельные нативные приложения для iOS и Android запланированы, но пока ждут свободных рук и ресурсов.</p>
         <p class="prose__p">Воспользуйтесь готовыми плейлистами <code>.m3u</code> в разделе <a href="#streams">${esc(t.navStreams)}</a>, если вашей милости будет угодно слушать нас во внешнем плеере, или напишите собственный — и мы скажем вам спасибо. Даже в эфире. Даже не голосом ИИ.</p>
       </section>
 
@@ -381,7 +382,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
     <section class="prose__sec">
       <h2 class="prose__h2">House style, apps &amp; external players</h2>
-      <p class="prose__p">As for the UI, sorry — I finally have only one warm paper-and-serif house template across all my sites (even with three cabinet layouts and three eras on the dial). Look to the root, as Kozma Prutkov said: it is built to run smoothly as an installable Google Chrome App and on Android TVs; native iOS and Android apps are planned, just resource-blocked for now.</p>
+      <p class="prose__p">The house style uses one warm paper-and-serif template across all the author's sites (with three cabinet layouts and three eras on the dial). Look to the root, as Kozma Prutkov said: it is built to run smoothly as an installable Google Chrome App and on Android TVs; native iOS and Android apps are planned, just resource-blocked for now.</p>
       <p class="prose__p">Use the <a href="#streams"><code>.m3u</code> playlists provided</a> if your graciousness would care to listen in an external player, or write your own — and we'll say thank you. Even on air. Even not in an AI voice.</p>
     </section>
 
@@ -553,7 +554,7 @@ export function renderStreamsHtml(lang, t) {
       <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
       <p class="eyebrow">Прямые потоки · VLC · Sonos · Проектор</p>
       <h1 class="prose__h1" id="h-streams">В кафе, книжную лавку и зал</h1>
-      <p class="prose__lead">Потоки открытого достояния и свободных лицензий — без рекламы, без DRM и без разговорных перебивок поверх чтения. Вставьте ссылку в VLC, сетевой ресивер, Raspberry Pi или проектор.</p>
+      <p class="prose__lead">Потоки открытого достояния и свободных лицензий — без рекламы и без DRM. Вставьте ссылку в VLC, сетевой ресивер, Raspberry Pi или проектор.</p>
 
       <p><a class="btn btn--primary" href="${esc(COMBINED_M3U_URL)}" download="patefona-streams.m3u">${icon("dl")}${esc(t.downloadAllM3u)}</a></p>
 
@@ -831,8 +832,8 @@ export function renderPrivacyHtml(lang, t, { published = false, isPreview = fals
       </section>
 
       <section class="prose__sec">
-        <h2 class="prose__h2">2. Со следующей сессии: добровольная статистика прослушивания (ст. 6(1)(a) GDPR)</h2>
-        <p class="prose__p">При возвращении в новой сессии внизу страницы спокойно и без блокировки эфира появляется карточка с двумя равновесными кнопками (<code>Да, я не против</code> / <code>Нет, спасибо</code>) и кнопкой закрытия (<code>×</code>). Закрытие карточки не считается согласием и убирает повторные напоминания.</p>
+        <h2 class="prose__h2">2. Добровольная статистика прослушивания (ст. 6(1)(a) GDPR)</h2>
+        <p class="prose__p">Разрешить или отклонить статистику прослушивания можно в любой момент переключателем на странице «Приватность» (<code>#privacy</code>); отдельного запроса сайт не показывает. Без явного выбора ничего не отправляется.</p>
         <p class="prose__p">Только при явном согласии (<code>patefona:telemetry = "granted"</code>) отправляются короткие перечислимые события о режимах плеера: <code>listen-start</code>, <code>listen-dwell</code>, <code>stream-play</code>, <code>channel-switch</code>, <code>track-skip</code>, <code>filter-change</code> / <code>filter-keep</code>, <code>shelf-open</code> / <code>shelf-play</code>, <code>section-dwell</code> и счётчик совпадений <code>find-search</code> / <code>ai-mix-request</code> / <code>subscribe-submit</code> (только короткие коды режимов и числа — <strong>никаких текстов поисковых запросов, свободного текста или адресов почты</strong>).</p>
       </section>
 
@@ -862,8 +863,8 @@ export function renderPrivacyHtml(lang, t, { published = false, isPreview = fals
     </section>
 
     <section class="prose__sec">
-      <h2 class="prose__h2">2. Returning session: optional listening notes (GDPR Art. 6(1)(a))</h2>
-      <p class="prose__p">When you return in a later session, a calm, non-modal listener slip appears above the footer with two equal-weight buttons (<code>Sure, I don't mind</code> / <code>No, thank you</code>) and a close button (<code>×</code>). Closing without accepting is never treated as consent and suppresses further prompts.</p>
+      <h2 class="prose__h2">2. Optional listening notes (GDPR Art. 6(1)(a))</h2>
+      <p class="prose__p">You can enable or decline listening notes at any time with the switch on the Privacy page (<code>#privacy</code>); the site shows no prompt for it. Without an explicit choice nothing is sent.</p>
       <p class="prose__p">Only when explicitly granted (<code>patefona:telemetry = "granted"</code>) do we send short finite enum/count events: <code>listen-start</code>, <code>listen-dwell</code>, <code>stream-play</code>, <code>channel-switch</code>, <code>track-skip</code>, <code>filter-change</code> / <code>filter-keep</code>, <code>shelf-open</code> / <code>shelf-play</code>, <code>section-dwell</code>, and match counts on <code>find-search</code> / <code>ai-mix-request</code> / <code>subscribe-submit</code> (finite mode codes and integer counts only — <strong>never raw search queries, book/scene free text, or email addresses</strong>).</p>
     </section>
 

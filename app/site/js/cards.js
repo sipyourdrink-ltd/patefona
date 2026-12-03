@@ -1,7 +1,7 @@
 // Our own frames for the screen. They replace the picture (never sit on top of a playing YouTube player),
 // so the era treatment (raster, monochrome, 30 lines) is allowed on them.
 
-import { SYD_ICON_BODIES } from "./syd-icons.js?v=2026-12-03e";
+import { SYD_ICON_BODIES } from "./syd-icons.js?v=2026-12-04a";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 

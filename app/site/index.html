@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/PT_Serif-Web-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/PT_Sans-Narrow-Web-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ?v=: Cloudflare gives .js/.css a 4 h browser TTL over nginx's no-cache; bump on every code deploy -->
-<link rel="stylesheet" href="style.css?v=2026-12-03e">
+<link rel="stylesheet" href="style.css?v=2026-12-04a">
 <script>
   window.patefonaBeforeSend = function (type, payload) {
     try {
@@ -59,6 +59,7 @@
     }
     try { var s = JSON.parse(localStorage.getItem("patefona:skin")); if (s) d.dataset.skin = s; } catch (e) {}
     try { var v = JSON.parse(localStorage.getItem("patefona:variant")); if (v) d.dataset.variant = v; } catch (e) {}
+    try { if (JSON.parse(localStorage.getItem("patefona:deck_open")) === true) d.dataset.deckOpen = "true"; } catch (e) {}
     var tm = "system";
     try { var st = JSON.parse(localStorage.getItem("patefona:theme")); if (st === "light" || st === "dark" || st === "system") tm = st; } catch (e) {}
     if (q.get("theme") === "light" || q.get("theme") === "dark" || q.get("theme") === "system") tm = q.get("theme");
@@ -75,7 +76,7 @@
   })();
 </script>
 <script defer src="https://analytics.alexchernysh.com/script.js" data-website-id="67a15905-3b22-40b5-997a-233c7032f6c8" data-domains="patefona.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-before-send="patefonaBeforeSend"></script>
-<script type="module" src="app.js?v=2026-12-03e"></script>
+<script type="module" src="app.js?v=2026-12-04a"></script>
 </head>
 <body class="pf">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -121,7 +122,7 @@
     <div class="air" id="air">
       <div class="col col--stage">
         <section class="stage" id="stage" aria-label="Station player">
-          <div class="set" id="set" data-screen="off" data-meters="idle">
+          <div class="set" id="set" data-screen="off" data-meters="idle" data-channel="radio">
             <div class="set__body">
               <div class="set__screen">
                 <div class="set__tube">
@@ -151,27 +152,34 @@
               </div>
 
               <div class="set__deck">
-                <div class="ctl vernier" id="tuner" role="slider" aria-label="Channel">
-                  <span class="vernier__face"><span class="vernier__st vernier__st--tv" data-i18n="tv">TV</span><span class="vernier__index"></span><span class="vernier__dial" id="tunerDial"></span><span class="vernier__st vernier__st--radio" data-i18n="radio">Radio</span></span>
-                  <span class="ctl__label" data-i18n="tuner">Channel</span>
-                </div>
-
-                <div class="ctl ctl--lamp" id="lamp" role="radiogroup" aria-label="Tone" data-value="warm">
-                  <span class="ctl__label" data-i18n="lamp">Tone</span>
-                  <div class="lamp__opts">
-                    <button type="button" role="radio" data-v="clean" aria-label="Clean" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="lampShort_clean">Clean</span><span class="lg" data-i18n="lamp_clean">Clean</span></button>
-                    <button type="button" role="radio" data-v="warm" aria-label="Valve" aria-checked="true" tabindex="0"><span class="sh" data-i18n="lampShort_warm">Valve</span><span class="lg" data-i18n="lamp_warm">Valve</span></button>
-                    <button type="button" role="radio" data-v="am" aria-label="AM 1926" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="lampShort_am">AM</span><span class="lg" data-i18n="lamp_am">AM 1926</span></button>
+                <div class="set__deck-secondary" id="deckSecondary">
+                  <div class="ctl vernier" id="tuner" role="slider" aria-label="Channel">
+                    <span class="vernier__face"><span class="vernier__st vernier__st--tv" data-i18n="tv">TV</span><span class="vernier__index"></span><span class="vernier__dial" id="tunerDial"></span><span class="vernier__st vernier__st--radio" data-i18n="radio">Radio</span></span>
+                    <span class="ctl__label" data-i18n="tuner">Channel</span>
                   </div>
-                </div>
 
-                <div class="ctl ctl--bg" id="bgEq" role="radiogroup" aria-label="Background Mode" data-value="off">
-                  <span class="ctl__label" data-i18n="bg">Background Mode</span>
-                  <div class="bg__opts">
-                    <button type="button" role="radio" data-v="off" aria-label="Off" aria-checked="true" tabindex="0"><span class="sh" data-i18n="bgShort_off">Off</span><span class="lg" data-i18n="bg_off">Off</span></button>
-                    <button type="button" role="radio" data-v="room" aria-label="My Room" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_room">Room</span><span class="lg" data-i18n="bg_room">My Room</span></button>
-                    <button type="button" role="radio" data-v="living" aria-label="Living Room" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_living">Living</span><span class="lg" data-i18n="bg_living">Living Room</span></button>
-                    <button type="button" role="radio" data-v="cafe" aria-label="Cafe" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_cafe">Cafe</span><span class="lg" data-i18n="bg_cafe">Cafe</span></button>
+                  <div class="ctl ctl--lamp" id="lamp" role="radiogroup" aria-label="Tone" data-value="warm">
+                    <span class="ctl__label" data-i18n="lamp">Tone</span>
+                    <div class="lamp__opts">
+                      <button type="button" role="radio" data-v="clean" aria-label="Clean" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="lampShort_clean">Clean</span><span class="lg" data-i18n="lamp_clean">Clean</span></button>
+                      <button type="button" role="radio" data-v="warm" aria-label="Valve" aria-checked="true" tabindex="0"><span class="sh" data-i18n="lampShort_warm">Valve</span><span class="lg" data-i18n="lamp_warm">Valve</span></button>
+                      <button type="button" role="radio" data-v="am" aria-label="AM 1926" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="lampShort_am">AM</span><span class="lg" data-i18n="lamp_am">AM 1926</span></button>
+                    </div>
+                  </div>
+
+                  <div class="ctl ctl--bg" id="bgEq" role="radiogroup" aria-label="Background Mode" data-value="off">
+                    <span class="ctl__label" data-i18n="bg">Background Mode</span>
+                    <div class="bg__opts">
+                      <button type="button" role="radio" data-v="off" aria-label="Off" aria-checked="true" tabindex="0"><span class="sh" data-i18n="bgShort_off">Off</span><span class="lg" data-i18n="bg_off">Off</span></button>
+                      <button type="button" role="radio" data-v="room" aria-label="My Room" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_room">Room</span><span class="lg" data-i18n="bg_room">My Room</span></button>
+                      <button type="button" role="radio" data-v="living" aria-label="Living Room" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_living">Living</span><span class="lg" data-i18n="bg_living">Living Room</span></button>
+                      <button type="button" role="radio" data-v="cafe" aria-label="Cafe" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_cafe">Cafe</span><span class="lg" data-i18n="bg_cafe">Cafe</span></button>
+                    </div>
+                  </div>
+
+                  <div class="ctl ctl--era-mobile" id="deckEra">
+                    <span class="ctl__label" data-i18n="skinsAria">Player era</span>
+                    <div class="lamp__opts" id="deckSkins" role="radiogroup" aria-label="Player era"></div>
                   </div>
                 </div>
 
@@ -180,6 +188,10 @@
                   <span class="slider__track"><span class="slider__fill" id="volFill"></span><span class="slider__thumb" id="volThumb"></span></span>
                   <span class="vol-readout" id="volReadout">80%</span>
                 </div>
+
+                <button class="deck-toggle" id="deckToggle" type="button" aria-expanded="false" aria-controls="deckSecondary flipSetBtn">
+                  <span data-i18n="receiverControls">Receiver controls</span>
+                </button>
               </div>
 
               <div class="dialrow">
@@ -214,9 +226,9 @@
           <div class="onair__actions">
             <button class="btn btn--primary btn--xl" id="tuneBtn" type="button" aria-label="Tune in"></button>
             <div class="seg seg--lg" id="channel" role="radiogroup" aria-label="Broadcast channel">
-              <button type="button" role="radio" data-v="tv" aria-label="TV" aria-checked="true" tabindex="0"></button>
+              <button type="button" role="radio" data-v="tv" aria-label="TV" aria-checked="false" tabindex="-1"></button>
               <button type="button" role="radio" data-v="tv1948" aria-label="TV 1948" aria-checked="false" tabindex="-1"></button>
-              <button type="button" role="radio" data-v="radio" aria-label="Radio" aria-checked="false" tabindex="-1"></button>
+              <button type="button" role="radio" data-v="radio" aria-label="Radio" aria-checked="true" tabindex="0"></button>
               <button type="button" role="radio" data-v="kids" aria-label="Kids 0+" aria-checked="false" tabindex="-1"></button>
             </div>
           </div>
@@ -254,11 +266,11 @@
   <section id="view-404" class="view page" hidden aria-labelledby="h-notfound"></section>
 </main>
 
-<aside class="telemetry-slip" id="telemetrySlip" aria-labelledby="telemetryEyebrow" hidden></aside>
+<aside class="telemetry-slip" id="telemetrySlip" hidden></aside>
 
 <footer class="site-footer" id="siteFooter">
   <p class="site-footer__note">
-    <span data-i18n="footerBefore">Made by one person · </span><a href="https://alexchernysh.com" rel="noopener" data-i18n="footerSite">alexchernysh.com</a><span data-i18n="footerAfter">. Please be kind.</span>
+    <span data-i18n="footerBefore">Made by one person · </span><a href="https://alexchernysh.com" rel="noopener" data-i18n="footerSite">alexchernysh.com</a>
   </p>
   <nav class="site-footer__nav" id="footerNav" aria-label="Information and legal">
     <a href="#about" data-i18n="navAbout">About</a>

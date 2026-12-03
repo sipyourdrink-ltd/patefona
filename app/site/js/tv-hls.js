@@ -5,9 +5,9 @@
 //   · Server stream already bakes late-1940s KVN-49 scanlines, barrel curve, phosphor tint & grain; when skin === "ap1926"
 //     (or ?crt=webgl), client-side attachWebglCrt renders real-time 30-line Baird / WebGL CRT over our own <video>.
 
-import { isIOS, isSafari, lowPerf, params } from "./prefs.js?v=2026-12-03e";
-import { BackgroundModeGraph } from "./background-eq.js?v=2026-12-03e";
-import { attachWebglCrt } from "./crt-webgl.js?v=2026-12-03e";
+import { isIOS, isSafari, lowPerf, params } from "./prefs.js?v=2026-12-04a";
+import { BackgroundModeGraph } from "./background-eq.js?v=2026-12-04a";
+import { attachWebglCrt } from "./crt-webgl.js?v=2026-12-04a";
 
 const isAppleNativeHls = () => isSafari;
 
@@ -17,7 +17,7 @@ function loadHlsLib() {
   if (hlsScriptPromise) return hlsScriptPromise;
   hlsScriptPromise = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = "js/vendor/hls.light.min.js?v=2026-12-03e";
+    s.src = "js/vendor/hls.light.min.js?v=2026-12-04a";
     s.onload = () => resolve(window.Hls);
     s.onerror = () => { hlsScriptPromise = null; reject(new Error("hls-load-failed")); };
     document.head.append(s);
@@ -248,10 +248,18 @@ export class TvHls extends EventTarget {
       const r = await fetch(this.nowUrl, { cache: "no-store" });
       if (r.ok) {
         const js = await r.json();
-        if (js && js.title && js.title !== this.now?.title) {
+        if (js && typeof js === "object") {
+          const prev = this.now;
+          const changed = !prev
+            || js.id !== prev.id
+            || js.title !== prev.title
+            || js.music_title !== prev.music_title
+            || js.composer !== prev.composer
+            || js.music_performer !== prev.music_performer
+            || js.music_licence !== prev.music_licence;
           this.now = js;
-          this.emit();
-        } else if (js) this.now = js;
+          if (changed && (js.title || js.music_title)) this.emit();
+        }
       }
     } catch {}
     if (this.state === "playing") this.pollTimer = setTimeout(() => this.poll(), 12000);

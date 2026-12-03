@@ -56,7 +56,7 @@ export const PLAYLISTS_EN = {
   MIX1: { name: "Out of Step", about: "War and the army as theatre of the absurd", authors: "Hašek, Heller, Vonnegut, Škvorecký, Kharms, Ilf & Petrov" },
   MIX2: { name: "Proud to Be an Idiot", about: "Holy fools, simpletons and saintly drinkers", authors: "Hašek, Yerofeyev, Kharms, Gogol, Toole, Cortázar, Ilf & Petrov" },
   MIX3: { name: "Songs Under Surveillance", about: "Dystopia: music as an instrument of state power", authors: "Orwell, Burgess, Platonov, Sorokin, Kafka, Vonnegut, Asimov" },
-  MIX4: { name: "NEP Gramophone", about: "1920s Moscow: con men, has-beens and the new rich", authors: "Ilf & Petrov, Bulgakov, Erdman" },
+  MIX4: { name: "NEP Gramophone", about: "1920s satire: con men, has-beens and the new rich", authors: "Ilf & Petrov, Bulgakov, Erdman" },
   MIX5: { name: "Jazz on Bones", about: "Forbidden jazz, X-ray pressings and exile", authors: "Dovlatov, Genis, Škvorecký, Cortázar, Ilf & Petrov" },
   MIX6: { name: "Classics in the Kommunalka", about: "High art in cramped rooms", authors: "Yerofeyev, Kharms, Bulgakov, Burgess, Saramago, Pynchon, Ilf & Petrov, Lem, Murakami" },
   MIX7: { name: "Keep Away", about: "Folklore spirits, mortality and the uncanny", authors: "Gogol, Saramago, Kafka, Sorokin, Lem, Asimov, Ilf & Petrov, Bulgakov, Murakami" },

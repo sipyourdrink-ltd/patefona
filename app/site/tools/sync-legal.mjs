@@ -23,7 +23,7 @@ const SNAPSHOT_JSON = path.join(SITE_DIR, "js", "shared-legal.json");
 const SNAPSHOT_DATA_JSON = path.join(SITE_DIR, "data", "shared-legal.json");
 const SNAPSHOT_JS = path.join(SITE_DIR, "js", "shared-legal.js");
 
-const DEFAULT_REF = "050afe57e745a77deadd51e6670f241ec5e8d07b";
+const DEFAULT_REF = "f828f9c4b54587104d2b789054bce607289012c5";
 const ref = process.env.LEGAL_REF || DEFAULT_REF;
 const localDir = process.env.LEGAL_DIR || "";
 const forceSync = process.env.SYNC_LEGAL === "1" || process.argv.includes("--sync");

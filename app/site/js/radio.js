@@ -10,8 +10,8 @@
 //   · 6-stage Sony-style «Background Mode» psychoacoustic chain (Off / My Room / Living Room / Cafe) downstream;
 //   · Regional now-playing: prefers /nowplaying.json (routed by CF-IPCountry: eu | world) with fallback to /status-json.xsl.
 
-import { isIOS, isSafari, canAirPlay, lowPerf } from "./prefs.js?v=2026-12-03d";
-import { BackgroundModeGraph, BG_MODES } from "./background-eq.js?v=2026-12-03d";
+import { isIOS, isSafari, canAirPlay, lowPerf } from "./prefs.js?v=2026-12-03e";
+import { BackgroundModeGraph, BG_MODES } from "./background-eq.js?v=2026-12-03e";
 
 function cleanTrackRec(raw) {
   let s = String(raw || "").trim();

@@ -1,9 +1,9 @@
 // Editorial pages (About, Pricing, Terms, Privacy, 404) & Resend Double Opt-In form.
 // Editorial layout pacing (caption -> display H1 -> 65ch body).
 
-import { esc, icon } from "./cards.js?v=2026-12-03d";
-import { SHARED_LEGAL } from "./shared-legal.js?v=2026-12-03d";
-import { renderPostApocNoteHtml, renderCc0DatasetCardHtml } from "./cabinet-extras.js?v=2026-12-03d";
+import { esc, icon } from "./cards.js?v=2026-12-03e";
+import { SHARED_LEGAL } from "./shared-legal.js?v=2026-12-03e";
+import { renderPostApocNoteHtml, renderCc0DatasetCardHtml } from "./cabinet-extras.js?v=2026-12-03e";
 
 const EMAIL_RE = /^[^\s@<>"'/\\]{1,64}@[^\s@<>"'./\\]+\.[^\s@<>"'/\\]{2,}$/;
 
@@ -196,7 +196,8 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
     orderedKeys.push(k);
     if (k === "about") {
       if (!isKids && !isTv) orderedKeys.push("studio");
-      orderedKeys.push("showcase", "streams", "mcp", "pricing", "credits");
+      if (!isKids) orderedKeys.push("showcase");
+      orderedKeys.push("streams", "mcp", "pricing", "credits");
     }
   }
   const linksHtml = orderedKeys
@@ -292,7 +293,7 @@ export function bindSubscribeForm(root, { api, getLang, T, onTrack }) {
 export function renderAboutHtml(lang, t, stats = {}) {
   const scenesN = stats.scenes || 720;
   const playlistsN = stats.playlists || 31;
-  const archiveN = stats.archive || 4613;
+  const archiveN = stats.archive;
   const isKids = Boolean(stats.isKids || (typeof window !== "undefined" && window.__pfKidsActive === true));
   const plaqueRu = isKids ? "" : `\n      <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>`;
   const plaqueEn = isKids ? "" : `\n    <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>`;
@@ -306,7 +307,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
       <div class="prose__stats" role="list">
         <div class="stat-cell" role="listitem"><b>${scenesN}</b><span>книжных сцен с цитатами</span></div>
         <div class="stat-cell" role="listitem"><b>${playlistsN}</b><span>тематическая и книжная полка</span></div>
-        <div class="stat-cell" role="listitem"><b>${archiveN.toLocaleString("ru-RU")}</b><span>архивных пластинок в радиотеке</span></div>
+        ${archiveN ? `<div class="stat-cell" role="listitem"><b>${archiveN.toLocaleString("ru-RU")}</b><span>архивных пластинок в радиотеке</span></div>` : ""}
         <div class="stat-cell" role="listitem"><b>24 / 7</b><span>детерминированная сетка эфира</span></div>
       </div>
 
@@ -358,7 +359,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
     <div class="prose__stats" role="list">
       <div class="stat-cell" role="listitem"><b>${scenesN}</b><span>book scenes with excerpts</span></div>
       <div class="stat-cell" role="listitem"><b>${playlistsN}</b><span>curated book & theme shelves</span></div>
-      <div class="stat-cell" role="listitem"><b>${archiveN.toLocaleString("en-US")}</b><span>archival pressings on radio</span></div>
+      ${archiveN ? `<div class="stat-cell" role="listitem"><b>${archiveN.toLocaleString("en-US")}</b><span>archival pressings on radio</span></div>` : ""}
       <div class="stat-cell" role="listitem"><b>24 / 7</b><span>deterministic broadcast clock</span></div>
     </div>
 
@@ -481,7 +482,7 @@ export const DIRECT_STREAMS = [
   {
     id: "radio-world-warm",
     url: "https://patefona.com/radio-world-warm.mp3",
-    spec: "128 kbps MP3 · Pre-1926 PD",
+    spec: "128 kbps MP3 · Icecast",
     en: { title: "Radio I (World) · Pre-1926 recordings", note: "Pre-1926 archival recordings and open-licensed works with warm room voicing — writers are checked against the applicable copyright term; report any error to concerns@patefona.com." },
     ru: { title: "Радио I (Мир) · Записи до 1926 г.", note: "Архивные записи до 1926 г. и открытые лицензии с тёплым окрасом — авторы проверяются по сроку охраны; о любой неточности пишите на concerns@patefona.com." },
   },
@@ -952,8 +953,8 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
         <dl class="cost-ledger">
           <div><dt><code>now_playing(region?)</code> — живой трек на Радио I, фильм на «ТВ 1948» и текущая книжная цитата с главой</dt><dd>Read-only</dd></div>
           <div><dt><code>setup_device(device, stream?, background_mode?)</code> — команды автопоиска в LAN и запуска на Android TV (ADB), Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TV и macOS/Linux/Windows (с 6-каскадным FFmpeg <code>-af</code> Фоновым режимом)</dt><dd>10 платформ</dd></div>
-          <div><dt><code>list_streams()</code> — все прямые MP3, HLS и <code>.m3u</code> потоки с кодеками и громкостью LUFS</dt><dd>6 потоков</dd></div>
-          <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — поиск по архиву записей и книжных сцен</dt><dd>4 614 треков · 720 сцен</dd></div>
+          <div><dt><code>list_streams()</code> — все прямые MP3, HLS и <code>.m3u</code> потоки с кодеками и громкостью LUFS</dt><dd>все потоки</dd></div>
+          <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — поиск по архиву записей и книжных сцен</dt><dd>записи и сцены</dd></div>
           <div><dt><code>get_schedule(hours?, program?)</code> — расписание передач и номеров на ближайшие часы</dt><dd>24 / 7</dd></div>
           <div><dt><code>curate_for_activity(activity_or_mood)</code> — рекомендация потока, комнатного пресета EQ и книжной полки под занятие</dt><dd>Куратор</dd></div>
           <div><dt><code>get_broadcast_receipt(date?, scope?)</code> — криптографическая квитанция суточного эфира <code>run-receipt/v1</code> и ссылка проверки</dt><dd>Ed25519</dd></div>
@@ -1009,8 +1010,8 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
       <dl class="cost-ledger">
         <div><dt><code>now_playing(region?)</code> — live track on Radio I, silent film on TV 1948, and the active book chapter &amp; quote</dt><dd>Read-only</dd></div>
         <div><dt><code>setup_device(device, stream?, background_mode?)</code> — LAN discovery &amp; launch commands for Android TV (ADB), Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TVs, and macOS/Linux/Windows CLI (with real-time 6-stage FFmpeg <code>-af</code> Background Mode)</dt><dd>10 platforms</dd></div>
-        <div><dt><code>list_streams()</code> — all direct MP3, HLS, and <code>.m3u</code> feeds with codecs and LUFS loudness</dt><dd>6 feeds</dd></div>
-        <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — search archival recordings and literary scenes</dt><dd>4,614 tracks · 720 scenes</dd></div>
+        <div><dt><code>list_streams()</code> — all direct MP3, HLS, and <code>.m3u</code> feeds with codecs and LUFS loudness</dt><dd>all feeds</dd></div>
+        <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — search archival recordings and literary scenes</dt><dd>recordings and scenes</dd></div>
         <div><dt><code>get_schedule(hours?, program?)</code> — upcoming deterministic broadcast clock &amp; shows</dt><dd>24 / 7</dd></div>
         <div><dt><code>curate_for_activity(activity_or_mood)</code> — stream, Background Mode room preset, and shelf recommendation</dt><dd>Curator</dd></div>
         <div><dt><code>get_broadcast_receipt(date?, scope?)</code> — signed daily <code>run-receipt/v1</code> attestation metadata and Bernstein verifier URL</dt><dd>Ed25519</dd></div>

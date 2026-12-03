@@ -324,7 +324,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
       <section class="prose__sec">
         <h2 class="prose__h2">Как устроен эфир</h2>
-        <p class="prose__p">Канал <strong>«ТВ»</strong> синхронно по расписанию открывает видеозаписи из официального плеера YouTube ровно на той секунде, где сейчас идёт передача, а в паузах между номерами ставит позывные рубрик. Канал <strong>«ТВ 1948»</strong> круглосуточно передаёт наш собственный видеопоток раннего немого кино и хроники с кинескопной развёрткой КВН-49 (<code>tv.patefona.com</code>). Если ролик YouTube недоступен в вашей стране, автоматически включается резервный «кинопроектор» с цитатой на плёнке и живым звуком радио.</p>
+        <p class="prose__p">Канал <strong>«ТВ»</strong> синхронно по расписанию открывает видеозаписи из официального плеера YouTube ровно на той секунде, где сейчас идёт передача, а в паузах между номерами ставит позывные рубрик. Канал <strong>«ТВ 1948»</strong> ведёт круглосуточный кинескоп 1948 по расписанию — наш собственный видеопоток раннего немого кино и хроники с развёрткой КВН-49 (<code>tv.patefona.com</code>). Если ролик YouTube недоступен в вашей стране, автоматически включается резервный «кинопроектор» с цитатой на плёнке и живым звуком радио.</p>
         <p class="prose__p">Канал <strong>«Радио»</strong> ведёт собственный круглосуточный поток из записей в общественном достоянии (шеллак 78 об/мин после бережного декликинга) и музыки под свободными лицензиями Creative Commons. Переключатель тракта даёт мгновенный бесшовный переход между чистым потоком, ламповым окрасом и детекторным трактом «АМ 1926», а 6-каскадный <strong>Фоновый режим</strong> выносит звук «из головы в комнату» для чтения и работы.</p>
       </section>
 
@@ -376,7 +376,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
     <section class="prose__sec">
       <h2 class="prose__h2">How the station works</h2>
-      <p class="prose__p">The <strong>TV</strong> channel cues performances inside the official YouTube player to the exact second of the published broadcast clock, framing them with station IDs between programmes. The <strong>TV 1948</strong> channel airs our own 24/7 KVN-49 kinescope HLS stream of public-domain silent cinema and early actualities (<code>tv.patefona.com</code>). Whenever a YouTube clip is region-blocked or missing, a standby film projector shows the literary intertitle while the live radio carries the sound.</p>
+      <p class="prose__p">The <strong>TV</strong> channel cues performances inside the official YouTube player to the exact second of the published broadcast clock, framing them with station IDs between programmes. The <strong>TV 1948</strong> channel airs our own 24/7 scheduled 1948 kinescope HLS stream of public-domain silent cinema and early actualities (<code>tv.patefona.com</code>). Whenever a YouTube clip is region-blocked or missing, a standby film projector shows the literary intertitle while the live radio carries the sound.</p>
       <p class="prose__p">The <strong>Radio</strong> channel broadcasts our own continuous stream of restored 78 rpm public-domain shellac pressings and Creative Commons recordings. You can crossfade without a gap between Clean, Valve, and 1926 AM detector tone, or engage the 6-stage psychoacoustic <strong>Background Mode</strong> (My Room, Living Room, Cafe) designed for reading, writing, and long focus.</p>
     </section>
 
@@ -492,16 +492,16 @@ export const DIRECT_STREAMS = [
     url: "https://tv.patefona.com/tv/audio.m3u8",
     m3uHref: "https://tv.patefona.com/tv/patefona-tv-audio.m3u",
     spec: "128 kbps AAC · HLS",
-    en: { title: "Radio II · Cinema 1948 (Audio)", note: "Audio-only accompaniment from the 24/7 early-cinema reel (frame-synced with TV 1948)." },
-    ru: { title: "Радио II · Кинозал 1948 (Аудио)", note: "Звуковая дорожка круглосуточного киносеанса без видеопотока (синхронна с «ТВ 1948»)." },
+    en: { title: "Radio II · Cinema 1948 (Audio)", note: "Audio-only accompaniment from the 24/7 scheduled 1948 kinescope (frame-synced with TV 1948)." },
+    ru: { title: "Радио II · Кинозал 1948 (Аудио)", note: "Звуковая дорожка круглосуточного кинескопа 1948 по расписанию без видеопотока (синхронна с «ТВ 1948»)." },
   },
   {
     id: "tv-live",
     url: "https://tv.patefona.com/tv/live.m3u8",
     m3uHref: "https://tv.patefona.com/tv/patefona-tv.m3u",
     spec: "4:3 Video · HLS",
-    en: { title: "TV 1948 · KVN-49 Kinescope", note: "Silent cinema & early actualities framed in 1948 phosphor raster — built for wall projectors and mute screens." },
-    ru: { title: "ТВ 1948 · Кинескоп КВН-49", note: "Раннее немое кино и хроника 4:3 в кинескопной развёртке — для проектора на стену или экрана в зале." },
+    en: { title: "TV 1948 · KVN-49 Kinescope", note: "24/7 scheduled 1948 kinescope of silent cinema & early actualities in phosphor raster — built for wall projectors and mute screens." },
+    ru: { title: "ТВ 1948 · Кинескоп КВН-49", note: "Круглосуточный кинескоп 1948 по расписанию: раннее немое кино и хроника 4:3 в кинескопной развёртке — для проектора на стену или экрана в зале." },
   },
   {
     id: "radio-kids-warm",

@@ -5,7 +5,7 @@
 //   3. Zero apology copy across footer, #about, 404.html, shared-legal, and DSP controls
 //   4. Calm observational 78 rpm sting replacing imperative "Don't touch that dial" / "Не переключайтесь"
 //   5. Retired floating 2nd-visit #telemetrySlip popup (opt-in stays strictly off by default, reachable via #privacy)
-//   6. CC BY music attribution; no loop wording in SKILL.md and llms.txt
+//   6. TV 1948 scheduled 24/7 kinescope wording across i18n.js, pages.js, SKILL.md, llms.txt + CC BY music attribution
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -125,14 +125,23 @@ const llmsRaw = fs.readFileSync(path.join(HERE, "llms.txt"), "utf-8");
   console.log("PASS 4: Floating 2nd-visit #telemetrySlip retired while #privacy opt-in toggle remains intact");
 }
 
-// 5. TvHls segment/music attribution polling
+// 5. TV 1948 scheduled 24/7 kinescope wording & TvHls segment/music attribution polling
 {
+  assert.match(I18N.ru.tv1948Note, /круглосуточный кинескоп 1948 по расписанию/);
+  assert.match(I18N.ru.whyTv1948Note, /Круглосуточный кинескоп 1948 по расписанию/);
+  assert.match(I18N.en.tv1948Note, /24\/7 scheduled 1948 kinescope/);
+  assert.match(I18N.en.whyTv1948Note, /24\/7 scheduled 1948 kinescope/);
+  assert.doesNotMatch(I18N.en.whyTv1948Note, /\bloop\b/i);
+  assert.doesNotMatch(I18N.ru.whyTv1948Note, /петл/i);
+
   // SKILL.md / llms.txt keep the live "late-1940s KVN-49" wording (PR #10; SKILL.md digest is pinned in
   // .well-known/agent-skills/index.json) and must carry no "loop" wording for TV 1948.
   for (const raw of [skillRaw, llmsRaw]) {
     assert.match(raw, /KVN-49/);
     assert.doesNotMatch(raw, /kinescope loop|\bloop(ed)?\b/i);
   }
+  assert.match(renderStreamsHtml("en", I18N.en), /24\/7 scheduled 1948 kinescope/);
+  assert.match(renderStreamsHtml("ru", I18N.ru), /круглосуточного кинескопа 1948 по расписанию/);
 
   // TvHls.poll() emits change when music_title / music_licence updates even if film title stays constant
   let emitted = 0;
@@ -163,7 +172,7 @@ const llmsRaw = fs.readFileSync(path.join(HERE, "llms.txt"), "utf-8");
   } finally {
     globalThis.fetch = prevFetch;
   }
-  console.log("PASS 5: CC BY segment music metadata polling verified");
+  console.log("PASS 5: TV 1948 scheduled wording & CC BY segment music metadata polling verified");
 }
 
 // 6. The inline Privacy fallback no longer describes the retired return-visit card

@@ -1,9 +1,9 @@
 // Editorial pages (About, Pricing, Terms, Privacy, 404) & Resend Double Opt-In form.
 // Editorial layout pacing (caption -> display H1 -> 65ch body).
 
-import { esc, icon } from "./cards.js?v=2026-12-03e";
-import { SHARED_LEGAL } from "./shared-legal.js?v=2026-12-03e";
-import { renderPostApocNoteHtml, renderCc0DatasetCardHtml } from "./cabinet-extras.js?v=2026-12-03e";
+import { esc, icon } from "./cards.js?v=2026-12-04a";
+import { SHARED_LEGAL } from "./shared-legal.js?v=2026-12-04a";
+import { renderPostApocNoteHtml, renderCc0DatasetCardHtml } from "./cabinet-extras.js?v=2026-12-04a";
 
 const EMAIL_RE = /^[^\s@<>"'/\\]{1,64}@[^\s@<>"'./\\]+\.[^\s@<>"'/\\]{2,}$/;
 

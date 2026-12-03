@@ -209,7 +209,8 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
   const ageBadge = isKids ? t.ageBadgeKids : t.ageBadge;
   const ageNote = isKids ? t.ageNoteKids : t.ageNote;
   const repoLine = isKids ? "" : `\n  <p class="site-footer__repo">${renderRepoPlaqueHtml(lang)}</p>`;
-  footerEl.innerHTML = `<p class="site-footer__note"><span>${esc(loc.prefix)} · </span><a href="${esc(credit.href)}" rel="noopener">${esc(credit.label)}</a><span>. ${esc(loc.suffix)} </span><span class="age-mark" title="${esc(ageNote)}">${esc(ageBadge)}</span></p>
+  // credit.locales.*.suffix stays in the generated legal snapshot; the footer renders prefix + link only.
+  footerEl.innerHTML = `<p class="site-footer__note"><span>${esc(loc.prefix)} · </span><a href="${esc(credit.href)}" rel="noopener">${esc(credit.label)}</a> <span class="age-mark" title="${esc(ageNote)}">${esc(ageBadge)}</span></p>
   <nav class="site-footer__nav" id="footerNav" aria-label="${esc(t.footerNavAria)}">${linksHtml}</nav>${repoLine}`;
 }
 
@@ -329,7 +330,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
       <section class="prose__sec">
         <h2 class="prose__h2">Оформление, приложения и собственные плееры</h2>
-        <p class="prose__p">Что до интерфейса — простите, у автора наконец остался ровно один любимый бумажно-книжный шаблон на все его сайты (при всей смене местных корпусов и эпох). Но, как говаривал Козьма Прутков, зри в корень: станция гладко работает как устанавливаемое приложение Google Chrome и на телевизорах Android TV; отдельные нативные приложения для iOS и Android запланированы, но пока ждут свободных рук и ресурсов.</p>
+        <p class="prose__p">В оформлении — один бумажно-книжный шаблон на все сайты автора (при трёх местных вариантах корпуса и трёх эпохах на шкале). Как говаривал Козьма Прутков, зри в корень: станция гладко работает как устанавливаемое приложение Google Chrome и на телевизорах Android TV; отдельные нативные приложения для iOS и Android запланированы, но пока ждут свободных рук и ресурсов.</p>
         <p class="prose__p">Воспользуйтесь готовыми плейлистами <code>.m3u</code> в разделе <a href="#streams">${esc(t.navStreams)}</a>, если вашей милости будет угодно слушать нас во внешнем плеере, или напишите собственный — и мы скажем вам спасибо. Даже в эфире. Даже не голосом ИИ.</p>
       </section>
 
@@ -381,7 +382,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
     <section class="prose__sec">
       <h2 class="prose__h2">House style, apps &amp; external players</h2>
-      <p class="prose__p">As for the UI, sorry — I finally have only one warm paper-and-serif house template across all my sites (even with three cabinet layouts and three eras on the dial). Look to the root, as Kozma Prutkov said: it is built to run smoothly as an installable Google Chrome App and on Android TVs; native iOS and Android apps are planned, just resource-blocked for now.</p>
+      <p class="prose__p">The house style uses one warm paper-and-serif template across all the author's sites (with three cabinet layouts and three eras on the dial). Look to the root, as Kozma Prutkov said: it is built to run smoothly as an installable Google Chrome App and on Android TVs; native iOS and Android apps are planned, just resource-blocked for now.</p>
       <p class="prose__p">Use the <a href="#streams"><code>.m3u</code> playlists provided</a> if your graciousness would care to listen in an external player, or write your own — and we'll say thank you. Even on air. Even not in an AI voice.</p>
     </section>
 

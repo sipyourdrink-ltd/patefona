@@ -313,9 +313,8 @@ export function renderRearPanelHtml({ t, lamp = "warm", airplayActive = false, d
   const patchBtns = modes.map((m) => {
     const checked = lamp === m;
     const disabled = m === "am" && (airplayActive || dspDisabled);
-    const reason = amReason || t.amNoAirplay;
     const label = t[`lamp_${m}`] || m;
-    return `<button type="button" role="radio" class="rear-jack-btn" data-rear-lamp="${m}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}"${disabled ? ` aria-disabled="true" title="${esc(reason)}"` : ""}>
+    return `<button type="button" role="radio" class="rear-jack-btn" data-rear-lamp="${m}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}"${disabled ? ' aria-disabled="true"' : ""}>
       <span class="rear-jack-btn__dot" aria-hidden="true"></span><span>${esc(label)}</span>
     </button>`;
   }).join("");

@@ -248,10 +248,18 @@ export class TvHls extends EventTarget {
       const r = await fetch(this.nowUrl, { cache: "no-store" });
       if (r.ok) {
         const js = await r.json();
-        if (js && js.title && js.title !== this.now?.title) {
+        if (js && typeof js === "object") {
+          const prev = this.now;
+          const changed = !prev
+            || js.id !== prev.id
+            || js.title !== prev.title
+            || js.music_title !== prev.music_title
+            || js.composer !== prev.composer
+            || js.music_performer !== prev.music_performer
+            || js.music_licence !== prev.music_licence;
           this.now = js;
-          this.emit();
-        } else if (js) this.now = js;
+          if (changed && (js.title || js.music_title)) this.emit();
+        }
       }
     } catch {}
     if (this.state === "playing") this.pollTimer = setTimeout(() => this.poll(), 12000);

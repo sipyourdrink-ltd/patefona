@@ -1,7 +1,6 @@
 name: "1. Literary Scene Match / Музыкальная сцена из книги"
 description: "Propose a chapter and literary scene paired with an archival public-domain or open-licensed recording (no Git required)."
 title: "[Scene] "
-labels: ["proposal", "desk:content"]
 body:
   - type: markdown
     attributes:
@@ -29,7 +28,7 @@ body:
     attributes:
       label: Book first publication year
       description: "4-digit year of first publication (US books cutoff: <= 1930 in 2026; <= 1931 from 2027-01-01)."
-      placeholder: "1928"
+      placeholder: "1931"
     validations:
       required: true
   - type: input
@@ -57,8 +56,8 @@ body:
   - type: input
     id: recording_year
     attributes:
-      label: Recording year
-      description: "4-digit year of the recording (US recordings / World stream cutoff: <= 1925 in 2026; <= 1926 from 2027-01-01)."
+      label: Recording first publication year
+      description: "4-digit year the recording was first published (US recordings / World stream cutoff: <= 1925 in 2026; <= 1926 from 2027-01-01)."
       placeholder: "1912"
     validations:
       required: true

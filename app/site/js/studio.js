@@ -514,7 +514,6 @@ export function renderStudioHtml(lang, t, { selectedSlotIdx, liveSlotIdx, stats 
         <div class="stream-card__btns">
           <button type="button" class="btn btn--primary" data-copy-text="${esc(aiPrompt)}">${icon("copy")}<span>${esc(t.studioAiCopyBtn)}</span></button>
           <a class="btn btn--ghost" href="#mcp">${esc(t.navMcp)}</a>
-          <a class="btn btn--ghost" href="${esc(`${REPO_URL}/discussions`)}" target="_blank" rel="noopener noreferrer">${icon("ext")}<span>${esc(t.studioDiscussionsBtn)}</span></a>
           <a class="btn btn--ghost" href="${esc(`${REPO_URL}/issues`)}" target="_blank" rel="noopener noreferrer">${icon("ext")}<span>${esc(t.studioDesksBtn)}</span></a>
         </div>
       </div>

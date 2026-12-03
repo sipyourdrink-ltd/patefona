@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: "Listener Lounge & Open Editorial Discussions / Гостиная слушателей"
-    url: https://github.com/sipyourdrink-ltd/patefona/discussions
-    about: "Talk about books, shellac pressings, favourite hours, and Public Domain Day 2027."
   - name: "Open Control Room on patefona.com / Открытая аппаратная"
     url: https://patefona.com/#studio
     about: "Live stream status, 24h clockwheel, in-browser Ed25519 receipt verification, and MCP quickstart."

@@ -1,7 +1,6 @@
 name: "3. Program Hour & Clockwheel / Идея часа эфира (клок-колесо)"
 description: "Propose a 60-minute broadcast clockwheel in the spirit of Michael Keith's Program Director craft."
 title: "[Clock] "
-labels: ["proposal", "desk:creative"]
 body:
   - type: markdown
     attributes:

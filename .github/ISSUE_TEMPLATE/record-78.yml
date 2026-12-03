@@ -1,7 +1,6 @@
 name: "2. Archival 78 rpm Record / Находка на шеллаке (78 об/мин)"
 description: "Propose a pre-1926 (or 1926 for Public Domain Day 2027) archival transfer with matrix/label provenance."
 title: "[78 rpm] "
-labels: ["proposal", "desk:content"]
 body:
   - type: markdown
     attributes:
@@ -25,8 +24,8 @@ body:
   - type: input
     id: recording_year
     attributes:
-      label: Recording year
-      description: "4-digit year of the recording (US recordings / World stream cutoff: <= 1925 in 2026; <= 1926 from 2027-01-01)."
+      label: Recording first publication year
+      description: "4-digit year the recording was first published (US recordings / World stream cutoff: <= 1925 in 2026; <= 1926 from 2027-01-01)."
       placeholder: "1917"
     validations:
       required: true

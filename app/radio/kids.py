@@ -11,10 +11,9 @@ Generates:
 - `app/radio/station-kids.json`: `-18.0 LUFS` gentle bus, soft sine-chime jingles `none.json`, quiet time bells,
   and 3 age-calibrated dayparts (`morning_tales` 07-13, `music_box` 13-20, `bedtime` 20-07).
 
-As-run and seal: the kids schedule (`radio/data/schedule-kids`, built by the same `rotator/rotator.py`) follows the
-same rules as EU and World. Playout logs `asrun-kids-{YYYY-MM-DD}.jsonl`; a day is sealed only once it has ended, and
-the seal fails closed when the as-run starts after the day did (logger attached mid-day) instead of signing the tail.
-A missing head is rebuilt from aircheck (`/radio-kids.mp3`) before sealing.
+The external receipt publisher applies the same as-run requirements to Kids as
+for EU and World. Only ended days with verified evidence covering the full day
+are eligible for sealing.
 """
 from __future__ import annotations
 

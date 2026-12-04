@@ -5,12 +5,11 @@
 //   · Server stream already bakes late-1940s KVN-49 scanlines, barrel curve, phosphor tint & grain; when skin === "ap1926"
 //     (or ?crt=webgl), client-side attachWebglCrt renders real-time 30-line Baird / WebGL CRT over our own <video>.
 
-import { isIOS, lowPerf, params } from "./prefs.js?v=2026-11-30o";
-import { BackgroundModeGraph } from "./background-eq.js?v=2026-11-30o";
-import { attachWebglCrt } from "./crt-webgl.js?v=2026-11-30o";
+import { isIOS, isSafari, lowPerf, params } from "./prefs.js?v=2026-12-04a";
+import { BackgroundModeGraph } from "./background-eq.js?v=2026-12-04a";
+import { attachWebglCrt } from "./crt-webgl.js?v=2026-12-04a";
 
-const isAppleNativeHls = () =>
-  isIOS || /^((?!chrome|chromium|crios|fxios|edg|opr|android).)*safari/i.test(navigator.userAgent || "");
+const isAppleNativeHls = () => isSafari;
 
 let hlsScriptPromise = null;
 function loadHlsLib() {
@@ -18,7 +17,7 @@ function loadHlsLib() {
   if (hlsScriptPromise) return hlsScriptPromise;
   hlsScriptPromise = new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = "js/vendor/hls.light.min.js?v=2026-11-30o";
+    s.src = "js/vendor/hls.light.min.js?v=2026-12-04a";
     s.onload = () => resolve(window.Hls);
     s.onerror = () => { hlsScriptPromise = null; reject(new Error("hls-load-failed")); };
     document.head.append(s);
@@ -43,6 +42,33 @@ export class TvHls extends EventTarget {
     this.analyser = null;
     this.crt = null;
     this.pollTimer = 0;
+    this._stallTimes = [];
+    this.lastErrorCode = null;
+  }
+
+  _noteStall() {
+    const now = Date.now(), cut = now - 300000;
+    this._stallTimes = this._stallTimes.filter((t) => t >= cut);
+    this._stallTimes.push(now);
+  }
+
+  diagnostics() {
+    const v = this.video;
+    const cut = Date.now() - 300000;
+    this._stallTimes = this._stallTimes.filter((t) => t >= cut);
+    let bufferedSec = 0;
+    try {
+      if (v && v.buffered && v.buffered.length > 0) {
+        const end = v.buffered.end(v.buffered.length - 1);
+        bufferedSec = Math.max(0, end - (Number.isFinite(v.currentTime) ? v.currentTime : 0));
+      }
+    } catch {}
+    return {
+      ready_state: v ? Number(v.readyState) || 0 : 0,
+      buffered_sec: Math.round(bufferedSec * 100) / 100,
+      stalls_5m: this._stallTimes.length,
+      last_error_code: this.lastErrorCode,
+    };
   }
 
   get busy() { return this.state === "playing" || this.state === "loading"; }
@@ -62,15 +88,18 @@ export class TvHls extends EventTarget {
       this.poll();
       this.emit();
     });
-    v.addEventListener("waiting", () => { if (this.state === "playing") { this.state = "loading"; this.emit(); } });
-    v.addEventListener("error", () => { if (!v.hidden) this.fail(); });
+    v.addEventListener("waiting", () => { if (this.state === "playing") { this._noteStall(); this.state = "loading"; this.emit(); } });
+    v.addEventListener("stalled", () => { if (this.state === "playing") this._noteStall(); });
+    v.addEventListener("error", () => { this.lastErrorCode = v.error?.code || "media_error"; if (!v.hidden) this.fail(); });
     host.append(v);
     this.video = v;
     return v;
   }
 
   ensureAudio() {
-    if (this.analyser || isIOS || !this.video) return;
+    // Safari WebKit (macOS & iOS) plays native HLS directly via CoreMedia/AVPlayer, bypassing MediaElementAudioSourceNode
+    // (which outputs 0s while locking video.volume=1). Keep Safari on native <video> volume control!
+    if (this.analyser || isSafari || !this.video) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     const ctx = (this.ctx ||= new AC());
@@ -118,6 +147,7 @@ export class TvHls extends EventTarget {
     this.emit();
     this.ensureAudio();
     try { await this.ctx?.resume?.(); } catch {}
+    v.muted = this.volume === 0;
     if (!this.analyser) v.volume = this.volume;
 
     // Only real Apple Safari / iOS uses native <video src=".m3u8"> first (for native AirPlay & PiP).
@@ -138,6 +168,7 @@ export class TvHls extends EventTarget {
         this.hls = hls;
         hls.on(Hls.Events.ERROR, (_, data) => {
           if (data?.fatal) {
+            this.lastErrorCode = String(data.details || data.type || "hls_fatal");
             if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
             else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
             else this.fail();
@@ -189,9 +220,20 @@ export class TvHls extends EventTarget {
   }
 
   setVolume(v) {
-    this.volume = v;
-    if (this.outGain && this.ctx) this.outGain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03);
-    else if (this.video) this.video.volume = v;
+    const clamped = Math.max(0, Math.min(1, Number(v) || 0));
+    this.volume = clamped;
+    if (this.video) {
+      this.video.muted = clamped === 0;
+      if (!this.outGain) this.video.volume = clamped;
+    }
+    if (this.outGain && this.ctx) {
+      if (this.ctx.state === "running") {
+        this.outGain.gain.cancelScheduledValues?.(this.ctx.currentTime);
+        this.outGain.gain.setTargetAtTime(clamped, this.ctx.currentTime, 0.02);
+      } else {
+        this.outGain.gain.value = clamped;
+      }
+    }
   }
 
   setBgMode(mode) {
@@ -206,10 +248,18 @@ export class TvHls extends EventTarget {
       const r = await fetch(this.nowUrl, { cache: "no-store" });
       if (r.ok) {
         const js = await r.json();
-        if (js && js.title && js.title !== this.now?.title) {
+        if (js && typeof js === "object") {
+          const prev = this.now;
+          const changed = !prev
+            || js.id !== prev.id
+            || js.title !== prev.title
+            || js.music_title !== prev.music_title
+            || js.composer !== prev.composer
+            || js.music_performer !== prev.music_performer
+            || js.music_licence !== prev.music_licence;
           this.now = js;
-          this.emit();
-        } else if (js) this.now = js;
+          if (changed && (js.title || js.music_title)) this.emit();
+        }
       }
     } catch {}
     if (this.state === "playing") this.pollTimer = setTimeout(() => this.poll(), 12000);

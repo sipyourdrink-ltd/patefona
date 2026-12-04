@@ -1,8 +1,9 @@
 // Editorial pages (About, Pricing, Terms, Privacy, 404) & Resend Double Opt-In form.
-// Calm editorial typography and pacing: eyebrow caption -> display H1 -> 65ch body.
+// Editorial layout pacing (caption -> display H1 -> 65ch body).
 
-import { esc, icon } from "./cards.js?v=2026-11-30o";
-import { SHARED_LEGAL } from "./shared-legal.js?v=2026-11-30o";
+import { esc, icon } from "./cards.js?v=2026-12-04a";
+import { SHARED_LEGAL } from "./shared-legal.js?v=2026-12-04a";
+import { renderPostApocNoteHtml, renderCc0DatasetCardHtml } from "./cabinet-extras.js?v=2026-12-04a";
 
 const EMAIL_RE = /^[^\s@<>"'/\\]{1,64}@[^\s@<>"'./\\]+\.[^\s@<>"'/\\]{2,}$/;
 
@@ -165,6 +166,7 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
   const labelMap = {
     about: t.navAbout,
     studio: t.navStudio,
+    showcase: t.navShowcase,
     streams: t.navStreams,
     mcp: t.navMcp,
     pricing: t.navPricing,
@@ -176,6 +178,7 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
   const hashHrefMap = {
     about: "#about",
     studio: "#studio",
+    showcase: "#showcase",
     streams: "#streams",
     mcp: "#mcp",
     pricing: "#pricing",
@@ -186,13 +189,14 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
   };
 
   // Start from sipyourdrink-ltd/legal bySite["patefona.com"] (About · Terms · Privacy · 404)
-  // and keep Control Room (hidden in Kids 0+ and TV mode) + For Cafés & Spaces + MCP + Pricing + Licences alongside About.
+  // and keep Control Room (hidden in Kids 0+ and TV mode) + Showcase + For Cafés & Spaces + MCP + Pricing + Licences alongside About.
   const baseKeys = (SHARED_LEGAL.footer.links.bySite?.["patefona.com"] || SHARED_LEGAL.footer.links.default || []).map((x) => x.key);
   const orderedKeys = [];
   for (const k of baseKeys) {
     orderedKeys.push(k);
     if (k === "about") {
       if (!isKids && !isTv) orderedKeys.push("studio");
+      if (!isKids) orderedKeys.push("showcase");
       orderedKeys.push("streams", "mcp", "pricing", "credits");
     }
   }
@@ -205,7 +209,8 @@ export function renderSharedFooter(footerEl, { lang, t, legalPublished = false, 
   const ageBadge = isKids ? t.ageBadgeKids : t.ageBadge;
   const ageNote = isKids ? t.ageNoteKids : t.ageNote;
   const repoLine = isKids ? "" : `\n  <p class="site-footer__repo">${renderRepoPlaqueHtml(lang)}</p>`;
-  footerEl.innerHTML = `<p class="site-footer__note"><span>${esc(loc.prefix)} · </span><a href="${esc(credit.href)}" rel="noopener">${esc(credit.label)}</a><span>. ${esc(loc.suffix)} </span><span class="age-mark" title="${esc(ageNote)}">${esc(ageBadge)}</span></p>
+  // credit.locales.*.suffix stays in the generated legal snapshot; the footer renders prefix + link only.
+  footerEl.innerHTML = `<p class="site-footer__note"><span>${esc(loc.prefix)} · </span><a href="${esc(credit.href)}" rel="noopener">${esc(credit.label)}</a> <span class="age-mark" title="${esc(ageNote)}">${esc(ageBadge)}</span></p>
   <nav class="site-footer__nav" id="footerNav" aria-label="${esc(t.footerNavAria)}">${linksHtml}</nav>${repoLine}`;
 }
 
@@ -289,7 +294,7 @@ export function bindSubscribeForm(root, { api, getLang, T, onTrack }) {
 export function renderAboutHtml(lang, t, stats = {}) {
   const scenesN = stats.scenes || 720;
   const playlistsN = stats.playlists || 31;
-  const archiveN = stats.archive || 4613;
+  const archiveN = stats.archive;
   const isKids = Boolean(stats.isKids || (typeof window !== "undefined" && window.__pfKidsActive === true));
   const plaqueRu = isKids ? "" : `\n      <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>`;
   const plaqueEn = isKids ? "" : `\n    <p class="prose__plaque">${renderRepoPlaqueHtml(lang, { card: true })}</p>`;
@@ -303,7 +308,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
       <div class="prose__stats" role="list">
         <div class="stat-cell" role="listitem"><b>${scenesN}</b><span>книжных сцен с цитатами</span></div>
         <div class="stat-cell" role="listitem"><b>${playlistsN}</b><span>тематическая и книжная полка</span></div>
-        <div class="stat-cell" role="listitem"><b>${archiveN.toLocaleString("ru-RU")}</b><span>архивных пластинок в радиотеке</span></div>
+        ${archiveN ? `<div class="stat-cell" role="listitem"><b>${archiveN.toLocaleString("ru-RU")}</b><span>архивных пластинок в радиотеке</span></div>` : ""}
         <div class="stat-cell" role="listitem"><b>24 / 7</b><span>детерминированная сетка эфира</span></div>
       </div>
 
@@ -325,17 +330,20 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
       <section class="prose__sec">
         <h2 class="prose__h2">Оформление, приложения и собственные плееры</h2>
-        <p class="prose__p">Что до интерфейса — простите, у автора наконец остался ровно один любимый бумажно-книжный шаблон на все его сайты (при всей смене местных корпусов и эпох). Но, как говаривал Козьма Прутков, зри в корень: станция гладко работает как устанавливаемое приложение Google Chrome и на телевизорах Android TV; отдельные нативные приложения для iOS и Android запланированы, но пока ждут свободных рук и ресурсов.</p>
+        <p class="prose__p">В оформлении — один бумажно-книжный шаблон на все сайты автора (при трёх местных вариантах корпуса и трёх эпохах на шкале). Как говаривал Козьма Прутков, зри в корень: станция гладко работает как устанавливаемое приложение Google Chrome и на телевизорах Android TV; отдельные нативные приложения для iOS и Android запланированы, но пока ждут свободных рук и ресурсов.</p>
         <p class="prose__p">Воспользуйтесь готовыми плейлистами <code>.m3u</code> в разделе <a href="#streams">${esc(t.navStreams)}</a>, если вашей милости будет угодно слушать нас во внешнем плеере, или напишите собственный — и мы скажем вам спасибо. Даже в эфире. Даже не голосом ИИ.</p>
       </section>
 
       <section class="prose__sec">
         <h2 class="prose__h2">Прозрачность и связь</h2>
-        <p class="prose__p">Степень связи музыки с текстом помечена у каждой сцены открыто: <em>названо в тексте</em>, <em>цитата</em>, <em>экранизация</em>, <em>камео</em>, <em>вероятно</em> или <em>ассоциация</em>. Полный список источников и лицензий радиоэфира опубликован на странице <a href="#credits">${esc(t.credits)}</a>, а прямые ссылки потоков для VLC, кафе и читальных залов — в разделе <a href="#streams">${esc(t.navStreams)}</a>. Голоса дикторов и шумовые фактуры заставок синтезированы ИИ (ElevenLabs); танго-заставки — Suno.</p>
+        <p class="prose__p">Степень связи музыки с текстом помечена у каждой сцены открыто: <em>названо в тексте</em>, <em>цитата</em>, <em>экранизация</em>, <em>камео</em>, <em>вероятно</em> или <em>ассоциация</em>. Полный список источников и лицензий радиоэфира опубликован на странице <a href="#credits">${esc(t.credits)}</a>, витрина межпрограммных заставок и сигналов исторических часовых поясов с русскими и английскими текстами — в разделе <a href="#showcase">${esc(t.navShowcase)}</a>, а прямые ссылки потоков для VLC, кафе и читальных залов — в разделе <a href="#streams">${esc(t.navStreams)}</a>. Голоса дикторов и шумовые фактуры заставок синтезированы ИИ (ElevenLabs); танго-заставки — Suno.</p>
+        ${renderPostApocNoteHtml(t)}
         <p class="prose__p"><strong>13+ / 0+:</strong> у нас нет формального возрастного оттиска, но основной эфир («ТВ», «ТВ 1948», «Радио») явно <strong>13+</strong> — в книгах и сетке встречаются довоенное кабаре, жестокие баллады, нецензурная классика и едкие межпрограммные заставки. Для малышей работает отдельный бережный канал <strong>«Детская шкатулка» (0+)</strong> на инструментальной классике и колыбельных (без рекламы и без телеметрии).</p>
         <p class="prose__p">Слушать Патефону можно бесплатно, без рекламной слежки и без подписки.</p>
         <p class="prose__p">Идеи, книги, пластинки и фотографии из кафе: <a href="mailto:studio@patefona.com">studio@patefona.com</a> (для Алекса). По вопросам авторских прав, атрибуции и приватности: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
       </section>
+
+      ${renderCc0DatasetCardHtml(t)}
 
       ${renderPassAlongHtml(lang, t, { idPrefix: "aboutPassAlong", card: true, isKids })}
 
@@ -352,7 +360,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
     <div class="prose__stats" role="list">
       <div class="stat-cell" role="listitem"><b>${scenesN}</b><span>book scenes with excerpts</span></div>
       <div class="stat-cell" role="listitem"><b>${playlistsN}</b><span>curated book & theme shelves</span></div>
-      <div class="stat-cell" role="listitem"><b>${archiveN.toLocaleString("en-US")}</b><span>archival pressings on radio</span></div>
+      ${archiveN ? `<div class="stat-cell" role="listitem"><b>${archiveN.toLocaleString("en-US")}</b><span>archival pressings on radio</span></div>` : ""}
       <div class="stat-cell" role="listitem"><b>24 / 7</b><span>deterministic broadcast clock</span></div>
     </div>
 
@@ -369,22 +377,25 @@ export function renderAboutHtml(lang, t, stats = {}) {
     <section class="prose__sec">
       <h2 class="prose__h2">How the station works</h2>
       <p class="prose__p">The <strong>TV</strong> channel cues performances inside the official YouTube player to the exact second of the published broadcast clock, framing them with station IDs between programmes. The <strong>TV 1948</strong> channel airs our own 24/7 KVN-49 kinescope HLS stream of public-domain silent cinema and early actualities (<code>tv.patefona.com</code>). Whenever a YouTube clip is region-blocked or missing, a standby film projector shows the literary intertitle while the live radio carries the sound.</p>
-      <p class="prose__p">The <strong>Radio</strong> channel broadcasts our own continuous stream of restored 78 rpm public-domain shellac pressings and Creative Commons recordings. You can crossfade seamlessly between Clean, Valve, and 1926 AM detector tone, or engage the 6-stage psychoacoustic <strong>Background Mode</strong> (My Room, Living Room, Cafe) designed for reading, writing, and long focus.</p>
+      <p class="prose__p">The <strong>Radio</strong> channel broadcasts our own continuous stream of restored 78 rpm public-domain shellac pressings and Creative Commons recordings. You can crossfade without a gap between Clean, Valve, and 1926 AM detector tone, or engage the 6-stage psychoacoustic <strong>Background Mode</strong> (My Room, Living Room, Cafe) designed for reading, writing, and long focus.</p>
     </section>
 
     <section class="prose__sec">
       <h2 class="prose__h2">House style, apps &amp; external players</h2>
-      <p class="prose__p">As for the UI, sorry — I finally have only one warm paper-and-serif house template across all my sites (even with three cabinet layouts and three eras on the dial). Look to the root, as Kozma Prutkov said: it is built to run smoothly as an installable Google Chrome App and on Android TVs; native iOS and Android apps are planned, just resource-blocked for now.</p>
+      <p class="prose__p">The house style uses one warm paper-and-serif template across all the author's sites (with three cabinet layouts and three eras on the dial). Look to the root, as Kozma Prutkov said: it is built to run smoothly as an installable Google Chrome App and on Android TVs; native iOS and Android apps are planned, just resource-blocked for now.</p>
       <p class="prose__p">Use the <a href="#streams"><code>.m3u</code> playlists provided</a> if your graciousness would care to listen in an external player, or write your own — and we'll say thank you. Even on air. Even not in an AI voice.</p>
     </section>
 
     <section class="prose__sec">
       <h2 class="prose__h2">Provenance & contact</h2>
-      <p class="prose__p">Every scene states how closely the music is tied to the page: <em>named in text</em>, <em>quoted</em>, <em>adaptation</em>, <em>cameo</em>, <em>likely</em>, or <em>association</em>. Full per-recording licences and sources live on <a href="#credits">${esc(t.credits)}</a>, and direct stream URLs for VLC, cafés, and reading rooms are on <a href="#streams">${esc(t.navStreams)}</a>. Station announcer voices and jingle sound effects are AI-synthesised (ElevenLabs); tango station IDs are AI-synthesised (Suno).</p>
+      <p class="prose__p">Every scene states how closely the music is tied to the page: <em>named in text</em>, <em>quoted</em>, <em>adaptation</em>, <em>cameo</em>, <em>likely</em>, or <em>association</em>. Full per-recording licences and sources live on <a href="#credits">${esc(t.credits)}</a>, station IDs, historic IANA meridian clocks, and KVN-49 bumpers with paired RU/EN scripts live on <a href="#showcase">${esc(t.navShowcase)}</a>, and direct stream URLs for VLC, cafés, and reading rooms are on <a href="#streams">${esc(t.navStreams)}</a>. Station announcer voices and jingle sound effects are AI-synthesised (ElevenLabs); tango station IDs are AI-synthesised (Suno).</p>
+      ${renderPostApocNoteHtml(t)}
       <p class="prose__p"><strong>13+ / 0+:</strong> we carry no formal rating seal, yet the main dial (<strong>TV</strong>, <strong>TV 1948</strong>, <strong>Radio</strong>) sits firmly at <strong>13+</strong> — pre-war literature, cabaret, murder ballads, and dry satirical TV spots air alongside the classics. For young listeners, tune to <strong>Kids Music Box (0+)</strong> for gentle instrumental classical and bedtime lullabies (zero ads, zero telemetry).</p>
       <p class="prose__p">Listening stays free, without ad-tech tracking or subscriptions.</p>
       <p class="prose__p">Creative ideas, book or record suggestions, and café photos: <a href="mailto:studio@patefona.com">studio@patefona.com</a> (to Alex). Rights, attribution, and privacy enquiries: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
     </section>
+
+    ${renderCc0DatasetCardHtml(t)}
 
     ${renderPassAlongHtml(lang, t, { idPrefix: "aboutPassAlong", card: true, isKids })}
 
@@ -392,7 +403,6 @@ export function renderAboutHtml(lang, t, stats = {}) {
   </article>`;
 }
 
-// Non-commercial station pricing page
 export function renderPricingHtml(lang, t) {
   if (lang === "ru") {
     return `<article class="prose">
@@ -419,8 +429,8 @@ export function renderPricingHtml(lang, t) {
 
       <section class="prose__sec">
         <h2 class="prose__h2">Как помочь</h2>
-        <p class="prose__p">Открыть PR или issue на <a href="https://github.com/sipyourdrink-ltd/patefona" target="_blank" rel="noopener">GitHub</a>, предложить книжную сцену, в которой звучит музыка, или подсказать архивную запись в общественном достоянии (или под лицензией CC0). Написать напрямую Алексу можно на <a href="mailto:studio@patefona.com">studio@patefona.com</a>, а по вопросам авторских прав, атрибуции, запросов на удаление и официальных обращений работает адрес <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
-        <p class="prose__p">Для кафе, книжных магазинов, галерей и читальных залов открыты прямые потоки общественного достояния и свободных лицензий в разделе <a href="#streams">${esc(t.navStreams)}</a> (включая тёплый тракт <code>radio-warm.mp3</code>, пре-1926 поток <code>radio-world-warm.mp3</code>, кинескоп <code>live.m3u8</code> и канал III «Детская шкатулка» 0+ <code>radio-kids-warm.mp3</code>; права проверяются по регионам, а за лицензирование публичного исполнения в заведении отвечает само заведение). Если Патефона звучит у вас в зале, пришлите фотографию Алексу на <a href="mailto:studio@patefona.com">studio@patefona.com</a>. Будьте добры.</p>
+        <p class="prose__p">Если вы вспомнили книжную сцену, в которой звучит музыка, нашли неточность в карточке произведения или знаете архивную запись в общественном достоянии (или под лицензией CC0), пришлите находку через <a href="https://github.com/sipyourdrink-ltd/patefona" target="_blank" rel="noopener">GitHub</a> или напишите Алексу на <a href="mailto:studio@patefona.com">studio@patefona.com</a>. В эфире нет рекламы и спонсорских упоминаний. Источники и лицензии записей перечислены в разделе <a href="#credits">${esc(t.credits)}</a>. По вопросам авторских прав, атрибуции и официальных обращений работает адрес <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
+        <p class="prose__p">Кафе, бары, книжные и читальные залы найдут прямые потоки в разделе <a href="#streams">${esc(t.navStreams)}</a>. Для залов предназначен поток <code>radio-world-warm.mp3</code>: записи, изданные до 1926 года, и музыка под свободными лицензиями. Правила публичного исполнения различаются по странам, поэтому это не юридическая гарантия: сверьтесь с местным авторским обществом, если оно у вас есть. Остальные потоки, включая кинескоп <code>live.m3u8</code> и канал III «Детская шкатулка» 0+ <code>radio-kids-warm.mp3</code>, там же. Часть записей в каждом радиопотоке, а в «Детской шкатулке» около половины, идёт под лицензиями CC BY и CC BY-SA, которые требуют указывать авторов: заметная строка «Музыка: patefona.com/#credits» там, где звучит поток, — разумный способ это сделать. Если Патефона звучит у вас в зале, пришлите весточку или фотографию зала (без лиц гостей) Алексу на <a href="mailto:studio@patefona.com">studio@patefona.com</a>. Будьте добры.</p>
       </section>
     </article>`;
   }
@@ -449,8 +459,8 @@ export function renderPricingHtml(lang, t) {
 
     <section class="prose__sec">
       <h2 class="prose__h2">How to help</h2>
-      <p class="prose__p">Open a pull request or issue on <a href="https://github.com/sipyourdrink-ltd/patefona" target="_blank" rel="noopener">GitHub</a>, suggest a book scene where music plays, or point us to a public-domain or CC0 archival recording. You can also write directly to Alex at <a href="mailto:studio@patefona.com">studio@patefona.com</a>; for copyright inquiries, attribution, takedowns, and formal notices, use <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
-      <p class="prose__p">Direct public-domain &amp; free-licensed streams for cafés, bookshops, galleries, and reading rooms live on <a href="#streams">${esc(t.navStreams)}</a> (including <code>radio-warm.mp3</code>, pre-1926 <code>radio-world-warm.mp3</code>, <code>live.m3u8</code>, and Channel III Kids Music Box 0+ <code>radio-kids-warm.mp3</code>; rights are checked per region, and venues remain responsible for their own public-performance licensing). If the station is playing in your space, feel free to send a photo to Alex at <a href="mailto:studio@patefona.com">studio@patefona.com</a>. Be kind.</p>
+      <p class="prose__p">If you recall a scene in a book where music plays, spot a catalogue error, or know a public-domain or CC0 archival recording that belongs on the shelf, open an issue on <a href="https://github.com/sipyourdrink-ltd/patefona" target="_blank" rel="noopener">GitHub</a> or write to Alex at <a href="mailto:studio@patefona.com">studio@patefona.com</a>. The streams carry no advertising and no sponsor mentions. Recording sources and licences are listed on <a href="#credits">${esc(t.credits)}</a>. For copyright inquiries, attribution questions, and takedown notices, write to <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
+      <p class="prose__p">Cafés, bookshops, galleries, and reading rooms will find the direct streams on <a href="#streams">${esc(t.navStreams)}</a>. The feed meant for venues is <code>radio-world-warm.mp3</code>: recordings published before 1926 and free-licensed tracks. Rules on playing music in public differ by country, so this is not a legal warranty; check with your local collecting society where one applies. The other feeds, including the kinescope <code>live.m3u8</code> and Channel III Kids Music Box 0+ <code>radio-kids-warm.mp3</code>, are on the same page. Some recordings on every radio feed, and about half of the Kids Music Box, are under CC BY or CC BY-SA licences, which require credit: a visible line such as “Music: patefona.com/#credits” where the stream plays is a reasonable way to give it. If the station is playing in your space, feel free to send a note or a photo of the room (without guests' faces) to Alex at <a href="mailto:studio@patefona.com">studio@patefona.com</a>. Be kind.</p>
     </section>
   </article>`;
 }
@@ -473,7 +483,7 @@ export const DIRECT_STREAMS = [
   {
     id: "radio-world-warm",
     url: "https://patefona.com/radio-world-warm.mp3",
-    spec: "128 kbps MP3 · Pre-1926 PD",
+    spec: "128 kbps MP3 · Icecast",
     en: { title: "Radio I (World) · Pre-1926 recordings", note: "Pre-1926 archival recordings and open-licensed works with warm room voicing — writers are checked against the applicable copyright term; report any error to concerns@patefona.com." },
     ru: { title: "Радио I (Мир) · Записи до 1926 г.", note: "Архивные записи до 1926 г. и открытые лицензии с тёплым окрасом — авторы проверяются по сроку охраны; о любой неточности пишите на concerns@patefona.com." },
   },
@@ -497,9 +507,17 @@ export const DIRECT_STREAMS = [
     id: "radio-kids-warm",
     url: "https://patefona.com/radio-kids-warm.mp3",
     m3uHref: "https://patefona.com/patefona-kids.m3u",
-    spec: "0+ · 128 kbps MP3",
-    en: { title: "Channel III · Kids Music Box (0+)", note: "Gentle instrumental classical, celesta & bedtime lullabies (-18 LUFS warm bus; clean feed at /radio-kids.mp3)." },
-    ru: { title: "Канал III · Детская шкатулка (0+)", note: "Инструментальная классика, челеста и колыбельные (бережный тракт -18 LUFS; чистый поток — /radio-kids.mp3)." },
+    spec: "0+ · 128 kbps MP3 · Warm",
+    en: { title: "Channel III · Kids Music Box · Warm (0+)", note: "Gentle instrumental classical, celesta & bedtime lullabies (-18 LUFS music-box bus)." },
+    ru: { title: "Канал III · Детская шкатулка · Тёплый (0+)", note: "Инструментальная классика, челеста и колыбельные (бережный тракт шкатулки -18 LUFS)." },
+  },
+  {
+    id: "radio-kids-clean",
+    url: "https://patefona.com/radio-kids.mp3",
+    m3uHref: "https://patefona.com/patefona-kids.m3u",
+    spec: "0+ · 128 kbps MP3 · Clean",
+    en: { title: "Channel III · Kids Music Box · Clean (0+)", note: "Uncoloured -18 LUFS clean feed of gentle instrumental classical, celesta & bedtime lullabies." },
+    ru: { title: "Канал III · Детская шкатулка · Чистый (0+)", note: "Прямой чистый поток (-18 LUFS) инструментальной классики, челесты и колыбельных без окраса." },
   },
 ];
 
@@ -523,6 +541,7 @@ export function renderStreamsHtml(lang, t) {
       <div class="stream-card__bar">
         <code class="stream-card__url">${esc(s.url)}</code>
         <div class="stream-card__btns">
+          <button type="button" class="icon-btn" data-copy-link="${esc(s.url)}" aria-label="${esc(t.copyLink)}: ${esc(loc.title)}" title="${esc(t.copyLink)}">${icon("link")}</button>
           <button type="button" class="btn btn--ghost" data-copy-url="${esc(s.url)}">${icon("copy")}<span>${esc(t.copyUrl)}</span></button>
           ${dlControl}
         </div>
@@ -535,7 +554,7 @@ export function renderStreamsHtml(lang, t) {
       <a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a>
       <p class="eyebrow">Прямые потоки · VLC · Sonos · Проектор</p>
       <h1 class="prose__h1" id="h-streams">В кафе, книжную лавку и зал</h1>
-      <p class="prose__lead">Потоки открытого достояния и свободных лицензий — без рекламы, без DRM и без разговорных перебивок поверх чтения. Вставьте ссылку в VLC, сетевой ресивер, Raspberry Pi или проектор.</p>
+      <p class="prose__lead">Потоки открытого достояния и свободных лицензий — без рекламы и без DRM. Вставьте ссылку в VLC, сетевой ресивер, Raspberry Pi или проектор.</p>
 
       <p><a class="btn btn--primary" href="${esc(COMBINED_M3U_URL)}" download="patefona-streams.m3u">${icon("dl")}${esc(t.downloadAllM3u)}</a></p>
 
@@ -628,7 +647,7 @@ function linkifyLegalText(text) {
   let out = esc(text);
   out = out.replace(/\b([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})\b/g, '<a href="mailto:$1">$1</a>');
   out = out.replace(/\b(https:\/\/[^\s)<>;]+[^.,;:\s)<>;])/g, '<a href="$1" rel="noopener">$1</a>');
-  out = out.replace(/(^|\s)(#(?:credits|privacy|terms|streams|mcp|about|find|shelf))\b/g, '$1<a href="$2">$2</a>');
+  out = out.replace(/(^|\s)(#(?:credits|privacy|terms|streams|mcp|about|find|shelf|showcase))\b/g, '$1<a href="$2">$2</a>');
   return out;
 }
 
@@ -813,8 +832,8 @@ export function renderPrivacyHtml(lang, t, { published = false, isPreview = fals
       </section>
 
       <section class="prose__sec">
-        <h2 class="prose__h2">2. Со следующей сессии: добровольная статистика прослушивания (ст. 6(1)(a) GDPR)</h2>
-        <p class="prose__p">При возвращении в новой сессии внизу страницы спокойно и без блокировки эфира появляется карточка с двумя равновесными кнопками (<code>Да, я не против</code> / <code>Нет, спасибо</code>) и кнопкой закрытия (<code>×</code>). Закрытие карточки не считается согласием и убирает повторные напоминания.</p>
+        <h2 class="prose__h2">2. Добровольная статистика прослушивания (ст. 6(1)(a) GDPR)</h2>
+        <p class="prose__p">Разрешить или отклонить статистику прослушивания можно в любой момент переключателем на странице «Приватность» (<code>#privacy</code>); отдельного запроса сайт не показывает. Без явного выбора ничего не отправляется.</p>
         <p class="prose__p">Только при явном согласии (<code>patefona:telemetry = "granted"</code>) отправляются короткие перечислимые события о режимах плеера: <code>listen-start</code>, <code>listen-dwell</code>, <code>stream-play</code>, <code>channel-switch</code>, <code>track-skip</code>, <code>filter-change</code> / <code>filter-keep</code>, <code>shelf-open</code> / <code>shelf-play</code>, <code>section-dwell</code> и счётчик совпадений <code>find-search</code> / <code>ai-mix-request</code> / <code>subscribe-submit</code> (только короткие коды режимов и числа — <strong>никаких текстов поисковых запросов, свободного текста или адресов почты</strong>).</p>
       </section>
 
@@ -844,8 +863,8 @@ export function renderPrivacyHtml(lang, t, { published = false, isPreview = fals
     </section>
 
     <section class="prose__sec">
-      <h2 class="prose__h2">2. Returning session: optional listening notes (GDPR Art. 6(1)(a))</h2>
-      <p class="prose__p">When you return in a later session, a calm, non-modal listener slip appears above the footer with two equal-weight buttons (<code>Sure, I don't mind</code> / <code>No, thank you</code>) and a close button (<code>×</code>). Closing without accepting is never treated as consent and suppresses further prompts.</p>
+      <h2 class="prose__h2">2. Optional listening notes (GDPR Art. 6(1)(a))</h2>
+      <p class="prose__p">You can enable or decline listening notes at any time with the switch on the Privacy page (<code>#privacy</code>); the site shows no prompt for it. Without an explicit choice nothing is sent.</p>
       <p class="prose__p">Only when explicitly granted (<code>patefona:telemetry = "granted"</code>) do we send short finite enum/count events: <code>listen-start</code>, <code>listen-dwell</code>, <code>stream-play</code>, <code>channel-switch</code>, <code>track-skip</code>, <code>filter-change</code> / <code>filter-keep</code>, <code>shelf-open</code> / <code>shelf-play</code>, <code>section-dwell</code>, and match counts on <code>find-search</code> / <code>ai-mix-request</code> / <code>subscribe-submit</code> (finite mode codes and integer counts only — <strong>never raw search queries, book/scene free text, or email addresses</strong>).</p>
     </section>
 
@@ -935,8 +954,8 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
         <dl class="cost-ledger">
           <div><dt><code>now_playing(region?)</code> — живой трек на Радио I, фильм на «ТВ 1948» и текущая книжная цитата с главой</dt><dd>Read-only</dd></div>
           <div><dt><code>setup_device(device, stream?, background_mode?)</code> — команды автопоиска в LAN и запуска на Android TV (ADB), Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TV и macOS/Linux/Windows (с 6-каскадным FFmpeg <code>-af</code> Фоновым режимом)</dt><dd>10 платформ</dd></div>
-          <div><dt><code>list_streams()</code> — все прямые MP3, HLS и <code>.m3u</code> потоки с кодеками и громкостью LUFS</dt><dd>6 потоков</dd></div>
-          <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — поиск по архиву записей и книжных сцен</dt><dd>4 614 треков · 720 сцен</dd></div>
+          <div><dt><code>list_streams()</code> — все прямые MP3, HLS и <code>.m3u</code> потоки с кодеками и громкостью LUFS</dt><dd>все потоки</dd></div>
+          <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — поиск по архиву записей и книжных сцен</dt><dd>записи и сцены</dd></div>
           <div><dt><code>get_schedule(hours?, program?)</code> — расписание передач и номеров на ближайшие часы</dt><dd>24 / 7</dd></div>
           <div><dt><code>curate_for_activity(activity_or_mood)</code> — рекомендация потока, комнатного пресета EQ и книжной полки под занятие</dt><dd>Куратор</dd></div>
           <div><dt><code>get_broadcast_receipt(date?, scope?)</code> — криптографическая квитанция суточного эфира <code>run-receipt/v1</code> и ссылка проверки</dt><dd>Ed25519</dd></div>
@@ -944,6 +963,8 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
         </dl>
         <p class="prose__p">Машиночитаемые карточки обнаружения: <a href="/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a>, <a href="/.well-known/agent-skills/index.json"><code>/.well-known/agent-skills/index.json</code></a>, <a href="/SKILL.md"><code>/SKILL.md</code></a> и <a href="/llms.txt"><code>/llms.txt</code></a>.</p>
       </section>
+
+      ${renderCc0DatasetCardHtml(t)}
     </article>`;
   }
 
@@ -990,8 +1011,8 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
       <dl class="cost-ledger">
         <div><dt><code>now_playing(region?)</code> — live track on Radio I, silent film on TV 1948, and the active book chapter &amp; quote</dt><dd>Read-only</dd></div>
         <div><dt><code>setup_device(device, stream?, background_mode?)</code> — LAN discovery &amp; launch commands for Android TV (ADB), Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TVs, and macOS/Linux/Windows CLI (with real-time 6-stage FFmpeg <code>-af</code> Background Mode)</dt><dd>10 platforms</dd></div>
-        <div><dt><code>list_streams()</code> — all direct MP3, HLS, and <code>.m3u</code> feeds with codecs and LUFS loudness</dt><dd>6 feeds</dd></div>
-        <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — search archival recordings and literary scenes</dt><dd>4,614 tracks · 720 scenes</dd></div>
+        <div><dt><code>list_streams()</code> — all direct MP3, HLS, and <code>.m3u</code> feeds with codecs and LUFS loudness</dt><dd>all feeds</dd></div>
+        <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — search archival recordings and literary scenes</dt><dd>recordings and scenes</dd></div>
         <div><dt><code>get_schedule(hours?, program?)</code> — upcoming deterministic broadcast clock &amp; shows</dt><dd>24 / 7</dd></div>
         <div><dt><code>curate_for_activity(activity_or_mood)</code> — stream, Background Mode room preset, and shelf recommendation</dt><dd>Curator</dd></div>
         <div><dt><code>get_broadcast_receipt(date?, scope?)</code> — signed daily <code>run-receipt/v1</code> attestation metadata and Bernstein verifier URL</dt><dd>Ed25519</dd></div>
@@ -999,6 +1020,8 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
       </dl>
       <p class="prose__p">Machine-readable discovery endpoints: <a href="/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a>, <a href="/.well-known/agent-skills/index.json"><code>/.well-known/agent-skills/index.json</code></a>, <a href="/SKILL.md"><code>/SKILL.md</code></a>, and <a href="/llms.txt"><code>/llms.txt</code></a>.</p>
     </section>
+
+    ${renderCc0DatasetCardHtml(t)}
   </article>`;
 }
 

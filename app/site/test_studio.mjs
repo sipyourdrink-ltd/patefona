@@ -45,8 +45,8 @@ for (const lang of ["ru", "en"]) {
   assert.match(html, /template=clock\.yml/);
   assert.match(html, /template=voice-id\.yml/);
   assert.match(html, /public-domain-day-2027\.md/);
-  assert.doesNotMatch(html, /ghcr\.io/i, "No unpublished GHCR package claims");
-  assert.doesNotMatch(html, /rights\/policy\.json/i, "No private rights/policy.json references");
+  assert.doesNotMatch(html, /ghcr\.io/i, "No package-registry claims");
+  assert.doesNotMatch(html, /policy\.json/i, "No references to unpublished policy files");
   assert.doesNotMatch(html, /latest\.json/i, "No direct href to latest.json");
   assert.doesNotMatch(html, /\b(cleared|everywhere)\b/i, "No overbroad rights claims");
   // Every target="_blank" link carries rel="noopener noreferrer"
@@ -62,14 +62,22 @@ console.log("PASS 1: #studio renders 12-wedge clockwheel, 4 contribution doors, 
 const fakeFooterAdult = { innerHTML: "" };
 renderSharedFooter(fakeFooterAdult, { lang: "ru", t: I18N.ru, isKids: false, isTv: false });
 assert.match(fakeFooterAdult.innerHTML, /href="#studio"/);
+assert.match(fakeFooterAdult.innerHTML, /href="#showcase"/);
 
 const fakeFooterKids = { innerHTML: "" };
 renderSharedFooter(fakeFooterKids, { lang: "ru", t: I18N.ru, isKids: true, isTv: false });
 assert.doesNotMatch(fakeFooterKids.innerHTML, /href="#studio"/);
+assert.doesNotMatch(fakeFooterKids.innerHTML, /href="#showcase"/);
 
 const fakeFooterTv = { innerHTML: "" };
 renderSharedFooter(fakeFooterTv, { lang: "en", t: I18N.en, isKids: false, isTv: true });
 assert.doesNotMatch(fakeFooterTv.innerHTML, /href="#studio"/);
+assert.match(fakeFooterTv.innerHTML, /href="#showcase"/);
+{
+  const appSrc = (await import("node:fs")).readFileSync(new URL("./app.js", import.meta.url), "utf-8");
+  assert.ok(appSrc.includes('name === "showcase" && state.channel === "kids"'), "Showcase route must be guarded for Kids 0+");
+  assert.ok(appSrc.includes("!views.showcase?.hidden"), "Switching to Kids must leave the Showcase view");
+}
 
 const indexHtml = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const navBlock = indexHtml.match(/<nav class="nav" id="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
@@ -87,7 +95,7 @@ const enc = new TextEncoder();
 const shaHex = async (bytes) =>
   Buffer.from(await globalThis.crypto.subtle.digest("SHA-256", bytes)).toString("hex");
 
-// Build 2-event journal chain matching attest_day.py
+// Build 2-event journal chain matching the published run-receipt/v1 format
 const ev0Payload = { event: "loaded_extension_set", extension_set_digest: "sha256:ext001" };
 const ev0Ph = await shaHex(enc.encode(canonJson(ev0Payload, { ascii: true })));
 const ev0Eh = await shaHex(
@@ -99,7 +107,7 @@ const ev1Eh = await shaHex(
   enc.encode(canonJson({ event_type: "broadcast_day_opened", index: 1, payload_hash: ev1Ph, prev_hash: ev0Eh }, { ascii: true })),
 );
 
-// Build LineageSpine v2 entry matching attest_day.py
+// Build LineageSpine v2 entry matching the published run-receipt/v1 format
 const spFields = {
   actor: "patefona-scheduler",
   artifact_path: "schedule/2026-12-02.json",

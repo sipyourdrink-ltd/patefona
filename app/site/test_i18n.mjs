@@ -89,7 +89,7 @@ function walkJs(dir, acc = []) {
 }
 
 for (const file of walkJs(HERE)) {
-  if (EXEMPT_JS.has(file)) continue;
+  if (EXEMPT_JS.has(file) || /^test_.*\.mjs$/.test(path.basename(file))) continue;
   const code = stripJsComments(fs.readFileSync(file, "utf-8"));
   const badLines = [];
   code.split("\n").forEach((line, idx) => {
@@ -134,7 +134,7 @@ if (fs.existsSync(credPath)) {
 
 // 5. Verify consistent ?v= cache-buster across index.html, 404.html, sw.js, and ALL local relative ESM imports
 const cssVerMatch = htmlRaw.match(/href="style\.css\?v=([^"]+)"/);
-const appVerMatch = htmlRaw.match(/src="app\.js\?v=([^"]+)"/);
+const appVerMatch = htmlRaw.match(/src="app\.js\?v=([^"&]+)(?:&amp;hotfix=[\w-]+)?"/);
 const verToken = cssVerMatch?.[1] || "";
 if (!verToken || appVerMatch?.[1] !== verToken) {
   fail(`index.html ?v= mismatch: style.css=${cssVerMatch?.[1]} vs app.js=${appVerMatch?.[1]}`);
@@ -148,7 +148,7 @@ if (!swRaw.includes(verToken.replace(/-/g, ""))) {
   fail(`sw.js CACHE_NAME does not match version token ${verToken}`);
 }
 for (const file of walkJs(HERE)) {
-  if (path.basename(file) === "test_i18n.mjs" || file.includes(`${path.sep}vendor${path.sep}`)) continue;
+  if (/^test_.*\.mjs$/.test(path.basename(file)) || file.includes(`${path.sep}vendor${path.sep}`)) continue;
   const src = stripJsComments(fs.readFileSync(file, "utf-8"));
   for (const m of src.matchAll(/\bfrom\s+["'](\.\.?\/[^"']+)["']/g)) {
     const spec = m[1];

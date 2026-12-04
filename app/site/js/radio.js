@@ -10,8 +10,8 @@
 //   · 6-stage Sony-style «Background Mode» psychoacoustic chain (Off / My Room / Living Room / Cafe) downstream;
 //   · Regional now-playing: prefers /nowplaying.json (routed by CF-IPCountry: eu | world) with fallback to /status-json.xsl.
 
-import { isIOS, isSafari, canAirPlay, lowPerf } from "./prefs.js?v=2026-11-30o";
-import { BackgroundModeGraph, BG_MODES } from "./background-eq.js?v=2026-11-30o";
+import { isIOS, isSafari, canAirPlay, lowPerf } from "./prefs.js?v=2026-12-04a";
+import { BackgroundModeGraph, BG_MODES } from "./background-eq.js?v=2026-12-04a";
 
 function cleanTrackRec(raw) {
   let s = String(raw || "").trim();
@@ -142,6 +142,8 @@ function demoSynth(ctx, dest) {
 }
 
 export class Radio extends EventTarget {
+  static RECONNECT_DELAYS_MS = [600, 1500, 3000, 6000, 10000, 15000];
+
   constructor({ clean, warm, status, nowUrl, nowplaying = "/nowplaying.json", demo = false, lang = "ru" }) {
     super();
     this.urls = { clean, warm };
@@ -150,6 +152,7 @@ export class Radio extends EventTarget {
     this.demo = demo;
     this.lang = lang;
     this.state = "idle"; // idle | loading | playing | paused | off
+    this.intended = false;
     this.switching = false;
     this.lamp = "warm";
     this.bgMode = "off";
@@ -161,6 +164,13 @@ export class Radio extends EventTarget {
     this.scope = null; // "eu" | "world" when reported by /nowplaying.json
     this.fails = 0;
     this.pollSeq = 0;
+    this._stallTimes = [];
+    this.lastErrorCode = null;
+    this.reconnectAttempts = 0;
+    this.reconnectTimer = 0;
+    this.watchdogTimer = 0;
+    this._lastProgressAt = 0;
+    this._lastCurrentTime = -1;
     this.airplay = { available: false, active: false };
     this.ctx = null; this.nodes = null; this.synth = null; this.timer = 0;
     this.switchSeq = 0;
@@ -168,6 +178,15 @@ export class Radio extends EventTarget {
     this.activeUrl = "";
     this.audio = this.makeAudio(true);
     this.src = null;
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      this._onOnline = () => {
+        if (this.intended && !this.demo && (this.reconnectTimer || this.state === "loading")) {
+          this.reconnectAttempts = 0;
+          this.scheduleReconnect("online", 150);
+        }
+      };
+      window.addEventListener("online", this._onOnline);
+    }
   }
 
   get analyser() { return this.nodes?.analyser || null; }
@@ -175,12 +194,148 @@ export class Radio extends EventTarget {
   get busy() { return this.state === "playing" || this.state === "loading"; }
   emit() { this.dispatchEvent(new Event("change")); }
 
+  _noteStall() {
+    const now = Date.now(), cutoff = now - 300000;
+    this._stallTimes = this._stallTimes.filter((t) => t >= cutoff);
+    this._stallTimes.push(now);
+  }
+
+  diagnostics() {
+    const a = this.audio;
+    const cutoff = Date.now() - 300000;
+    this._stallTimes = this._stallTimes.filter((t) => t >= cutoff);
+    let bufferedSec = 0;
+    try {
+      if (a && a.buffered && a.buffered.length > 0) {
+        const end = a.buffered.end(a.buffered.length - 1);
+        bufferedSec = Math.max(0, +(end - (a.currentTime || 0)).toFixed(2));
+      }
+    } catch {}
+    return {
+      ready_state: a ? a.readyState : (this.demo && this.state === "playing" ? 4 : 0),
+      buffered_sec: bufferedSec,
+      stalls_5m: this._stallTimes.length,
+      last_error_code: this.lastErrorCode,
+      reconnect_attempts: this.reconnectAttempts,
+    };
+  }
+
+  streamUrlWithBust(baseUrl, bust = false) {
+    if (!bust || !baseUrl) return baseUrl;
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    return `${baseUrl}${sep}_r=${Date.now()}`;
+  }
+
+  startWatchdog() {
+    if (this.watchdogTimer || this.demo) return;
+    const now = Date.now();
+    this._lastProgressAt = now;
+    this._lastCurrentTime = Number.isFinite(this.audio?.currentTime) ? this.audio.currentTime : -1;
+    this.watchdogTimer = setInterval(() => this.checkWatchdog(), 2000);
+  }
+
+  stopWatchdog() {
+    if (this.watchdogTimer) {
+      clearInterval(this.watchdogTimer);
+      this.watchdogTimer = 0;
+    }
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = 0;
+    }
+  }
+
+  checkWatchdog() {
+    if (!this.intended || this.demo) {
+      this.stopWatchdog();
+      return;
+    }
+    const now = Date.now();
+    if (this.switching || this.reconnectTimer) {
+      this._lastProgressAt = now;
+      return;
+    }
+    const a = this.audio;
+    const ct = Number.isFinite(a?.currentTime) ? a.currentTime : 0;
+    if (a && !a.paused && ct > this._lastCurrentTime + 0.05) {
+      this._lastCurrentTime = ct;
+      this._lastProgressAt = now;
+      this.reconnectAttempts = 0;
+      if (this.state === "loading") {
+        this.state = "playing";
+        this.route();
+        this.session();
+        this.emit();
+      }
+      return;
+    }
+    // Silent MP3 frames (e.g. 6s Kids jingle tail) still advance currentTime continuously at 1.0s/s;
+    // only an HTTP EOF, dead socket, or wedged decoder freezes currentTime.
+    const stallLimitMs = this.state === "loading" ? 10000 : 8000;
+    if (now - this._lastProgressAt >= stallLimitMs) {
+      this._noteStall();
+      this.scheduleReconnect("watchdog");
+    }
+  }
+
+  scheduleReconnect(reason = "error", customDelayMs = null) {
+    if (!this.intended || this.demo || this.switching) return;
+    if (this.reconnectTimer && customDelayMs === null) return;
+    clearTimeout(this.reconnectTimer);
+    this.reconnectTimer = 0;
+    const delays = Radio.RECONNECT_DELAYS_MS;
+    if (this.reconnectAttempts >= delays.length) {
+      this.off();
+      return;
+    }
+    const delay = customDelayMs !== null
+      ? customDelayMs
+      : delays[Math.min(this.reconnectAttempts, delays.length - 1)];
+    this.reconnectAttempts++;
+    if (this.state !== "loading") {
+      this.state = "loading";
+      this.emit();
+    }
+    const seq = ++this.switchSeq;
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = 0;
+      if (seq !== this.switchSeq || !this.intended || this.demo) return;
+      this.reconnectNow(seq);
+    }, delay);
+  }
+
+  async reconnectNow(seq) {
+    if (!this.intended || this.demo || seq !== this.switchSeq) return;
+    this.abortStandby();
+    const target = this.streamFor(this.lamp);
+    if (!target) {
+      this.off();
+      return;
+    }
+    this.activeUrl = target;
+    this._lastCurrentTime = -1;
+    this._lastProgressAt = Date.now();
+    try { await this.ctx?.resume?.(); } catch {}
+    try { this.audio.pause(); } catch {}
+    this.audio.src = this.streamUrlWithBust(target, true);
+    try { this.audio.load(); } catch {}
+    try {
+      await this.audio.play();
+    } catch (err) {
+      if (seq !== this.switchSeq || !this.intended) return;
+      if (err?.name === "NotAllowedError") this.off();
+      else if (err?.name !== "AbortError") this.scheduleReconnect("play-reject");
+    }
+  }
+
   stationBrand() { return this.lang === "en" ? "Patefona" : "\u041F\u0430\u0442\u0435\u0444\u043E\u043D\u0430"; }
 
   makeAudio(primary = true) {
     const a = new Audio();
     a.preload = "none";
     a.crossOrigin = "anonymous";
+    a.volume = Math.max(0, Math.min(1, Number(this.volume) || 0));
+    a.muted = a.volume === 0;
     a.setAttribute("x-webkit-airplay", "allow");
     if (primary) this.bindPrimaryEvents(a);
     return a;
@@ -191,8 +346,14 @@ export class Radio extends EventTarget {
     a._pfBound = true;
     a.addEventListener("playing", () => {
       if (a !== this.audio) return;
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = 0;
+      this.reconnectAttempts = 0;
+      this._lastProgressAt = Date.now();
+      this._lastCurrentTime = Number.isFinite(a.currentTime) ? a.currentTime : 0;
       this.state = "playing";
       this.fails = 0;
+      this.startWatchdog();
       this.route();
       this.poll();
       this.session();
@@ -200,12 +361,30 @@ export class Radio extends EventTarget {
     });
     a.addEventListener("waiting", () => {
       if (a !== this.audio) return;
-      if (this.state === "playing" && !this.switching) { this.state = "loading"; this.emit(); }
+      if (this.state === "playing" && !this.switching) {
+        this._noteStall();
+        this.state = "loading";
+        this.emit();
+      }
+    });
+    a.addEventListener("stalled", () => {
+      if (a !== this.audio || !this.intended || this.switching) return;
+      this._noteStall();
+      if (Date.now() - this._lastProgressAt >= 4000 || a.paused) {
+        this.scheduleReconnect("stalled");
+      }
     });
     for (const ev of ["error", "ended"]) {
       a.addEventListener(ev, () => {
         if (a !== this.audio) return;
-        if (a.getAttribute("src")) this.off();
+        if (ev === "error" && a.error?.code) this.lastErrorCode = a.error.code;
+        if (!a.getAttribute("src")) return;
+        if (this.intended && !this.demo && !this.switching) {
+          this._noteStall();
+          this.scheduleReconnect(ev);
+        } else {
+          this.off();
+        }
       });
     }
     if (canAirPlay) {
@@ -226,6 +405,9 @@ export class Radio extends EventTarget {
     }
   }
 
+  // Safari WebKit (macOS & iOS) routes live streaming HTTP Icecast <audio> through CoreMedia directly,
+  // bypassing MediaElementAudioSourceNode (outputs 0s into Web Audio while locking <audio> at volume=1).
+  // Keep Safari on native <audio> + server-side /radio-warm.mp3 dual-deck hot-standby so volume & AirPlay work 100%.
   mayGraph() {
     return !this.airplay.active && (this.demo || !isSafari);
   }
@@ -353,6 +535,7 @@ export class Radio extends EventTarget {
     const nextAudio = this.makeAudio(false);
     nextAudio.preload = "auto";
     nextAudio.volume = this.volume;
+    nextAudio.muted = this.volume === 0;
 
     const commit = () => {
       if (seq !== this.switchSeq || !this.standby || this.standby.audio !== nextAudio) return;
@@ -361,9 +544,13 @@ export class Radio extends EventTarget {
       const oldAudio = this.audio;
       this.audio = nextAudio;
       this.activeUrl = targetUrl;
+      this._lastCurrentTime = Number.isFinite(nextAudio.currentTime) ? nextAudio.currentTime : 0;
+      this._lastProgressAt = Date.now();
+      this.reconnectAttempts = 0;
       this.bindPrimaryEvents(nextAudio);
       this.switching = false;
       this.state = "playing";
+      this.startWatchdog();
       try { oldAudio.pause(); oldAudio.removeAttribute("src"); oldAudio.load(); } catch {}
       this.emit();
     };
@@ -403,6 +590,10 @@ export class Radio extends EventTarget {
 
   async play() {
     if (this.busy) return;
+    this.intended = true;
+    this.reconnectAttempts = 0;
+    clearTimeout(this.reconnectTimer);
+    this.reconnectTimer = 0;
     this.state = "loading";
     this.emit();
     this.ensureGraph();
@@ -415,11 +606,29 @@ export class Radio extends EventTarget {
     }
     const target = this.streamFor(this.lamp);
     this.activeUrl = target;
+    this._lastCurrentTime = -1;
+    this._lastProgressAt = Date.now();
+    this.startWatchdog();
+    if (!this.nodes) {
+      this.audio.volume = this.volume;
+      this.audio.muted = this.volume === 0;
+    } else {
+      this.audio.muted = this.volume === 0;
+    }
     this.audio.src = target;
-    try { await this.audio.play(); } catch { if (this.state === "loading") this.off(); }
+    try {
+      await this.audio.play();
+    } catch (err) {
+      if (!this.intended) return;
+      if (err?.name === "NotAllowedError") this.off();
+      else if (err?.name !== "AbortError" && this.state === "loading") this.scheduleReconnect("initial-play");
+    }
   }
 
   pause() {
+    this.intended = false;
+    this.reconnectAttempts = 0;
+    this.stopWatchdog();
     clearTimeout(this.timer);
     this.switchSeq++;
     this.abortStandby();
@@ -435,10 +644,14 @@ export class Radio extends EventTarget {
   }
 
   off() {
+    this.intended = false;
+    this.reconnectAttempts = 0;
+    this.stopWatchdog();
     clearTimeout(this.timer);
     this.switchSeq++;
     this.abortStandby();
     this.synth?.stop();
+    try { this.audio.pause(); } catch {}
     this.audio.removeAttribute("src");
     this.audio.load();
     this.activeUrl = "";
@@ -468,16 +681,25 @@ export class Radio extends EventTarget {
     this.hash = null;
     this.scope = null;
     this.fails = 0;
+    this.reconnectAttempts = 0;
+    clearTimeout(this.reconnectTimer);
+    this.reconnectTimer = 0;
     this.pollSeq++;
     clearTimeout(this.timer);
     if (this.busy && !this.demo) {
+      this.intended = true;
       const target = this.streamFor(this.lamp);
+      this._lastCurrentTime = -1;
+      this._lastProgressAt = Date.now();
       if (this.nodes) {
         this.abortStandby();
         this.state = "loading";
         this.activeUrl = target;
         this.audio.src = target;
-        this.audio.play().catch(() => { if (this.state === "loading") this.off(); });
+        this.audio.play().catch((err) => {
+          if (err?.name === "NotAllowedError") this.off();
+          else if (err?.name !== "AbortError" && this.intended) this.scheduleReconnect("station-switch");
+        });
       } else if (this.state === "playing") {
         this.swapPlainElementUrl(target);
       } else {
@@ -548,6 +770,9 @@ export class Radio extends EventTarget {
     this.audio = this.makeAudio(true);
     this.audio.volume = this.volume;
     if (was) {
+      this._lastCurrentTime = -1;
+      this._lastProgressAt = Date.now();
+      this.reconnectAttempts = 0;
       this.state = "loading";
       this.activeUrl = this.streamFor(this.lamp);
       this.audio.src = this.activeUrl;
@@ -556,9 +781,24 @@ export class Radio extends EventTarget {
   }
 
   setVolume(v) {
-    this.volume = v;
-    if (this.nodes && this.ctx) this.nodes.out.gain.setTargetAtTime(v, this.ctx.currentTime, 0.03);
-    else this.audio.volume = v;
+    const clamped = Math.max(0, Math.min(1, Number(v) || 0));
+    this.volume = clamped;
+    this.audio.muted = clamped === 0;
+    if (this.standby?.audio) {
+      this.standby.audio.volume = clamped;
+      this.standby.audio.muted = clamped === 0;
+    }
+    if (this.nodes && this.ctx) {
+      const g = this.nodes.out.gain;
+      if (this.ctx.state === "running") {
+        g.cancelScheduledValues?.(this.ctx.currentTime);
+        g.setTargetAtTime(clamped, this.ctx.currentTime, 0.02);
+      } else {
+        g.value = clamped;
+      }
+    } else {
+      this.audio.volume = clamped;
+    }
   }
 
   showAirPlay() {

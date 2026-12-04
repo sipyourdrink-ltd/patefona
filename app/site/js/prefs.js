@@ -21,7 +21,7 @@ export function remove(name) {
   try { localStorage.removeItem(KEY + name); } catch {}
 }
 
-// ePrivacy Art. 5(3) G-2A: passive Visit 1 writes ZERO localStorage/sessionStorage keys.
+// ePrivacy Art. 5(3): a passive first visit writes ZERO localStorage/sessionStorage keys.
 // Only when the listener performs an explicit UI/player action do we mark `patefona:engaged = 1` + current tab session.
 export function markEngaged() {
   try { sessionStorage.setItem(KEY + "session", "1"); } catch {}

@@ -89,14 +89,14 @@ STREAMS = [
     {
         "key": "world_pd",
         "id": "radio-world",
-        "title": "Radio I (World) · Pre-1926 Public Domain",
+        "title": "Radio I (World) · Pre-1926 recordings",
         "url": "https://patefona.com/radio-world.mp3",
         "url_warm": "https://patefona.com/radio-world-warm.mp3",
         "m3u": "https://tv.patefona.com/tv/patefona-streams.m3u",
         "codec": "MP3 128 kbps CBR, 44.1 kHz stereo",
         "loudness": "-16 LUFS integrated, -1.0 dBTP true-peak",
         "region": "world",
-        "use": "Strictly pre-1926 public-domain shellac restorations (zero modern CC works) — ideal for cafés, bookshops & global venues.",
+        "use": "Pre-1926 archival recordings and open-licensed works (credits per recording on https://patefona.com/#credits) — ideal for cafés, bookshops & global venues.",
     },
     {
         "key": "tv_audio",
@@ -469,7 +469,7 @@ def tool_list_streams() -> dict:
         "station": "Patefona — Literary Broadcasting",
         "websiteUrl": "https://patefona.com",
         "combinedPlaylistM3u": "https://tv.patefona.com/tv/patefona-streams.m3u",
-        "note": "Public-domain & open-licensed streams, zero ads, zero DRM. Venues should use world_pd (pre-1926 PD) or check local PRO rules where applicable.",
+        "note": "Archival and open-licensed streams, zero ads, zero DRM; credits per recording on https://patefona.com/#credits. Venues should use world_pd (pre-1926 recordings and open-licensed works) or check local PRO rules where applicable.",
         "streams": STREAMS,
     }
 
@@ -1270,7 +1270,7 @@ TOOLS_SPEC = [
     {
         "name": "now_playing",
         "title": "Now Playing on Patefona",
-        "description": "Returns the live track on Radio I (EU or World pre-1926 PD), Radio II / TV 1948 late-1940s KVN-49 kinescope, and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds).",
+        "description": "Returns the live track on Radio I (EU or World pre-1926 recordings), Radio II / TV 1948 late-1940s KVN-49 kinescope, and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds).",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
@@ -1278,7 +1278,7 @@ TOOLS_SPEC = [
                 "region": {
                     "type": "string",
                     "enum": ["eu", "world"],
-                    "description": "Optional stream scope: 'eu' (default full PD+CC rotation) or 'world' (strictly pre-1926 public domain).",
+                    "description": "Optional stream scope: 'eu' (default full PD+CC rotation) or 'world' (pre-1926 recordings and open-licensed works).",
                 }
             },
             "additionalProperties": False,
@@ -1375,7 +1375,7 @@ TOOLS_SPEC = [
                 "scope": {
                     "type": "string",
                     "enum": ["eu", "world", "kids"],
-                    "description": "Broadcast stream scope: 'eu' (default), 'world' (pre-1926 PD), or 'kids'.",
+                    "description": "Broadcast stream scope: 'eu' (default), 'world' (pre-1926 recordings), or 'kids'.",
                 },
             },
             "additionalProperties": False,
@@ -1442,7 +1442,7 @@ def default_m3u_text() -> str:
         "https://patefona.com/radio-warm.mp3\n"
         "#EXTINF:-1,Patefona — Radio I · Clean (128k MP3)\n"
         "https://patefona.com/radio.mp3\n"
-        "#EXTINF:-1,Patefona — Radio I (World) · Pre-1926 Public Domain (128k MP3)\n"
+        "#EXTINF:-1,Patefona — Radio I (World) · Pre-1926 recordings (128k MP3)\n"
         "https://patefona.com/radio-world-warm.mp3\n"
         "#EXTINF:-1,Patefona — Radio II · Cinema 1948 Audio (128k AAC HLS)\n"
         "https://tv.patefona.com/tv/audio.m3u8\n"

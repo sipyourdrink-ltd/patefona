@@ -11,9 +11,7 @@ Generates:
 - `app/radio/station-kids.json`: `-18.0 LUFS` gentle bus, soft sine-chime jingles `none.json`, quiet time bells,
   and 3 age-calibrated dayparts (`morning_tales` 07-13, `music_box` 13-20, `bedtime` 20-07).
 
-The external receipt publisher applies the same as-run requirements to Kids as
-for EU and World. Only ended days with verified evidence covering the full day
-are eligible for sealing.
+The Kids schedule produced here is an input to the external receipt publisher.
 """
 from __future__ import annotations
 

@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci-ok:
+    if: github.repository == 'sipyourdrink-ltd/patefona'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pushed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg if needed
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Run Python tests
+        run: |
+          python -m pip install --disable-pip-version-check --no-input --no-cache-dir pytest==9.2.0
+          python -m pytest -q -p no:cacheprovider
+      - name: Encode and decode a synthetic MP3
+        run: |
+          set -euo pipefail
+          smoke_dir=$(mktemp -d)
+          trap 'rm -rf "$smoke_dir"' EXIT
+          ffmpeg -nostdin -v error -xerror -f lavfi \
+            -i 'sine=frequency=440:sample_rate=44100:duration=1' \
+            -ac 1 -c:a libmp3lame -b:a 128k "$smoke_dir/tone.mp3"
+          ffmpeg -nostdin -v error -xerror -i "$smoke_dir/tone.mp3" \
+            -f s16le "$smoke_dir/tone.pcm"
+          test "$(wc -c < "$smoke_dir/tone.pcm")" -eq 88200

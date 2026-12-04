@@ -31,6 +31,10 @@ class TestVerificationGuide(unittest.TestCase):
         for key, (tool, args) in expected_args.items():
             call = g[key]
             self.assertEqual(call["endpoint"], "https://mcp.bernstein.run/mcp")
+            self.assertEqual(call["headers"], {
+                "Content-Type": "application/json",
+                "Accept": "application/json, text/event-stream",
+            })
             req = call["request"]
             self.assertEqual(set(req), {"jsonrpc", "id", "method", "params"})  # no transport fields in the body
             self.assertEqual(req["jsonrpc"], "2.0")
@@ -41,6 +45,7 @@ class TestVerificationGuide(unittest.TestCase):
             self.assertTrue(set(call["fill"]) <= args)
             json.dumps(call)
         self.assertNotIn("receipt_url", json.dumps([g["mcpVerifyReceiptCall"]["request"], g["mcpVerifyChainCall"]["request"]]))
+        self.assertIn("verbatim", g["mcpVerifyChainCall"]["fill"]["entries"])
 
 
 class TestMcpJsonRpc(unittest.TestCase):

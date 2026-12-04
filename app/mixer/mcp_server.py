@@ -891,16 +891,19 @@ def _build_verification_guide(receipt_url: str, receipt_sha256: str, jwks_url: s
         if receipt_sha256
         else f"{BERNSTEIN_VERIFIER_ORIGIN}/verify?from={encoded_from}"
     )
+    verifier_endpoint = f"{BERNSTEIN_VERIFIER_ORIGIN}/mcp"
+    headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
     return {
         "webVerifyUrl": web_verify_url,
-        "mcpVerifierEndpoint": f"{BERNSTEIN_VERIFIER_ORIGIN}/mcp",
+        "mcpVerifierEndpoint": verifier_endpoint,
         "jwksUrl": jwks_url,
         "keyId": key_id,
         # The verifier's tools take content, not URLs: `verify_receipt` needs `receipt` (the file text, for
         # byte-exact hashing) and `verify_chain` needs `entries` (rows). Fetch first, then POST `request`
         # to `endpoint`; `fill` names where each placeholder value comes from.
         "mcpVerifyReceiptCall": {
-            "endpoint": f"{BERNSTEIN_VERIFIER_ORIGIN}/mcp",
+            "endpoint": verifier_endpoint,
+            "headers": headers,
             "request": {
                 "jsonrpc": "2.0",
                 "id": 1,
@@ -913,7 +916,8 @@ def _build_verification_guide(receipt_url: str, receipt_sha256: str, jwks_url: s
             "fill": {"receipt": f"body of GET {receipt_url}, passed verbatim as a string"},
         },
         "mcpVerifyChainCall": {
-            "endpoint": f"{BERNSTEIN_VERIFIER_ORIGIN}/mcp",
+            "endpoint": verifier_endpoint,
+            "headers": headers,
             "request": {
                 "jsonrpc": "2.0",
                 "id": 2,
@@ -923,7 +927,9 @@ def _build_verification_guide(receipt_url: str, receipt_sha256: str, jwks_url: s
                     "arguments": {"entries": "<journal.events as JSON text>", "kind": "journal"},
                 },
             },
-            "fill": {"entries": f"`journal.events` of the receipt at {receipt_url}, serialised as a JSON array string"},
+            "fill": {
+                "entries": f"`journal.events` array text copied verbatim from {receipt_url}, including number spellings",
+            },
         },
         "cliCommand": (
             f"curl -fsSL {receipt_url} | bernstein-broadcast verify-receipt "
@@ -931,7 +937,8 @@ def _build_verification_guide(receipt_url: str, receipt_sha256: str, jwks_url: s
         ),
         "steps": [
             f"1. Open {web_verify_url} for one-click stateless DSSE + Merkle verification on mcp.bernstein.run.",
-            f"2. Or fetch {receipt_url} and send `mcpVerifyReceiptCall.request` to {BERNSTEIN_VERIFIER_ORIGIN}/mcp with the file text as `receipt`; the verifier does not fetch URLs.",
+            f"2. Or fetch {receipt_url}, fill `receipt` with the original file text and POST "
+            "`mcpVerifyReceiptCall.request` to its `endpoint` with its `headers`.",
             f"3. `verify_receipt` checks the signature with the key embedded in the receipt (`signing.public_key_jwk`); confirm that key's `kid` and `x` match an entry in {jwks_url}.",
             "4. Every receipt binds the compiled broadcast schedule, reconciled as-run playout chain, AI-voice disclosures, and aircheck silence log under an Ed25519 signature.",
         ],

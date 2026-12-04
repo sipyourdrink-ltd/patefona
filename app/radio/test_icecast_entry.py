@@ -1,11 +1,16 @@
 """Unit tests for deploy/icecast_entry.py geo-routing proxy & passthrough."""
 from __future__ import annotations
 
+import errno
+import io
 import socket
+import subprocess
 import sys
+import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "deploy"))
 import icecast_entry as ie
@@ -120,6 +125,102 @@ class IcecastGeoProxyTests(unittest.TestCase):
             stop_ev.set()
             proxy_srv.close()
             up_srv.close()
+
+    def test_accept_recovers_from_emfile_without_stopping_child(self) -> None:
+        # Substitute a child that exits normally only after the recovered client
+        # reaches the handler. The real supervisor can still signal this child.
+        with tempfile.TemporaryDirectory() as tmp, subprocess.Popen(
+            [sys.executable, "-c", "import sys; sys.stdin.read()"],
+            stdin=subprocess.PIPE,
+        ) as child:
+            assert child.stdin is not None
+            next_client = object()
+            listener_closed = threading.Event()
+            listener = Mock()
+            listener.close.side_effect = listener_closed.set
+            accepts = iter([OSError(errno.EMFILE, "synthetic descriptor exhaustion"), (next_client, None)])
+            handled = []
+
+            def accept():
+                item = next(accepts, None)
+                if isinstance(item, OSError):
+                    raise item
+                if item is not None:
+                    return item
+                listener_closed.wait(2)
+                raise OSError(errno.EBADF, "synthetic listener closed")
+
+            def handle(client, host, port):
+                handled.append((client, child.poll()))
+                child.stdin.close()
+
+            listener.accept.side_effect = accept
+            relay = Mock()
+            relay._yp_thread.is_alive.return_value = True
+            template = Path(tmp) / "icecast.xml.template"
+            template.write_text("<icecast></icecast>")
+            try:
+                with (
+                    patch.object(ie, "WORK", Path(tmp) / "runtime"),
+                    patch.object(ie, "TEMPLATE", template),
+                    patch.object(ie, "start_yp_relay", return_value=relay),
+                    patch.object(ie, "fallback_loop"),
+                    patch.object(ie.signal, "signal"),
+                    patch.object(ie.socket, "socket", return_value=listener),
+                    patch.object(ie, "handle_proxy_client", side_effect=handle),
+                    patch.object(ie.subprocess, "Popen", return_value=child),
+                    patch.object(child, "terminate", wraps=child.terminate) as terminate,
+                    patch.object(child, "kill", wraps=child.kill) as kill,
+                ):
+                    with self.assertRaises(SystemExit) as stopped:
+                        ie.main()
+                    self.assertEqual(handled, [(next_client, None)])
+                    self.assertEqual(stopped.exception.code, 0)
+                    terminate.assert_not_called()
+                    kill.assert_not_called()
+            finally:
+                if not child.stdin.closed:
+                    child.stdin.close()
+                child.wait(timeout=3)
+
+    def test_accept_retry_is_capped_and_logs_are_rate_limited(self) -> None:
+        listener = Mock()
+        closed = threading.Event()
+        handled = threading.Event()
+        listener.close.side_effect = closed.set
+        stop = Mock(spec=threading.Event)
+        stop.is_set.return_value = False
+        stop.wait.return_value = False
+        client = object()
+        listener.accept.side_effect = [
+            *[OSError(errno.EMFILE, "synthetic error") for _ in range(5)],
+            (client, None),
+            OSError(errno.ECONNABORTED, "synthetic aborted connection"),
+            OSError(errno.EBADF, "synthetic permanent error"),
+        ]
+        stderr = io.StringIO()
+        with (
+            patch.object(ie.socket, "socket", return_value=listener),
+            patch.object(ie, "handle_proxy_client", side_effect=lambda *_: handled.set()) as handle,
+            patch.object(ie.sys, "stderr", stderr),
+            patch.object(ie.time, "monotonic", side_effect=[0.0, 0.05, 0.15, 0.35, 0.55, 6.0]),
+        ):
+            try:
+                ie.start_geo_proxy("127.0.0.1", 0, "127.0.0.1", 8001, stop)
+                self.assertTrue(closed.wait(2), "the permanent error must close the listener")
+                self.assertTrue(handled.wait(2), "a recovered client must reach the handler")
+                handle.assert_called_once_with(client, "127.0.0.1", 8001)
+                self.assertEqual(stop.wait.call_args_list, [
+                    call(0.05), call(0.1), call(0.2), call(0.2), call(0.2), call(0.05),
+                ])
+                self.assertEqual(stderr.getvalue().count("retrying"), 2)
+                self.assertIn("EMFILE", stderr.getvalue())
+                self.assertIn("ECONNABORTED", stderr.getvalue())
+                self.assertNotIn("EBADF", stderr.getvalue())
+            finally:
+                proxy_thread = ie._PROXY_THREADS.pop(id(listener), None)
+                if proxy_thread is not None:
+                    proxy_thread.join(2)
 
     def test_yp_relay_rewrites_main_mounts_and_forwards_yp_headers(self) -> None:
         import http.server

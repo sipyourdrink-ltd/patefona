@@ -208,7 +208,13 @@ def handle_proxy_client(cli: socket.socket, upstream_host: str, upstream_port: i
 _ACCEPT_RETRY_ERRNOS = {
     errno.EAGAIN, errno.EWOULDBLOCK, errno.EINTR, errno.ECONNABORTED,
     errno.EMFILE, errno.ENFILE, errno.ENOBUFS, errno.ENOMEM,
+    # Linux accept(2) can report pending TCP/IP errors from the new socket.
+    errno.ENETDOWN, errno.EPROTO, errno.ENOPROTOOPT, errno.EHOSTDOWN,
+    errno.EHOSTUNREACH, errno.EOPNOTSUPP, errno.ENETUNREACH,
 }
+if hasattr(errno, "ENONET"):
+    _ACCEPT_RETRY_ERRNOS.add(errno.ENONET)
+
 _ACCEPT_RETRY_INITIAL = 0.05
 _ACCEPT_RETRY_MAX = 0.2
 _ACCEPT_LOG_INTERVAL = 5.0

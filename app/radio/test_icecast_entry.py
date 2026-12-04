@@ -126,7 +126,7 @@ class IcecastGeoProxyTests(unittest.TestCase):
             proxy_srv.close()
             up_srv.close()
 
-    def test_accept_recovers_from_emfile_without_stopping_child(self) -> None:
+    def test_accept_recovers_from_transient_errors_without_stopping_child(self) -> None:
         # Substitute a child that exits normally only after the recovered client
         # reaches the handler. The real supervisor can still signal this child.
         with tempfile.TemporaryDirectory() as tmp, subprocess.Popen(
@@ -138,7 +138,12 @@ class IcecastGeoProxyTests(unittest.TestCase):
             listener_closed = threading.Event()
             listener = Mock()
             listener.close.side_effect = listener_closed.set
-            accepts = iter([OSError(errno.EMFILE, "synthetic descriptor exhaustion"), (next_client, None)])
+            accepts = iter([
+                OSError(errno.EMFILE, "synthetic descriptor exhaustion"),
+                OSError(errno.EPROTO, "synthetic pending TCP/IP error"),
+                OSError(errno.ENETDOWN, "synthetic pending network error"),
+                (next_client, None),
+            ])
             handled = []
 
             def accept():

@@ -257,7 +257,8 @@ export class Radio extends EventTarget {
     }
     const a = this.audio;
     const ct = Number.isFinite(a?.currentTime) ? a.currentTime : 0;
-    if (a && !a.paused && ct > this._lastCurrentTime + 0.05) {
+    if (a && !a.paused && a.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+        && ct > Math.max(0, this._lastCurrentTime) + 0.05) {
       this._lastCurrentTime = ct;
       this._lastProgressAt = now;
       this.reconnectAttempts = 0;
@@ -316,6 +317,7 @@ export class Radio extends EventTarget {
     this._lastCurrentTime = -1;
     this._lastProgressAt = Date.now();
     try { await this.ctx?.resume?.(); } catch {}
+    if (!this.intended || seq !== this.switchSeq) return;
     try { this.audio.pause(); } catch {}
     this.audio.src = this.streamUrlWithBust(target, true);
     try { this.audio.load(); } catch {}
@@ -590,6 +592,7 @@ export class Radio extends EventTarget {
 
   async play() {
     if (this.busy) return;
+    const sequence = ++this.switchSeq;
     this.intended = true;
     this.reconnectAttempts = 0;
     clearTimeout(this.reconnectTimer);
@@ -598,6 +601,7 @@ export class Radio extends EventTarget {
     this.emit();
     this.ensureGraph();
     try { await this.ctx?.resume?.(); } catch {}
+    if (!this.intended || sequence !== this.switchSeq) return;
     try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
     if (this.demo) {
       this.synth?.start();
@@ -619,7 +623,7 @@ export class Radio extends EventTarget {
     try {
       await this.audio.play();
     } catch (err) {
-      if (!this.intended) return;
+      if (!this.intended || sequence !== this.switchSeq) return;
       if (err?.name === "NotAllowedError") this.off();
       else if (err?.name !== "AbortError" && this.state === "loading") this.scheduleReconnect("initial-play");
     }

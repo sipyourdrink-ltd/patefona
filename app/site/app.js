@@ -88,6 +88,7 @@ const state = {
   mode: "idle",                     // idle | live | queue
   channel: CHANNELS.includes(bootChRaw) ? bootChRaw : "radio",
   paused: false, projector: false,
+  tuneRequest: null,
   air: null,
   queue: [], qpos: 0, current: null, liveTimer: 0, airTimer: 0, lastFind: null,
   shown: null,
@@ -1472,13 +1473,39 @@ function tv1948Meta(n = tvHls.now) {
 }
 
 /* ------------------------------------------------------------------ on-air card, why, next, dial, caption */
+function transportPhase() {
+  if (state.tuneRequest) return "connecting";
+  if (state.mode === "queue") return "queued";
+  if (state.paused) return "paused";
+  if (state.mode !== "live") return "stopped";
+  const source = isAudioChannel() ? radio : state.channel === "tv1948" ? tvHls : null;
+  if (!source || source.state === "playing") return "playing";
+  return source.state === "off" ? "error" : "connecting";
+}
+
+function transportView(t) {
+  const phase = transportPhase();
+  switch (phase) {
+    case "playing": return { action: t.pause, status: t.live, iconName: "pause", tone: "ghost", stamp: " stamp--live" };
+    case "connecting": return { action: t.cancelConnection, status: t.tuning, iconName: "pause", tone: "ghost", stamp: "" };
+    case "error": return { action: t.retry, status: t.noSignal, iconName: "play", tone: "primary", stamp: "" };
+    case "paused": return { action: t.backLive, status: t.paused, iconName: "live", tone: "primary", stamp: " stamp--paused" };
+    case "queued": return { action: t.backLive, status: t.now, iconName: "live", tone: "primary", stamp: "" };
+    default: return { action: t.tuneIn, status: t.now, iconName: "play", tone: "primary", stamp: "" };
+  }
+}
+
+function tuneUnavailable() {
+  return state.channel === "tv" && !state.air && state.mode !== "queue";
+}
+
 function renderOnair() {
   const a = state.air, t = T();
   syncDspCapabilities();
-  const live = state.mode === "live" && !state.paused;
+  const transport = transportView(t);
   const stamp = $("#stamp");
-  stamp.className = "stamp" + (state.paused ? " stamp--paused" : live ? " stamp--live" : "");
-  stamp.textContent = state.paused ? t.paused : live ? t.live : t.now;
+  stamp.className = "stamp" + transport.stamp;
+  stamp.textContent = transport.status;
   if (state.channel === "kids") {
     $("#onairEyebrow").textContent = `${t.onairNow} · 0+`;
     $("#h-onair").textContent = programName(radio.program || kidsProgramNow());
@@ -1492,14 +1519,10 @@ function renderOnair() {
   }
 
   const btn = $("#tuneBtn");
-  const busy = (isAudioChannel() && radio.state === "loading") || (state.channel === "tv1948" && tvHls.state === "loading");
-  btn.removeAttribute("aria-busy");
-  if (state.mode === "queue") { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("live")}${esc(t.backLive)}`; btn.setAttribute("aria-label", t.backLive); }
-  else if (busy) { btn.className = "btn btn--ghost btn--xl"; btn.innerHTML = esc(t.tuning); btn.setAttribute("aria-busy", "true"); btn.setAttribute("aria-label", t.tuning); }
-  else if (live) { btn.className = "btn btn--ghost btn--xl"; btn.innerHTML = `${icon("pause")}${esc(t.pause)}`; btn.setAttribute("aria-label", t.pause); }
-  else if (state.paused && state.channel === "tv") { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("live")}${esc(t.backLive)}`; btn.setAttribute("aria-label", t.backLive); }
-  else { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("play")}${esc(t.tuneIn)}`; btn.setAttribute("aria-label", t.tuneIn); }
-  btn.disabled = !a && state.mode !== "queue" && state.channel === "tv";
+  btn.className = `btn btn--${transport.tone} btn--xl`;
+  btn.innerHTML = `${icon(transport.iconName)}${esc(transport.action)}`;
+  btn.setAttribute("aria-label", transport.action);
+  btn.disabled = tuneUnavailable();
 
   const hint = $("#onairHint");
   if (DEMO === "crtvideo" && state.channel === "tv") {
@@ -2138,11 +2161,16 @@ function projectorOff() {
 
 /* ------------------------------------------------------------------ live: TV, TV 1948 (HLS), & Radio channels */
 async function tuneIn({ auto = false } = {}) {
+  const request = Symbol();
+  state.tuneRequest = request;
   if (!auto) markEngaged();
   state.paused = false;
   state.queueHash = null;
   set.dataset.state = "";
+  renderAir();
   try { await audioCtx().resume(); } catch {}
+  if (state.tuneRequest !== request) return;
+  state.tuneRequest = null;
   state.mode = "live";
   trackTelemetry("stream-play", { channel: state.channel });
   startListenTelemetry(state.channel);
@@ -2217,12 +2245,13 @@ async function liveStep() {
 }
 
 function pauseLive() {
+  state.tuneRequest = null;
   liveSeq++;
   clearTimeout(ytWarmupTimer);
   flushListenDwell();
-  if (isAudioChannel()) { radio.pause(); state.mode = "idle"; announce(T().pausedNote); syncMetersState(); renderAir(); return; }
-  if (state.channel === "tv1948") { tvHls.pause(); delete set.dataset.hls; state.mode = "idle"; showCard("standby"); announce(T().pausedNote); syncMetersState(); renderAir(); return; }
   state.paused = true;
+  if (isAudioChannel()) { state.mode = "idle"; radio.pause(); announce(T().pausedNote); syncMetersState(); renderAir(); return; }
+  if (state.channel === "tv1948") { state.mode = "idle"; tvHls.pause(); delete set.dataset.hls; showCard("standby"); announce(T().pausedNote); syncMetersState(); renderAir(); return; }
   set.dataset.state = "paused";
   clearTimeout(state.liveTimer);
   silenceYt();
@@ -2233,6 +2262,7 @@ function pauseLive() {
 }
 
 function stop() {
+  state.tuneRequest = null;
   liveSeq++;
   flushListenDwell();
   state.mode = "idle";
@@ -2267,9 +2297,15 @@ async function startRadio() {
 async function setChannel(ch, { fromRoute = false } = {}) {
   if (!CHANNELS.includes(ch)) return;
   const prevCh = state.channel;
-  if (prevCh !== ch) liveSeq++;
-  const was = state.mode === "live" && !state.paused;
+  const was = !state.paused && (state.mode === "live" || (prevCh !== ch && state.tuneRequest !== null));
   if (prevCh !== ch) {
+    state.tuneRequest = null;
+    liveSeq++;
+    if (state.paused) {
+      state.paused = false;
+      state.mode = "idle";
+      set.dataset.state = "";
+    }
     const after_s = was ? flushListenDwell() : 0;
     // COPPA / GDPR-K guard: never log channel-switch into or out of Kids (0+)
     if (ch !== "kids" && prevCh !== "kids") {
@@ -2345,9 +2381,10 @@ radio.addEventListener("change", () => {
 });
 
 $("#tuneBtn").addEventListener("click", () => {
-  if (state.mode === "queue") { state.queueHash = null; tuneIn(); syncUrlState(); return; }
-  const live = state.mode === "live" && !state.paused && !(isAudioChannel() && !radio.busy) && !(state.channel === "tv1948" && !tvHls.busy);
-  if (live) pauseLive(); else tuneIn();
+  const phase = transportPhase();
+  if (phase === "queued") { tuneIn(); syncUrlState(); return; }
+  if (phase === "playing" || phase === "connecting") pauseLive();
+  else tuneIn();
 });
 
 $("#copyChannelLink")?.addEventListener("click", () => {
@@ -2476,7 +2513,7 @@ document.addEventListener("keydown", (e) => {
 
 if ("mediaSession" in navigator) {
   const onKey = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch {} };
-  const hush = () => { if (isAudioChannel() && state.mode === "live") pauseLive(); else radio.pause(); };
+  const hush = () => { if (isAudioChannel() && (state.tuneRequest || state.mode === "live")) pauseLive(); else radio.pause(); };
   onKey("play", () => { if (isAudioChannel()) tuneIn(); else radio.play(); });
   onKey("pause", hush);
   onKey("stop", hush);
@@ -2485,6 +2522,7 @@ if ("mediaSession" in navigator) {
 /* ------------------------------------------------------------------ queue (shelf, find, #tv/<clipId>?t=<sec>) */
 function playQueue(list, start, { clipHash = null, fromRoute = false } = {}) {
   if (!list.length) return;
+  state.tuneRequest = null;
   liveSeq++;
   if (!fromRoute) markEngaged();
   if (state.mode === "queue" || (state.mode === "live" && !state.paused)) {
@@ -2997,8 +3035,9 @@ function renderTvRail() {
   const nowLine = state.channel === "kids" ? (m.rec || t.kidsIdle) : state.channel === "radio" ? (m.rec || t.radioIdle) : state.channel === "tv1948" ? (tvHls.now?.title || t.tv1948Idle) : s ? musicParts(s).title : a ? t.stingSub : "";
   const tm = tv1948Meta();
   const tv1948Sub = [tm.composer || tm.performer, tm.musicTitle, tm.licence].filter(Boolean).join(" · ") || t.tv1948Note;
+  const transport = transportView(t);
   $("#tvRail").innerHTML = `<div class="tv-rail__top"><span class="tv-rail__station">${esc(t.stationName)}</span><time class="tv-rail__clock">${hhmm(nowS())}</time>${isTvUa ? "" : `<button class="tv-btn tv-rail__exit" data-tv="exit" type="button" aria-label="${esc(t.tvExit)}">${icon("exit")}${esc(t.tvExit)}</button>`}</div>
-    <div class="onair__head"><span class="tv-rail__label">${esc(state.channel === "kids" ? "0+" : state.channel === "tv1948" ? "24/7" : a ? `${hhmm(a.block[0])}–${hhmm(a.block[1])}` : "")}</span><span class="stamp${state.paused ? " stamp--paused" : state.mode === "live" ? " stamp--live" : ""}">${esc(state.paused ? t.paused : state.mode === "live" ? t.live : t.now)}</span></div>
+    <div class="onair__head"><span class="tv-rail__label">${esc(state.channel === "kids" ? "0+" : state.channel === "tv1948" ? "24/7" : a ? `${hhmm(a.block[0])}–${hhmm(a.block[1])}` : "")}</span><span class="stamp${transport.stamp}">${esc(transport.status)}</span></div>
     <p class="tv-rail__program">${esc(state.channel === "kids" ? programName(radio.program || kidsProgramNow()) : state.channel === "tv1948" ? t.tv1948 : a ? programName(a.block[2]) : "")}</p>
     <p class="tv-rail__label">${esc(chLabel)}</p>
     <p class="tv-rail__now">${esc(nowLine)}</p>
@@ -3032,13 +3071,13 @@ function renderTvRail() {
 function renderTvCtl() {
   if (!state.tv) return;
   const t = T(), focused = document.activeElement?.dataset?.tv;
-  const live = state.mode === "live" && !state.paused && !(isAudioChannel() && !radio.busy) && !(state.channel === "tv1948" && !tvHls.busy);
+  const transport = transportView(t);
   const k = html.dataset.skin;
   const chText = state.channel === "kids" ? t.kids : state.channel === "radio" ? t.radio : state.channel === "tv1948" ? t.tv1948 : t.tv;
   const showLamp = isAudioChannel() || (state.channel === "tv" && state.projector);
   const showBg = (showLamp || state.channel === "tv1948") && radio.mayGraph();
   $("#tvCtl").innerHTML = `
-    <button class="tv-btn tv-btn--primary" data-tv="play" type="button">${live ? `${icon("pause")}${esc(t.pause)}` : `${icon("play")}${esc(state.paused ? t.backLive : t.tuneIn)}`}</button>
+    <button class="tv-btn tv-btn--primary" data-tv="play" type="button"${tuneUnavailable() ? " disabled" : ""}>${icon(transport.iconName)}${esc(transport.action)}</button>
     <button class="tv-btn" data-tv="channel" type="button">${icon(state.channel)}${esc(chText)} <small>${esc(t.tvChannel)}</small></button>
     <button class="tv-btn" data-tv="look" type="button">${esc(t["skinShort_" + k])} <small>${esc(t.tvLook)}</small></button>
     ${showLamp ? `<button class="tv-btn" data-tv="lamp" type="button">${esc(t["lamp_" + radio.lamp])} <small>${esc(t.lamp)}</small></button>` : ""}
@@ -3085,6 +3124,7 @@ $("#tvCtl").addEventListener("keydown", (e) => {
 });
 
 function openSceneDialog() {
+  if (state.dialogClose) return;
   const t = T();
   const body = whyBodyHtml({ includeLinks: false });
   const box = document.createElement("div");
@@ -3095,11 +3135,29 @@ function openSceneDialog() {
   box.innerHTML = `<div class="tv-dialog__card"><p class="tv-rail__label">${esc(t.why)}</p>${body || `<p>${esc(t.whyRadioIdle)}</p>`}
     <button class="tv-btn tv-btn--primary" type="button" data-close>${esc(t.tvExit)}</button></div>`;
   $("#air").append(box);
-  $("#tvCtl").inert = true;
-  const close = () => { box.remove(); $("#tvCtl").inert = false; $('#tvCtl [data-tv="scene"]')?.focus(); };
-  box.querySelector("[data-close]").addEventListener("click", close);
-  box.querySelector("[data-close]").focus();
+  const background = [];
+  for (let branch = box; branch !== document.body; branch = branch.parentElement) {
+    for (const sibling of branch.parentElement.children) {
+      if (sibling !== branch && sibling instanceof HTMLElement && !sibling.hasAttribute("inert")) {
+        sibling.setAttribute("inert", "");
+        background.push(sibling);
+      }
+    }
+  }
+  const closeButton = box.querySelector("[data-close]");
+  const close = ({ restoreFocus = true } = {}) => {
+    state.dialogClose = null;
+    box.remove();
+    for (const sibling of background) sibling.removeAttribute("inert");
+    if (restoreFocus) $('#tvCtl [data-tv="scene"]')?.focus();
+  };
+  closeButton.addEventListener("click", () => close());
+  box.addEventListener("keydown", (event) => {
+    // The scene dialog has one interactive control.
+    if (event.key === "Tab") event.preventDefault();
+  });
   state.dialogClose = close;
+  closeButton.focus();
 }
 
 function enterTv() {
@@ -3118,13 +3176,14 @@ function enterTv() {
     meters.refresh();
     if (state.tv && !document.activeElement?.closest?.("#tvCtl, #tvRail, .tv-dialog")) $('#tvCtl [data-tv="play"]')?.focus();
   });
-  if (state.mode === "idle") tuneIn({ auto: true }).then(() => renderTvCtl());
+  if (state.mode === "idle" && !state.tuneRequest) tuneIn({ auto: true }).then(() => renderTvCtl());
   clearInterval(state.tvClock);
   state.tvClock = setInterval(() => { const c = $(".tv-rail__clock"); if (c) c.textContent = hhmm(nowS()); }, 15000);
 }
 
 function exitTv() {
   if (!state.tv || isTvUa) return;
+  state.dialogClose?.();
   state.tv = false;
   delete html.dataset.device;
   $("#air").classList.remove("tv");
@@ -3145,7 +3204,7 @@ function exitTv() {
 
 initSpatial(document, {
   onBack: () => {
-    if (state.dialogClose && document.querySelector(".tv-dialog")) { state.dialogClose(); state.dialogClose = null; return true; }
+    if (state.dialogClose) { state.dialogClose(); return true; }
     if (!isTvUa && state.tv) { exitTv(); return true; }
     return false;
   },
@@ -3173,6 +3232,8 @@ initSpatial(document, {
 
 /* ------------------------------------------------------------------ router (hash + clean pathname + 404) */
 function setTab(name) {
+  const leavingScene = name !== "air" && Boolean(state.dialogClose);
+  if (leavingScene) state.dialogClose({ restoreFocus: false });
   if (telSession.viewName && telSession.viewName !== name && telSession.viewStartMs) {
     const dwell_s = Math.round((Date.now() - telSession.viewStartMs) / 1000);
     if (dwell_s >= 1) trackTelemetry("section-dwell", { view: telSession.viewName, dwell_s });
@@ -3181,8 +3242,9 @@ function setTab(name) {
     telSession.viewName = name;
     telSession.viewStartMs = Date.now();
   }
-  if (name !== "air" && !views.air.hidden && (state.mode === "queue" || (state.mode === "live" && !isAudioChannel() && !state.paused))) {
-    if (state.mode === "live") pauseLive(); else player?.pauseVideo?.();
+  if (name !== "air" && !views.air.hidden) {
+    if (!isAudioChannel() && !state.paused && (state.tuneRequest || state.mode === "live")) pauseLive();
+    else if (state.mode === "queue") player?.pauseVideo?.();
   }
   if (name !== "showcase" && views.showcase && !views.showcase.hidden) {
     for (const m of views.showcase.querySelectorAll("audio, video")) {
@@ -3190,6 +3252,7 @@ function setTab(name) {
     }
   }
   for (const [k, el] of Object.entries(views)) el.hidden = k !== name;
+  if (leavingScene) $("#main").focus({ preventScroll: true });
   for (const a of document.querySelectorAll("[data-tab]")) {
     if (a.dataset.tab === name) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");

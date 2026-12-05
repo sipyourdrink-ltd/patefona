@@ -39,6 +39,7 @@ class MockAudio extends EventTarget {
 }
 
 globalThis.Audio = MockAudio;
+globalThis.HTMLMediaElement = { HAVE_CURRENT_DATA: 2 };
 globalThis.fetch = async () => ({ ok: true, json: async () => ({ title: "Test Track · Book", p: "shelf" }) });
 
 const { Radio } = await import("./js/radio.js");
@@ -49,6 +50,31 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Override backoff delays in test for fast deterministic runs
 Radio.RECONNECT_DELAYS_MS = [20, 30, 40];
+
+// A rejected source can report paused=false while its clock and decoder have not started.
+{
+  const radio = new Radio({ clean: "/radio.mp3", warm: "/radio-warm.mp3", status: null });
+  radio.state = "loading";
+  radio.intended = true;
+  radio.reconnectAttempts = 2;
+  radio._lastProgressAt = Date.now() - 11000;
+  radio.audio.paused = false;
+  radio.audio.readyState = 0;
+  const reasons = [];
+  radio.scheduleReconnect = (reason) => reasons.push(reason);
+
+  radio.checkWatchdog();
+  assert.equal(radio.state, "loading");
+  assert.equal(radio.reconnectAttempts, 2);
+  assert.deepEqual(reasons, ["watchdog"]);
+
+  radio.audio.readyState = HTMLMediaElement.HAVE_CURRENT_DATA;
+  radio.audio.currentTime = 0.12;
+  radio.checkWatchdog();
+  assert.equal(radio.state, "playing");
+  assert.equal(radio.reconnectAttempts, 0);
+  radio.pause();
+}
 
 // 1. EOF / error auto-reconnects on the SAME Audio element with ?_r= cache-bust
 {

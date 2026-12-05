@@ -1167,7 +1167,7 @@
   font: 700 var(--fs-m)/1 var(--sans); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; cursor: pointer;
 }
 .tv-btn small { font-weight: 400; text-transform: none; color: var(--room-ink-2); margin-left: 2px; }
-.tv-btn--primary { background: var(--brick-ink); border-color: var(--brick-ink); color: var(--surface); }
+.tv-btn--primary { background: var(--brick-ink); border-color: var(--brick-ink); color: #F7F0DF; }
 .tv-rail .tv-btn { min-height: 44px; padding: 0 12px; font-size: var(--fs-s); }
 .tv .tv-hint { display: block; position: absolute; right: 48px; bottom: 8px; font: 400 var(--fs-xs)/1 var(--sans); color: var(--room-ink-2); letter-spacing: .04em; }
 
@@ -1177,6 +1177,10 @@
   background: var(--room-3); border-color: var(--mustard);
 }
 .tv .tv-btn--primary:focus-visible, .tv .tv-btn--primary.is-focus { background: var(--brick-deep); }
+.tv .tv-btn--primary:hover:not(:focus-visible):not(.is-focus) {
+  background: var(--brick-deep);
+  border-color: var(--brick-deep);
+}
 
 .tv-dialog { grid-area: rail; position: relative; z-index: 5; display: grid; align-content: start; min-height: 0; overflow: auto; }
 .tv-dialog__card { width: 100%; display: grid; gap: 14px; padding: 20px; border-radius: var(--r-m); background: var(--surface); color: var(--ink); border: 2px solid var(--mustard); }

@@ -42,7 +42,7 @@ export const I18N = {
     skinNote_tr1948: "Тёмный орех, шкала передач, мягкий кинескоп", skinNote_ap1926: "Эбонитовая панель, гальванометр и осциллограф", skinNote_plain: "Чистый кадр без приборов",
     // on air card
     onairNow: "Сейчас в эфире", live: "В эфире", now: "По сетке", paused: "Пауза", playing: "Звучит",
-    tuneIn: "Включить эфир", tuning: "Подключаем", pause: "Поставить на паузу", backLive: "Вернуться в эфир", resume: "Продолжить",
+    tuneIn: "Включить эфир", tuning: "Подключаем", cancelConnection: "Отменить подключение", pause: "Поставить на паузу", backLive: "Вернуться в эфир", resume: "Продолжить",
     channelAria: "Канал вещания", tv: "EMPTY-V", tv1948: "EMPTY-V: 1948", radio: "Radio", kids: "Music Box 0+", kidsFull: "Music Box 0+",
     playingTv: "Звучит · EMPTY-V", playingTv1948: "Эфир · Кинескоп КВН-49 (HLS)", playingRadio: "Звучит · Radio · 13+", playingKids: "Звучит · Music Box 0+",
     kidsNote: "Инструментальная классика, челеста и колыбельные · бережный тракт -18 LUFS · 0+ (без телеметрии)",
@@ -412,7 +412,7 @@ export const I18N = {
     skinSub_tr1948: "radiogram", skinSub_ap1926: "control room", skinSub_plain: "",
     skinNote_tr1948: "Dark walnut matte, programme dial, kinescope frame", skinNote_ap1926: "Ebonite instrument deck, galvanometer & oscillograph", skinNote_plain: "Clean frame, maximum picture",
     onairNow: "On air now", live: "On air", now: "Scheduled", paused: "Paused", playing: "Playing",
-    tuneIn: "Tune in", tuning: "Connecting", pause: "Pause broadcast", backLive: "Back to live", resume: "Resume",
+    tuneIn: "Tune in", tuning: "Connecting", cancelConnection: "Cancel connection", pause: "Pause broadcast", backLive: "Back to live", resume: "Resume",
     channelAria: "Broadcast channel", tv: "EMPTY-V", tv1948: "EMPTY-V: 1948", radio: "Radio", kids: "Music Box 0+", kidsFull: "Music Box 0+",
     playingTv: "Playing · EMPTY-V", playingTv1948: "Live · KVN-49 Kinescope (HLS)", playingRadio: "Playing · Radio · 13+", playingKids: "Playing · Music Box 0+",
     kidsNote: "Instrumental classical, celesta & bedtime lullabies · gentle -18 LUFS bus · 0+ (zero telemetry)",

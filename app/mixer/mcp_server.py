@@ -67,7 +67,7 @@ STREAMS = [
     {
         "key": "warm",
         "id": "radio-warm",
-        "title": "Radio I · Valve / Warm",
+        "title": "Radio · Valve / Warm",
         "url": "https://patefona.com/radio-warm.mp3",
         "m3u": "https://tv.patefona.com/tv/patefona-streams.m3u",
         "codec": "MP3 128 kbps CBR, 44.1 kHz stereo",
@@ -78,7 +78,7 @@ STREAMS = [
     {
         "key": "clean",
         "id": "radio-clean",
-        "title": "Radio I · Clean",
+        "title": "Radio · Clean",
         "url": "https://patefona.com/radio.mp3",
         "m3u": "https://tv.patefona.com/tv/patefona-streams.m3u",
         "codec": "MP3 128 kbps CBR, 44.1 kHz stereo",
@@ -89,7 +89,7 @@ STREAMS = [
     {
         "key": "world_pd",
         "id": "radio-world",
-        "title": "Radio I (World) · Pre-1926 recordings",
+        "title": "Radio (World) · Pre-1926 recordings",
         "url": "https://patefona.com/radio-world.mp3",
         "url_warm": "https://patefona.com/radio-world-warm.mp3",
         "m3u": "https://tv.patefona.com/tv/patefona-streams.m3u",
@@ -101,18 +101,18 @@ STREAMS = [
     {
         "key": "tv_audio",
         "id": "tv-audio",
-        "title": "Radio II · Cinema 1948 (Audio-only)",
+        "title": "EMPTY-V: 1948 · Audio only",
         "url": "https://tv.patefona.com/tv/audio.m3u8",
         "m3u": "https://tv.patefona.com/tv/patefona-tv-audio.m3u",
         "codec": "AAC-LC 128 kbps HLS",
-        "loudness": "-18 LUFS integrated, frame-synced with TV 1948",
+        "loudness": "-18 LUFS integrated, frame-synced with EMPTY-V: 1948",
         "region": "global",
         "use": "Continuous early-cinema piano & orchestral accompaniment without video.",
     },
     {
         "key": "tv_video",
         "id": "tv-video",
-        "title": "TV 1948 · KVN-49 Kinescope (Video + Audio)",
+        "title": "EMPTY-V: 1948 · KVN-49 Kinescope (Video + Audio)",
         "url": "https://tv.patefona.com/tv/live.m3u8",
         "m3u": "https://tv.patefona.com/tv/patefona-tv.m3u",
         "codec": "H.264 960x720 (4:3) @ 25 fps + AAC-LC 128 kbps HLS",
@@ -123,7 +123,7 @@ STREAMS = [
     {
         "key": "kids",
         "id": "radio-kids",
-        "title": "Channel III · Kids Music Box (0+)",
+        "title": "Music Box 0+",
         "url": "https://patefona.com/radio-kids-warm.mp3",
         "url_clean": "https://patefona.com/radio-kids.mp3",
         "m3u": "https://patefona.com/patefona-kids.m3u",
@@ -410,7 +410,7 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
             "grade": sc.get("grade") if sc else None,
         }
 
-    # 2. Live Radio I (Icecast / nowplaying.json)
+    # 2. Live Radio (Icecast / nowplaying.json)
     np_url = os.environ.get("PATEFONA_NOWPLAYING_URL", "https://patefona.com/nowplaying.json")
     ice_url = os.environ.get("PATEFONA_ICECAST_STATUS_URL", "https://patefona.com/status-json.xsl")
     radio_title = ""
@@ -445,7 +445,7 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
         "quote": (linked_scene.get("en", {}).get("scene") or linked_scene.get("scene")) if linked_scene else None,
     }
 
-    # 3. Live TV 1948 & Radio II Cinema Audio (`tv.patefona.com/tv/now.json`)
+    # 3. Live EMPTY-V: 1948 video and audio (`tv.patefona.com/tv/now.json`)
     tv_now_url = os.environ.get("PATEFONA_TV_NOW_URL", "https://tv.patefona.com/tv/now.json")
     tv_js = fetcher(tv_now_url) or {}
     tv_payload = {
@@ -1183,7 +1183,7 @@ def tool_get_broadcast_receipt(args: dict, *, verify_local: bool = False) -> dic
             "available": False,
             "scope": scope,
             "date": req_date or None,
-            "station": "readaudiotistia-radio",
+            "station": "patefona-radio",
             "jwksUrl": jwks_url,
             "latestIndexUrl": latest_index_url,
             "message": f"No published broadcast receipt found yet for scope '{scope}'.",
@@ -1245,7 +1245,7 @@ def tool_get_broadcast_receipt(args: dict, *, verify_local: bool = False) -> dic
             "runId": doc.get("run_id"),
             "date": resolved_date,
             "scope": scope,
-            "station": opened.get("station", "readaudiotistia-radio"),
+            "station": opened.get("station", "patefona-radio"),
             "receiptType": doc.get("receipt_type"),
             "schemaVersion": doc.get("schema_version"),
             "receiptSha256": receipt_sha256,
@@ -1277,7 +1277,7 @@ TOOLS_SPEC = [
     {
         "name": "now_playing",
         "title": "Now Playing on Patefona",
-        "description": "Returns the live track on Radio I (EU or World pre-1926 recordings), Radio II / TV 1948 late-1940s KVN-49 kinescope, and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds).",
+        "description": "Returns the live track on Radio (EU or World pre-1926 recordings), EMPTY-V: 1948 (late-1940s KVN-49 kinescope), and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds).",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
@@ -1294,7 +1294,7 @@ TOOLS_SPEC = [
     {
         "name": "list_streams",
         "title": "List Direct Broadcast Streams",
-        "description": "Lists all direct Icecast MP3, HLS AAC/H.264, and .m3u playlist URLs for Patefona (Radio I Valve/Clean/World-PD, Radio II Cinema 1948 Audio, TV 1948 late-1940s KVN-49 Video) with codecs and LUFS loudness.",
+        "description": "Lists all direct Icecast MP3, HLS AAC/H.264, and .m3u playlist URLs for Patefona (Radio Valve/Clean/World-PD, EMPTY-V: 1948 audio and video, Music Box 0+) with codecs and LUFS loudness.",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
@@ -1418,7 +1418,7 @@ RESOURCES_SPEC = [
     {
         "uri": "patefona://streams.m3u",
         "name": "Patefona Combined Streams Playlist (.m3u)",
-        "description": "Direct M3U playlist with Radio I (Valve, Clean, World PD), Radio II (Cinema 1948 Audio), and TV 1948 (KVN-49 Video).",
+        "description": "Direct M3U playlist with Radio (Valve, Clean, World PD), EMPTY-V: 1948 audio and KVN-49 video.",
         "mimeType": "audio/x-mpegurl",
     },
 ]
@@ -1445,15 +1445,15 @@ PROMPTS_SPEC = [
 def default_m3u_text() -> str:
     return (
         "#EXTM3U\n"
-        "#EXTINF:-1,Patefona — Radio I · Valve / Warm (128k MP3)\n"
+        "#EXTINF:-1,Patefona — Radio · Valve / Warm (128k MP3)\n"
         "https://patefona.com/radio-warm.mp3\n"
-        "#EXTINF:-1,Patefona — Radio I · Clean (128k MP3)\n"
+        "#EXTINF:-1,Patefona — Radio · Clean (128k MP3)\n"
         "https://patefona.com/radio.mp3\n"
-        "#EXTINF:-1,Patefona — Radio I (World) · Pre-1926 recordings (128k MP3)\n"
+        "#EXTINF:-1,Patefona — Radio (World) · Pre-1926 recordings (128k MP3)\n"
         "https://patefona.com/radio-world-warm.mp3\n"
-        "#EXTINF:-1,Patefona — Radio II · Cinema 1948 Audio (128k AAC HLS)\n"
+        "#EXTINF:-1,Patefona — EMPTY-V: 1948 · Audio only (128k AAC HLS)\n"
         "https://tv.patefona.com/tv/audio.m3u8\n"
-        "#EXTINF:-1,Patefona — TV 1948 · KVN-49 Kinescope Video (4:3 HLS)\n"
+        "#EXTINF:-1,Patefona — EMPTY-V: 1948 · KVN-49 Kinescope Video (4:3 HLS)\n"
         "https://tv.patefona.com/tv/live.m3u8\n"
     )
 
@@ -1717,7 +1717,7 @@ def render_mcp_landing_html() -> str:
   <section class="card">
     <h2>Tools Exposed at <code>POST https://mcp.patefona.com/mcp</code></h2>
     <ul>
-      <li><code>now_playing(region?)</code> — live track on Radio I, Cinema 1948 audio/video, and current literary book quote &amp; chapter.</li>
+      <li><code>now_playing(region?)</code> — live track on Radio, EMPTY-V: 1948 audio/video, and current literary book quote &amp; chapter.</li>
       <li><code>list_streams()</code> — direct MP3, HLS, and <code>.m3u</code> URLs with codecs and LUFS loudness.</li>
       <li><code>setup_device(device, stream?, background_mode?)</code> — executable LAN discovery &amp; setup commands for Android TV, Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TVs, and macOS/Linux/Windows CLI (with 6-stage FFmpeg <code>-af</code> Background Mode).</li>
       <li><code>search_archive(query, decade?, program?, limit?)</code> — search admitted recordings and 720 book scenes.</li>

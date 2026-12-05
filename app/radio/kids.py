@@ -521,7 +521,7 @@ def build_kids_catalog(cat: dict, clicks: dict[str, dict]) -> dict:
 
 def build_kids_station() -> dict:
     return {
-        "station": "readaudiotistia-radio-kids",
+        "station": "patefona-radio-kids",
         "tz": "Europe/Moscow",
         "epoch": "2026-11-29",
         "jingles": "none.json",  # soft built-in two-tone sine chime only; zero adult voice/literary liners

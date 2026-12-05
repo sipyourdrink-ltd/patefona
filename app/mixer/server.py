@@ -112,7 +112,7 @@ def mix_once(key, q, lang, client):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "readaudiotistia-mixer"
+    server_version = "patefona-mixer"
     timeout = SOCKET_TIMEOUT  # slow-client guard: applied to the connection socket by StreamRequestHandler.setup
 
     def log_message(self, fmt, *args):  # no client IPs, emails, or query strings in logs (path + status code only)

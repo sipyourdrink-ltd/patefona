@@ -324,8 +324,8 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
       <section class="prose__sec">
         <h2 class="prose__h2">Как устроен эфир</h2>
-        <p class="prose__p">Канал <strong>«ТВ»</strong> синхронно по расписанию открывает видеозаписи из официального плеера YouTube ровно на той секунде, где сейчас идёт передача, а в паузах между номерами ставит позывные рубрик. Канал <strong>«ТВ 1948»</strong> круглосуточно передаёт наш собственный видеопоток раннего немого кино и хроники с кинескопной развёрткой КВН-49 (<code>tv.patefona.com</code>). Если ролик YouTube недоступен в вашей стране, автоматически включается резервный «кинопроектор» с цитатой на плёнке и живым звуком радио.</p>
-        <p class="prose__p">Канал <strong>«Радио»</strong> ведёт собственный круглосуточный поток из записей в общественном достоянии (шеллак 78 об/мин после бережного декликинга) и музыки под свободными лицензиями Creative Commons. Переключатель тракта даёт мгновенный бесшовный переход между чистым потоком, ламповым окрасом и детекторным трактом «АМ 1926», а 6-каскадный <strong>Фоновый режим</strong> выносит звук «из головы в комнату» для чтения и работы.</p>
+        <p class="prose__p">Канал <strong>«EMPTY-V»</strong> синхронно по расписанию открывает видеозаписи из официального плеера YouTube ровно на той секунде, где сейчас идёт передача, а в паузах между номерами ставит позывные рубрик. Канал <strong>«EMPTY-V: 1948»</strong> круглосуточно передаёт наш собственный видеопоток раннего немого кино и хроники с кинескопной развёрткой КВН-49 (<code>tv.patefona.com</code>). Если ролик YouTube недоступен в вашей стране, автоматически включается резервный «кинопроектор» с цитатой на плёнке и живым звуком радио.</p>
+        <p class="prose__p">Канал <strong>«Radio»</strong> ведёт собственный круглосуточный поток из записей в общественном достоянии (шеллак 78 об/мин после бережного декликинга) и музыки под свободными лицензиями Creative Commons. Переключатель тракта даёт мгновенный бесшовный переход между чистым потоком, ламповым окрасом и детекторным трактом «АМ 1926», а 6-каскадный <strong>Фоновый режим</strong> выносит звук «из головы в комнату» для чтения и работы.</p>
       </section>
 
       <section class="prose__sec">
@@ -338,7 +338,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
         <h2 class="prose__h2">Прозрачность и связь</h2>
         <p class="prose__p">Степень связи музыки с текстом помечена у каждой сцены открыто: <em>названо в тексте</em>, <em>цитата</em>, <em>экранизация</em>, <em>камео</em>, <em>вероятно</em> или <em>ассоциация</em>. Полный список источников и лицензий радиоэфира опубликован на странице <a href="#credits">${esc(t.credits)}</a>, витрина межпрограммных заставок и сигналов исторических часовых поясов с русскими и английскими текстами — в разделе <a href="#showcase">${esc(t.navShowcase)}</a>, а прямые ссылки потоков для VLC, кафе и читальных залов — в разделе <a href="#streams">${esc(t.navStreams)}</a>. Голоса дикторов и шумовые фактуры заставок синтезированы ИИ (ElevenLabs); танго-заставки — Suno.</p>
         ${renderPostApocNoteHtml(t)}
-        <p class="prose__p"><strong>13+ / 0+:</strong> у нас нет формального возрастного оттиска, но основной эфир («ТВ», «ТВ 1948», «Радио») явно <strong>13+</strong> — в книгах и сетке встречаются довоенное кабаре, жестокие баллады, нецензурная классика и едкие межпрограммные заставки. Для малышей работает отдельный бережный канал <strong>«Детская шкатулка» (0+)</strong> на инструментальной классике и колыбельных (без рекламы и без телеметрии).</p>
+        <p class="prose__p"><strong>13+ / 0+:</strong> у нас нет формального возрастного оттиска, но основной эфир («EMPTY-V», «EMPTY-V: 1948», «Radio») явно <strong>13+</strong> — в книгах и сетке встречаются довоенное кабаре, жестокие баллады, нецензурная классика и едкие межпрограммные заставки. Для малышей работает отдельный бережный канал <strong>«Music Box 0+»</strong> на инструментальной классике и колыбельных (без рекламы и без телеметрии).</p>
         <p class="prose__p">Слушать Патефону можно бесплатно, без рекламной слежки и без подписки.</p>
         <p class="prose__p">Идеи, книги, пластинки и фотографии из кафе: <a href="mailto:studio@patefona.com">studio@patefona.com</a> (для Алекса). По вопросам авторских прав, атрибуции и приватности: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
       </section>
@@ -376,7 +376,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
 
     <section class="prose__sec">
       <h2 class="prose__h2">How the station works</h2>
-      <p class="prose__p">The <strong>TV</strong> channel cues performances inside the official YouTube player to the exact second of the published broadcast clock, framing them with station IDs between programmes. The <strong>TV 1948</strong> channel airs our own 24/7 KVN-49 kinescope HLS stream of public-domain silent cinema and early actualities (<code>tv.patefona.com</code>). Whenever a YouTube clip is region-blocked or missing, a standby film projector shows the literary intertitle while the live radio carries the sound.</p>
+      <p class="prose__p">The <strong>EMPTY-V</strong> channel cues performances inside the official YouTube player to the exact second of the published broadcast clock, framing them with station IDs between programmes. The <strong>EMPTY-V: 1948</strong> channel airs our own 24/7 KVN-49 kinescope HLS stream of public-domain silent cinema and early actualities (<code>tv.patefona.com</code>). Whenever a YouTube clip is region-blocked or missing, a standby film projector shows the literary intertitle while the live radio carries the sound.</p>
       <p class="prose__p">The <strong>Radio</strong> channel broadcasts our own continuous stream of restored 78 rpm public-domain shellac pressings and Creative Commons recordings. You can crossfade without a gap between Clean, Valve, and 1926 AM detector tone, or engage the 6-stage psychoacoustic <strong>Background Mode</strong> (My Room, Living Room, Cafe) designed for reading, writing, and long focus.</p>
     </section>
 
@@ -390,7 +390,7 @@ export function renderAboutHtml(lang, t, stats = {}) {
       <h2 class="prose__h2">Provenance & contact</h2>
       <p class="prose__p">Every scene states how closely the music is tied to the page: <em>named in text</em>, <em>quoted</em>, <em>adaptation</em>, <em>cameo</em>, <em>likely</em>, or <em>association</em>. Full per-recording licences and sources live on <a href="#credits">${esc(t.credits)}</a>, station IDs, historic IANA meridian clocks, and KVN-49 bumpers with paired RU/EN scripts live on <a href="#showcase">${esc(t.navShowcase)}</a>, and direct stream URLs for VLC, cafés, and reading rooms are on <a href="#streams">${esc(t.navStreams)}</a>. Station announcer voices and jingle sound effects are AI-synthesised (ElevenLabs); tango station IDs are AI-synthesised (Suno).</p>
       ${renderPostApocNoteHtml(t)}
-      <p class="prose__p"><strong>13+ / 0+:</strong> we carry no formal rating seal, yet the main dial (<strong>TV</strong>, <strong>TV 1948</strong>, <strong>Radio</strong>) sits firmly at <strong>13+</strong> — pre-war literature, cabaret, murder ballads, and dry satirical TV spots air alongside the classics. For young listeners, tune to <strong>Kids Music Box (0+)</strong> for gentle instrumental classical and bedtime lullabies (zero ads, zero telemetry).</p>
+      <p class="prose__p"><strong>13+ / 0+:</strong> we carry no formal rating seal, yet the main dial (<strong>EMPTY-V</strong>, <strong>EMPTY-V: 1948</strong>, <strong>Radio</strong>) sits firmly at <strong>13+</strong> — pre-war literature, cabaret, murder ballads, and dry satirical TV spots air alongside the classics. For young listeners, tune to <strong>Music Box 0+</strong> for gentle instrumental classical and bedtime lullabies (zero ads, zero telemetry).</p>
       <p class="prose__p">Listening stays free, without ad-tech tracking or subscriptions.</p>
       <p class="prose__p">Creative ideas, book or record suggestions, and café photos: <a href="mailto:studio@patefona.com">studio@patefona.com</a> (to Alex). Rights, attribution, and privacy enquiries: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
     </section>
@@ -470,54 +470,54 @@ export const DIRECT_STREAMS = [
     id: "radio-warm",
     url: "https://patefona.com/radio-warm.mp3",
     spec: "128 kbps MP3 · Icecast",
-    en: { title: "Radio I · Valve / Warm", note: "Tuned for room & ceiling speakers — gentle harmonic warmth and tamed upper presence." },
-    ru: { title: "Радио I · Ламповый / Тёплый", note: "Готовый баланс для колонок в зале и кофейне — мягкая середина без резких верхов." },
+    en: { title: "Radio · Valve / Warm", note: "Tuned for room & ceiling speakers — gentle harmonic warmth and tamed upper presence." },
+    ru: { title: "Radio · Ламповый / Тёплый", note: "Готовый баланс для колонок в зале и кофейне — мягкая середина без резких верхов." },
   },
   {
     id: "radio-clean",
     url: "https://patefona.com/radio.mp3",
     spec: "128 kbps MP3 · Icecast",
-    en: { title: "Radio I · Clean", note: "Uncoloured archival transfer for hi-fi systems, headphones, or your own room EQ." },
-    ru: { title: "Радио I · Чистый", note: "Прямой реставрированный поток без лампового окраса — для собственной акустики и эквалайзера." },
+    en: { title: "Radio · Clean", note: "Uncoloured archival transfer for hi-fi systems, headphones, or your own room EQ." },
+    ru: { title: "Radio · Чистый", note: "Прямой реставрированный поток без лампового окраса — для собственной акустики и эквалайзера." },
   },
   {
     id: "radio-world-warm",
     url: "https://patefona.com/radio-world-warm.mp3",
     spec: "128 kbps MP3 · Icecast",
-    en: { title: "Radio I (World) · Pre-1926 recordings", note: "Pre-1926 archival recordings and open-licensed works with warm room voicing — writers are checked against the applicable copyright term; report any error to concerns@patefona.com." },
-    ru: { title: "Радио I (Мир) · Записи до 1926 г.", note: "Архивные записи до 1926 г. и открытые лицензии с тёплым окрасом — авторы проверяются по сроку охраны; о любой неточности пишите на concerns@patefona.com." },
+    en: { title: "Radio (World) · Pre-1926 recordings", note: "Pre-1926 archival recordings and open-licensed works with warm room voicing — writers are checked against the applicable copyright term; report any error to concerns@patefona.com." },
+    ru: { title: "Radio (Мир) · Записи до 1926 г.", note: "Архивные записи до 1926 г. и открытые лицензии с тёплым окрасом — авторы проверяются по сроку охраны; о любой неточности пишите на concerns@patefona.com." },
   },
   {
     id: "tv-audio",
     url: "https://tv.patefona.com/tv/audio.m3u8",
     m3uHref: "https://tv.patefona.com/tv/patefona-tv-audio.m3u",
     spec: "128 kbps AAC · HLS",
-    en: { title: "Radio II · Cinema 1948 (Audio)", note: "Audio-only accompaniment from the 24/7 early-cinema reel (frame-synced with TV 1948)." },
-    ru: { title: "Радио II · Кинозал 1948 (Аудио)", note: "Звуковая дорожка круглосуточного киносеанса без видеопотока (синхронна с «ТВ 1948»)." },
+    en: { title: "EMPTY-V: 1948 · Audio", note: "Audio-only accompaniment from the 24/7 early-cinema reel (frame-synced with EMPTY-V: 1948)." },
+    ru: { title: "EMPTY-V: 1948 · Аудио", note: "Звуковая дорожка круглосуточного киносеанса без видеопотока (синхронна с «EMPTY-V: 1948»)." },
   },
   {
     id: "tv-live",
     url: "https://tv.patefona.com/tv/live.m3u8",
     m3uHref: "https://tv.patefona.com/tv/patefona-tv.m3u",
     spec: "4:3 Video · HLS",
-    en: { title: "TV 1948 · KVN-49 Kinescope", note: "Silent cinema & early actualities framed in 1948 phosphor raster — built for wall projectors and mute screens." },
-    ru: { title: "ТВ 1948 · Кинескоп КВН-49", note: "Раннее немое кино и хроника 4:3 в кинескопной развёртке — для проектора на стену или экрана в зале." },
+    en: { title: "EMPTY-V: 1948 · KVN-49 Kinescope", note: "Silent cinema & early actualities framed in 1948 phosphor raster — built for wall projectors and mute screens." },
+    ru: { title: "EMPTY-V: 1948 · Кинескоп КВН-49", note: "Раннее немое кино и хроника 4:3 в кинескопной развёртке — для проектора на стену или экрана в зале." },
   },
   {
     id: "radio-kids-warm",
     url: "https://patefona.com/radio-kids-warm.mp3",
     m3uHref: "https://patefona.com/patefona-kids.m3u",
     spec: "0+ · 128 kbps MP3 · Warm",
-    en: { title: "Channel III · Kids Music Box · Warm (0+)", note: "Gentle instrumental classical, celesta & bedtime lullabies (-18 LUFS music-box bus)." },
-    ru: { title: "Канал III · Детская шкатулка · Тёплый (0+)", note: "Инструментальная классика, челеста и колыбельные (бережный тракт шкатулки -18 LUFS)." },
+    en: { title: "Music Box 0+ · Warm", note: "Gentle instrumental classical, celesta & bedtime lullabies (-18 LUFS music-box bus)." },
+    ru: { title: "Music Box 0+ · Тёплый", note: "Инструментальная классика, челеста и колыбельные (бережный тракт шкатулки -18 LUFS)." },
   },
   {
     id: "radio-kids-clean",
     url: "https://patefona.com/radio-kids.mp3",
     m3uHref: "https://patefona.com/patefona-kids.m3u",
     spec: "0+ · 128 kbps MP3 · Clean",
-    en: { title: "Channel III · Kids Music Box · Clean (0+)", note: "Uncoloured -18 LUFS clean feed of gentle instrumental classical, celesta & bedtime lullabies." },
-    ru: { title: "Канал III · Детская шкатулка · Чистый (0+)", note: "Прямой чистый поток (-18 LUFS) инструментальной классики, челесты и колыбельных без окраса." },
+    en: { title: "Music Box 0+ · Clean", note: "Uncoloured -18 LUFS clean feed of gentle instrumental classical, celesta & bedtime lullabies." },
+    ru: { title: "Music Box 0+ · Чистый", note: "Прямой чистый поток (-18 LUFS) инструментальной классики, челесты и колыбельных без окраса." },
   },
 ];
 
@@ -705,8 +705,8 @@ export function renderTermsHtml(lang, t, { published = false, isPreview = false 
 
       <section class="prose__sec">
         <h2 class="prose__h2">Медиаконтент и авторские права</h2>
-        <p class="prose__p">Видеоролики в режиме «ТВ» и на «Полке» воспроизводятся напрямую через официальный встроенный плеер YouTube (<code>youtube-nocookie.com</code>) в строгом соответствии с правилами YouTube API без проксирования, скачивания или наложения модифицирующих слоёв поверх плеера. Все права на видео принадлежат их правообладателям.</p>
-        <p class="prose__p">В собственных радиопотоках авторы каждого произведения проверяются по сроку охраны, а источники и открытые лицензии опубликованы в разделе <a href="#credits">${esc(t.credits)}</a> (о любой неточности можно сообщить на <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Краткие литературные цитаты приводятся в библиографических и справочно-просветительских целях. Голоса дикторов и звуковые эффекты синтезированы (ElevenLabs), танго-позывные — Suno, а короткие эфирные заставки «ТВ 1948» используют сгенерированные ИИ видео, голос и звуковые эффекты (помечены как таковые).</p>
+        <p class="prose__p">Видеоролики на канале EMPTY-V и на «Полке» воспроизводятся напрямую через официальный встроенный плеер YouTube (<code>youtube-nocookie.com</code>) в строгом соответствии с правилами YouTube API без проксирования, скачивания или наложения модифицирующих слоёв поверх плеера. Все права на видео принадлежат их правообладателям.</p>
+        <p class="prose__p">В собственных радиопотоках авторы каждого произведения проверяются по сроку охраны, а источники и открытые лицензии опубликованы в разделе <a href="#credits">${esc(t.credits)}</a> (о любой неточности можно сообщить на <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Краткие литературные цитаты приводятся в библиографических и справочно-просветительских целях. Голоса дикторов и звуковые эффекты синтезированы (ElevenLabs), танго-позывные — Suno, а короткие эфирные заставки «EMPTY-V: 1948» используют сгенерированные ИИ видео, голос и звуковые эффекты (помечены как таковые).</p>
       </section>
 
       <section class="prose__sec">
@@ -731,7 +731,7 @@ export function renderTermsHtml(lang, t, { published = false, isPreview = false 
     <section class="prose__sec">
       <h2 class="prose__h2">Media & copyright</h2>
       <p class="prose__p">TV channel and Shelf videos play directly via the official YouTube embed player (<code>youtube-nocookie.com</code>) without proxying, downloading, or placing modifying overlays over the video frame. Rights to embedded videos remain with their respective owners.</p>
-      <p class="prose__p">On our own radio streams, each work's writers are checked against the applicable copyright term and open-licensed sources are listed on <a href="#credits">${esc(t.credits)}</a> (report any mistake to <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Short book excerpts appear for bibliographic and critical context. Station announcer voices and SFX are AI-synthesised (ElevenLabs), tango IDs are AI-synthesised (Suno), and the short TV 1948 station bumpers use AI-generated picture, voice, and SFX (labelled as such).</p>
+      <p class="prose__p">On our own radio streams, each work's writers are checked against the applicable copyright term and open-licensed sources are listed on <a href="#credits">${esc(t.credits)}</a> (report any mistake to <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Short book excerpts appear for bibliographic and critical context. Station announcer voices and SFX are AI-synthesised (ElevenLabs), tango IDs are AI-synthesised (Suno), and the short EMPTY-V: 1948 station bumpers use AI-generated picture, voice, and SFX (labelled as such).</p>
     </section>
 
     <section class="prose__sec">
@@ -952,7 +952,7 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
       <section class="prose__sec">
         <h2 class="prose__h2">Восемь инструментов сервера</h2>
         <dl class="cost-ledger">
-          <div><dt><code>now_playing(region?)</code> — живой трек на Радио I, фильм на «ТВ 1948» и текущая книжная цитата с главой</dt><dd>Read-only</dd></div>
+          <div><dt><code>now_playing(region?)</code> — живой трек на Radio, фильм на «EMPTY-V: 1948» и текущая книжная цитата с главой</dt><dd>Read-only</dd></div>
           <div><dt><code>setup_device(device, stream?, background_mode?)</code> — команды автопоиска в LAN и запуска на Android TV (ADB), Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TV и macOS/Linux/Windows (с 6-каскадным FFmpeg <code>-af</code> Фоновым режимом)</dt><dd>10 платформ</dd></div>
           <div><dt><code>list_streams()</code> — все прямые MP3, HLS и <code>.m3u</code> потоки с кодеками и громкостью LUFS</dt><dd>все потоки</dd></div>
           <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — поиск по архиву записей и книжных сцен</dt><dd>записи и сцены</dd></div>
@@ -1009,7 +1009,7 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
     <section class="prose__sec">
       <h2 class="prose__h2">Eight Tools Exposed</h2>
       <dl class="cost-ledger">
-        <div><dt><code>now_playing(region?)</code> — live track on Radio I, silent film on TV 1948, and the active book chapter &amp; quote</dt><dd>Read-only</dd></div>
+        <div><dt><code>now_playing(region?)</code> — live track on Radio, silent film on EMPTY-V: 1948, and the active book chapter &amp; quote</dt><dd>Read-only</dd></div>
         <div><dt><code>setup_device(device, stream?, background_mode?)</code> — LAN discovery &amp; launch commands for Android TV (ADB), Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TVs, and macOS/Linux/Windows CLI (with real-time 6-stage FFmpeg <code>-af</code> Background Mode)</dt><dd>10 platforms</dd></div>
         <div><dt><code>list_streams()</code> — all direct MP3, HLS, and <code>.m3u</code> feeds with codecs and LUFS loudness</dt><dd>all feeds</dd></div>
         <div><dt><code>search_archive(query, decade?, program?, limit?)</code> — search archival recordings and literary scenes</dt><dd>recordings and scenes</dd></div>

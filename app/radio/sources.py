@@ -1,4 +1,4 @@
-"""Public-domain / free-licence audio for the READAUDIOTISTIA radio (v2).
+"""Public-domain / free-licence audio for Patefona Radio (v2).
 
 The radio plays the sheet's own pieces in recordings it may broadcast without a licence:
 the composition is in the public domain under the EU life+70 rule (every composer and

@@ -139,7 +139,7 @@ services:
       - --nowplaying
       - /app/radio/data/nowplaying-kids.json
       - --stream-name
-      - Patefona · Kids
+      - Patefona · Music Box 0+
     depends_on:
       icecast: { condition: service_healthy }
     volumes:

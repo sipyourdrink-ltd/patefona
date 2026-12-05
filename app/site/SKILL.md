@@ -28,7 +28,7 @@ claude mcp add --transport http patefona https://mcp.patefona.com/mcp
 ```
 
 ### MCP Tools (8)
-- `now_playing(region?: "eu"|"world")` — live track on Radio I, Cinema 1948 (`tv/now.json`), and current deterministic literary clock slot (book, chapter, quote, remaining seconds).
+- `now_playing(region?: "eu"|"world")` — live track on Radio, EMPTY-V: 1948 (`tv/now.json`), and current deterministic literary clock slot (book, chapter, quote, remaining seconds).
 - `list_streams()` — all direct Icecast MP3, HLS AAC/H.264, and `.m3u` URLs with codecs and LUFS loudness.
 - `setup_device(device, stream?, background_mode?)` — exact LAN discovery + launch commands for `android_tv` / `google_tv` / `fire_tv`, `chromecast` / `nest_hub`, `apple_tv` / `homepod` / `airplay`, `sonos` / `wiim` / `dlna`, `home_assistant`, `samsung_tizen` / `lg_webos`, and `macos` / `linux` / `windows` / `terminal` (including real-time 6-stage FFmpeg `-af` Background Mode).
 - `search_archive(query, decade?, program?, limit?)` — search admitted recordings and `720` book scenes/quotes.
@@ -40,12 +40,12 @@ claude mcp add --transport http patefona https://mcp.patefona.com/mcp
 ## 2. Direct Streams (Zero MCP Required)
 
 - **Combined M3U Playlist (all channels):** `https://tv.patefona.com/tv/patefona-streams.m3u`
-- **Radio I · Valve / Warm (128k MP3, room speakers):** `https://patefona.com/radio-warm.mp3`
-- **Radio I · Clean (128k MP3, reference/DSP):** `https://patefona.com/radio.mp3`
-- **Radio I (World) · Pre-1926 recordings (128k MP3, warm room voicing):** `https://patefona.com/radio-world-warm.mp3`
-- **Radio II · Cinema 1948 Audio-only (128k AAC HLS):** `https://tv.patefona.com/tv/audio.m3u8`
-- **TV 1948 · Late-1940s KVN-49 Kinescope Video (4:3 H.264+AAC HLS):** `https://tv.patefona.com/tv/live.m3u8`
-- **Channel III · Kids Music Box (`0+`, `-18 LUFS` gentle classical & lullabies):** `https://patefona.com/radio-kids-warm.mp3` (clean: `/radio-kids.mp3`, `.m3u`: `/patefona-kids.m3u`)
+- **Radio · Valve / Warm (128k MP3, room speakers):** `https://patefona.com/radio-warm.mp3`
+- **Radio · Clean (128k MP3, reference/DSP):** `https://patefona.com/radio.mp3`
+- **Radio (World) · Pre-1926 recordings (128k MP3, warm room voicing):** `https://patefona.com/radio-world-warm.mp3`
+- **EMPTY-V: 1948 · Audio only (128k AAC HLS):** `https://tv.patefona.com/tv/audio.m3u8`
+- **EMPTY-V: 1948 · Late-1940s KVN-49 Kinescope Video (4:3 H.264+AAC HLS):** `https://tv.patefona.com/tv/live.m3u8`
+- **Music Box 0+ (`-18 LUFS` gentle classical & lullabies):** `https://patefona.com/radio-kids-warm.mp3` (clean: `/radio-kids.mp3`, `.m3u`: `/patefona-kids.m3u`)
 
 ## 3. Quick Device Recipes (When Asked to "Play Patefona on My …")
 

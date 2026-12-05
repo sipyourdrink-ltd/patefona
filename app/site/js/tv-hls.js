@@ -10,6 +10,7 @@ import { BackgroundModeGraph } from "./background-eq.js?v=2026-12-04a";
 import { attachWebglCrt } from "./crt-webgl.js?v=2026-12-04a";
 
 const isAppleNativeHls = () => isSafari;
+const NATIVE_HLS_START_TIMEOUT_MS = 15_000;
 
 let hlsScriptPromise = null;
 function loadHlsLib() {
@@ -36,11 +37,17 @@ export class TvHls extends EventTarget {
     this.bgMode = "off";
     this.video = null;
     this.hls = null;
+    this.playSeq = 0;
+    this.nativeStartTimer = 0;
     this.ctx = null;
     this.bg = null;
     this.outGain = null;
     this.analyser = null;
     this.crt = null;
+    this.reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => this.syncSkin(document.documentElement.dataset.skin);
+    if (this.reduceMotion.addEventListener) this.reduceMotion.addEventListener("change", syncMotion);
+    else this.reduceMotion.addListener?.(syncMotion);
     this.pollTimer = 0;
     this._stallTimes = [];
     this.lastErrorCode = null;
@@ -83,6 +90,8 @@ export class TvHls extends EventTarget {
     v.preload = "none";
     v.hidden = true;
     v.addEventListener("playing", () => {
+      if (v.hidden || v.paused) return;
+      clearTimeout(this.nativeStartTimer);
       this.state = "playing";
       this.syncSkin(document.documentElement.dataset.skin);
       this.poll();
@@ -90,7 +99,11 @@ export class TvHls extends EventTarget {
     });
     v.addEventListener("waiting", () => { if (this.state === "playing") { this._noteStall(); this.state = "loading"; this.emit(); } });
     v.addEventListener("stalled", () => { if (this.state === "playing") this._noteStall(); });
-    v.addEventListener("error", () => { this.lastErrorCode = v.error?.code || "media_error"; if (!v.hidden) this.fail(); });
+    v.addEventListener("error", () => {
+      if (v.hidden) return;
+      this.lastErrorCode = v.error?.code || "media_error";
+      this.fail();
+    });
     host.append(v);
     this.video = v;
     return v;
@@ -123,7 +136,7 @@ export class TvHls extends EventTarget {
 
   syncSkin(skin) {
     if (!this.video || this.video.hidden) return;
-    const wantShader = skin === "ap1926" || params.get("crt") === "webgl";
+    const wantShader = !this.reduceMotion.matches && (skin === "ap1926" || params.get("crt") === "webgl");
     if (wantShader) {
       // Never apply 30-line horizontal quantization (`baird`) over real archival cinema video — use full-detail `cinema1926`!
       const kind = skin === "ap1926" ? "cinema1926" : "kinescope";
@@ -141,12 +154,16 @@ export class TvHls extends EventTarget {
   }
 
   async play(host) {
+    const sequence = ++this.playSeq;
+    const current = () => sequence === this.playSeq;
+    clearTimeout(this.nativeStartTimer);
     const v = this.ensureElement(host);
     v.hidden = false;
     this.state = "loading";
     this.emit();
     this.ensureAudio();
     try { await this.ctx?.resume?.(); } catch {}
+    if (!current()) return;
     v.muted = this.volume === 0;
     if (!this.analyser) v.volume = this.volume;
 
@@ -157,39 +174,58 @@ export class TvHls extends EventTarget {
       this.hls?.destroy();
       this.hls = null;
       v.src = this.m3u8;
+      // AVPlayer may leave the initial play pending without a media error.
+      const timer = this.nativeStartTimer = setTimeout(() => {
+        if (!current() || this.state !== "loading") return;
+        this.lastErrorCode = "native_hls_start_timeout";
+        this.fail();
+        v.load();
+      }, NATIVE_HLS_START_TIMEOUT_MS);
       try { await v.play(); return; } catch {}
+      clearTimeout(timer);
+      if (!current()) return;
     }
 
     try {
       const Hls = await loadHlsLib();
+      if (!current()) return;
       if (Hls?.isSupported()) {
         this.hls?.destroy();
         const hls = new Hls({ liveSyncDurationCount: 3, maxBufferLength: 18, enableWorker: true });
         this.hls = hls;
+        let manifestReady = false;
         hls.on(Hls.Events.ERROR, (_, data) => {
-          if (data?.fatal) {
-            this.lastErrorCode = String(data.details || data.type || "hls_fatal");
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
-            else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
-            else this.fail();
-          }
+          if (!current() || !data?.fatal) return;
+          this.lastErrorCode = String(data.details || data.type || "hls_fatal");
+          // A failed initial manifest has no media to recover. HLS.js has already exhausted its request policy.
+          if (!manifestReady) this.fail();
+          else if (data.type === Hls.ErrorTypes.NETWORK_ERROR) hls.startLoad();
+          else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) hls.recoverMediaError();
+          else this.fail();
         });
         hls.loadSource(this.m3u8);
         hls.attachMedia(v);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => { v.play().catch(() => this.fail()); });
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          if (!current()) return;
+          manifestReady = true;
+          v.play().catch(() => { if (current()) this.fail(); });
+        });
         return;
       }
     } catch {}
 
+    if (!current()) return;
     if (v.canPlayType("application/vnd.apple.mpegurl")) {
       v.src = this.m3u8;
-      try { await v.play(); } catch { this.fail(); }
+      try { await v.play(); } catch { if (current()) this.fail(); }
       return;
     }
     this.fail();
   }
 
   pause() {
+    this.playSeq++;
+    clearTimeout(this.nativeStartTimer);
     clearTimeout(this.pollTimer);
     this.hls?.destroy();
     this.hls = null;
@@ -206,13 +242,15 @@ export class TvHls extends EventTarget {
   }
 
   fail() {
+    this.playSeq++;
+    clearTimeout(this.nativeStartTimer);
     clearTimeout(this.pollTimer);
     this.hls?.destroy();
     this.hls = null;
     if (this.video) {
+      this.video.hidden = true;
       this.video.pause();
       this.video.removeAttribute("src");
-      this.video.hidden = true;
     }
     if (this.crt) this.crt.canvas.hidden = true;
     this.state = "off";

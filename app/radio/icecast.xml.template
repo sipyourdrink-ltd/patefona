@@ -101,7 +101,7 @@
     <!-- Kids stream (0+ whitelist-only World PD instrumental classical, music box & bedtime lullabies) -->
     <mount type="normal">
         <mount-name>/radio-kids.mp3</mount-name>
-        <stream-name>Patefona · Детская шкатулка</stream-name>
+        <stream-name>Patefona · Music Box 0+</stream-name>
         <stream-description>Gentle public-domain classical, fairy-tale suites, and bedtime lullabies</stream-description>
         <fallback-mount>/radio-fallback.mp3</fallback-mount>
         <fallback-override>1</fallback-override>
@@ -110,7 +110,7 @@
     </mount>
     <mount type="normal">
         <mount-name>/radio-kids-warm.mp3</mount-name>
-        <stream-name>Patefona · Детская шкатулка (ламповый)</stream-name>
+        <stream-name>Patefona · Music Box 0+ (ламповый)</stream-name>
         <stream-description>Gentle public-domain classical, warm music-box sound</stream-description>
         <fallback-mount>/radio-fallback.mp3</fallback-mount>
         <fallback-override>1</fallback-override>

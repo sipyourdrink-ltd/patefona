@@ -1,4 +1,4 @@
-"""Build the curated Child-Friendly Channel ('Patefona · Kids' / «Детская шкатулка», 0+).
+"""Build the curated Child-Friendly Channel ('Music Box 0+').
 
 Generates:
 - `app/radio/data/catalog-kids.json`: strict positive curation gate (`rights_scope == "world"`, 100% instrumental,
@@ -511,8 +511,8 @@ def build_kids_catalog(cat: dict, clicks: dict[str, dict]) -> dict:
         "schema": cat.get("schema", "readaudiotistia.catalog/1"),
         "station_mode": "kids",
         "playlists": [
-            {"key": "KIDS-DAY", "title": "Детская шкатулка · день", "ids": day_ids},
-            {"key": "KIDS-SLEEP", "title": "Детская шкатулка · колыбельная", "ids": sleep_ids},
+            {"key": "KIDS-DAY", "title": "Music Box 0+ · день", "ids": day_ids},
+            {"key": "KIDS-SLEEP", "title": "Music Box 0+ · колыбельная", "ids": sleep_ids},
         ],
         "scenes": scenes_out,
         "videos": videos_out,

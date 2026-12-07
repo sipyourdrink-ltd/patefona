@@ -288,7 +288,7 @@ def title_of(it: dict, catalog: dict) -> str:
     if it["k"] == "lost":
         sc = next((s for s in catalog["scenes"] if s.get("id") == it.get("s")), {})
         return f"∅ {sc.get('music', 'lost recording')}"[:240]
-    return "Patefona · Kids" if catalog.get("station_mode") == "kids" else "Patefona"
+    return "Patefona · Music Box 0+" if catalog.get("station_mode") == "kids" else "Patefona"
 
 
 _META_GEN = [0]  # newest title wins: a retrying push for an earlier item gives up once a newer one exists

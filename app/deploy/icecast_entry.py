@@ -13,6 +13,7 @@ generated here on first start, never printed, never copied from a workstation. p
 """
 from __future__ import annotations
 
+import errno
 import http.client
 import http.server
 import json
@@ -203,6 +204,22 @@ def handle_proxy_client(cli: socket.socket, upstream_host: str, upstream_port: i
                     pass
 
 
+
+_ACCEPT_RETRY_ERRNOS = {
+    errno.EAGAIN, errno.EWOULDBLOCK, errno.EINTR, errno.ECONNABORTED,
+    errno.EMFILE, errno.ENFILE, errno.ENOBUFS, errno.ENOMEM,
+    # Linux accept(2) can report pending TCP/IP errors from the new socket.
+    errno.ENETDOWN, errno.EPROTO, errno.ENOPROTOOPT, errno.EHOSTDOWN,
+    errno.EHOSTUNREACH, errno.EOPNOTSUPP, errno.ENETUNREACH,
+}
+if hasattr(errno, "ENONET"):
+    _ACCEPT_RETRY_ERRNOS.add(errno.ENONET)
+
+_ACCEPT_RETRY_INITIAL = 0.05
+_ACCEPT_RETRY_MAX = 0.2
+_ACCEPT_LOG_INTERVAL = 5.0
+
+
 def start_geo_proxy(bind_host: str, bind_port: int, upstream_host: str, upstream_port: int,
                     stop_ev: threading.Event) -> socket.socket:
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -212,13 +229,27 @@ def start_geo_proxy(bind_host: str, bind_port: int, upstream_host: str, upstream
     srv.settimeout(1.0)
 
     def _accept_loop() -> None:
+        retry_delay = _ACCEPT_RETRY_INITIAL
+        next_log_at = 0.0
         while not stop_ev.is_set():
             try:
                 cli, _ = srv.accept()
             except socket.timeout:
                 continue
-            except OSError:
-                break
+            except OSError as exc:
+                if exc.errno not in _ACCEPT_RETRY_ERRNOS:
+                    break
+                now = time.monotonic()
+                if now >= next_log_at:
+                    reason = errno.errorcode[exc.errno]
+                    print(f"icecast geo-proxy: accept temporarily failed ({reason}); retrying",
+                          file=sys.stderr, flush=True)
+                    next_log_at = now + _ACCEPT_LOG_INTERVAL
+                if stop_ev.wait(retry_delay):
+                    break
+                retry_delay = min(retry_delay * 2, _ACCEPT_RETRY_MAX)
+                continue
+            retry_delay = _ACCEPT_RETRY_INITIAL
             threading.Thread(
                 target=handle_proxy_client, args=(cli, upstream_host, upstream_port), daemon=True
             ).start()

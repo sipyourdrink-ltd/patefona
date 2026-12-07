@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Unit tests for resilient <audio> stall/EOF auto-reconnect in js/radio.js and #about copy checks in js/pages.js.
+// Unit tests for resilient <audio> stall/EOF auto-reconnect in js/radio.js and Gate P-1 in js/pages.js.
 import assert from "node:assert/strict";
 
 // Minimal browser globals for importing radio.js & pages.js in Node 22+
@@ -39,6 +39,7 @@ class MockAudio extends EventTarget {
 }
 
 globalThis.Audio = MockAudio;
+globalThis.HTMLMediaElement = { HAVE_CURRENT_DATA: 2 };
 globalThis.fetch = async () => ({ ok: true, json: async () => ({ title: "Test Track · Book", p: "shelf" }) });
 
 const { Radio } = await import("./js/radio.js");
@@ -53,6 +54,7 @@ Radio.RECONNECT_DELAYS_MS = [20, 30, 40];
 // 1. EOF / error auto-reconnects on the SAME Audio element with ?_r= cache-bust
 {
   const r = new Radio({ clean: "/radio.mp3", warm: "/radio-warm.mp3", status: null });
+  r.lamp = "clean";
   const initialAudio = r.audio;
   await r.play();
   assert.equal(r.state, "playing");
@@ -136,6 +138,7 @@ Radio.RECONNECT_DELAYS_MS = [20, 30, 40];
 // 4b. Dual-deck hot-standby swap (swapPlainElementUrl on iOS/AirPlay) & dropGraph() reset _lastCurrentTime so 8s watchdog never falsely fires
 {
   const r = new Radio({ clean: "/radio.mp3", warm: "/radio-warm.mp3", status: null });
+  r.lamp = "clean";
   await r.play();
   const baseNow = Date.now();
   const realNow = Date.now;
@@ -172,36 +175,37 @@ Radio.RECONNECT_DELAYS_MS = [20, 30, 40];
   r.pause();
 }
 
-// 5. #about keeps its free-listening statement and renders without template leaks (RU & EN)
+// 5. Outreach Gate P-1 (Verdict 167): zero future-advertising / cost-recovery clause in #about (RU & EN)
 {
   const ruHtml = renderAboutHtml("ru", I18N.ru, {});
   const enHtml = renderAboutHtml("en", I18N.en, {});
-  assert.ok(ruHtml.includes("Слушать Патефону можно бесплатно"), "RU #about must keep the free-listening statement");
-  assert.ok(enHtml.includes("Listening stays free"), "EN #about must keep the free-listening statement");
+  assert.ok(!ruHtml.includes("контекстная реклама"), "RU #about must not contain future contextual-ad clause");
+  assert.ok(!ruHtml.includes("спонсорские рубрики"), "RU #about must not contain sponsored programmes clause");
+  assert.ok(!ruHtml.includes("расходы окупать"), "RU #about must not contain cost-recovery clause");
+  assert.ok(!enHtml.includes("contextual ads"), "EN #about must not contain future contextual-ad clause");
+  assert.ok(!enHtml.includes("sponsored programmes"), "EN #about must not contain sponsored programmes clause");
+  assert.ok(!enHtml.includes("earn back what the station costs"), "EN #about must not contain cost-recovery clause");
   assert.ok(!ruHtml.includes("{/*"), "RU #about must not leak literal JSX comment braces");
   assert.ok(!enHtml.includes("{/*"), "EN #about must not leak literal JSX comment braces");
 }
 
-// 6. When data/idents.json is present, verify its manifest and the web interstitial MP4s
+// 6. Verify data/idents.json manifest & all 34 web interstitial MP4s exist
 {
   const fs = await import("node:fs");
   const path = await import("node:path");
   const { fileURLToPath } = await import("node:url");
   const here = path.dirname(fileURLToPath(import.meta.url));
-  const identsFile = path.join(here, "data/idents.json");
-  if (fs.existsSync(identsFile)) {
-    const idents = JSON.parse(fs.readFileSync(identsFile, "utf-8"));
-    assert.equal(idents.count, 17, "idents.json must list all 17 compiled spots");
-    assert.equal(idents.spots.length, 17);
-    for (const s of idents.spots) {
-      for (const lg of ["ru", "en"]) {
-        const rel = s.video[lg];
-        assert.ok(rel && rel.startsWith("idents/") && rel.endsWith(".mp4"), `bad video path for ${s.id} (${lg})`);
-        const full = path.join(here, rel);
-        assert.ok(fs.existsSync(full) && fs.statSync(full).size > 50000, `missing or empty web ident ${rel}`);
-      }
+  const idents = JSON.parse(fs.readFileSync(path.join(here, "data/idents.json"), "utf-8"));
+  assert.equal(idents.count, 17, "idents.json must list all 17 compiled Flow spots");
+  assert.equal(idents.spots.length, 17);
+  for (const s of idents.spots) {
+    for (const lg of ["ru", "en"]) {
+      const rel = s.video[lg];
+      assert.ok(rel && rel.startsWith("idents/") && rel.endsWith(".mp4"), `bad video path for ${s.id} (${lg})`);
+      const full = path.join(here, rel);
+      assert.ok(fs.existsSync(full) && fs.statSync(full).size > 50000, `missing or empty web ident ${rel}`);
     }
   }
 }
 
-console.log("✅ test_radio_reconnect PASSED: EOF/error reconnect, 6s silent tail immunity, 8s freeze watchdog, NotAllowedError fast-off, max-retry off, #about free-listening statement, and the idents manifest (when present) verified.");
+console.log("✅ test_radio_reconnect PASSED: EOF/error reconnect, 6s silent tail immunity, 8s freeze watchdog, NotAllowedError fast-off, max-retry off, Gate P-1, and 17x2 idents verified.");

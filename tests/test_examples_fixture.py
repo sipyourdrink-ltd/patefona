@@ -53,6 +53,32 @@ class ExamplesFixtureTests(unittest.TestCase):
         eligible_night = set(rotator.eligible(inp, list(inp.catalog["videos"]), nocturne_prog))
         self.assertTrue({"pd01", "pd02", "pd03"}.issubset(eligible_night))
 
+    def test_station_rebrand_preserves_rotation_choices(self) -> None:
+        station = json.loads((EXAMPLES / "station.json").read_text(encoding="utf-8"))
+        catalog = EXAMPLES / "catalog.json"
+        for old, new in (
+            ("readaudiotistia", "patefona"),
+            ("readaudiotistia-radio", "patefona-radio"),
+            ("readaudiotistia-radio-kids", "patefona-radio-kids"),
+        ):
+            with self.subTest(station=new), tempfile.TemporaryDirectory() as td:
+                station_path = Path(td) / "station.json"
+                days = []
+                for station_id in (old, new):
+                    station_path.write_text(json.dumps({**station, "station": station_id}), encoding="utf-8")
+                    inp = rotator.load_inputs(station_path, catalog)
+                    days.append(next(rotator.replay(inp, datetime.date.fromisoformat(station["epoch"]))))
+                before, after = days
+                self.assertEqual(after["station"], new)
+                self.assertNotEqual(before["inputs"]["station"], after["inputs"]["station"])
+                self.assertNotEqual(before["head"], after["head"])
+                self.assertIsNone(rotator.verify_chain(before))
+                self.assertIsNone(rotator.verify_chain(after))
+                self.assertEqual(
+                    [{key: value for key, value in item.items() if key != "h"} for item in before["items"]],
+                    [{key: value for key, value in item.items() if key != "h"} for item in after["items"]],
+                )
+
     def test_rotator_cli_build_and_verify_roundtrip_on_fixture(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             out_dir = Path(td) / "schedule"

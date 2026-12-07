@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ten imaginary broadcasts from Patefona's Hanukkah control room.">
+  <title>The Last Broadcast · Patefona</title>
+  <link rel="stylesheet" href="/hanukkah.css?v=20261206b">
+  <script defer src="/js/hanukkah.js?v=20261206b"></script>
+</head>
+<body class="hn-demo-page">
+  <main class="hn-demo" data-hn-demo>
+    <header class="hn-exhibit-header">
+      <a href="/#air" data-copy="home">← Patefona</a>
+      <button type="button" id="exhibit-language" aria-label="Русский" lang="ru">RU</button>
+    </header>
+    <section class="hn-intro">
+      <p class="hn-kicker" data-copy="kicker">HAIFA · DECEMBER 1926 · AN IMAGINARY STATION</p>
+      <h1 data-copy="title">The Last Broadcast</h1>
+      <p data-copy="intro">The ministry allotted oil for one night. The station put ten programs on the schedule.</p>
+    </section>
+    <div class="hn-exhibit-lamp">
+      <div id="bank"></div>
+      <label for="night"><span data-copy="night">Preview night</span> <output id="number" for="night">3 / 8</output></label>
+      <input id="night" type="range" min="0" max="8" value="3">
+    </div>
+    <nav id="exhibit-tuner" class="hn-tuner" aria-label="Choose a broadcast" role="tablist"></nav>
+    <section id="exhibit-scene" class="hn-scene" role="tabpanel" tabindex="0">
+      <div class="hn-art" aria-hidden="true">
+        <div class="hn-machine"><span class="hn-instrument"></span><span class="hn-signal" id="exhibit-signal"></span></div>
+        <div class="hn-object"><span class="hn-doughnut"></span><span class="hn-jug"></span></div>
+      </div>
+      <div class="hn-scene-copy">
+        <h2 id="exhibit-title"></h2>
+        <p id="exhibit-story"></p>
+        <button type="button" id="exhibit-action"></button>
+        <p id="exhibit-result" role="status"></p>
+      </div>
+    </section>
+    <noscript>The interactive exhibit needs JavaScript.</noscript>
+    <footer class="hn-exhibit-footer">
+      <a href="/#air" data-copy="back">Return to the broadcast</a>
+      <a href="https://bernstein.run/blog/miracles-with-receipts" data-copy="bernstein">Miracles with Receipts at Bernstein ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

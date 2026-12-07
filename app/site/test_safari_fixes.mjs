@@ -197,9 +197,38 @@ const { slider } = await import(path.join(HERE, "js/controls.js"));
   const cssSrc = fs.readFileSync(path.join(HERE, "style.css"), "utf-8");
   assert.ok(appSrc.includes("if (!isYtChannelActive())"), "onYtState / onYtError must guard with isYtChannelActive()");
   assert.ok(!/if\s*\(\s*e\.data\s*===\s*1\s*\|\|\s*e\.data\s*===\s*5\s*\)/.test(appSrc), "onYtState must NOT call showVideo() on CUED (e.data === 5)");
-  assert.ok(appSrc.includes("dspUnavailableReason"), "app.js must annotate AM 1926 and Background Mode via dspUnavailableReason when !mayGraph()");
-  assert.ok(appSrc.includes("!radio.mayGraph()"), "app.js must clamp/disable DSP UI state when !radio.mayGraph()");
+  assert.ok(appSrc.includes("syncDspCapabilities"), "app.js must silently hide unsupported DSP controls via syncDspCapabilities()");
+  assert.ok(appSrc.includes("!radio.mayGraph()"), "app.js must clamp/hide DSP UI state when !radio.mayGraph()");
+  assert.ok(!/bgHintTv|bgNoSafari|amNoSafari|bgNoAirplay|amNoAirplay/.test(appSrc), "app.js must emit zero apology DSP hint strings");
   assert.ok(cssSrc.includes('.set:not([data-channel="tv"]) .player'), "style.css must hide .player whenever data-channel !== tv");
   assert.ok(cssSrc.includes("-webkit-user-select: none"), "style.css must disable Safari text selection on .ctl--volume");
   console.log("PASS 5: YouTube channel isolation, Safari DSP UI annotations & CSS layering verified");
+}
+
+// 6. P04: the served entry must mirror app.js; TV projector uses the radio element;
+//    queue playback adopts the TV channel's own volume.
+{
+  const appSrc = fs.readFileSync(path.join(HERE, "app.js"), "utf-8");
+  const servedSrc = fs.readFileSync(path.join(HERE, "app-radio-am-continuity-59a9a4383c3b.js"), "utf-8");
+  assert.equal(servedSrc, appSrc,
+    "index.html loads app-radio-am-continuity-59a9a4383c3b.js; it must be byte-identical to app.js");
+
+  assert.ok(!appSrc.includes("{ emit: false }"), "P04 volume adoption must not pass redundant { emit: false }");
+  const applyBody = appSrc.match(/function applyChannelVolume\(v\)\s*\{([\s\S]*?)\n\}/)?.[1] || "";
+  assert.ok(applyBody, "applyChannelVolume(v) must exist without a TDZ-prone default argument");
+  assert.ok(applyBody.includes('if (isAudioChannel(ch) || ch === "tv") radio.setVolume(level);'),
+    "TV projector fallback plays the radio element, so applyChannelVolume must set radio volume for ch === \"tv\"");
+  assert.ok(applyBody.includes('else if (ch === "tv1948") tvHls.setVolume(level);'),
+    "tvHls volume must stay exclusive to tv1948");
+  assert.ok(applyBody.includes("if (!Number.isFinite(pct)) return;"),
+    "applyChannelVolume must ignore non-finite volume values");
+
+  assert.ok(/function adoptChannelVolume\(ch\)\s*\{/.test(appSrc),
+    "adoptChannelVolume(ch) must be extracted for setChannel and playQueue");
+  const queueBody = appSrc.match(/function playQueue\([\s\S]*?\n\}/)?.[0] || "";
+  const adoptAt = queueBody.indexOf('adoptChannelVolume("tv")');
+  const startAt = queueBody.indexOf("playQueueAt(start)");
+  assert.ok(adoptAt > 0 && startAt > adoptAt,
+    "playQueue must adopt the TV volume before playQueueAt(start)");
+  console.log("PASS 6: served app parity, projector radio volume & queue volume adoption verified");
 }

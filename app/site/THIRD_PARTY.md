@@ -62,7 +62,7 @@ SOFTWARE.
 ```
 
 ### hls.js (`hls.light.min.js`) — Apache-2.0
-- Source: https://github.com/video-dev/hls.js (`v1.5.17`, `dist/hls.light.min.js`), self-hosted at `js/vendor/hls.light.min.js` and loaded lazily only when tuning into the `TV 1948` HLS channel (`tv.patefona.com/tv/live.m3u8`) on browsers without native HLS `<video>` support.
+- Source: https://github.com/video-dev/hls.js (`v1.5.17`, `dist/hls.light.min.js`), self-hosted at `js/vendor/hls.light.min.js` and loaded lazily only when tuning into the `EMPTY-V: 1948` HLS channel (`tv.patefona.com/tv/live.m3u8`) on browsers without native HLS `<video>` support.
 - Copyright (c) 2017 Dailymotion (http://www.dailymotion.com), licensed under the Apache License, Version 2.0 (`http://www.apache.org/licenses/LICENSE-2.0`).
 
 ### Phosphor Icons v2 — MIT

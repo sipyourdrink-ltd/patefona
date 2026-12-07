@@ -1,10 +1,10 @@
 """Build site/data/catalog.json from the curated sheet export.
 
-Inputs (read-only): ../readaudiotistia/{soundtracks.json, video_meta.json, playlists_src.py, launch_state.json}
+Inputs (read-only): the supplied export directory (soundtracks.json, video_meta.json, playlists_src.py, launch_state.json)
 Optional: catalog/scenes_en.json (machine translation of scene/music text, keyed by scene id).
 Output is deterministic: same inputs -> byte-identical file (sorted keys, no timestamps).
 
-    python3 -I catalog/build_catalog.py [--src ../readaudiotistia] [--out site/data/catalog.json]
+    python3 -I catalog/build_catalog.py --src /path/to/sheet-export [--out site/data/catalog.json]
 """
 import argparse
 import hashlib
@@ -88,7 +88,7 @@ def make_covers(src: Path, out: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=str(APP.parent / "readaudiotistia"))
+    ap.add_argument("--src", required=True, help="directory containing the curated sheet export")
     ap.add_argument("--out", default=str(APP / "site/data/catalog.json"))
     ap.add_argument("--no-covers", action="store_true")
     ap.add_argument("--no-extra", action="store_true", help="sheet rows only (ignore catalog/extra.json)")

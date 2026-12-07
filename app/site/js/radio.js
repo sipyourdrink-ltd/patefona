@@ -2,16 +2,16 @@
 //   · Desktop / Android / whenever Web Audio is active: pulls ONE single clean stream (/radio.mp3) and crossfades
 //     three parallel Web Audio tone branches in-graph (0.000 ms skew, 0 extra HTTP sockets, continuous AnalyserNode):
 //       1. Clean: unity bypass
-//       2. Valve (1:1 match to playout.py warm_filter): +4 dB -> WaveShaper tanh(x+0.05) 4x -> HP 18 Hz -> -4 dB ->
-//          Peaking 180 Hz Q=0.8 +1.5 dB -> HighShelf 6500 Hz -3 dB -> LP 12000 Hz
+//       2. Valve (adult medium / Kids original): drive -> WaveShaper tanh(x+0.05) 4x -> HP 18 Hz -> inverse drive ->
+//          warmth peak and treble roll-off matching the corresponding stream profile.
 //       3. AM 1926: 300–3000 Hz 24 dB/oct + biased diode detector + gated hiss & sparse broadcast crackle
 //   · iOS plain <audio> (when lamp !== "am" & bgMode === "off") and active AirPlay: Dual-Deck Hot-Standby swap
 //     between /radio.mp3 and /radio-warm.mp3 waiting for `playing` before swapping (0 ms dead silence);
 //   · 6-stage Sony-style «Background Mode» psychoacoustic chain (Off / My Room / Living Room / Cafe) downstream;
 //   · Regional now-playing: prefers /nowplaying.json (routed by CF-IPCountry: eu | world) with fallback to /status-json.xsl.
 
-import { isIOS, isSafari, canAirPlay, lowPerf } from "./prefs.js?v=2026-12-03e";
-import { BackgroundModeGraph, BG_MODES } from "./background-eq.js?v=2026-12-03e";
+import { isIOS, isSafari, canAirPlay, lowPerf } from "./prefs.js?v=2026-12-04d";
+import { BackgroundModeGraph, BG_MODES } from "./background-eq.js?v=2026-12-04d";
 
 function cleanTrackRec(raw) {
   let s = String(raw || "").trim();
@@ -22,6 +22,9 @@ function cleanTrackRec(raw) {
   if (s.includes("_") && !s.includes(" ")) s = s.replace(/_+/g, " ");
   return s.replace(/\s+-\s+/, " — ").replace(/\s{2,}/g, " ").trim();
 }
+
+// The first ICY field identifies the recording; later fields may change independently.
+const trackTitle = (title) => String(title || "").split(" · ", 1)[0].trim();
 
 export function parseRadioTitle(title, lang = "ru") {
   const parts = String(title || "")
@@ -42,24 +45,26 @@ export function parseRadioTitle(title, lang = "ru") {
   return out;
 }
 
-function icecastNow(js, streamUrl) {
+function streamPath(url) {
+  try { return new URL(url, location.href).pathname; }
+  catch { return ""; }
+}
+
+function icecastNow(js, streamUrl, scope) {
+  let mount = streamPath(streamUrl);
+  const regionalAlias = /^\/radio(-warm)?\.mp3$/.exec(mount);
+  if (regionalAlias) {
+    // The edge routes these aliases to a clean or warm mount in the listening region.
+    if (scope !== "world" && scope !== "eu") return { live: null, title: "" };
+    mount = `/radio-${scope}${regionalAlias[1] || ""}.mp3`;
+  }
+  if (!mount) return { live: null, title: "" };
   const src = js?.icestats?.source;
   if (!src) return { live: false, title: "" };
   const list = Array.isArray(src) ? src : [src];
-  let path = "";
-  try { path = new URL(streamUrl, location.href).pathname; } catch {}
-  if (!path) return { live: false, title: "" };
-  const allowed = path === "/radio.mp3"
-    ? ["/radio.mp3", "/radio-world.mp3", "/radio-eu.mp3"]
-    : path === "/radio-warm.mp3"
-      ? ["/radio-warm.mp3", "/radio-world-warm.mp3", "/radio-eu-warm.mp3"]
-      : [path];
-  const m = list.find((s) => {
-    const u = String(s.listenurl || "");
-    try { return allowed.includes(new URL(u, location.href).pathname); }
-    catch { return allowed.some((p) => u.endsWith(p)); }
-  });
-  if (!m) return { live: false, title: "" };
+  const matches = list.filter((row) => row?.listenurl && streamPath(row.listenurl) === mount);
+  if (matches.length !== 1) return { live: matches.length ? null : false, title: "" };
+  const [m] = matches;
   return { live: true, title: String(m.title || m.yp_currently_playing || "").trim() };
 }
 
@@ -144,9 +149,10 @@ function demoSynth(ctx, dest) {
 export class Radio extends EventTarget {
   static RECONNECT_DELAYS_MS = [600, 1500, 3000, 6000, 10000, 15000];
 
-  constructor({ clean, warm, status, nowUrl, nowplaying = "/nowplaying.json", demo = false, lang = "ru" }) {
+  constructor({ clean, warm, am, status, nowUrl, nowplaying = "/nowplaying.json", demo = false, lang = "ru" }) {
     super();
-    this.urls = { clean, warm };
+    this.urls = { clean, warm, am };
+    this.amFallback = false;
     this.nowplayingUrl = nowUrl || nowplaying || "/nowplaying.json";
     this.statusUrl = status || null;
     this.demo = demo;
@@ -192,6 +198,7 @@ export class Radio extends EventTarget {
   get analyser() { return this.nodes?.analyser || null; }
   get meta() { return parseRadioTitle(this.title, this.lang); }
   get busy() { return this.state === "playing" || this.state === "loading"; }
+  get usesOriginalValve() { return this.nowplayingUrl.split(/[?#]/, 1)[0].endsWith("/nowplaying-kids.json"); }
   emit() { this.dispatchEvent(new Event("change")); }
 
   _noteStall() {
@@ -257,7 +264,8 @@ export class Radio extends EventTarget {
     }
     const a = this.audio;
     const ct = Number.isFinite(a?.currentTime) ? a.currentTime : 0;
-    if (a && !a.paused && ct > this._lastCurrentTime + 0.05) {
+    if (a && !a.paused && a.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+        && ct > Math.max(0, this._lastCurrentTime) + 0.05) {
       this._lastCurrentTime = ct;
       this._lastProgressAt = now;
       this.reconnectAttempts = 0;
@@ -280,6 +288,12 @@ export class Radio extends EventTarget {
 
   scheduleReconnect(reason = "error", customDelayMs = null) {
     if (!this.intended || this.demo || this.switching) return;
+    if (this.lamp === "am" && this.usesNativeAm()) {
+      this.lamp = "clean";
+      this.amFallback = true;
+      this.restartForAmChange();
+      return;
+    }
     if (this.reconnectTimer && customDelayMs === null) return;
     clearTimeout(this.reconnectTimer);
     this.reconnectTimer = 0;
@@ -304,7 +318,18 @@ export class Radio extends EventTarget {
     }, delay);
   }
 
-  async reconnectNow(seq) {
+  restartForAmChange() {
+    const seq = ++this.switchSeq;
+    clearTimeout(this.reconnectTimer);
+    this.reconnectTimer = 0;
+    this.abortStandby();
+    this.reconnectAttempts = 0;
+    this.state = "loading";
+    this.emit();
+    this.reconnectNow(seq, false);
+  }
+
+  async reconnectNow(seq, bust = true) {
     if (!this.intended || this.demo || seq !== this.switchSeq) return;
     this.abortStandby();
     const target = this.streamFor(this.lamp);
@@ -313,11 +338,13 @@ export class Radio extends EventTarget {
       return;
     }
     this.activeUrl = target;
+    this.route();
     this._lastCurrentTime = -1;
     this._lastProgressAt = Date.now();
     try { await this.ctx?.resume?.(); } catch {}
+    if (!this.intended || seq !== this.switchSeq) return;
     try { this.audio.pause(); } catch {}
-    this.audio.src = this.streamUrlWithBust(target, true);
+    this.audio.src = this.streamUrlWithBust(target, bust);
     try { this.audio.load(); } catch {}
     try {
       await this.audio.play();
@@ -345,7 +372,7 @@ export class Radio extends EventTarget {
     if (a._pfBound) return;
     a._pfBound = true;
     a.addEventListener("playing", () => {
-      if (a !== this.audio) return;
+      if (a !== this.audio || a.paused || a.readyState < 2) return;
       clearTimeout(this.reconnectTimer);
       this.reconnectTimer = 0;
       this.reconnectAttempts = 0;
@@ -397,7 +424,6 @@ export class Radio extends EventTarget {
         if (a !== this.audio) return;
         this.airplay.active = !!a.webkitCurrentPlaybackTargetIsWireless;
         if (this.airplay.active) {
-          if (this.lamp === "am") this.lamp = "warm";
           if (this.bgMode !== "off") this.bgMode = "off";
         }
         this.emit();
@@ -409,7 +435,8 @@ export class Radio extends EventTarget {
   // bypassing MediaElementAudioSourceNode (outputs 0s into Web Audio while locking <audio> at volume=1).
   // Keep Safari on native <audio> + server-side /radio-warm.mp3 dual-deck hot-standby so volume & AirPlay work 100%.
   mayGraph() {
-    return !this.airplay.active && (this.demo || !isSafari);
+    return typeof (window.AudioContext || window.webkitAudioContext) === "function"
+      && !this.airplay.active && (this.demo || !isSafari);
   }
 
   ensureGraph() {
@@ -427,7 +454,8 @@ export class Radio extends EventTarget {
 
     const input = gain(1);
     const cleanGain = gain(this.lamp === "clean" ? 1 : 0);
-    const valveGain = gain(this.lamp === "warm" ? 1 : 0);
+    const valveGain = gain(this.lamp === "warm" && !this.usesOriginalValve ? 1 : 0);
+    const originalValveGain = gain(this.lamp === "warm" && this.usesOriginalValve ? 1 : 0);
     const amGain = gain(this.lamp === "am" ? 1 : 0);
     const toneMix = gain(1);
 
@@ -435,24 +463,31 @@ export class Radio extends EventTarget {
     input.connect(cleanGain);
     cleanGain.connect(toneMix);
 
-    // Branch 2: Valve (1:1 match to playout.py warm_filter over clean /radio.mp3 — 0.000 ms skew!)
-    const vDrive = gain(dbToLin(4));
-    const vShaper = ctx.createWaveShaper();
-    vShaper.curve = valveCurve();
-    vShaper.oversample = lowPerf() ? "2x" : "4x";
-    const vHp = biquad("highpass", 18);
-    const vPad = gain(dbToLin(-4));
-    const vWarmth = biquad("peaking", 180, 0.8, 1.5);
-    const vShelf = biquad("highshelf", 6500, 0.707, -3.0);
-    const vLp = biquad("lowpass", 12000, 0.707);
-    chain(input, vDrive, vShaper, vHp, vPad, vWarmth, vShelf, vLp, valveGain, toneMix);
+    // Branch 2: Valve. Its two profiles follow the matching playout.py Warm filters.
+    function valveOutput({ drive, warmthHz, warmthDb, shelfHz, shelfDb, lowpassHz }) {
+      const shaper = ctx.createWaveShaper();
+      shaper.curve = valveCurve();
+      shaper.oversample = lowPerf() ? "2x" : "4x";
+      return chain(input, gain(dbToLin(drive)), shaper, biquad("highpass", 18), gain(dbToLin(-drive)),
+        biquad("peaking", warmthHz, 0.8, warmthDb), biquad("highshelf", shelfHz, 0.707, shelfDb),
+        biquad("lowpass", lowpassHz, 0.707));
+    }
+    const originalValve = valveOutput({
+      drive: 4, warmthHz: 180, warmthDb: 1.5, shelfHz: 6500, shelfDb: -3, lowpassHz: 12000,
+    });
+    const mediumValve = valveOutput({
+      drive: 6, warmthHz: 220, warmthDb: 2.8, shelfHz: 3200, shelfDb: -4.5, lowpassHz: 9000,
+    });
+    chain(originalValve, originalValveGain, toneMix);
+    chain(mediumValve, valveGain, toneMix);
 
     // Branch 3: AM 1926 (valve-warmed input -> 300–3000 Hz 24 dB/oct + biased diode detector + gated hiss/crackle)
     const am = detectorCurve(1.4, 0.08);
     const amShaper = ctx.createWaveShaper(); amShaper.curve = am.curve; amShaper.oversample = "2x";
     const hp = biquad("highpass", 300);
-    vLp.connect(hp);
-    chain(hp, biquad("highpass", 300), biquad("lowpass", 3000), biquad("lowpass", 3000), gain(1.6), amShaper, gain(1.25 / (1.6 * am.slope)), amGain, toneMix);
+    originalValve.connect(hp);
+    const amPad = gain(this.usesOriginalValve ? 1 : dbToLin(-2.6));
+    chain(hp, biquad("highpass", 300), biquad("lowpass", 3000), biquad("lowpass", 3000), gain(1.6), amShaper, gain(1.25 / (1.6 * am.slope)), amPad, amGain, toneMix);
 
     const hissGain = gain(0);
     chain(hissNode(ctx), hissGain, hp);
@@ -476,7 +511,7 @@ export class Radio extends EventTarget {
     const analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.55;
     out.connect(analyser); analyser.connect(ctx.destination);
 
-    this.nodes = { input, cleanGain, valveGain, amGain, hp, bg, out, hissGain, crackGain, stat, whistle, osc, analyser };
+    this.nodes = { input, cleanGain, valveGain, originalValveGain, amGain, amPad, hp, bg, out, hissGain, crackGain, stat, whistle, osc, analyser };
     bg.setMode(this.bgMode);
 
     if (this.demo) {
@@ -503,8 +538,10 @@ export class Radio extends EventTarget {
     const gAm = this.lamp === "am" ? 1 : 0;
 
     n.cleanGain.gain.setTargetAtTime(gClean, t, tau);
-    n.valveGain.gain.setTargetAtTime(gValve, t, tau);
+    n.valveGain.gain.setTargetAtTime(this.usesOriginalValve ? 0 : gValve, t, tau);
+    n.originalValveGain.gain.setTargetAtTime(this.usesOriginalValve ? gValve : 0, t, tau);
     n.amGain.gain.setTargetAtTime(gAm, t, tau);
+    n.amPad.gain.setTargetAtTime(this.usesOriginalValve ? 1 : dbToLin(-2.6), t, tau);
 
     const amActive = gAm > 0 && this.state !== "paused" && this.state !== "off";
     n.hissGain.gain.setTargetAtTime(amActive ? 0.012 : 0, t, 0.05);
@@ -524,18 +561,17 @@ export class Radio extends EventTarget {
 
   // Plain-<audio> fallback (iOS native lock-screen mode or AirPlay): wait until `nextAudio` emits `playing`
   // before swapping elements, so Clean ↔ Valve on AirPlay/iOS also has 0 ms silence!
-  swapPlainElementUrl(targetUrl) {
+  swapPlainElementUrl(targetUrl, { silentUntilReady = false, onFailure } = {}) {
     if (!targetUrl || targetUrl === this.activeUrl) { this.abortStandby(); return; }
     if (this.standby?.url === targetUrl) return;
     this.abortStandby();
     const seq = ++this.switchSeq;
     this.switching = true;
-    this.emit();
 
     const nextAudio = this.makeAudio(false);
     nextAudio.preload = "auto";
     nextAudio.volume = this.volume;
-    nextAudio.muted = this.volume === 0;
+    nextAudio.muted = silentUntilReady || this.volume === 0;
 
     const commit = () => {
       if (seq !== this.switchSeq || !this.standby || this.standby.audio !== nextAudio) return;
@@ -552,13 +588,19 @@ export class Radio extends EventTarget {
       this.state = "playing";
       this.startWatchdog();
       try { oldAudio.pause(); oldAudio.removeAttribute("src"); oldAudio.load(); } catch {}
+      nextAudio.muted = this.volume === 0;
       this.emit();
     };
-    const fail = () => { if (seq === this.switchSeq) this.abortStandby(); };
+    const fail = () => {
+      if (seq !== this.switchSeq || this.standby?.audio !== nextAudio) return;
+      this.abortStandby();
+      onFailure?.();
+    };
     nextAudio.addEventListener("playing", commit, { once: true });
     nextAudio.addEventListener("error", fail, { once: true });
     const timer = setTimeout(fail, 10000);
-    this.standby = { audio: nextAudio, url: targetUrl, timer };
+    this.standby = { audio: nextAudio, url: targetUrl, timer, silentUntilReady };
+    this.emit();
     nextAudio.src = targetUrl;
     nextAudio.play().catch(fail);
   }
@@ -581,15 +623,19 @@ export class Radio extends EventTarget {
     n.osc.frequency.setTargetAtTime(300 + 2200 * on, t, 0.04);
   }
 
-  // Whenever Web Audio is active, ONE single clean mount (/radio.mp3) powers Clean, Valve, AM 1926, and Background Mode!
-  // Plain <audio> (iOS without DSP, or AirPlay) selects /radio.mp3 vs /radio-warm.mp3 directly.
+  usesNativeAm() {
+    return Boolean(this.urls.am) && !this.nodes && !this.mayGraph();
+  }
+
   streamFor(lamp) {
     if (this.nodes || this.mayGraph()) return this.urls.clean;
+    if (lamp === "am") return this.urls.am || this.urls.clean;
     return lamp === "clean" ? this.urls.clean : this.urls.warm;
   }
 
   async play() {
     if (this.busy) return;
+    const sequence = ++this.switchSeq;
     this.intended = true;
     this.reconnectAttempts = 0;
     clearTimeout(this.reconnectTimer);
@@ -598,6 +644,7 @@ export class Radio extends EventTarget {
     this.emit();
     this.ensureGraph();
     try { await this.ctx?.resume?.(); } catch {}
+    if (!this.intended || sequence !== this.switchSeq) return;
     try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}
     if (this.demo) {
       this.synth?.start();
@@ -619,7 +666,7 @@ export class Radio extends EventTarget {
     try {
       await this.audio.play();
     } catch (err) {
-      if (!this.intended) return;
+      if (!this.intended || sequence !== this.switchSeq) return;
       if (err?.name === "NotAllowedError") this.off();
       else if (err?.name !== "AbortError" && this.state === "loading") this.scheduleReconnect("initial-play");
     }
@@ -666,15 +713,19 @@ export class Radio extends EventTarget {
     this.emit();
   }
 
-  setStation({ clean, warm, status, nowUrl, nowplaying }) {
+  setStation({ clean, warm, am, status, nowUrl, nowplaying }) {
     const nextClean = clean || this.urls.clean;
     const nextWarm = warm || nextClean;
     const nextNow = nowUrl || nowplaying || "/nowplaying.json";
     const changed = nextClean !== this.urls.clean || nextWarm !== this.urls.warm || nextNow !== this.nowplayingUrl;
-    this.urls = { clean: nextClean, warm: nextWarm };
+    if (am !== this.urls.am) {
+      this.amFallback = false;
+      if (!am && this.lamp === "am") this.lamp = "clean";
+    }
+    this.urls = { clean: nextClean, warm: nextWarm, am };
     this.nowplayingUrl = nextNow;
     if (status !== undefined) this.statusUrl = status;
-    if (!changed) return;
+    if (!changed && (!this.intended || this.activeUrl === this.streamFor(this.lamp))) return;
     this.title = "";
     this.program = null;
     this.ref = null;
@@ -708,14 +759,37 @@ export class Radio extends EventTarget {
         this.audio.play().catch(() => {});
       }
     }
+    this.route();
     this.poll();
     this.emit();
   }
 
   setLamp(l) {
-    if (l === "am" && !this.mayGraph()) return false;
+    if (l === "am" && !this.urls.am) return false;
+    const changeAm = l !== this.lamp && (l === "am" || this.lamp === "am");
     this.lamp = l;
-    if (l === "am" || this.bgMode !== "off") {
+    this.amFallback = false;
+    if (changeAm && this.usesNativeAm() && this.intended && !this.demo) {
+      if (this.state !== "playing" || this.audio.paused || this.audio.readyState < 2) {
+        this.restartForAmChange();
+        return true;
+      }
+      this.swapPlainElementUrl(this.streamFor(l), {
+        silentUntilReady: true,
+        onFailure: () => {
+          if (l === "am") {
+            this.lamp = "clean";
+            this.amFallback = true;
+            if (this.activeUrl !== this.urls.clean) this.swapPlainElementUrl(this.urls.clean);
+          } else {
+            this.lamp = this.activeUrl === this.urls.am ? "am" : this.activeUrl === this.urls.warm ? "warm" : "clean";
+          }
+          this.emit();
+        },
+      });
+      return true;
+    }
+    if (this.bgMode !== "off") {
       this.ensureGraph();
       if (this.busy) this.ctx?.resume?.().catch(() => {});
     } else if (isIOS && this.src && this.bgMode === "off") {
@@ -786,7 +860,7 @@ export class Radio extends EventTarget {
     this.audio.muted = clamped === 0;
     if (this.standby?.audio) {
       this.standby.audio.volume = clamped;
-      this.standby.audio.muted = clamped === 0;
+      this.standby.audio.muted = this.standby.silentUntilReady || clamped === 0;
     }
     if (this.nodes && this.ctx) {
       const g = this.nodes.out.gain;
@@ -804,7 +878,6 @@ export class Radio extends EventTarget {
   showAirPlay() {
     if (!canAirPlay) return;
     if (this.src) {
-      if (this.lamp === "am") this.lamp = "warm";
       if (this.bgMode !== "off") this.bgMode = "off";
       this.dropGraph();
     }
@@ -818,7 +891,6 @@ export class Radio extends EventTarget {
     const seq = ++this.pollSeq;
     const nowUrl = this.nowplayingUrl;
     const statusUrl = this.statusUrl;
-    const cleanUrl = this.urls.clean;
     let handled = false;
     if (nowUrl) {
       try {
@@ -830,14 +902,23 @@ export class Radio extends EventTarget {
           if (js && typeof js.title === "string") {
             handled = true;
             this.fails = 0;
-            this.scope = js.scope || null;
-            this.ref = js.ref || null;
-            this.hash = js.h || null;
+            const nextScope = js.scope || null;
+            const nextRef = js.ref || null;
+            const nextHash = js.h || null;
             const nextProg = js.p || null;
-            const nextTitle = js.title.trim();
-            if (nextTitle !== this.title || nextProg !== this.program) {
-              this.title = nextTitle;
-              this.program = nextProg;
+            const wireTitle = js.title.trim();
+            const nextTitle = nowUrl === "/nowplaying-kids.json" && nextRef === "gcbcac23163"
+              && wireTitle === "Franz Drdla — Serenade No. 1 in A major · Erika Morini (violin) & Sándor Vas (1923)"
+              ? "Enrico Toselli — Serenade (Rimpianto), Op. 6 No. 1 · Erika Morini (violin) & Sándor Vas (1923)"
+              : wireTitle;
+            const changed = nextTitle !== this.title || nextProg !== this.program
+              || nextRef !== this.ref || nextHash !== this.hash || nextScope !== this.scope;
+            this.title = nextTitle;
+            this.program = nextProg;
+            this.scope = nextScope;
+            this.ref = nextRef;
+            this.hash = nextHash;
+            if (changed) {
               this.session();
               this.emit();
             }
@@ -853,12 +934,26 @@ export class Radio extends EventTarget {
         if (!r.ok) throw new Error(String(r.status));
         const js = await r.json();
         if (seq !== this.pollSeq) return;
-        const n = icecastNow(js, cleanUrl);
+        const n = icecastNow(js, this.lamp === "am" ? this.urls.clean : (this.activeUrl || this.streamFor(this.lamp)), this.scope);
+        handled = n.live;
         this.fails = 0;
-        if (n.title !== this.title) { this.title = n.title; this.session(); this.emit(); }
-        if (!n.live && !this.busy) { this.state = "off"; this.emit(); }
+        const nextTrack = trackTitle(n.title);
+        const clearIdentity = !nextTrack || nextTrack !== trackTitle(this.title);
+        const identityChanged = clearIdentity && (this.ref || this.hash || this.program);
+        if (clearIdentity) {
+          this.ref = null;
+          this.hash = null;
+          this.program = null;
+        }
+        if (n.title !== this.title || identityChanged) {
+          this.title = n.title;
+          this.session();
+          this.emit();
+        }
+        if (n.live === false && !this.busy) { this.state = "off"; this.emit(); }
       } catch { if (seq === this.pollSeq) this.fails++; }
     }
+    if (handled && seq === this.pollSeq) this.dispatchEvent(new Event("metadata"));
     if (seq === this.pollSeq && this.state === "playing" && this.fails < 2) {
       this.timer = setTimeout(() => this.poll(), 15000);
     }
@@ -867,10 +962,12 @@ export class Radio extends EventTarget {
   session() {
     if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
     const m = this.meta, brand = this.stationBrand();
+    // The Kids stream carries the performer in its second metadata field.
+    const performer = m.artist || (this.nowplayingUrl === "/nowplaying-kids.json" ? m.book : "");
     navigator.mediaSession.metadata = new MediaMetadata({
       title: m.rec || brand,
-      artist: m.artist || m.book || brand,
-      album: m.book ? `${m.book} · ${brand}` : brand,
+      artist: performer || brand,
+      album: brand,
       artwork: [{ src: "img/icon.svg", sizes: "any", type: "image/svg+xml" }],
     });
     navigator.mediaSession.playbackState = this.state === "playing" ? "playing" : "paused";

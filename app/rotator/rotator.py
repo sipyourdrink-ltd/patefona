@@ -1,4 +1,4 @@
-"""Deterministic clock-based rotator for READAUDIOTISTIA.
+"""Deterministic clock-based rotator for Patefona.
 
 Same catalog + station + jingle manifest -> byte-identical day files, hash-chained item by item
 and day by day. Anyone can recompute the chain from the epoch and compare heads.
@@ -80,6 +80,14 @@ DEFAULT_STATION = APP / "rotator/station.json"
 DEFAULT_CATALOG = APP / "site/data/catalog.json"
 DEFAULT_OUT = APP / "site/data/schedule"
 SCHEMA = "readaudiotistia.schedule/1"
+
+# Keep the established draws when the public station IDs change. The real
+# config digest and genesis still bind the station ID in the supplied input.
+ROTATION_SEED_ALIASES = {
+    "patefona": "readaudiotistia",
+    "patefona-radio": "readaudiotistia-radio",
+    "patefona-radio-kids": "readaudiotistia-radio-kids",
+}
 WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 JINGLE_KINDS = {"station_id", "sweeper", "liner", "program_intro"}
 IMAGING_KINDS = ("sweeper", "liner")  # rules.imaging_gap_s inserts these, alternating
@@ -808,6 +816,8 @@ def build_day(inp: Inputs, d: date, st: dict, prev_head: str, t: int) -> dict:
     xf = xfade_cfg(inp)
     _, day_end = day_bounds(inp, d)
     items, h = [], prev_head
+    station_name = inp.station["station"]
+    seed_station = ROTATION_SEED_ALIASES.get(station_name, station_name)
     tm = inp.station.get("time_marks")
     period = int(tm.get("every_s", 1800)) if tm else 0
     lead, tick = 0.0, None  # the next mark's clock tick and its lead-in (set per slot below)
@@ -818,7 +828,7 @@ def build_day(inp: Inputs, d: date, st: dict, prev_head: str, t: int) -> dict:
         pid = program_at(inp, local)
         program = inp.station["programs"][pid]
         clock = inp.station["clocks"][program["clock"]]
-        seed = f"{inp.station['station']}|{st['n']}"
+        seed = f"{seed_station}|{st['n']}"
         boundary = True  # hourly ID / program intro: the overlap must not move it before its minute
         kind, fit, forced, mark_t = None, None, False, None
         if tm:

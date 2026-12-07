@@ -8,21 +8,22 @@
 //   · About, Pricing, Terms & Privacy, Custom 404, Resend double opt-in
 //   · Android TV 10-foot D-pad & remote media key navigation + WebGL CRT filter for controlled <video> feeds.
 
-import { rank, norm, decadeOf } from "./rank.js?v=2026-12-03e";
-import config from "./config.js?v=2026-12-03e";
-import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-03e";
-import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-03e";
-import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-03e";
-import { slider, radiogroup } from "./js/controls.js?v=2026-12-03e";
-import { initSpatial } from "./js/spatial.js?v=2026-12-03e";
-import { Radio } from "./js/radio.js?v=2026-12-03e";
-import { TvHls } from "./js/tv-hls.js?v=2026-12-03e";
-import { Instruments } from "./js/instruments.js?v=2026-12-03e";
-import { attachFilm } from "./js/film.js?v=2026-12-03e";
-import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-03e";
-import { drawStation } from "./js/screenfx.js?v=2026-12-03e";
-import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-03e";
-import * as card from "./js/cards.js?v=2026-12-03e";
+import { rank, norm, decadeOf } from "./rank.js?v=2026-12-04d";
+import config from "./config.js?v=2026-12-04d";
+import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n-studio-plan-c2139a191440.js";
+import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-04d";
+import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-04d";
+import { slider, radiogroup } from "./js/controls.js?v=2026-12-04d";
+import { initSpatial } from "./js/spatial-tavrem-598eb9ecc077.js";
+import { Radio } from "./js/radio-am-continuity-1aaaf53cd6c6.js";
+import { TvHls } from "./js/tv-hls-adult-am-1756958dc79c.js";
+import { Instruments } from "./js/instruments.js?v=2026-12-04d";
+import { attachFilm } from "./js/film.js?v=2026-12-04d";
+import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-04d";
+import { drawStation } from "./js/screenfx.js?v=2026-12-04d";
+import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-04d";
+import * as card from "./js/cards.js?v=2026-12-04d";
+import { radioGrade, radioGradeLabel, RADIO_GRADE_LEVEL } from "./js/radio-assoc.js?v=2026-12-04d";
 import {
   bindSubscribeForm,
   bindStreamsActions,
@@ -33,13 +34,13 @@ import {
   renderPassAlongHtml,
   renderPricingHtml,
   renderStreamsHtml,
+  refreshListenDirectory,
   renderMcpHtml,
   renderTermsHtml,
   renderPrivacyHtml,
-  renderTelemetrySlipHtml,
   renderNotFoundHtml,
   renderSharedFooter,
-} from "./js/pages.js?v=2026-12-03e";
+} from "./js/pages-d115-streams-c630894e7da2.js";
 import {
   renderSceneLinksHtml,
   sceneGlossaryKeys,
@@ -49,8 +50,8 @@ import {
   initRearPanel,
   renderShowcaseHtml,
   bindShowcaseActions,
-} from "./js/cabinet-extras.js?v=2026-12-03e";
-import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-03e";
+} from "./js/cabinet-extras-adult-am-06d2eebc7f5e.js";
+import { renderStudioHtml, bindStudioActions } from "./js/studio-dated-plan-57fbdf717b88.js";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);
@@ -76,16 +77,20 @@ const hours = (s) => T().hours(Math.floor(s / 3600), Math.round((s % 3600) / 60)
 
 /* ------------------------------------------------------------------ state */
 const bootHashTab = location.hash.replace(/^#/, "").split(/[/?]/)[0];
-const bootChRaw = ["kids", "radio", "tv1948"].includes(bootHashTab)
+const bootExplicitChannel = ["kids", "radio", "tv1948"].includes(bootHashTab)
   ? bootHashTab
-  : (params.get("channel") || load("channel", "tv"));
+  : (bootHashTab === "air" || bootHashTab === "tv")
+    ? (params.get("channel") || "tv")
+    : null;
+const bootChRaw = bootExplicitChannel || params.get("channel") || load("channel", "radio");
 
 const state = {
   catalog: null, lexicon: null, index: null, days: new Map(), credits: null, pdMeta: null, showcase: null,
   sceneById: new Map(), scenesByVid: new Map(), playlistByKey: new Map(),
   mode: "idle",                     // idle | live | queue
-  channel: CHANNELS.includes(bootChRaw) ? bootChRaw : "tv",
+  channel: CHANNELS.includes(bootChRaw) ? bootChRaw : "radio",
   paused: false, projector: false,
+  tuneRequest: null,
   air: null,
   queue: [], qpos: 0, current: null, liveTimer: 0, airTimer: 0, lastFind: null,
   shown: null,
@@ -103,21 +108,86 @@ let wake = null;
 const isAudioChannel = (ch = state.channel) => ch === "radio" || ch === "kids";
 window.__pfKidsActive = state.channel === "kids" || window.__pfKidsActive === true;
 
-const radio = new Radio({ ...(state.channel === "kids" ? config.radioKids : config.radio), demo: !!DEMO, lang });
-radio.lamp = load("lamp", "warm");
+const adultAmUrl = "/radio-am";
+const tvAmUrl = "https://patefona.com/tv/am/master.m3u8";
+const radioStation = (channel) => channel === "kids" ? config.radioKids : {
+  ...state.adultRadioCfg, am: channel === "radio" && !DEMO ? adultAmUrl : undefined,
+};
+// Per-channel volume: a channel keeps its own level (0 = muted). The legacy shared
+// `volume` key is read only when the channel has never stored its own value.
+const channelVolume = (ch = state.channel) => {
+  const own = load(`volume:${ch}`, null);
+  const v = own === null ? load("volume", 80) : own;
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : 80;
+};
+function applyChannelVolume(v) {
+  const pct = Number(v);
+  if (!Number.isFinite(pct)) return;
+  const ch = state.channel;
+  const level = Math.max(0, Math.min(1, pct / 100));
+  if (isAudioChannel(ch) || ch === "tv") radio.setVolume(level);
+  else if (ch === "tv1948") tvHls.setVolume(level);
+  if (ch === "tv" || ch === "tv1948") {
+    applyYtVolume(pct);
+    if (identVideoEl) {
+      identVideoEl.volume = level;
+      identVideoEl.muted = level <= 0;
+    }
+    if (jingleEl) {
+      jingleEl.volume = level * 0.85;
+      jingleEl.muted = level <= 0;
+    }
+  }
+}
+function adoptChannelVolume(ch) {
+  const saved = channelVolume(ch);
+  volumeCtl.set(saved);
+  applyChannelVolume(saved);
+}
+const radio = new Radio({ ...radioStation(state.channel), demo: !!DEMO, lang });
+const savedLamp = load("lamp", state.channel === "kids" ? "warm" : "clean");
+radio.lamp = savedLamp === "warm" ? "warm" : "clean";
 radio.bgMode = BG_MODES.includes(load("bg", "off")) ? load("bg", "off") : "off";
 if (!radio.mayGraph()) {
-  if (radio.lamp === "am") radio.lamp = "warm";
   if (radio.bgMode !== "off") radio.bgMode = "off";
 }
-radio.setVolume(load("volume", 80) / 100);
+radio.setVolume(channelVolume(state.channel) / 100);
 
-const tvHls = new TvHls(config.tvHls);
+const tvHls = new TvHls({ ...config.tvHls, amM3u8: DEMO ? undefined : tvAmUrl });
 tvHls.setBgMode(radio.bgMode);
-tvHls.setVolume(load("volume", 80) / 100);
+tvHls.setVolume(channelVolume("tv1948") / 100);
 
 const set = $("#set"), screenCard = $("#screenCard"), telemetrySlip = $("#telemetrySlip");
-if (set) set.dataset.channel = state.channel;
+const channelBug = $("#channelBug"), emptyVPlate = $("#emptyVPlate");
+const channelBugUrl = {
+  tv: "./img/corner-bug-empty-v-e04a42f3b147.png",
+  tv1948: "./img/corner-bug-empty-v-1948-b8ad4b24b680.png",
+  radio: "./img/corner-bug-radio-1c4b4f60827f.png",
+  kids: "./img/corner-bug-music-box-0-plus-0842ed28b86b.png",
+};
+
+function syncChannelSurface(channel) {
+  if (set.dataset.channel === channel && channelBug.firstElementChild) return;
+  set.dataset.channel = channel;
+
+  // Replace the node so the previous channel's bitmap cannot linger while the new one loads.
+  const bug = new Image(1920, 1080);
+  bug.alt = "";
+  bug.src = channelBugUrl[channel];
+  channelBug.replaceChildren(bug);
+
+  emptyVPlate.hidden = channel !== "tv";
+  emptyVPlate.replaceChildren();
+  if (channel === "tv") {
+    const plate = new Image(1600, 420);
+    plate.alt = "";
+    plate.src = "./img/channel-plate-empty-v-363b3895e4a1.png";
+    emptyVPlate.append(plate);
+  }
+}
+
+syncChannelSurface(state.channel);
 const meters = new Instruments(set);
 const announce = (() => {
   const n = document.createElement("p");
@@ -211,10 +281,10 @@ function syncUrlState({ preserveRootEmpty = false } = {}) {
   if (activeView === "air") {
     if (state.tv) targetHash = "#tv";
     else if (state.mode === "queue" && state.queueHash) targetHash = state.queueHash;
+    else if (preserveRootEmpty && !location.hash && (location.pathname === "/" || location.pathname === "/index.html")) return;
     else if (state.channel === "radio") targetHash = "#radio";
     else if (state.channel === "kids") targetHash = "#kids";
     else if (state.channel === "tv1948") targetHash = "#tv1948";
-    else if (preserveRootEmpty && !location.hash && (location.pathname === "/" || location.pathname === "/index.html")) return;
     else targetHash = "#air";
   } else if (activeView === "shelf") {
     targetHash = state.openShelfKey ? `#shelf/${encodeURIComponent(state.openShelfKey)}` : "#shelf";
@@ -485,6 +555,21 @@ function trackTelemetry(name, data = {}) {
   return true;
 }
 
+/* Umami tracker script: fetched only after explicit consent (ePrivacy Art. 5(3)), never on Kids 0+, and never when Global Privacy
+   Control, Do Not Track or an opt-out flag is set. `patefonaBeforeSend` (index.html) still gates every send. */
+function maybeLoadUmami() {
+  if (document.getElementById("umamiScript")) return;
+  if (state.channel === "kids" || window.__pfKidsActive) return;
+  if (getTelemetry() !== "granted" || isAnalyticsOff()) return;
+  const s = document.createElement("script");
+  s.id = "umamiScript";
+  s.defer = true;
+  s.src = "https://analytics.alexchernysh.com/script.js";
+  Object.assign(s.dataset, { websiteId: "67a15905-3b22-40b5-997a-233c7032f6c8", domains: "patefona.com", excludeSearch: "true", excludeHash: "true", doNotTrack: "true", beforeSend: "patefonaBeforeSend" });
+  document.head.appendChild(s);
+}
+maybeLoadUmami();
+
 const dwellBucket = (s) => (s < 30 ? "<30s" : s < 180 ? "30s-3m" : s < 900 ? "3-15m" : s < 3600 ? "15-60m" : "60m+");
 const telSession = { listenStartMs: 0, listenChannel: null, trackStartMs: 0, viewName: null, viewStartMs: 0, filterTimers: new Map() };
 
@@ -551,6 +636,7 @@ function renderPrivacyView() {
 function setTelemetry(val) {
   markEngaged();
   save("telemetry", val);
+  maybeLoadUmami();
   renderTelemetrySlip();
   renderPrivacyView();
 }
@@ -567,28 +653,16 @@ function setAnalyticsOff(off) {
       localStorage.removeItem("umami.disabled");
     } catch {}
   }
+  maybeLoadUmami();
   renderTelemetrySlip();
   renderPrivacyView();
 }
 
 function renderTelemetrySlip() {
   if (!telemetrySlip) return;
-  const isSecondVisit = isReturningSessionOnBoot || params.get("visit") === "2";
-  const shouldShow = isSecondVisit && getTelemetry() === null && !isAnalyticsOff() && !state.tv && state.channel !== "kids";
-  telemetrySlip.hidden = !shouldShow;
-  if (!shouldShow) { telemetrySlip.innerHTML = ""; return; }
-  telemetrySlip.innerHTML = renderTelemetrySlipHtml(T());
+  telemetrySlip.hidden = true;
+  telemetrySlip.innerHTML = "";
 }
-
-telemetrySlip?.addEventListener("click", (e) => {
-  if (e.target.closest("[data-tel-dismiss]")) {
-    setTelemetry("dismissed");
-    return;
-  }
-  const btn = e.target.closest("[data-tel-choice]");
-  if (!btn) return;
-  setTelemetry(btn.dataset.telChoice === "granted" ? "granted" : "declined");
-});
 
 /* ------------------------------------------------------------------ data */
 async function getJSON(url) {
@@ -646,7 +720,7 @@ async function loadCore() {
         status: c.status || config.radio.status,
         nowUrl: config.radio.nowUrl,
       };
-      if (state.channel !== "kids") radio.setStation(state.adultRadioCfg);
+      if (state.channel !== "kids") radio.setStation(radioStation(state.channel));
     }
   } catch { /* config.radio fallback */ }
   if (DEMO) {
@@ -759,6 +833,7 @@ function kidsProgramNow(sec = nowS()) {
   return hr >= 7 && hr < 13 ? "morning_tales" : hr >= 13 && hr < 20 ? "music_box" : "bedtime";
 }
 const grade = (s) => card.confidence(GRADE_LEVEL[s.grade] || 1, T().grades[s.grade] || s.grade);
+const radioGradeChip = (g) => (g ? card.confidence(RADIO_GRADE_LEVEL[g] || 1, radioGradeLabel(g, lang)) : "");
 const ruTag = (s) => (lang === "en" && !sceneText(s).musicTranslated ? `<span class="lang-tag" lang="en">RU</span>` : "");
 const playable = (vid) => { const v = vid && state.catalog.videos[vid]; return !!v && v.playable !== false; };
 
@@ -775,23 +850,38 @@ const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.p
 const decode = (s) => { const x = document.createElement("textarea"); x.innerHTML = String(s ?? ""); return x.value; };
 const normRec = (x) => String(x || "").replace(/\.[a-z0-9]{2,4}$/i, "").replace(/\s+[—–-]\s+/g, " - ").trim().toLowerCase();
 
+const creditTitle = (c) => decode(c.display_title?.[lang] || c.music);
+let creditsRequest = null;
 async function loadCredits() {
-  if (!state.credits) {
-    let data = null;
-    try { data = await getJSON("data/radio-credits.json"); } catch {}
-    const list = (data && Array.isArray(data.credits) ? data.credits : []).map((c) =>
-      c && c.id && CREDIT_FIXUPS[c.id] ? { ...c, ...CREDIT_FIXUPS[c.id] } : c
+  if (state.credits) return state.credits;
+  return creditsRequest ||= getJSON("data/radio-credits-titles-9077f4039414.json").then((data) => {
+    if (!Array.isArray(data?.credits)) return null;
+    const list = data.credits.filter(Boolean).map((c) =>
+      c.id && CREDIT_FIXUPS[c.id] ? { ...c, ...CREDIT_FIXUPS[c.id] } : c
     );
-    state.credits = { ...(data || {}), credits: list };
-    state.creditByRec = new Map(state.credits.credits.filter((c) => c.file).map((c) => [normRec(c.file), c]));
-    state.creditById = new Map(state.credits.credits.filter((c) => c.id).map((c) => [c.id, c]));
-  }
-  return state.credits;
+    const byRec = new Map();
+    for (const credit of list) {
+      const key = normRec(credit.file);
+      if (key) byRec.set(key, byRec.has(key) ? null : credit);
+    }
+    state.creditByRec = byRec;
+    state.creditById = new Map(list.filter((c) => c.id).map((c) => [c.id, c]));
+    state.credits = { ...data, credits: list };
+    if (isAudioChannel()) renderAir();
+    return state.credits;
+  }).catch(() => null).finally(() => { creditsRequest = null; });
+}
+
+function refreshRadioCredits() {
+  if (state.credits || creditsRequest) return;
+  loadCredits().then((credits) => {
+    if (credits && location.hash === "#credits") renderCredits();
+  });
 }
 
 function radioMeta() {
   const m = radio.meta;
-  const c = (radio.ref && state.creditById?.get(radio.ref)) || (m.rec && state.creditByRec?.get(normRec(m.rec)));
+  const c = radio.ref ? state.creditById?.get(radio.ref) : state.creditByRec?.get(normRec(m.rec));
   if (state.channel === "kids") {
     return {
       ...m,
@@ -815,7 +905,8 @@ function radioMeta() {
   if (!c) {
     return {
       ...m,
-      book: localizeBook(m.book, "", lang),
+      book: "",
+      label: "",
       composer: "",
       catalogNo: "",
       matrix: "",
@@ -825,24 +916,28 @@ function radioMeta() {
       scene: null,
     };
   }
-  const rawBook = decode(c.book || "") || m.book;
+  const hostScene = typeof c.scene === "number" ? state.sceneById.get(c.scene) || null : null;
+  const rg = radioGrade(c, hostScene);
+  const book = rg ? sceneText(hostScene).book : "";
   return {
     ...m,
-    rec: decode(c.music) || m.rec,
-    artist: c.artist ? decode(String(c.artist).split("\n")[0]) : m.artist,
-    book: localizeBook(rawBook, "", lang),
+    rec: creditTitle(c) || m.rec,
+    artist: c.display_title ? decode(c.artist || "") : (c.artist ? decode(String(c.artist).split("\n")[0]) : m.artist),
+    book,
+    cardBook: rg === "likely" ? book : "",
     licence: c.licence || m.licence,
     licenceUrl: safeUrl(c.licence_url),
     page: safeUrl(c.page),
     year: c.work_year || "",
     composer: c.composer ? decode(c.composer) : "",
-    label: c.label ? decode(c.label) : m.label || "",
+    label: c.label ? decode(c.label) : "",
     catalogNo: c.catalog_no ? decode(String(c.catalog_no)) : "",
     matrix: c.matrix ? decode(String(c.matrix)) : "",
     source: c.source ? decode(c.source) : "",
     program: radio.program || "",
     isPressing: Boolean((c.id && String(c.id).startsWith("g")) || c.matrix || c.catalog_no),
-    scene: typeof c.scene === "number" ? state.sceneById.get(c.scene) || null : null,
+    scene: rg ? hostScene : null,
+    radioGrade: rg,
   };
 }
 
@@ -903,6 +998,7 @@ function applyLang() {
   const lb = $("#lang");
   lb.textContent = t.langBtn;
   lb.setAttribute("aria-label", t.langAria);
+  syncTavremPreview();
   $("#nav").setAttribute("aria-label", t.sections);
   $("#stage").setAttribute("aria-label", t.playerAria);
   $("#lamp").setAttribute("aria-label", t.lamp);
@@ -944,6 +1040,8 @@ function applyLang() {
   renderVariants();
   renderSkins();
   renderThemes();
+  syncDeckDisclosure();
+  syncDspCapabilities();
   volumeCtl?.set(volumeCtl.get());
   tunerCtl?.set(tunerCtl.get());
   rearPanel?.refresh();
@@ -1164,7 +1262,7 @@ installBtn?.addEventListener("click", async () => {
 });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname))) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js?v=2026-12-03e").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=2026-12-04d").catch(() => {});
   });
 }
 
@@ -1172,6 +1270,11 @@ function renderSkins() {
   const cur = html.dataset.skin, t = T();
   $("#skins").setAttribute("aria-label", t.skinsAria);
   $("#skins").innerHTML = SKINS.map((k) => `<button type="button" role="radio" data-v="${k}" aria-checked="${k === cur}" tabindex="${k === cur ? 0 : -1}" title="${esc(t["skin_" + k])}">${esc(t["skinShort_" + k])}${t["skinSub_" + k] ? `<small>${esc(t["skinSub_" + k])}</small>` : ""}</button>`).join("");
+  const deckSkins = $("#deckSkins");
+  if (deckSkins) {
+    deckSkins.setAttribute("aria-label", t.skinsAria);
+    deckSkins.innerHTML = SKINS.map((k) => `<button type="button" role="radio" data-v="${k}" aria-checked="${k === cur}" tabindex="${k === cur ? 0 : -1}">${esc(t["skinShort_" + k])}</button>`).join("");
+  }
   $("#skinSheet").setAttribute("aria-label", t.skinsAria);
   $("#skinSheet").innerHTML = SKINS.map((k) => `<button type="button" role="radio" data-v="${k}" aria-checked="${k === cur}" tabindex="${k === cur ? 0 : -1}"><b>${esc(t["skin_" + k])}</b><span>${esc(t["skinNote_" + k])}</span></button>`).join("");
   $("#skinPick").innerHTML = `${esc(t["skinShort_" + cur])}${icon("down")}`;
@@ -1199,7 +1302,34 @@ function setSkin(k) {
 
 radiogroup($("#variants"), { value: html.dataset.variant, onChange: setVariant });
 radiogroup($("#skins"), { value: html.dataset.skin, onChange: setSkin });
+if ($("#deckSkins")) radiogroup($("#deckSkins"), { value: html.dataset.skin, onChange: setSkin });
 radiogroup($("#skinSheet"), { value: html.dataset.skin, onChange: (k) => { setSkin(k); toggleSheet(false); } });
+
+let deckOpen = Boolean(load("deck_open", false));
+function syncDeckDisclosure() {
+  const btn = $("#deckToggle");
+  if (deckOpen) html.dataset.deckOpen = "true";
+  else delete html.dataset.deckOpen;
+  if (btn) {
+    const t = T();
+    btn.innerHTML = `${icon("eq")}<span>${esc(t.receiverControls)}</span>${icon("down", "icon deck-toggle__chev")}`;
+    btn.setAttribute("aria-expanded", String(deckOpen));
+    btn.setAttribute("aria-label", t.receiverControls);
+  }
+}
+$("#deckToggle")?.addEventListener("click", () => {
+  deckOpen = !deckOpen;
+  markEngaged();
+  save("deck_open", deckOpen);
+  if (!deckOpen && rearPanel?.side === "rear") {
+    rearPanel.flipTo("front", { silent: true });
+  }
+  if (!deckOpen && $("#skinSheet") && !$("#skinSheet").hidden) {
+    toggleSheet(false);
+  }
+  syncDeckDisclosure();
+  requestAnimationFrame(() => meters.refresh());
+});
 
 function toggleSheet(open = $("#skinSheet").hidden) {
   $("#skinSheet").hidden = !open;
@@ -1210,8 +1340,57 @@ $("#skinPick").addEventListener("click", () => toggleSheet());
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#skinSheet").hidden) { toggleSheet(false); $("#skinPick").focus(); } });
 document.addEventListener("click", (e) => { if (!$("#skinSheet").hidden && !e.target.closest("#skinSheet, #skinPick")) toggleSheet(false); });
 
+const tavremPicker = $("#tavrem-picker");
+const tavremPreview = $("#tavrem-preview");
+const tavremCopy = {
+  "ru": {
+    "intro": "Пример искусственного языка станции",
+    "title": "Следующая пластинка.",
+    "gloss": "Следующая пластинка. Вы слушаете Патефону.",
+    "link": "Слушать примеры и читать справочник",
+    "href": "/tavrem/#examples",
+    "close": "Закрыть"
+  },
+  "en": {
+    "intro": "A sample of the station’s constructed language",
+    "title": "Next record.",
+    "gloss": "Next record. You’re listening to Patefona.",
+    "link": "Hear examples and read the reference",
+    "href": "/tavrem/en/#examples",
+    "close": "Close"
+  }
+};
+
+function syncTavremPreview() {
+  const kids = state.channel === "kids";
+  tavremPicker.hidden = kids;
+  if (kids && tavremPreview.open) tavremPreview.close();
+  const copy = tavremCopy[lang];
+  $("#tavrem-preview-intro").textContent = copy.intro;
+  $("#tavrem-preview-title").textContent = copy.title;
+  $("#tavrem-preview-gloss").textContent = copy.gloss;
+  $("#tavrem-preview-close").textContent = copy.close;
+  const reference = $("#tavrem-preview-ref");
+  reference.textContent = copy.link;
+  reference.href = copy.href;
+}
+
+function openTavremPreview() {
+  if (state.channel === "kids" || tavremPreview.open) return;
+  if (typeof tavremPreview.showModal === "function") tavremPreview.showModal();
+  else location.assign(tavremCopy[lang].href);
+}
+
+tavremPicker.addEventListener("click", openTavremPreview);
+tavremPreview.addEventListener("close", () => {
+  if (state.channel === "kids") return;
+  const picker = state.tv ? $('#tvCtl [data-tv="tavrem"]') : tavremPicker;
+  picker?.focus();
+});
+
 $("#lang").addEventListener("click", () => {
   lang = lang === "ru" ? "en" : "ru";
+  identVideoEl?._pfCancelStart?.();
   markEngaged();
   save("lang", lang);
   applyLang();
@@ -1221,7 +1400,7 @@ $("#lang").addEventListener("click", () => {
 /* ------------------------------------------------------------------ the set: controls */
 let volumeCtl = null, tunerCtl = null;
 volumeCtl = slider($("#volume"), {
-  value: load("volume", 80), step: 5,
+  value: channelVolume(state.channel), step: 5,
   text: (v) => (isIOS && !radio.nodes ? T().volumeIos : `${Math.round(v)}%`),
   render: (v) => {
     $("#volFill").style.width = `${v}%`;
@@ -1231,18 +1410,8 @@ volumeCtl = slider($("#volume"), {
   },
   onInput: (v) => {
     markEngaged();
-    radio.setVolume(v / 100);
-    tvHls.setVolume(v / 100);
-    if (identVideoEl) {
-      identVideoEl.volume = Math.max(0, Math.min(1, v / 100));
-      identVideoEl.muted = v <= 0;
-    }
-    if (jingleEl) {
-      jingleEl.volume = Math.max(0, Math.min(1, v / 100)) * 0.85;
-      jingleEl.muted = v <= 0;
-    }
-    applyYtVolume(v);
-    save("volume", Math.round(v));
+    save(`volume:${state.channel}`, Math.round(v));
+    applyChannelVolume(v);
   },
 });
 
@@ -1264,33 +1433,91 @@ tunerCtl = slider($("#tuner"), {
   },
 });
 
-function dspUnavailableReason(kind) {
-  const t = T();
-  if (radio.airplay.active) return kind === "am" ? t.amNoAirplay : t.bgNoAirplay;
-  if (!radio.mayGraph()) return kind === "am" ? t.amNoSafari : t.bgNoSafari;
-  return "";
+function syncDspCapabilities() {
+  const audioCh = isAudioChannel() || (state.channel === "tv" && state.projector);
+  const canDsp = !(!radio.mayGraph());
+  const tvTone = state.channel === "tv1948" && Boolean(tvHls.amM3u8);
+  const showLamp = audioCh || tvTone;
+  const showAm = tvTone || (state.channel === "radio" && Boolean(radio.urls.am));
+  const showBg = (audioCh || state.channel === "tv1948") && canDsp;
+
+  const lampEl = $("#lamp");
+  if (lampEl) {
+    lampEl.hidden = !showLamp;
+    for (const b of lampEl.querySelectorAll('[data-v="am"], [data-v="warm"]')) {
+      b.hidden = b.dataset.v === "am" ? !showAm : tvTone;
+      if (b.hidden) b.setAttribute("aria-disabled", "true");
+      else b.removeAttribute("aria-disabled");
+    }
+    syncToneControl();
+  }
+
+  const bgEl = $("#bgEq");
+  if (bgEl) {
+    bgEl.hidden = !showBg;
+    for (const b of bgEl.querySelectorAll("[role=radio]")) {
+      b.removeAttribute("aria-disabled");
+      b.removeAttribute("title");
+    }
+  }
+  if (!canDsp && radio.bgMode !== "off") {
+    radio.bgMode = "off";
+    tvHls.setBgMode("off");
+    bgCtl?.set("off");
+  }
 }
 
-const lampCtl = radiogroup($("#lamp"), {
-  value: radio.lamp,
-  onChange: (v) => {
+function toneModes() {
+  if (state.channel === "tv1948" && tvHls.amM3u8) return ["clean", "am"];
+  if (state.channel === "radio" && radio.urls.am) return ["clean", "warm", "am"];
+  return ["clean", "warm"];
+}
+
+function selectedTone() {
+  return state.channel === "tv1948" ? (tvHls.am ? "am" : "clean") : radio.lamp;
+}
+
+function syncToneControl() {
+  const tone = selectedTone();
+  const hadToneFocus = document.activeElement?.closest("#lamp");
+  if (lampCtl.get() !== tone) {
+    lampCtl.set(tone);
+    if (hadToneFocus) $("#lamp [aria-checked='true']")?.focus();
+  }
+  const fallback = state.channel === "tv1948" ? tvHls.amFallback : state.channel === "radio" && radio.amFallback;
+  const pending = state.channel === "radio" && radio.standby?.url === radio.urls.am && Boolean(radio.urls.am);
+  const message = pending ? (lang === "ru" ? "Подключаем AM. Текущий звук продолжается." : "Connecting AM. Current audio continues.")
+    : fallback ? (lang === "ru" ? "AM недоступен. Включён чистый звук." : "AM unavailable. Playing Clean.") : "";
+  if ($("#amFallback").textContent !== message) $("#amFallback").textContent = message;
+}
+
+function setTone(v) {
+  if (!toneModes().includes(v)) return;
+  markEngaged();
+  if (state.channel === "tv1948" && tvHls.amM3u8) {
+    if (v !== "warm") tvHls.setAm(v === "am");
+  } else {
     const prev = radio.lamp;
-    if (!radio.setLamp(v)) { lampCtl.set(radio.lamp); announce(dspUnavailableReason("am")); return; }
-    markEngaged();
-    save("lamp", v);
-    noteFilterChange("lamp", prev, v);
+    if (radio.setLamp(v) && v !== "am") {
+      save("lamp", v);
+      noteFilterChange("lamp", prev, v);
+    }
     renderCaption();
     rearPanel?.refresh();
     if (state.shown?.kind === "radio") showCard("radio");
     syncMetersState();
-  },
-});
+  }
+  syncToneControl();
+  renderTvCtl();
+}
+
+const lampCtl = radiogroup($("#lamp"), { value: selectedTone(), onChange: setTone });
 
 const bgCtl = radiogroup($("#bgEq"), {
   value: radio.bgMode,
   onChange: (v) => {
     const prev = radio.bgMode;
-    if (!radio.setBgMode(v)) { bgCtl.set(radio.bgMode); announce(dspUnavailableReason("bg")); return; }
+    if (!radio.setBgMode(v)) { bgCtl.set(radio.bgMode); syncDspCapabilities(); return; }
     tvHls.setBgMode(v);
     markEngaged();
     save("bg", v);
@@ -1327,6 +1554,26 @@ function projectorText(data) {
   };
 }
 
+function radioCardCopy() {
+  const t = T(), m = radioMeta();
+  const isKids = state.channel === "kids";
+  const fallbackTitle = isKids ? t.kidsFull : t.radio;
+  const subParts = isKids
+    ? [m.artist || m.book, programName(radio.program || kidsProgramNow())]
+    : [m.artist, m.cardBook ?? m.book];
+  return { title: m.rec || fallbackTitle, sub: subParts.filter(Boolean).join(" · ") };
+}
+
+function refreshRadioCard() {
+  if (state.shown?.kind !== "radio") return;
+  const title = $(".radiocard__title", screenCard), sub = $(".radiocard__sub", screenCard);
+  if (!title || !sub) return;
+  const copy = radioCardCopy();
+  if (title.textContent !== copy.title) title.textContent = copy.title;
+  if (sub.textContent !== copy.sub) sub.textContent = copy.sub;
+  sub.hidden = !copy.sub;
+}
+
 function showCard(kind, data = {}) {
   const was = set.dataset.screen;
   if (set.dataset.ident) stopIdentVideo();
@@ -1344,15 +1591,10 @@ function showCard(kind, data = {}) {
     const s = data.s, x = s ? sceneText(s) : null;
     h = card.projector({ chapter: x?.chapter || (s ? author(s) : ""), text: x ? x.scene : "", music: s ? musicParts(s).title : "", ...projectorText(data) });
   } else if (kind === "radio") {
-    const m = radioMeta();
     const isKids = state.channel === "kids";
     const cardTag = isKids ? t.kidsCardTag(t["lamp_" + radio.lamp]) : t.radioCardTag(t["lamp_" + radio.lamp]);
-    const fallbackTitle = isKids ? t.kidsFull : t.radio;
-    const subParts = isKids
-      ? [m.artist || m.book, programName(radio.program || kidsProgramNow())].filter(Boolean)
-      : [m.artist, m.book].filter(Boolean);
     h = skin === "ap1926" ? card.baird(t.bairdLabel)
-      : card.radioCard({ tag: cardTag, title: m.rec || fallbackTitle, sub: subParts.join(" · "), tube: skin === "tr1948" });
+      : card.radioCard({ tag: cardTag, ...radioCardCopy(), tube: skin === "tr1948" });
   } else if (kind === "nosignal") h = card.noSignal(t.noSignal, data.sub || t.retryIn(data.wait || 10));
   else if (kind === "warmup") h = card.warmup(t.warmup);
   screenCard.innerHTML = h;
@@ -1363,7 +1605,8 @@ function showCard(kind, data = {}) {
     } else if (state.channel === "tv1948") {
       screenCard.innerHTML = card.ident(t.identTag, t.tv1948Note, `${t.stingSub} · ${t.tv1948}`);
     } else {
-      screenCard.innerHTML = card.ident(t.identTag, t.stings[0], `${t.stingSub} · ${programName(state.air?.block[2])}`);
+      const stProg = (state.channel === "radio" && radio.program) || state.air?.block?.[2];
+      screenCard.innerHTML = card.ident(t.identTag, t.stings[0], `${t.stingSub}${stProg ? ` · ${programName(stProg)}` : ""}`);
     }
   }
   if (kind === "projector") film = attachFilm($(".projector", screenCard));
@@ -1386,13 +1629,76 @@ function showVideo() {
 
 screenCard.addEventListener("click", (e) => { if (e.target.closest("[data-pj-radio]")) radio.play(); });
 
+function tv1948Meta(n = tvHls.now) {
+  if (!n || typeof n !== "object") {
+    return { title: "", musicTitle: "", composer: "", performer: "", licence: "", licenceUrl: "", sourceUrl: "" };
+  }
+  const exactT17 = n.id === "t17-beethoven-dansegalskab-1917" && n.music_id === "c205d726561";
+  let title = String(n.title || "").trim();
+  let musicTitle = String(n.music_title || "").trim();
+  if (n.id === "t11-brahms-trio-livligdrom-1916" && n.music_id === "c9b4ca40b6a") {
+    title = "En livlig drøm (1916)";
+    musicTitle = lang === "ru" ? "Трио для кларнета ля минор, соч. 114: III. Andantino grazioso"
+      : "Clarinet Trio in A Minor, Op. 114: III. Andantino grazioso";
+  } else if (exactT17) {
+    title = "Dansegalskab (1917)";
+    musicTitle = lang === "ru" ? "Струнный квартет № 6 си-бемоль мажор, соч. 18 № 6: III. Скерцо. Аллегро"
+      : "String Quartet No. 6 in B-flat Major, Op. 18 No. 6: III. Scherzo. Allegro";
+  }
+  const composer = String(n.composer || n.music_composer || "").trim();
+  const performer = exactT17 ? "Musopen String Quartet" : String(n.music_performer || n.performer || "").trim();
+  const licence = String(n.music_licence || n.licence || "").trim();
+  const licenceUrl = safeUrl(n.music_licence_url || n.licence_url);
+  const sourceUrl = safeUrl(n.music_source_url || n.music_page || n.source_url);
+  return { title, musicTitle, composer, performer, licence, licenceUrl, sourceUrl, exactT17 };
+}
+
+function tv1948FilmCredit(meta, className) {
+  if (!meta.exactT17) return "";
+  const credit = lang === "ru"
+    ? "Режиссёр и сценарист — Lau Lauritzen Sr. · оператор — Hugo J. Fischer · Nordisk Films Kompagni"
+    : "Direction and screenplay by Lau Lauritzen Sr. · Cinematography by Hugo J. Fischer · Nordisk Films Kompagni";
+  const source = lang === "ru"
+    ? "Датский институт кино через Wikimedia Commons"
+    : "Danish Film Institute via Wikimedia Commons";
+  const layout = className === "tv-rail__scene" ? ' style="-webkit-line-clamp: unset; line-clamp: unset"' : "";
+  return `<p class="${className}"${layout} data-t17-film-credit>${esc(credit)} · <a href="https://commons.wikimedia.org/wiki/File:Dansegalskab_(1917).webm" target="_blank" rel="noopener noreferrer">${esc(source)}</a></p>`;
+}
+
 /* ------------------------------------------------------------------ on-air card, why, next, dial, caption */
+function transportPhase() {
+  if (state.tuneRequest) return "connecting";
+  if (state.mode === "queue") return "queued";
+  if (state.paused) return "paused";
+  if (state.mode !== "live") return "stopped";
+  const source = isAudioChannel() ? radio : state.channel === "tv1948" ? tvHls : null;
+  if (!source || source.state === "playing") return "playing";
+  return source.state === "off" ? "error" : "connecting";
+}
+
+function transportView(t) {
+  const phase = transportPhase();
+  switch (phase) {
+    case "playing": return { action: t.pause, status: t.live, iconName: "pause", tone: "ghost", stamp: " stamp--live" };
+    case "connecting": return { action: t.cancelConnection, status: t.tuning, iconName: "pause", tone: "ghost", stamp: "" };
+    case "error": return { action: t.retry, status: t.noSignal, iconName: "play", tone: "primary", stamp: "" };
+    case "paused": return { action: t.backLive, status: t.paused, iconName: "live", tone: "primary", stamp: " stamp--paused" };
+    case "queued": return { action: t.backLive, status: t.now, iconName: "live", tone: "primary", stamp: "" };
+    default: return { action: t.tuneIn, status: t.now, iconName: "play", tone: "primary", stamp: "" };
+  }
+}
+
+function tuneUnavailable() {
+  return state.channel === "tv" && !state.air && state.mode !== "queue";
+}
+
 function renderOnair() {
   const a = state.air, t = T();
-  const live = state.mode === "live" && !state.paused;
+  syncDspCapabilities();
+  const transport = transportView(t);
   const stamp = $("#stamp");
-  stamp.className = "stamp" + (state.paused ? " stamp--paused" : live ? " stamp--live" : "");
-  stamp.textContent = state.paused ? t.paused : live ? t.live : t.now;
+  stamp.className = "stamp" + transport.stamp;
+  stamp.textContent = transport.status;
   if (state.channel === "kids") {
     $("#onairEyebrow").textContent = `${t.onairNow} · 0+`;
     $("#h-onair").textContent = programName(radio.program || kidsProgramNow());
@@ -1400,27 +1706,21 @@ function renderOnair() {
     $("#onairEyebrow").textContent = `${t.onairNow} · 1948`;
     $("#h-onair").textContent = t.tv1948;
   } else {
+    const activeProg = (state.channel === "radio" && radio.program) || a?.block?.[2] || "";
     $("#onairEyebrow").textContent = a ? `${t.onairNow} · ${hhmm(a.block[0])}–${hhmm(a.block[1])}` : t.onairNow;
-    $("#h-onair").textContent = a ? programName(a.block[2]) : state.index ? "—" : t.onairNow;
+    $("#h-onair").textContent = activeProg ? programName(activeProg) : state.index ? "—" : t.onairNow;
   }
 
   const btn = $("#tuneBtn");
-  const busy = (isAudioChannel() && radio.state === "loading") || (state.channel === "tv1948" && tvHls.state === "loading");
-  btn.removeAttribute("aria-busy");
-  if (state.mode === "queue") { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("live")}${esc(t.backLive)}`; btn.setAttribute("aria-label", t.backLive); }
-  else if (busy) { btn.className = "btn btn--ghost btn--xl"; btn.innerHTML = esc(t.tuning); btn.setAttribute("aria-busy", "true"); btn.setAttribute("aria-label", t.tuning); }
-  else if (live) { btn.className = "btn btn--ghost btn--xl"; btn.innerHTML = `${icon("pause")}${esc(t.pause)}`; btn.setAttribute("aria-label", t.pause); }
-  else if (state.paused && state.channel === "tv") { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("live")}${esc(t.backLive)}`; btn.setAttribute("aria-label", t.backLive); }
-  else { btn.className = "btn btn--primary btn--xl"; btn.innerHTML = `${icon("play")}${esc(t.tuneIn)}`; btn.setAttribute("aria-label", t.tuneIn); }
-  btn.disabled = !a && state.mode !== "queue" && state.channel === "tv";
+  btn.className = `btn btn--${transport.tone} btn--xl`;
+  btn.innerHTML = `${icon(transport.iconName)}${esc(transport.action)}`;
+  btn.setAttribute("aria-label", transport.action);
+  btn.disabled = tuneUnavailable();
 
   const hint = $("#onairHint");
   if (DEMO === "crtvideo" && state.channel === "tv") {
     hint.hidden = false;
     hint.textContent = t.crtVideoBadge;
-  } else if (state.channel === "tv" && radio.bgMode !== "off") {
-    hint.hidden = false;
-    hint.textContent = t.bgHintTv;
   } else {
     hint.hidden = true;
     hint.textContent = "";
@@ -1428,9 +1728,19 @@ function renderOnair() {
 
   const now = $("#onairNow");
   if (state.channel === "tv1948") {
-    const curTitle = tvHls.now?.title || "";
-    now.innerHTML = `<p class="kicker">${esc(t.playingTv1948)}</p>` + (curTitle
-      ? `<p class="onair__music">${esc(curTitle)}</p><p class="scene__book">${esc(t.tv1948Note)}</p>`
+    const tm = tv1948Meta();
+    const musicLabel = tm.composer && tm.musicTitle
+      ? `${tm.composer} — ${tm.musicTitle}`
+      : (tm.musicTitle || tm.composer);
+    const creditParts = [musicLabel, tm.performer].filter(Boolean);
+    const lic = tm.licence
+      ? (tm.licenceUrl ? `<a class="licence-badge" href="${esc(tm.licenceUrl)}" target="_blank" rel="noopener noreferrer">${esc(tm.licence)}</a>` : `<span class="licence-badge">${esc(tm.licence)}</span>`)
+      : "";
+    const hasMusicCredit = Boolean(creditParts.length || lic || tm.sourceUrl);
+    const musicHtml = `${creditParts.length ? `<p class="performer">${esc(t.tv1948MusicPrefix)}: ${esc(creditParts.join(" · "))}</p>` : ""}`
+      + `${lic || tm.sourceUrl ? `<p class="licence">${lic}${lic ? " " : ""}${tm.sourceUrl ? `<a href="${esc(tm.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.source)}</a> · ` : ""}<a href="#credits">${esc(t.credits)}</a></p>` : ""}`;
+    now.innerHTML = `<p class="kicker">${esc(t.playingTv1948)}</p>` + (tm.title || hasMusicCredit
+      ? `${tm.title ? `<p class="onair__music">${esc(tm.title)}</p>` : ""}${musicHtml}${tv1948FilmCredit(tm, "scene__book")}<p class="scene__book">${esc(t.tv1948Note)}</p>`
       : `<p class="onair__hint">${esc(tvHls.state === "off" ? t.tv1948Off : t.tv1948Idle)}</p><p class="scene__book">${esc(t.tv1948Note)}</p>`);
   } else if (state.channel === "kids") {
     const m = radioMeta();
@@ -1447,7 +1757,7 @@ function renderOnair() {
     now.innerHTML = `<p class="kicker">${esc(t.playingRadio)}</p>` + (m.rec
       ? `<p class="onair__music">${esc(m.rec)}</p>${m.artist ? `<p class="performer">${esc(m.artist)}</p>` : ""}
          <p class="licence">${lic} ${m.page ? `<a href="${esc(m.page)}" rel="noopener">${esc(t.source)}</a> · ` : ""}<a href="#credits">${esc(t.credits)}</a></p>
-         ${m.book ? `<p class="scene__book">${esc(m.book)}${m.year ? ` · ${esc(m.year)}` : m.label ? ` · ${esc(m.label)}` : ""}</p>` : ""}`
+         ${m.book ? `<p class="scene__book">${esc(m.book)}${m.year ? ` · ${esc(m.year)}` : m.label ? ` · ${esc(m.label)}` : ""}</p>${radioGradeChip(m.radioGrade)}` : ""}`
       : `<p class="onair__hint">${esc(radio.state === "off" ? t.radioOff : t.radioIdle)}</p>`);
   } else if (state.mode === "queue" && state.queue[state.qpos]) {
     const s = state.queue[state.qpos].scene, mp = musicParts(s);
@@ -1477,13 +1787,38 @@ function whyBodyHtml({ includeLinks = true } = {}) {
       <p class="why__note">${esc(t.kidsNote)}</p>`;
   }
   if (state.channel === "tv1948") {
-    const curTitle = tvHls.now?.title || "";
+    const tm = tv1948Meta();
+    const facts = [];
+    if (tm.musicTitle) {
+      facts.push(`<div class="why__fact"><dt>${esc(t.whyFactMusic)}</dt><dd>${esc(tm.musicTitle)}</dd></div>`);
+    }
+    if (tm.composer) {
+      facts.push(`<div class="why__fact"><dt>${esc(t.whyFactComposer)}</dt><dd>${esc(tm.composer)}</dd></div>`);
+    }
+    if (tm.performer) {
+      facts.push(`<div class="why__fact"><dt>${esc(t.artistL)}</dt><dd>${esc(tm.performer)}</dd></div>`);
+    }
+    if (tm.licence) {
+      const licVal = includeLinks
+        ? `${tm.licenceUrl ? `<a class="licence-badge" href="${esc(tm.licenceUrl)}" target="_blank" rel="noopener noreferrer">${esc(tm.licence)}</a>` : `<span class="licence-badge">${esc(tm.licence)}</span>`} · <a href="#credits">${esc(t.credits)}</a>`
+        : esc(tm.licence);
+      facts.push(`<div class="why__fact"><dt>${esc(t.licence)}</dt><dd>${licVal}</dd></div>`);
+    }
     return `<p class="scene__book">${esc(t.tv1948)}</p>
-      ${curTitle ? `<p class="scene__chapter">${esc(curTitle)}</p>` : ""}
-      <p class="why__note">${esc(t.whyTv1948Note)}</p>`;
+      ${tm.title ? `<p class="scene__chapter">${esc(tm.title)}</p>` : ""}
+      <p class="why__note">${esc(t.whyTv1948Note)}</p>${facts.length ? `<dl class="why__facts">${facts.join("")}</dl>` : ""}`;
   }
   const rm = state.channel === "radio" ? radioMeta() : null;
   const s = rm ? rm.scene : state.mode === "queue" ? state.queue[state.qpos]?.scene : state.air?.s;
+  if (rm && s) {
+    // radio layer 1: book link + truthful grade only; no scene synopsis (it is not a verbatim quote)
+    const x = sceneText(s);
+    const linksHtml = includeLinks
+      ? renderSceneLinksHtml(s, { lang, scope: radio.scope || "world", pdMeta: state.pdMeta, localizeAuthor, localizeBook, t, bookOnly: true })
+      : "";
+    return `<p class="scene__book">${esc(bookLine(s))}</p>${x.chapter ? `<p class="scene__chapter">${esc(x.chapter)}</p>` : ""}
+      ${radioGradeChip(rm.radioGrade)}${linksHtml}`;
+  }
   if (s) {
     const x = sceneText(s);
     const qTag = lang === "en" && !x.sceneTranslated ? `<span class="lang-tag" lang="en">RU</span>` : "";
@@ -1533,6 +1868,8 @@ function renderWhy() {
   const el = $("#why"), t = T();
   const body = whyBodyHtml({ includeLinks: true });
   el.innerHTML = body ? `<h3 class="section-title" id="h-why">${esc(t.why)}</h3>${body}` : "";
+  const dialogBody = $(".tv-dialog__body");
+  if (dialogBody) dialogBody.innerHTML = whyDialogBody();
 }
 
 function renderBernsteinProofHtml(t) {
@@ -1633,7 +1970,9 @@ function renderCaption() {
   const t = T(), el = $("#setTrack"), m = radioMeta();
   const sw = radio.switching ? ` · <span class="muted">${esc(t.lampSwitching)}</span>` : "";
   if (state.channel === "tv1948") {
-    el.innerHTML = tvHls.now?.title ? `<b>${esc(t.tv1948)}:</b> ${esc(tvHls.now.title)}` : esc(tvHls.state === "off" ? t.tv1948Off : t.tv1948Idle);
+    const tm = tv1948Meta();
+    const musicNote = tm.musicTitle ? ` · ${esc(tm.musicTitle)}${tm.licence ? ` (${esc(tm.licence)})` : ""}` : "";
+    el.innerHTML = tm.title ? `<b>${esc(t.tv1948)}:</b> ${esc(tm.title)}${musicNote}` : esc(tvHls.state === "off" ? t.tv1948Off : t.tv1948Idle);
   } else if (state.channel === "kids") {
     el.innerHTML = (m.rec ? `<b>${esc(t.kidsFull)}:</b> ${esc(m.rec)}${m.artist || m.book ? ` — ${esc(m.artist || m.book)}` : ""}` : esc(radio.state === "off" ? t.kidsOff : t.kidsIdle)) + sw;
   } else if (state.channel === "radio") {
@@ -1646,18 +1985,12 @@ function renderCaption() {
   ap.innerHTML = `${icon("cast")}${esc(t.airplay)}`;
   ap.setAttribute("aria-label", radio.airplay.active ? t.airplayOn : t.airplayAria);
   ap.setAttribute("aria-pressed", String(radio.airplay.active));
-  const amReason = dspUnavailableReason("am");
-  for (const b of $("#lamp").querySelectorAll("[data-v=am]")) {
-    if (amReason) { b.setAttribute("aria-disabled", "true"); b.title = amReason; } else { b.removeAttribute("aria-disabled"); b.removeAttribute("title"); }
-  }
-  const bgReason = dspUnavailableReason("bg");
-  for (const b of $("#bgEq").querySelectorAll('[role=radio]:not([data-v="off"])')) {
-    if (bgReason) { b.setAttribute("aria-disabled", "true"); b.title = bgReason; } else { b.removeAttribute("aria-disabled"); b.removeAttribute("title"); }
-  }
+  syncDspCapabilities();
   rearPanel?.refresh();
 }
 
 function renderAir() {
+  refreshRadioCard();
   renderOnair();
   renderWhy();
   renderNext();
@@ -1685,24 +2018,67 @@ document.addEventListener("visibilitychange", () => {
 /* ------------------------------------------------------------------ sounds: static, stings & KVN-49 video idents */
 let ac = null;
 const audioCtx = () => (ac ||= new (window.AudioContext || window.webkitAudioContext)());
-let staticNode = null, jingleEl = null, identVideoEl = null, identsPromise = null;
+let staticNode = null, jingleEl = null, identVideoEl = null, identCreditEl = null, identsPromise = null;
 let identSeq = 0, liveSeq = 0;
+const scheduledIdentsPath = "data/idents-g05-4baf33bc9425.json";
 
 function loadIdentsManifest() {
   if (!identsPromise) {
-    identsPromise = getJSON("data/idents.json")
-      .then((m) => (m && Array.isArray(m.spots) ? m.spots : []))
-      .catch(() => []);
+    identsPromise = getJSON(scheduledIdentsPath)
+      .then((manifest) => {
+        if (!Array.isArray(manifest?.spots) || manifest.spots.length === 0 ||
+            manifest.spots.length !== manifest.count ||
+            !manifest.spots.every((spot) => typeof spot?.video?.ru === "string" && spot.video.ru)) {
+          throw new Error("Invalid scheduled ident manifest");
+        }
+        return manifest;
+      })
+      .catch(() => getJSON("data/idents.json"))
+      .catch(() => null);
   }
   return identsPromise;
+}
+
+async function scheduledIdentsAreActive() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 600);
+  try {
+    // The station service worker only stores complete 200 responses. A
+    // cached full index therefore cannot keep a withdrawn rotation active.
+    const response = await fetch("/index.html", {
+      cache: "no-store",
+      headers: { Range: "bytes=0-1023" },
+      redirect: "error",
+      signal: controller.signal,
+    });
+    const total = Number(/^bytes 0-1023\/(\d+)$/.exec(response.headers.get("Content-Range") || "")?.[1]);
+    if (response.status !== 206 || !Number.isSafeInteger(total) || total < 1024) return false;
+    const prefix = await response.arrayBuffer();
+    return prefix.byteLength === 1024 &&
+      new TextDecoder().decode(prefix).includes(`<meta name="patefona-g05" content="${scheduledIdentsPath}">`);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function stopIdentVideo() {
   identSeq++;
   delete set.dataset.ident;
   if (!identVideoEl) return;
-  try { identVideoEl.pause(); } catch {}
-  identVideoEl.hidden = true;
+  const video = identVideoEl;
+  video._pfCancelStart?.();
+  try { video.pause(); } catch {}
+  video.hidden = true;
+  identCreditEl.hidden = true;
+  if (video._pfScheduled) {
+    video.removeAttribute("src");
+    video.load();
+    video.remove();
+    identCreditEl.remove();
+    identVideoEl = identCreditEl = null;
+  }
 }
 
 function ensureIdentVideo() {
@@ -1716,7 +2092,7 @@ function ensureIdentVideo() {
   v.hidden = true;
   const onDone = () => {
     const activeSeq = v._pfIdentSeq;
-    if (set.dataset.ident !== "on" || activeSeq !== identSeq) return;
+    if (v !== identVideoEl || set.dataset.ident !== "on" || activeSeq !== identSeq) return;
     const activeLiveSeq = v._pfLiveSeq;
     stopIdentVideo();
     if (activeLiveSeq === liveSeq && state.mode === "live" && state.channel === "tv" && !state.paused) {
@@ -1725,24 +2101,72 @@ function ensureIdentVideo() {
     }
   };
   v.addEventListener("ended", onDone);
-  v.addEventListener("error", onDone);
+  v.addEventListener("error", () => {
+    if (v._pfFallbackStart !== v._pfIdentSeq) onDone();
+  });
+  const credit = document.createElement("p");
+  credit.className = "ident-credit";
+  credit.hidden = true;
   host.append(v);
+  host.after(credit);
   identVideoEl = v;
+  identCreditEl = credit;
   return v;
 }
 
+function scheduledIdentSpot(manifest, cue) {
+  if (!cue || DEMO || Number.isFinite(pinned)) return null;
+  const firstPlacement = manifest?.scheduled_spots?.[cue.h];
+  if (firstPlacement) return firstPlacement;
+  const rotation = manifest?.scheduled_rotation;
+  if (!Array.isArray(rotation?.protected_stock_slots) || cue.t < rotation.start_at) return null;
+  const eligible = state.air?.day?.items?.find((item) => (
+    item.k === "jingle" && item.t >= rotation.start_at && item.d >= rotation.min_slot_s &&
+    !rotation.protected_stock_slots.includes(item.h)
+  ));
+  return eligible?.h === cue.h ? rotation.spot : null;
+}
+
+async function startScheduledIdentBefore(video, startBy) {
+  let timeout;
+  try {
+    const started = await new Promise((resolve, reject) => {
+      video._pfCancelStart = () => resolve(false);
+      const budget = (startBy - nowS()) * 1000;
+      if (budget <= 0) return resolve(false);
+      timeout = setTimeout(video._pfCancelStart, budget);
+      Promise.resolve(video.play()).then(() => resolve(true), reject);
+    });
+    return started && nowS() < startBy;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeout);
+    delete video._pfCancelStart;
+  }
+}
+
 // Returns "played" | "skipped" | "aborted"
-async function playIdentBumper({ seed = 0, off = 0, rem = 10, p = null, guardLiveSeq = liveSeq } = {}) {
+async function playIdentBumper({ seed = 0, off = 0, rem = 10, p = null, cue = null, guardLiveSeq = liveSeq } = {}) {
   const myIdentSeq = ++identSeq;
   if (state.paused || state.mode !== "live" || state.channel !== "tv" || guardLiveSeq !== liveSeq) return "aborted";
-  const spots = await loadIdentsManifest();
-  if (myIdentSeq !== identSeq || guardLiveSeq !== liveSeq || state.paused || state.mode !== "live" || state.channel !== "tv") {
-    return "aborted";
+  const manifest = await loadIdentsManifest();
+  const scheduledSpot = scheduledIdentSpot(manifest, cue);
+  const hasRoom = () => cue.t + cue.d - nowS() >= scheduledSpot.duration_s + 1;
+  const stillPlaying = () => myIdentSeq === identSeq && guardLiveSeq === liveSeq &&
+    !state.paused && state.mode === "live" && state.channel === "tv";
+  if (!stillPlaying()) return "aborted";
+  const useScheduled = scheduledSpot && hasRoom() && await scheduledIdentsAreActive() && hasRoom();
+  if (!stillPlaying()) return "aborted";
+  const spots = manifest?.spots;
+  const spot = useScheduled ? scheduledSpot : (Array.isArray(spots) && spots[Math.abs(seed) % spots.length]);
+  if (useScheduled) {
+    off = 0;
+    rem = cue.t + cue.d - nowS();
   }
-  if (!spots.length) return "skipped";
-  const spot = spots[Math.abs(seed) % spots.length];
-  const src = spot?.video?.[lang] || spot?.video?.ru || "";
-  const dur = spot?.duration_by_lang?.[lang] || spot?.duration_s || 10.24;
+  const playbackLang = lang;
+  const src = spot?.video?.[playbackLang] || spot?.video?.ru || "";
+  const dur = spot?.duration_by_lang?.[playbackLang] || spot?.duration_s || 10.24;
   const minRem = DEMO === "ident" ? 2.5 : Math.min(9.0, Math.max(6.0, dur - 1.2));
   if (!src || rem < minRem || off >= dur - 1.2) return "skipped";
   const v = ensureIdentVideo();
@@ -1752,6 +2176,7 @@ async function playIdentBumper({ seed = 0, off = 0, rem = 10, p = null, guardLiv
   screenCard.innerHTML = "";
   v._pfIdentSeq = myIdentSeq;
   v._pfLiveSeq = guardLiveSeq;
+  v._pfScheduled = !!useScheduled;
   const curVol = volumeCtl.get();
   v.volume = Math.max(0, Math.min(1, curVol / 100));
   v.muted = curVol <= 0;
@@ -1770,13 +2195,35 @@ async function playIdentBumper({ seed = 0, off = 0, rem = 10, p = null, guardLiv
   } else {
     try { v.currentTime = 0; } catch {}
   }
-  set.dataset.ident = "on";
-  set.dataset.screen = "video";
-  v.hidden = false;
-  syncMetersState();
+  const showIdent = () => {
+    set.dataset.ident = "on";
+    set.dataset.screen = "video";
+    const disclosure = spot?.disclosure?.[playbackLang] || "";
+    identCreditEl.textContent = disclosure;
+    identCreditEl.hidden = !disclosure;
+    v.hidden = false;
+    syncMetersState();
+  };
+  if (useScheduled) {
+    const cueEnd = cue.t + cue.d;
+    const started = await startScheduledIdentBefore(v, cueEnd - dur);
+    if (!stillPlaying()) return "aborted";
+    if (!started || lang !== playbackLang) {
+      stopIdentVideo();
+      const now = nowS();
+      return playIdentBumper({
+        seed, off: Math.max(0, now - cue.t), rem: Math.max(0, cueEnd - now),
+        p, cue: lang !== playbackLang ? cue : null, guardLiveSeq,
+      });
+    }
+    showIdent();
+    return "played";
+  }
+  if (withdrawnLiteraryIdents.has(cue?.ref)) v._pfFallbackStart = myIdentSeq;
+  showIdent();
   try {
     await v.play();
-    if (myIdentSeq !== identSeq || guardLiveSeq !== liveSeq || state.paused || state.mode !== "live" || state.channel !== "tv") {
+    if (!stillPlaying()) {
       if (myIdentSeq === identSeq) stopIdentVideo();
       return "aborted";
     }
@@ -1785,6 +2232,8 @@ async function playIdentBumper({ seed = 0, off = 0, rem = 10, p = null, guardLiv
     if (myIdentSeq !== identSeq || guardLiveSeq !== liveSeq) return "aborted";
     stopIdentVideo();
     return "skipped";
+  } finally {
+    if (v._pfFallbackStart === myIdentSeq) delete v._pfFallbackStart;
   }
 }
 
@@ -1799,28 +2248,20 @@ const rearPanel = initRearPanel({
   rearEl: $("#setRear"),
   flipBtn: $("#flipSetBtn"),
   T,
-  getLamp: () => radio.lamp,
+  getLamp: selectedTone,
+  getToneModes: toneModes,
   isAirplayActive: () => radio.airplay.active,
   isDspDisabled: () => !radio.mayGraph(),
-  getAmReason: () => dspUnavailableReason("am"),
-  onSelectLamp: (v) => {
-    const prev = radio.lamp;
-    if (!radio.setLamp(v)) { lampCtl.set(radio.lamp); announce(dspUnavailableReason("am")); return; }
-    markEngaged();
-    lampCtl.set(v);
-    save("lamp", v);
-    noteFilterChange("lamp", prev, v);
-    renderCaption();
-    if (state.shown?.kind === "radio") showCard("radio");
-    syncMetersState();
-  },
+  getAmReason: () => "",
+  onSelectLamp: setTone,
   isAirActive: () => Boolean(views.air && !views.air.hidden && !state.tv && !reportState.open && $("#skinSheet")?.hidden !== false),
   audioCtx,
 });
 bindGlossaryPopovers(document);
-function syntheticSting() {
+function syntheticSting(level = 1) {
+  if (level <= 0) return;
   const ctx = audioCtx(), t0 = ctx.currentTime + 0.05;
-  const gain = ctx.createGain(); gain.gain.value = 0.16; gain.connect(ctx.destination);
+  const gain = ctx.createGain(); gain.gain.value = 0.16 * level; gain.connect(ctx.destination);
   const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2400; lp.connect(gain);
   [[523.25, 0, 0.16], [659.25, 0.18, 0.16], [392.0, 0.38, 0.55]].forEach(([f, at, dur]) => {
     const o = ctx.createOscillator(); o.type = "triangle"; o.frequency.value = f;
@@ -1843,11 +2284,25 @@ function quietStatic(seconds) {
   src.connect(bp); bp.connect(g); g.connect(ctx.destination); src.start(); src.stop(t + dur);
   staticNode = src;
 }
+const withdrawnLiteraryIdents = new Set(["station_id__ru__vremya-moskovskoe", "station_id__ru__vremya-moskovskoe-2"]);
 const jingleFile = (ref) => fetch("jingles/jingles.json").then((r) => (r.ok ? r.json() : { jingles: [] })).then((m) => (m.jingles || []).find((j) => j.id === ref)).catch(() => null);
 
 /* ------------------------------------------------------------------ YouTube & Controlled <video> CRT */
 let ytReady = null, player = null;
+const retiredAnthemPlayers = new WeakSet();
+let anthemPlayerRecovery = null;
+
+function disconnectAnthemPlayer(instance) {
+  retiredAnthemPlayers.add(instance);
+  try { instance.destroy(); } catch {}
+  if (player !== instance) return;
+  player = null;
+  const mount = document.createElement("div");
+  mount.id = "yt";
+  $("#playerBox").replaceChildren(mount);
+}
 function loadYT() {
+  if (!isYtChannelActive()) return Promise.reject(new Error("yt-inactive"));
   if (ytReady) return ytReady;
   ytReady = new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error("yt-timeout")), 9000);
@@ -1904,14 +2359,30 @@ function demoPlayer() {
 }
 
 async function getPlayer() {
+  if (!isYtChannelActive()) throw new Error("yt-inactive");
+  const recovery = anthemPlayerRecovery;
+  if (recovery?.ready) return recovery.ready;
   if (player) return player;
   if (DEMO) return (player = demoPlayer());
+  if (!recovery) return createYouTubePlayer();
+  recovery.ready = createYouTubePlayer(recovery).catch((error) => {
+    if (anthemPlayerRecovery === recovery) recovery.ready = null;
+    throw error;
+  });
+  return recovery.ready;
+}
+
+async function createYouTubePlayer(recovery = null) {
   const YT = await loadYT();
+  if (recovery && (anthemPlayerRecovery !== recovery || !isYtChannelActive())) {
+    throw new Error("yt-inactive");
+  }
+  let instance;
   const playerVars = { playsinline: 1, rel: 0, iv_load_policy: 3 };
   if (/^https?:\/\//i.test(location.origin || "")) playerVars.origin = location.origin;
   await new Promise((resolve, reject) => {
     const readyTimer = setTimeout(() => reject(new Error("yt-ready-timeout")), 9000);
-    player = new YT.Player("yt", {
+    player = instance = new YT.Player("yt", {
       host: "https://www.youtube-nocookie.com",
       playerVars,
       events: {
@@ -1921,9 +2392,11 @@ async function getPlayer() {
       },
     });
   }).catch((err) => {
-    player = null;
+    if (recovery && instance) disconnectAnthemPlayer(instance);
+    else player = null;
     throw err;
   });
+  if (recovery && player !== instance) throw new Error("yt-inactive");
   applyYtVolume(volumeCtl.get());
   return player;
 }
@@ -1955,7 +2428,17 @@ function silenceYt() {
   }
 }
 
+function scheduledJingleOwnsSurface() {
+  return !DEMO && state.mode === "live" && state.channel === "tv" && state.air?.it?.k === "jingle";
+}
+
 function onYtState(e) {
+  if (retiredAnthemPlayers.has(e.target)) return;
+  // During a scheduled jingle, the outgoing iframe no longer owns playback.
+  if (scheduledJingleOwnsSurface()) {
+    if (e.data === 1 || e.data === 3) silenceYt();
+    return;
+  }
   if (e.data === 1 || e.data === 3 || e.data === 5) clearTimeout(ytWarmupTimer);
   if (!isYtChannelActive()) {
     if (e.data === 1 || e.data === 3) {
@@ -1997,7 +2480,8 @@ function onYtState(e) {
 }
 
 function onYtError(e) {
-  if (!isYtChannelActive()) return;
+  if (retiredAnthemPlayers.has(e?.target)) return;
+  if (scheduledJingleOwnsSurface() || !isYtChannelActive()) return;
   console.info("yt-error", e && e.data);
   state.ytDiag.lastErrorCode = e && e.data !== undefined ? e.data : "yt_error";
   silenceYt();
@@ -2014,6 +2498,7 @@ function onYtError(e) {
 function projectorOn(reason = "blocked") {
   state.projector = true;
   silenceYt();
+  syncDspCapabilities();
   const until = state.air ? state.air.it.t + state.air.it.d : 0;
   if (radio.urls.clean && !radio.busy && radio.state !== "off") radio.play();
   else if (!radio.busy && state.air) quietStatic(Math.min(30, Math.max(2, until - nowS())));
@@ -2024,16 +2509,22 @@ function projectorOn(reason = "blocked") {
 function projectorOff() {
   if (!state.projector) return;
   state.projector = false;
+  syncDspCapabilities();
   if (state.channel === "tv" && radio.busy) radio.pause();
 }
 
 /* ------------------------------------------------------------------ live: TV, TV 1948 (HLS), & Radio channels */
 async function tuneIn({ auto = false } = {}) {
+  const request = Symbol();
+  state.tuneRequest = request;
   if (!auto) markEngaged();
   state.paused = false;
   state.queueHash = null;
   set.dataset.state = "";
+  renderAir();
   try { await audioCtx().resume(); } catch {}
+  if (state.tuneRequest !== request) return;
+  state.tuneRequest = null;
   state.mode = "live";
   trackTelemetry("stream-play", { channel: state.channel });
   startListenTelemetry(state.channel);
@@ -2050,7 +2541,7 @@ function startTv1948() {
   if (radio.busy) radio.pause();
   stopSounds();
   state.mode = "live";
-  set.dataset.channel = "tv1948";
+  syncChannelSurface("tv1948");
   set.dataset.hls = "on";
   showCard("warmup");
   renderAir();
@@ -2071,13 +2562,20 @@ async function liveStep() {
   stopSounds();
   if (state.projector) projectorOff();
   const force = DEMO === "lost" ? "lost" : DEMO === "ident" ? "jingle" : DEMO === "crtvideo" ? "music" : null;
-  const kind = force || it.k;
+  const skipsStaleAnthem = state.channel === "tv" && it.k === "music" && it.ref === "8HLUpWIW860";
+  const kind = skipsStaleAnthem ? "lost" : force || it.k;
+  const cueTimerIsArmed = kind === "jingle" && !DEMO;
+  if (cueTimerIsArmed) state.liveTimer = setTimeout(liveStep, Math.max(500, (it.t + it.d - nowS()) * 1000 + 200));
   if (kind === "music") {
+    const recovery = anthemPlayerRecovery;
     if (set.dataset.screen !== "video") showCard("warmup");
     try {
       const p = await getPlayer();
       if (myLiveSeq !== liveSeq || state.paused || state.mode !== "live" || state.channel !== "tv") return;
-      p.loadVideoById({ videoId: it.ref, startSeconds: Math.floor(off) });
+      const readyAt = recovery ? nowS() : it.t + off;
+      if (recovery && (readyAt < it.t || readyAt >= it.t + it.d)) return liveStep();
+      p.loadVideoById({ videoId: it.ref, startSeconds: Math.floor(readyAt - it.t) });
+      if (recovery && anthemPlayerRecovery === recovery) anthemPlayerRecovery = null;
       clearTimeout(ytWarmupTimer);
       ytWarmupTimer = setTimeout(() => {
         if (myLiveSeq === liveSeq && state.mode === "live" && state.channel === "tv" && !state.paused && set.dataset.screen !== "video") showVideo();
@@ -2086,34 +2584,50 @@ async function liveStep() {
       if (myLiveSeq === liveSeq && state.mode === "live" && state.channel === "tv" && !state.paused) projectorOn();
     }
   } else {
-    silenceYt();
-    if (kind === "lost" && s) { showCard("lost", { s }); quietStatic(Math.max(1, it.d - off)); }
+    if (skipsStaleAnthem && !DEMO) {
+      if (player) {
+        const preceding = player;
+        retiredAnthemPlayers.add(preceding);
+        silenceYt();
+        disconnectAnthemPlayer(preceding);
+      }
+      anthemPlayerRecovery = { ready: null };
+    } else {
+      silenceYt();
+    }
+    if (skipsStaleAnthem) showCard("standby");
+    else if (kind === "lost" && s) { showCard("lost", { s }); quietStatic(Math.max(1, it.d - off)); }
     else {
       const seed = Number.parseInt(String(it.h || "0").slice(0, 6), 16) || 0;
       const rem = DEMO === "ident" ? 10.24 : Math.max(0, it.t + it.d - nowS());
-      const status = await playIdentBumper({ seed, off: DEMO === "ident" ? 0 : off, rem, p: it.p, guardLiveSeq: myLiveSeq });
+      const status = await playIdentBumper({ seed, off: DEMO === "ident" ? 0 : off, rem,
+        p: it.p, cue: kind === "jingle" ? it : null, guardLiveSeq: myLiveSeq });
       if (myLiveSeq !== liveSeq || state.mode !== "live" || state.channel !== "tv" || state.paused) return;
       if (status === "skipped") {
         showCard("ident", { seed, p: it.p });
-        const j = /^(synthetic|time):/.test(String(it.ref || "")) ? null : await jingleFile(it.ref);
+        const withdrawn = withdrawnLiteraryIdents.has(it.ref);
+        const j = withdrawn || /^(synthetic|time):/.test(String(it.ref || "")) ? null : await jingleFile(it.ref);
         if (myLiveSeq !== liveSeq || state.mode !== "live" || state.channel !== "tv" || state.paused) return;
         if (j) { const jVol = volumeCtl.get(); jingleEl = new Audio(j.file); jingleEl.volume = Math.max(0, Math.min(1, jVol / 100)) * 0.85; jingleEl.muted = jVol <= 0; jingleEl.currentTime = off; jingleEl.play().catch(() => {}); }
-        else if (off < 1 && !DEMO) syntheticSting();
+        else if (off < 1 && !DEMO) {
+          syntheticSting(withdrawn ? Math.max(0, Math.min(1, Math.round(volumeCtl.get()) / 100)) : 1);
+        }
       }
     }
   }
   if (myLiveSeq !== liveSeq || state.mode !== "live") return;
   renderAir();
-  state.liveTimer = setTimeout(liveStep, Math.max(500, (it.t + it.d - nowS()) * 1000 + 200));
+  if (!cueTimerIsArmed) state.liveTimer = setTimeout(liveStep, Math.max(500, (it.t + it.d - nowS()) * 1000 + 200));
 }
 
 function pauseLive() {
+  state.tuneRequest = null;
   liveSeq++;
   clearTimeout(ytWarmupTimer);
   flushListenDwell();
-  if (isAudioChannel()) { radio.pause(); state.mode = "idle"; announce(T().pausedNote); syncMetersState(); renderAir(); return; }
-  if (state.channel === "tv1948") { tvHls.pause(); delete set.dataset.hls; state.mode = "idle"; showCard("standby"); announce(T().pausedNote); syncMetersState(); renderAir(); return; }
   state.paused = true;
+  if (isAudioChannel()) { state.mode = "idle"; radio.pause(); announce(T().pausedNote); syncMetersState(); renderAir(); return; }
+  if (state.channel === "tv1948") { state.mode = "idle"; tvHls.pause(); delete set.dataset.hls; showCard("standby"); announce(T().pausedNote); syncMetersState(); renderAir(); return; }
   set.dataset.state = "paused";
   clearTimeout(state.liveTimer);
   silenceYt();
@@ -2124,6 +2638,7 @@ function pauseLive() {
 }
 
 function stop() {
+  state.tuneRequest = null;
   liveSeq++;
   flushListenDwell();
   state.mode = "idle";
@@ -2148,7 +2663,7 @@ async function startRadio() {
   delete set.dataset.hls;
   stopSounds();
   state.mode = "live";
-  set.dataset.channel = state.channel;
+  syncChannelSurface(state.channel);
   showCard("radio");
   renderAir();
   await radio.play();
@@ -2158,9 +2673,18 @@ async function startRadio() {
 async function setChannel(ch, { fromRoute = false } = {}) {
   if (!CHANNELS.includes(ch)) return;
   const prevCh = state.channel;
-  if (prevCh !== ch) liveSeq++;
-  const was = state.mode === "live" && !state.paused;
+  const was = !state.paused && (state.mode === "live" || (prevCh !== ch && state.tuneRequest !== null));
+  // A route back to the channel already playing is a no-op: keep the existing media
+  // element, HLS/YouTube session and currentTime instead of re-tuning.
+  const sameLive = prevCh === ch && state.mode === "live" && !state.paused;
   if (prevCh !== ch) {
+    state.tuneRequest = null;
+    liveSeq++;
+    if (state.paused) {
+      state.paused = false;
+      state.mode = "idle";
+      set.dataset.state = "";
+    }
     const after_s = was ? flushListenDwell() : 0;
     // COPPA / GDPR-K guard: never log channel-switch into or out of Kids (0+)
     if (ch !== "kids" && prevCh !== "kids") {
@@ -2172,14 +2696,20 @@ async function setChannel(ch, { fromRoute = false } = {}) {
     }
   }
   state.channel = ch;
-  set.dataset.channel = ch;
+  syncChannelSurface(ch);
   if (ch !== "tv") silenceYt();
   state.queueHash = null;
   window.__pfKidsActive = ch === "kids";
+  syncTavremPreview();
+  if ((prevCh === "kids") !== (ch === "kids")) refreshChannelEditorial(ch === "kids");
+  maybeLoadUmami();
   const emailRow = $("#reportEmailRow"), emailIn = $("#reportEmail");
   if (emailRow) emailRow.hidden = ch === "kids";
   if (ch === "kids" && emailIn) emailIn.value = "";
-  radio.setStation(ch === "kids" ? config.radioKids : state.adultRadioCfg);
+  if (prevCh === "radio" && ch !== "radio" && radio.lamp === "am" && radio.busy) radio.pause();
+  radio.setStation(radioStation(ch));
+  adoptChannelVolume(ch);
+  rearPanel?.refresh();
   if (!fromRoute) {
     markEngaged();
     save("channel", ch);
@@ -2191,8 +2721,8 @@ async function setChannel(ch, { fromRoute = false } = {}) {
   syncOnairPassAlong(ch === "kids");
   renderTelemetrySlip();
   if (!fromRoute) syncUrlState();
-  if (was) await tuneIn({ auto: fromRoute });
-  else {
+  if (was && !sameLive) await tuneIn({ auto: fromRoute });
+  else if (!was) {
     if (!isAudioChannel(ch) && radio.busy) radio.pause();
     if (ch !== "tv1948" && tvHls.busy) { tvHls.pause(); delete set.dataset.hls; }
     syncMetersState();
@@ -2214,12 +2744,17 @@ tvHls.addEventListener("change", () => {
   renderTvCtl();
 });
 
+radio.addEventListener("metadata", () => {
+  if (isAudioChannel()) refreshRadioCredits();
+});
+
 radio.addEventListener("change", () => {
   syncMetersState();
   if (isAudioChannel() && state.mode === "live") {
     if (radio.state === "off") showCard("nosignal", { sub: state.channel === "kids" ? T().kidsOff : T().radioOff });
     else if (state.shown?.kind !== "radio") showCard("radio");
     else if (html.dataset.skin !== "ap1926" && state.shownTitle !== radio.title) showCard("radio");
+    else refreshRadioCard();
     state.shownTitle = radio.title;
   }
   if (state.shown?.kind === "projector") {
@@ -2235,9 +2770,10 @@ radio.addEventListener("change", () => {
 });
 
 $("#tuneBtn").addEventListener("click", () => {
-  if (state.mode === "queue") { state.queueHash = null; tuneIn(); syncUrlState(); return; }
-  const live = state.mode === "live" && !state.paused && !(isAudioChannel() && !radio.busy) && !(state.channel === "tv1948" && !tvHls.busy);
-  if (live) pauseLive(); else tuneIn();
+  const phase = transportPhase();
+  if (phase === "queued") { tuneIn(); syncUrlState(); return; }
+  if (phase === "playing" || phase === "connecting") pauseLive();
+  else tuneIn();
 });
 
 $("#copyChannelLink")?.addEventListener("click", () => {
@@ -2366,7 +2902,7 @@ document.addEventListener("keydown", (e) => {
 
 if ("mediaSession" in navigator) {
   const onKey = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch {} };
-  const hush = () => { if (isAudioChannel() && state.mode === "live") pauseLive(); else radio.pause(); };
+  const hush = () => { if (isAudioChannel() && (state.tuneRequest || state.mode === "live")) pauseLive(); else radio.pause(); };
   onKey("play", () => { if (isAudioChannel()) tuneIn(); else radio.play(); });
   onKey("pause", hush);
   onKey("stop", hush);
@@ -2375,6 +2911,7 @@ if ("mediaSession" in navigator) {
 /* ------------------------------------------------------------------ queue (shelf, find, #tv/<clipId>?t=<sec>) */
 function playQueue(list, start, { clipHash = null, fromRoute = false } = {}) {
   if (!list.length) return;
+  state.tuneRequest = null;
   liveSeq++;
   if (!fromRoute) markEngaged();
   if (state.mode === "queue" || (state.mode === "live" && !state.paused)) {
@@ -2390,9 +2927,11 @@ function playQueue(list, start, { clipHash = null, fromRoute = false } = {}) {
   const wasKids = state.channel === "kids" || window.__pfKidsActive === true;
   state.mode = "queue";
   state.channel = "tv";
-  set.dataset.channel = "tv";
+  syncChannelSurface("tv");
+  adoptChannelVolume("tv");
   state.queueHash = clipHash;
   window.__pfKidsActive = false;
+  maybeLoadUmami();
   const emailRow = $("#reportEmailRow");
   if (emailRow) emailRow.hidden = false;
   if (wasKids) {
@@ -2523,6 +3062,80 @@ document.addEventListener("error", (e) => {
   }
 }, true);
 
+const EXTERNAL_BOOK_PLAYLISTS = [
+  {
+    "url": "https://www.youtube.com/playlist?list=PLArkQxwysXdw",
+    "title": {
+      "ru": "12 стульев: лёд тронулся",
+      "en": "The Twelve Chairs: the ice is moving"
+    },
+    "description": {
+      "ru": "Музыкальные упоминания, цитаты и переклички из романа Ильфа и Петрова — по ходу книги. Подробности связи указаны в описании подборки.",
+      "en": "Musical mentions, quotations and connections from Ilf and Petrov's novel, following the book. The playlist notes explain each link."
+    }
+  },
+  {
+    "url": "https://www.youtube.com/playlist?list=PLWWQFLGmcEdM",
+    "title": {
+      "ru": "Золотой телёнок: пилите, Шура",
+      "en": "The Little Golden Calf: keep sawing, Shura"
+    },
+    "description": {
+      "ru": "От матчиша на клаксоне до музыкальных цитат Паниковского: ещё один маршрут по звуку у Ильфа и Петрова.",
+      "en": "From a maxixe played on a car horn to Panikovsky's musical quotations: another route through Ilf and Petrov in sound."
+    }
+  }
+];
+
+function renderExternalBookPlaylists() {
+  if (state.channel === "kids" || window.__pfKidsActive === true) return "";
+  const ru = lang === "ru";
+  return `<section class="prose prose__sec" aria-labelledby="external-book-playlists">
+    <h2 class="prose__h2" id="external-book-playlists">${ru ? "Книжные подборки на YouTube" : "Book playlists on YouTube"}</h2>
+    <ul class="stream-list">
+      ${EXTERNAL_BOOK_PLAYLISTS.map(book => `<li class="stream-card">
+        <h3 class="stream-card__title">${esc(book.title[lang])}</h3>
+        <p class="stream-card__note">${esc(book.description[lang])}</p>
+        <a class="btn btn--ghost" href="${esc(book.url)}" rel="noopener">${ru ? "Открыть подборку на YouTube" : "Open the playlist on YouTube"}</a>
+      </li>`).join("")}
+    </ul>
+  </section>`;
+}
+
+function renderShelfEditorial() {
+  if (state.channel === "kids" || window.__pfKidsActive === true) return "";
+  const ru = lang === "ru";
+  return `<div id="shelf-editorial">
+    <article class="prose prose__sec" aria-labelledby="shelf-fried-chicken">
+      <h2 class="prose__h2" id="shelf-fried-chicken">${ru ? "Цыплёнок жареный" : "Fried Chicken"}</h2>
+      <p class="meta">${ru
+        ? "Григорий Белых и Л. Пантелеев · «Республика ШКИД» · 1927"
+        : "Grigory Belykh and L. Panteleyev · The Republic of ShKID · 1927"}</p>
+      ${ru ? `<p class="prose__p">В <a href="https://www.100bestbooks.ru/files/Panteleev_Respublika_Shkid.pdf#page=199" rel="noopener">главе «Птенцы оперяются»</a> Янкель возвращается из отпуска. Он насвистывает и напевает «Цыплёнка жареного», отбивая такт каблуками. У дверей ШКИД он перестаёт петь, услышав предупреждение дежурного. В книге приведены куплеты песни.</p>
+        <p class="prose__p">Та же песня звучит в «Выборгской стороне», третьем фильме трилогии о Максиме. <a href="https://www.shostakovich.ru/394ru" rel="noopener">Издатель партитуры</a> отмечает, что в фильме её поют под гитару. <a href="https://www.boosey.com/downloads/schostakowitsch_werkverzeichnis.pdf#page=139" rel="noopener">По каталогу Дымбу играет Михаил Жаров</a>. Фильм снят в 1938 году и <a href="https://www.shostakovich.ru/143ru" rel="noopener">вышел 2 февраля 1939 года</a>.</p>
+        <p class="prose__p">На «Полке» песня также связана с «Мандатом» в постановке Сергея Женовача. В карточке этой сцены указано исполнение Бориса Рубашкина.</p>`
+      : `<p class="prose__p">In the chapter <a href="https://www.100bestbooks.ru/files/Panteleev_Respublika_Shkid.pdf#page=199" rel="noopener">“The Fledglings Grow Their Feathers”</a>, Yankel returns from leave. He whistles and sings “Fried Chicken”, keeping time with his heels. He stops at the school door after a warning from the attendant. The book gives verses of the song.</p>
+        <p class="prose__p">The same song appears in The Vyborg Side, the third film in the Maxim trilogy. <a href="https://www.shostakovich.ru/394ru" rel="noopener">The score publisher</a> notes that it is sung with guitar in the film. <a href="https://www.boosey.com/downloads/schostakowitsch_werkverzeichnis.pdf#page=139" rel="noopener">The catalogue credits Mikhail Zharov as Dymba</a>. The film was made in 1938 and <a href="https://www.shostakovich.ru/143ru" rel="noopener">premiered on 2 February 1939</a>.</p>
+        <p class="prose__p">The Shelf also connects the song to Sergei Zhenovach’s production of The Mandate. That scene’s card credits a performance by Boris Rubashkin.</p>`}
+      <div><a class="btn btn--ghost" href="https://www.lenfilm.ru/cinema/filmography/annotation_catalog/337/" rel="noopener">${ru ? "В каталоге Ленфильма" : "Lenfilm catalogue"}</a></div>
+    </article>
+    ${renderExternalBookPlaylists()}
+  </div>`;
+}
+
+function refreshChannelEditorial(isKids) {
+  if (isKids || !views.streams.hidden) refreshListenDirectory(views.streams, lang, isKids);
+  if (state.openShelfKey) return;
+  const editorial = $("#shelf-editorial", views.shelf);
+  if (!isKids) {
+    if (!views.shelf.hidden && !editorial) views.shelf.insertAdjacentHTML("beforeend", renderShelfEditorial());
+    return;
+  }
+  const needsFocus = editorial?.contains(document.activeElement);
+  editorial?.remove();
+  if (needsFocus) $(".shelf .tile", views.shelf)?.focus({ preventScroll: true });
+}
+
 function renderShelf(key) {
   const el = views.shelf, t = T();
   if (key && state.playlistByKey.has(key)) {
@@ -2570,7 +3183,8 @@ function renderShelf(key) {
       return `<li class="shelf__item"><a class="tile" href="#shelf/${esc(p.key)}">${coverHtml(p)}
         <span class="tile__name">${esc(lp.name)}</span><span class="tile__meta">${esc(t["kind_" + p.kind] || p.kind)} · ${esc(t.tracks(p.ids.length))} · ${esc(hours(p.dur))}</span></a>
         <button type="button" class="icon-btn shelf__copy" data-copy-link="#shelf/${esc(p.key)}" aria-label="${esc(t.copyLink)}: ${esc(lp.name)}" title="${esc(t.copyLink)}">${icon("link")}</button></li>`;
-    }).join("")}</ul>`;
+    }).join("")}</ul>
+    ${renderShelfEditorial()}`;
 }
 
 function topShelfAuthors(limit = 18) {
@@ -2789,53 +3403,83 @@ async function renderCredits() {
   await loadCredits();
   const safe = safeUrl;
   const link = (u, text) => (safe(u) ? `<a href="${esc(safe(u))}" rel="noopener">${esc(text)}</a>` : `<span class="muted">—</span>`);
-  const rows = state.credits.credits.map((c) => {
+  const rows = (state.credits?.credits || []).map((c) => {
     const s = typeof c.scene === "number" ? state.sceneById.get(c.scene) : null;
-    const scene = s ? sceneText(s).scene : typeof c.scene === "string" ? c.scene : "";
-    const locBook = localizeBook(c.book || "", "", lang);
-    return `<li class="credit"><div><p class="credit__what">${esc(c.music)}${c.association ? ` <span class="muted">· ${esc(t.assocL)}</span>` : ""}</p>
-      <p class="credit__where">${[locBook, c.work_year].filter(Boolean).map(esc).join(" · ")}</p>${scene ? `<p class="scene__quote" style="font-size:var(--fs-m)">${esc(scene)}</p>` : ""}</div>
+    // radio layer 1 rules (js/radio-assoc.js): no synopsis, a book only where a truthful grade exists
+    const rg = radioGrade(c, s);
+    const locBook = rg ? sceneText(s).book : "";
+    const gl = radioGradeLabel(rg, lang);
+    return `<li class="credit"><div><p class="credit__what">${esc(creditTitle(c))}${gl ? ` <span class="muted">· ${esc(gl)}</span>` : ""}</p>
+      <p class="credit__where">${[locBook, c.work_year].filter(Boolean).map(esc).join(" · ")}</p></div>
       <dl class="facts"><div><dt>${esc(t.artistL)}</dt><dd>${c.artist ? esc(String(c.artist).split("\n")[0]) : "—"}</dd></div>
       <div><dt>${esc(t.licence)}</dt><dd>${c.licence ? (safe(c.licence_url) ? link(c.licence_url, c.licence) : esc(c.licence)) : "—"}</dd></div>
       <div><dt>${esc(t.source)}</dt><dd>${link(c.page, t.source)}</dd></div>${c.file ? `<div><dt>${esc(t.fileL)}</dt><dd class="mono">${esc(c.file)}</dd></div>` : ""}</dl></li>`;
   }).join("");
   const m = radioMeta();
   el.innerHTML = `<a class="more" href="#air">${icon("back")}${esc(t.tabAir)}</a><div class="page__head"><div><h1 class="page__title" id="h-credits">${esc(t.creditsTitle)}</h1><p class="meta">${esc(t.creditsIntro)} <a href="#showcase">${esc(t.navShowcase)}</a></p></div></div>
+    ${state.channel === "kids" ? "" : `<p class="meta" data-hill-showcase-credit>${esc(t.hillShowcaseCredit)}</p>`}
     ${renderCc0DatasetCardHtml(t)}
     ${rows ? `<ul class="credits">${rows}</ul>` : m.rec ? `<ul class="credits"><li class="credit"><div><p class="credit__what">${esc(m.rec)}</p><p class="credit__where">${esc([m.book, m.label].filter(Boolean).join(" · "))}</p></div>
       <dl class="facts"><div><dt>${esc(t.artistL)}</dt><dd>${esc(m.artist || "—")}</dd></div><div><dt>${esc(t.licence)}</dt><dd>${m.licence ? `<span class="licence-badge">${esc(m.licence)}</span>` : "—"}</dd></div></dl></li></ul>` : `<p class="notice is-empty">${esc(t.creditsEmpty)}</p>`}`;
 }
 
-async function loadShowcase() {
-  if (!state.showcase) {
-    state.showcase = await getJSON("data/showcase.json").catch(() => ({ items: [] }));
-  }
-  return state.showcase;
+async function loadPinnedShowcaseCatalogue(url, expectedSha256) {
+  const response = await fetch(url, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`${url}: ${response.status}`);
+  const bytes = await response.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const actualSha256 = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  if (actualSha256 !== expectedSha256) throw new Error(`${url}: unexpected catalogue digest`);
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
+async function loadShowcase() {
+  return loadPinnedShowcaseCatalogue("data/showcase-iana-media-5becd8fd4d9c.json", "5becd8fd4d9c9d48eef8da9ed2a9244b24467a600473a8dc4f9cc2f2297adb01")
+    .catch(() => loadPinnedShowcaseCatalogue("data/showcase-iana-media-890c59952e8a.json", "890c59952e8ad12fe052419fa96952a7af18c121ef1f78f69487c7b212a4cbd0"))
+    .catch(() => loadPinnedShowcaseCatalogue("data/showcase-iana-media-103c04cce036.json", "103c04cce03603b404e4d6f0fd4a5c9a97917ffb886cfaeb1937c17600de3f1e"))
+    .catch(() => state.showcase || ({ items: [] }));
+}
+
+
 let showcaseController = null;
+let showcaseRender = 0;
+
 async function renderShowcaseView() {
-  const manifest = await loadShowcase();
-  if (!views.showcase) return;
-  for (const media of views.showcase.querySelectorAll("audio, video")) {
-    if (!media.paused) { try { media.pause(); } catch {} }
+  const view = views.showcase;
+  if (!view) return;
+  const generation = ++showcaseRender;
+  view.inert = true;
+  view.setAttribute("aria-busy", "true");
+
+  try {
+    const manifest = await loadShowcase();
+    if (generation !== showcaseRender || view.hidden) return;
+    state.showcase = manifest;
+    for (const media of view.querySelectorAll("audio, video")) {
+      if (!media.paused) { try { media.pause(); } catch {} }
+    }
+    showcaseController = bindShowcaseActions(view, {
+      getManifest: () => state.showcase || manifest,
+      getLang: () => lang,
+      T,
+      r2MediaBase: config.r2MediaBase || "/media",
+      onPauseStation: () => {
+        if (state.mode === "live" && !state.paused) pauseLive();
+        else if (radio.busy) radio.pause();
+      },
+    });
+    view.innerHTML = renderShowcaseHtml(manifest, {
+      lang,
+      t: T(),
+      filter: showcaseController?.getFilter?.() || "all",
+      r2MediaBase: config.r2MediaBase || "/media",
+    });
+  } finally {
+    if (generation === showcaseRender) {
+      view.inert = false;
+      view.removeAttribute("aria-busy");
+    }
   }
-  showcaseController = bindShowcaseActions(views.showcase, {
-    getManifest: () => state.showcase || manifest,
-    getLang: () => lang,
-    T,
-    r2MediaBase: config.r2MediaBase || "/media",
-    onPauseStation: () => {
-      if (state.mode === "live" && !state.paused) pauseLive();
-      else if (radio.busy) radio.pause();
-    },
-  });
-  views.showcase.innerHTML = renderShowcaseHtml(manifest, {
-    lang,
-    t: T(),
-    filter: showcaseController?.getFilter?.() || "all",
-    r2MediaBase: config.r2MediaBase || "/media",
-  });
 }
 
 function syncOnairPassAlong(isKids) {
@@ -2862,6 +3506,19 @@ function renderStudioView() {
   bindStudioActions(views.studio, { getLang: () => lang, T });
 }
 
+views.about.addEventListener("keydown", (event) => {
+  const details = views.about.querySelector("#tavrem-disclosure");
+  if (!details) return;
+  const downFromReference = html.dataset.device === "tv" && event.key === "ArrowDown"
+    && event.target.matches('a[lang="art-x-tavrem"]');
+  const closeDetails = event.key === "Escape" && details.open && details.contains(event.target);
+  if (!downFromReference && !closeDetails) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (closeDetails) details.open = false;
+  details.querySelector("summary").focus();
+});
+
 function renderAbout() {
   views.about.innerHTML = renderAboutHtml(lang, T(), {
     scenes: state.catalog?.scenes?.length || 720,
@@ -2885,13 +3542,18 @@ function renderTvRail() {
   const m = radioMeta();
   const focused = document.activeElement?.dataset?.tv;
   const chLabel = state.channel === "kids" ? t.playingKids : state.channel === "radio" ? t.playingRadio : state.channel === "tv1948" ? t.playingTv1948 : a?.it.k === "jingle" ? (s ? `${t.jingle} · ${t.upNext.toLowerCase()}` : t.jingle) : t.playingTv;
-  const nowLine = state.channel === "kids" ? (m.rec || t.kidsIdle) : state.channel === "radio" ? (m.rec || t.radioIdle) : state.channel === "tv1948" ? (tvHls.now?.title || t.tv1948Idle) : s ? musicParts(s).title : a ? t.stingSub : "";
+  const tm = tv1948Meta();
+  const nowLine = state.channel === "kids" ? (m.rec || t.kidsIdle) : state.channel === "radio" ? (m.rec || t.radioIdle) : state.channel === "tv1948" ? ((tm.exactT17 ? tm.title : tvHls.now?.title) || t.tv1948Idle) : s ? musicParts(s).title : a ? t.stingSub : "";
+  const tv1948Sub = (tm.exactT17
+    ? [tm.composer, tm.musicTitle, tm.performer, tm.licence]
+    : [tm.composer || tm.performer, tm.musicTitle, tm.licence]).filter(Boolean).join(" · ") || t.tv1948Note;
+  const transport = transportView(t);
   $("#tvRail").innerHTML = `<div class="tv-rail__top"><span class="tv-rail__station">${esc(t.stationName)}</span><time class="tv-rail__clock">${hhmm(nowS())}</time>${isTvUa ? "" : `<button class="tv-btn tv-rail__exit" data-tv="exit" type="button" aria-label="${esc(t.tvExit)}">${icon("exit")}${esc(t.tvExit)}</button>`}</div>
-    <div class="onair__head"><span class="tv-rail__label">${esc(state.channel === "kids" ? "0+" : state.channel === "tv1948" ? "24/7" : a ? `${hhmm(a.block[0])}–${hhmm(a.block[1])}` : "")}</span><span class="stamp${state.paused ? " stamp--paused" : state.mode === "live" ? " stamp--live" : ""}">${esc(state.paused ? t.paused : state.mode === "live" ? t.live : t.now)}</span></div>
+    <div class="onair__head"><span class="tv-rail__label">${esc(state.channel === "kids" ? "0+" : state.channel === "tv1948" ? "24/7" : a ? `${hhmm(a.block[0])}–${hhmm(a.block[1])}` : "")}</span><span class="stamp${transport.stamp}">${esc(transport.status)}</span></div>
     <p class="tv-rail__program">${esc(state.channel === "kids" ? programName(radio.program || kidsProgramNow()) : state.channel === "tv1948" ? t.tv1948 : a ? programName(a.block[2]) : "")}</p>
     <p class="tv-rail__label">${esc(chLabel)}</p>
     <p class="tv-rail__now">${esc(nowLine)}</p>
-    ${s ? `<p class="tv-rail__book">${esc(bookLine(s))}</p><p class="tv-rail__scene">${esc(sceneText(s).scene)}</p>` : state.channel === "tv1948" ? `<p class="tv-rail__book">${esc(t.tv1948Note)}</p>` : state.channel === "kids" ? `<p class="tv-rail__book">${esc(t.kidsNote)}</p>` : state.channel === "radio" && m.scene ? `<p class="tv-rail__book">${esc(bookLine(m.scene))}</p><p class="tv-rail__scene">${esc(sceneText(m.scene).scene)}</p>` : state.channel === "radio" && m.rec ? `<p class="tv-rail__book">${esc([m.composer || m.artist, m.label, m.year, m.licence].filter(Boolean).join(" · "))}</p>` : ""}
+    ${s ? `<p class="tv-rail__book">${esc(bookLine(s))}</p><p class="tv-rail__scene">${esc(sceneText(s).scene)}</p>` : state.channel === "tv1948" ? `<p class="tv-rail__book">${esc(tv1948Sub)}</p>${tv1948FilmCredit(tm, "tv-rail__scene")}` : state.channel === "kids" ? `<p class="tv-rail__book">${esc(t.kidsNote)}</p>` : state.channel === "radio" && m.scene ? `<p class="tv-rail__book">${esc(bookLine(m.scene))}</p><p class="tv-rail__scene">${esc(radioGradeLabel(m.radioGrade, lang))}</p>` : state.channel === "radio" && m.rec ? `<p class="tv-rail__book">${esc([m.composer || m.artist, m.label, m.year, m.licence].filter(Boolean).join(" · "))}</p>` : ""}
     <div class="tv-rail__next" id="tvNext"></div>`;
   if (focused === "exit") $('#tvRail [data-tv="exit"]')?.focus();
   const tvNextBox = $("#tvNext");
@@ -2921,17 +3583,21 @@ function renderTvRail() {
 function renderTvCtl() {
   if (!state.tv) return;
   const t = T(), focused = document.activeElement?.dataset?.tv;
-  const live = state.mode === "live" && !state.paused && !(isAudioChannel() && !radio.busy) && !(state.channel === "tv1948" && !tvHls.busy);
+  const transport = transportView(t);
   const k = html.dataset.skin;
   const chText = state.channel === "kids" ? t.kids : state.channel === "radio" ? t.radio : state.channel === "tv1948" ? t.tv1948 : t.tv;
+  const audioControls = isAudioChannel() || (state.channel === "tv" && state.projector);
+  const showLamp = audioControls || (state.channel === "tv1948" && tvHls.amM3u8);
+  const showBg = (audioControls || state.channel === "tv1948") && radio.mayGraph();
   $("#tvCtl").innerHTML = `
-    <button class="tv-btn tv-btn--primary" data-tv="play" type="button">${live ? `${icon("pause")}${esc(t.pause)}` : `${icon("play")}${esc(state.paused ? t.backLive : t.tuneIn)}`}</button>
+    <button class="tv-btn tv-btn--primary" data-tv="play" type="button"${tuneUnavailable() ? " disabled" : ""}>${icon(transport.iconName)}${esc(transport.action)}</button>
     <button class="tv-btn" data-tv="channel" type="button">${icon(state.channel)}${esc(chText)} <small>${esc(t.tvChannel)}</small></button>
     <button class="tv-btn" data-tv="look" type="button">${esc(t["skinShort_" + k])} <small>${esc(t.tvLook)}</small></button>
-    <button class="tv-btn" data-tv="lamp" type="button">${esc(t["lamp_" + radio.lamp])} <small>${esc(t.lamp)}</small></button>
-    <button class="tv-btn" data-tv="bg" type="button">${icon("eq")}${esc(t["bgShort_" + radio.bgMode])} <small>${esc(t.tvBg)}</small></button>
+    ${showLamp ? `<button class="tv-btn" data-tv="lamp" type="button">${esc(t["lamp_" + selectedTone()])} <small>${esc(t.lamp)}</small></button>` : ""}
+    ${showBg ? `<button class="tv-btn" data-tv="bg" type="button">${icon("eq")}${esc(t["bgShort_" + radio.bgMode])} <small>${esc(t.tvBg)}</small></button>` : ""}
     <div class="tv-btn" data-tv="vol" role="slider" tabindex="0" aria-orientation="vertical" aria-label="${esc(t.volume)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(volumeCtl.get())}" aria-valuetext="${Math.round(volumeCtl.get())}%">${icon("vol")}${Math.round(volumeCtl.get())}% <small>▲▼</small></div>
     <button class="tv-btn" data-tv="scene" type="button">${icon("book")}${esc(t.tvScene)}</button>
+    ${state.channel !== "kids" ? `<button class="tv-btn" data-tv="tavrem" type="button" aria-label="Tavrem" aria-haspopup="dialog" aria-controls="tavrem-preview">TAV</button>` : ""}
   `;
   $("#tvHint").textContent = t.tvHint;
   if (focused) $(`#tvCtl [data-tv="${focused}"]`)?.focus();
@@ -2946,19 +3612,16 @@ $("#tvCtl").addEventListener("click", (e) => {
   else if (act === "channel") setChannel(CHANNELS[(CHANNELS.indexOf(state.channel) + 1) % CHANNELS.length]);
   else if (act === "look") setSkin(SKINS[(SKINS.indexOf(html.dataset.skin) + 1) % SKINS.length]);
   else if (act === "lamp") {
-    const prev = radio.lamp;
-    const order = ["clean", "warm", "am"];
-    let nx = order[(order.indexOf(radio.lamp) + 1) % 3];
-    if (nx === "am" && radio.airplay.active) nx = "clean";
-    markEngaged();
-    lampCtl.set(nx); radio.setLamp(nx); save("lamp", nx); noteFilterChange("lamp", prev, nx); renderTvCtl();
+    const order = toneModes();
+    setTone(order[(order.indexOf(selectedTone()) + 1) % order.length]);
   } else if (act === "bg") {
+    if (!radio.mayGraph()) return;
     const prev = radio.bgMode;
-    let nx = BG_MODES[(BG_MODES.indexOf(radio.bgMode) + 1) % BG_MODES.length];
-    if (nx !== "off" && radio.airplay.active) nx = "off";
+    const nx = BG_MODES[(BG_MODES.indexOf(radio.bgMode) + 1) % BG_MODES.length];
     markEngaged();
     bgCtl.set(nx); radio.setBgMode(nx); tvHls.setBgMode(nx); save("bg", nx); noteFilterChange("bg", prev, nx); renderTvCtl();
   } else if (act === "scene") openSceneDialog();
+  else if (act === "tavrem") openTavremPreview();
   else if (act === "exit") exitTv();
 });
 
@@ -2968,26 +3631,50 @@ $("#tvCtl").addEventListener("keydown", (e) => {
   e.preventDefault(); e.stopPropagation();
   const v = Math.max(0, Math.min(100, volumeCtl.get() + (e.key === "ArrowUp" ? 5 : -5)));
   markEngaged();
-  volumeCtl.set(v); radio.setVolume(v / 100); tvHls.setVolume(v / 100); if (identVideoEl) { identVideoEl.volume = Math.max(0, Math.min(1, v / 100)); identVideoEl.muted = v <= 0; } applyYtVolume(v); save("volume", v);
+  volumeCtl.set(v);
+  save(`volume:${state.channel}`, v);
+  applyChannelVolume(v);
   renderTvCtl();
 });
 
+function whyDialogBody() {
+  return whyBodyHtml({ includeLinks: false }) || `<p>${esc(T().whyRadioIdle)}</p>`;
+}
+
 function openSceneDialog() {
+  if (state.dialogClose) return;
   const t = T();
-  const body = whyBodyHtml({ includeLinks: false });
   const box = document.createElement("div");
   box.className = "tv-dialog";
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
   box.setAttribute("aria-label", t.why);
-  box.innerHTML = `<div class="tv-dialog__card"><p class="tv-rail__label">${esc(t.why)}</p>${body || `<p>${esc(t.whyRadioIdle)}</p>`}
+  box.innerHTML = `<div class="tv-dialog__card"><p class="tv-rail__label">${esc(t.why)}</p><div class="tv-dialog__body">${whyDialogBody()}</div>
     <button class="tv-btn tv-btn--primary" type="button" data-close>${esc(t.tvExit)}</button></div>`;
   $("#air").append(box);
-  $("#tvCtl").inert = true;
-  const close = () => { box.remove(); $("#tvCtl").inert = false; $('#tvCtl [data-tv="scene"]')?.focus(); };
-  box.querySelector("[data-close]").addEventListener("click", close);
-  box.querySelector("[data-close]").focus();
+  const background = [];
+  for (let branch = box; branch !== document.body; branch = branch.parentElement) {
+    for (const sibling of branch.parentElement.children) {
+      if (sibling !== branch && sibling instanceof HTMLElement && !sibling.hasAttribute("inert")) {
+        sibling.setAttribute("inert", "");
+        background.push(sibling);
+      }
+    }
+  }
+  const closeButton = box.querySelector("[data-close]");
+  const close = ({ restoreFocus = true } = {}) => {
+    state.dialogClose = null;
+    box.remove();
+    for (const sibling of background) sibling.removeAttribute("inert");
+    if (restoreFocus) $('#tvCtl [data-tv="scene"]')?.focus();
+  };
+  closeButton.addEventListener("click", () => close());
+  box.addEventListener("keydown", (event) => {
+    // The scene dialog has one interactive control.
+    if (event.key === "Tab") event.preventDefault();
+  });
   state.dialogClose = close;
+  closeButton.focus();
 }
 
 function enterTv() {
@@ -2999,20 +3686,21 @@ function enterTv() {
   renderSharedFooter($("#siteFooter"), { lang, t: T(), legalPublished: config.legalPublished, isPreview, isKids: state.channel === "kids", isTv: true });
   renderTelemetrySlip();
   for (const el of document.querySelectorAll("#top, #tabs, #siteFooter, .skip")) el.inert = true;
-  for (const el of document.querySelectorAll("#volume, #tuner, #flipSetBtn, #lamp [role=radio], #bgEq [role=radio]")) el.tabIndex = -1;
+  for (const el of document.querySelectorAll("#volume, #tuner, #deckToggle, #flipSetBtn, #lamp [role=radio], #bgEq [role=radio], #deckSkins [role=radio]")) el.tabIndex = -1;
   renderTvRail();
   renderTvCtl();
   requestAnimationFrame(() => {
     meters.refresh();
     if (state.tv && !document.activeElement?.closest?.("#tvCtl, #tvRail, .tv-dialog")) $('#tvCtl [data-tv="play"]')?.focus();
   });
-  if (state.mode === "idle") tuneIn({ auto: true }).then(() => renderTvCtl());
+  if (state.mode === "idle" && !state.tuneRequest) tuneIn({ auto: true }).then(() => renderTvCtl());
   clearInterval(state.tvClock);
   state.tvClock = setInterval(() => { const c = $(".tv-rail__clock"); if (c) c.textContent = hhmm(nowS()); }, 15000);
 }
 
 function exitTv() {
   if (!state.tv || isTvUa) return;
+  state.dialogClose?.();
   state.tv = false;
   delete html.dataset.device;
   $("#air").classList.remove("tv");
@@ -3020,8 +3708,10 @@ function exitTv() {
   renderTelemetrySlip();
   for (const el of document.querySelectorAll("#top, #tabs, #siteFooter, .skip")) el.inert = false;
   $("#volume").tabIndex = 0; $("#tuner").tabIndex = 0;
+  if ($("#deckToggle")) $("#deckToggle").tabIndex = 0;
   if ($("#flipSetBtn")) $("#flipSetBtn").tabIndex = 0;
-  lampCtl.set(radio.lamp);
+  renderSkins();
+  syncToneControl();
   bgCtl.set(radio.bgMode);
   clearInterval(state.tvClock);
   if (location.hash === "#tv") history.replaceState(null, "", "#air");
@@ -3031,7 +3721,8 @@ function exitTv() {
 
 initSpatial(document, {
   onBack: () => {
-    if (state.dialogClose && document.querySelector(".tv-dialog")) { state.dialogClose(); state.dialogClose = null; return true; }
+    if (tavremPreview.open) { tavremPreview.close(); return true; }
+    if (state.dialogClose) { state.dialogClose(); return true; }
     if (!isTvUa && state.tv) { exitTv(); return true; }
     return false;
   },
@@ -3059,6 +3750,8 @@ initSpatial(document, {
 
 /* ------------------------------------------------------------------ router (hash + clean pathname + 404) */
 function setTab(name) {
+  const leavingScene = name !== "air" && Boolean(state.dialogClose);
+  if (leavingScene) state.dialogClose({ restoreFocus: false });
   if (telSession.viewName && telSession.viewName !== name && telSession.viewStartMs) {
     const dwell_s = Math.round((Date.now() - telSession.viewStartMs) / 1000);
     if (dwell_s >= 1) trackTelemetry("section-dwell", { view: telSession.viewName, dwell_s });
@@ -3067,8 +3760,9 @@ function setTab(name) {
     telSession.viewName = name;
     telSession.viewStartMs = Date.now();
   }
-  if (name !== "air" && !views.air.hidden && (state.mode === "queue" || (state.mode === "live" && !isAudioChannel() && !state.paused))) {
-    if (state.mode === "live") pauseLive(); else player?.pauseVideo?.();
+  if (name !== "air" && !views.air.hidden) {
+    if (!isAudioChannel() && !state.paused && (state.tuneRequest || state.mode === "live")) pauseLive();
+    else if (state.mode === "queue") player?.pauseVideo?.();
   }
   if (name !== "showcase" && views.showcase && !views.showcase.hidden) {
     for (const m of views.showcase.querySelectorAll("audio, video")) {
@@ -3076,6 +3770,7 @@ function setTab(name) {
     }
   }
   for (const [k, el] of Object.entries(views)) el.hidden = k !== name;
+  if (leavingScene) $("#main").focus({ preventScroll: true });
   for (const a of document.querySelectorAll("[data-tab]")) {
     if (a.dataset.tab === name) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -3095,7 +3790,7 @@ function resolveRouteTarget() {
   return "404";
 }
 
-async function route() {
+async function route({ explicitHashChange = false } = {}) {
   const h = resolveRouteTarget();
   const [path, query] = h.split("?");
   const [tab, sub] = path.split("/");
@@ -3110,7 +3805,14 @@ async function route() {
   if (tab === "radio") { setTab("air"); await setChannel("radio", { fromRoute: true }); await refreshAir(); syncUrlState(); return; }
   if (tab === "kids") { setTab("air"); await setChannel("kids", { fromRoute: true }); await refreshAir(); syncUrlState(); return; }
   if (tab === "tv1948") { setTab("air"); await setChannel("tv1948", { fromRoute: true }); await refreshAir(); syncUrlState(); return; }
-  if (tab === "tv" || (html.dataset.device === "tv" && !state.tv)) { setTab("air"); await refreshAir(); enterTv(); syncUrlState(); return; }
+  if (tab === "tv" || (html.dataset.device === "tv" && !state.tv)) {
+    setTab("air");
+    if (tab === "tv" && state.channel !== "tv" && !params.get("channel")) await setChannel("tv", { fromRoute: true });
+    await refreshAir();
+    enterTv();
+    syncUrlState();
+    return;
+  }
   const name = views[tab] ? tab : "404";
   if ((name === "studio" && (state.channel === "kids" || state.tv || html.dataset.device === "tv")) || (name === "showcase" && state.channel === "kids")) {
     setTab("air");
@@ -3119,7 +3821,16 @@ async function route() {
     return;
   }
   setTab(name);
-  if (name === "air") { await refreshAir(); syncUrlState({ preserveRootEmpty: true }); return; }
+  if (name === "air") {
+    const fromInPageLink = !!state.inPageAirNav;
+    state.inPageAirNav = false;
+    if (explicitHashChange && !fromInPageLink && location.hash === "#air" && state.channel !== "tv") {
+      await setChannel("tv", { fromRoute: true });
+    }
+    await refreshAir();
+    syncUrlState({ preserveRootEmpty: true });
+    return;
+  }
   if (name === "shelf") { renderShelf(sub); syncUrlState(); return; }
   if (name === "find") { renderFind(query?.startsWith("q=") ? query.slice(2) : undefined); return; }
   if (name === "credits") await renderCredits();
@@ -3128,7 +3839,7 @@ async function route() {
   else if (name === "about") renderAbout();
   else if (name === "pricing") views.pricing.innerHTML = renderPricingHtml(lang, T());
   else if (name === "streams") {
-    views.streams.innerHTML = renderStreamsHtml(lang, T());
+    views.streams.innerHTML = renderStreamsHtml(lang, T(), { isKids: state.channel === "kids" || window.__pfKidsActive === true });
     bindStreamsActions(views.streams, { getLang: () => lang, T });
   }
   else if (name === "mcp") {
@@ -3140,7 +3851,12 @@ async function route() {
   else if (name === "404") views["404"].innerHTML = renderNotFoundHtml(lang);
   syncUrlState();
 }
-window.addEventListener("hashchange", () => { route(); if (!state.tv) $("#main").focus({ preventScroll: true }); });
+// In-page "#air" links (wordmark, On-air tab, back links) return to the current channel;
+// only a typed/bookmarked #air switches to TV.
+document.addEventListener("click", (e) => {
+  if (location.hash !== "#air" && e.target.closest?.('a[href="#air"]')) state.inPageAirNav = true;
+}, true);
+window.addEventListener("hashchange", () => { route({ explicitHashChange: true }); if (!state.tv) $("#main").focus({ preventScroll: true }); });
 
 async function refreshAir() {
   clearTimeout(state.airTimer);
@@ -3173,7 +3889,7 @@ async function refreshAir() {
       wait = Math.min(60, wait * 2);
     }
   }
-  loadCredits().then(() => { if (isAudioChannel()) renderAir(); });
+  refreshRadioCredits();
   if (!radio.title) radio.poll();
   if (!tvHls.now) tvHls.poll();
   await route();

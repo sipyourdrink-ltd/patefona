@@ -1,4 +1,4 @@
-"""Build the curated Child-Friendly Channel ('Patefona · Kids' / «Детская шкатулка», 0+).
+"""Build the curated Child-Friendly Channel ('Music Box 0+').
 
 Generates:
 - `app/radio/data/catalog-kids.json`: strict positive curation gate (`rights_scope == "world"`, 100% instrumental,
@@ -10,6 +10,8 @@ Generates:
   zero `ассоциация / association` tags, full CC attribution preserved).
 - `app/radio/station-kids.json`: `-18.0 LUFS` gentle bus, soft sine-chime jingles `none.json`, quiet time bells,
   and 3 age-calibrated dayparts (`morning_tales` 07-13, `music_box` 13-20, `bedtime` 20-07).
+
+The Kids schedule produced here is an input to the external receipt publisher.
 """
 from __future__ import annotations
 
@@ -509,8 +511,8 @@ def build_kids_catalog(cat: dict, clicks: dict[str, dict]) -> dict:
         "schema": cat.get("schema", "readaudiotistia.catalog/1"),
         "station_mode": "kids",
         "playlists": [
-            {"key": "KIDS-DAY", "title": "Детская шкатулка · день", "ids": day_ids},
-            {"key": "KIDS-SLEEP", "title": "Детская шкатулка · колыбельная", "ids": sleep_ids},
+            {"key": "KIDS-DAY", "title": "Music Box 0+ · день", "ids": day_ids},
+            {"key": "KIDS-SLEEP", "title": "Music Box 0+ · колыбельная", "ids": sleep_ids},
         ],
         "scenes": scenes_out,
         "videos": videos_out,
@@ -519,7 +521,7 @@ def build_kids_catalog(cat: dict, clicks: dict[str, dict]) -> dict:
 
 def build_kids_station() -> dict:
     return {
-        "station": "readaudiotistia-radio-kids",
+        "station": "patefona-radio-kids",
         "tz": "Europe/Moscow",
         "epoch": "2026-11-29",
         "jingles": "none.json",  # soft built-in two-tone sine chime only; zero adult voice/literary liners

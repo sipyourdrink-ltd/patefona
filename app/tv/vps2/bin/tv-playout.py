@@ -287,25 +287,25 @@ def write_m3u_files():
     playlists = {
         "patefona-tv.m3u": (
             "#EXTM3U\n"
-            "#EXTINF:-1,Patefona TV · 1948 (Video + Tube Audio)\n"
+            "#EXTINF:-1,Patefona · EMPTY-V: 1948 (Video + Tube Audio)\n"
             "https://tv.patefona.com/tv/live.m3u8\n"
         ),
         "patefona-tv-audio.m3u": (
             "#EXTM3U\n"
-            "#EXTINF:-1,Patefona · Channel II (TV Audio Only)\n"
+            "#EXTINF:-1,Patefona · EMPTY-V: 1948 (Audio Only)\n"
             "https://tv.patefona.com/tv/audio.m3u8\n"
         ),
         "patefona-streams.m3u": (
             "#EXTM3U\n"
-            "#EXTINF:-1,Patefona · Channel I Radio (Valve / Ламповый)\n"
+            "#EXTINF:-1,Patefona · Radio (Valve / Ламповый)\n"
             "https://patefona.com/radio-warm.mp3\n"
-            "#EXTINF:-1,Patefona · Channel I Radio (Clean / Чистый)\n"
+            "#EXTINF:-1,Patefona · Radio (Clean / Чистый)\n"
             "https://patefona.com/radio.mp3\n"
-            "#EXTINF:-1,Patefona · Channel I Radio (World PD <=1925 — Cafes & Worldwide)\n"
+            "#EXTINF:-1,Patefona · Radio (World PD <=1925 — Cafes & Worldwide)\n"
             "https://patefona.com/radio-world.mp3\n"
-            "#EXTINF:-1,Patefona · Channel II TV (Audio Only AAC 128k)\n"
+            "#EXTINF:-1,Patefona · EMPTY-V: 1948 (Audio Only AAC 128k)\n"
             "https://tv.patefona.com/tv/audio.m3u8\n"
-            "#EXTINF:-1,Patefona · Channel II TV 1948 (Video 640x480 + Tube Audio)\n"
+            "#EXTINF:-1,Patefona · EMPTY-V: 1948 (Video 640x480 + Tube Audio)\n"
             "https://tv.patefona.com/tv/live.m3u8\n"
         ),
     }

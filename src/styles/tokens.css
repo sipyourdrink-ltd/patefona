@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url("/legacy/style.css");
 
 /* Design tokens — mirror of app/site/style.css :root.
    Kept as CSS variables so legacy islands and new Tailwind utilities
@@ -68,3 +67,12 @@
 
 /* Legacy islands bridge — keeps app/site/style.css available for un-migrated DOM.
    Loaded via @import at the top of this file. */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

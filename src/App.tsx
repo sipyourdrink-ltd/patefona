@@ -1,12 +1,16 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { TopBar } from "./components/TopBar";
 import { AirView } from "./views/AirView";
 import { ShelfView } from "./views/ShelfView";
 import { FindView } from "./views/FindView";
 import { AboutView } from "./views/AboutView";
+import { StudioView } from "./views/StudioView";
+import { ShowcaseView } from "./views/ShowcaseView";
+import { HanukkahView } from "./views/HanukkahView";
 import { SiteFooter } from "./components/SiteFooter";
 import { usePreferences } from "./lib/usePreferences";
+import { useEffect } from "react";
 
 export function App() {
   const prefs = usePreferences();
@@ -30,6 +34,9 @@ export function App() {
           <Route path="/find" element={<FindView prefs={prefs} />} />
           <Route path="/about" element={<AboutView prefs={prefs} />} />
           <Route path="/credits" element={<AboutView prefs={prefs} initialTab="credits" />} />
+          <Route path="/studio" element={<StudioView prefs={prefs} />} />
+          <Route path="/showcase" element={<ShowcaseView prefs={prefs} />} />
+          <Route path="/hanukkah" element={<HanukkahView prefs={prefs} />} />
           <Route path="*" element={<AirView prefs={prefs} />} />
         </Routes>
       </main>

@@ -10,17 +10,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rotator as R  # noqa: E402
 
 
-def inputs():
-    if R.DEFAULT_CATALOG.is_file():
-        return R.load_inputs(R.DEFAULT_STATION, R.DEFAULT_CATALOG)
-    st = json.loads(R.DEFAULT_STATION.read_text())
+def inputs(station_path=None):
+    station_path = station_path or R.DEFAULT_STATION
+    if station_path == R.DEFAULT_STATION and R.DEFAULT_CATALOG.is_file():
+        return R.load_inputs(station_path, R.DEFAULT_CATALOG)
+    st = json.loads(station_path.read_text())
+    st.pop("time_marks", None)
     pool_keys = sorted({k for prog in st["programs"].values() for k in prog["pools"] if k != "*"})
     videos, scenes, playlists = {}, [], []
     for p_idx, p_key in enumerate(pool_keys):
         ids = []
         for i in range(18):
             vid = f"{p_key}_{i:02d}"
-            videos[vid] = {"dur": 210 + (i % 5) * 20, "playable": True, "title": f"Work {vid}"}
+            videos[vid] = {"dur": 210 + (i % 5) * 20, "playable": True, "title": f"Nocturne {vid}"}
             scenes.append({
                 "id": len(scenes) + 1,
                 "vid": vid,
@@ -32,6 +34,24 @@ def inputs():
     scenes.append({"id": len(scenes) + 1, "vid": None, "book": "LostBook", "author": "LostAuthor"})
     cat = {"videos": videos, "scenes": scenes, "playlists": playlists, "inputs_sha256": "cleanroom-synth"}
     return R.Inputs(st, cat, [], {"catalog": R.sha(R.canon(cat)), "station": R.sha(R.canon(st)), "jingles": "empty"})
+
+
+JAZZ_PROGRAM_INTROS = frozenset({
+    "program_intro__en__jazz-on-bones__jazz",
+    "program_intro__ru__dzhaz-na-ryobrakh__jazz",
+})
+WATCHED_PROGRAM_INTROS = frozenset({
+    "program_intro__en__songs-under-surveillance__watched",
+    "program_intro__ru__pesni-pod-nadzorom__watched",
+})
+
+
+def assert_no_jazz_intro_in_watched(case, days, jazz_intros=JAZZ_PROGRAM_INTROS):
+    rows = [it for d in days for it in d["items"]
+            if it["k"] == "jingle" and it.get("jk") == "program_intro" and it.get("p") == "watched"]
+    for it in rows:
+        case.assertNotIn(it["ref"], jazz_intros, it)
+    return rows
 
 
 class RotatorTest(unittest.TestCase):
@@ -90,6 +110,34 @@ class RotatorTest(unittest.TestCase):
                 if it["k"] == "jingle" and it["jk"] == "program_intro":
                     local = datetime.fromtimestamp(it["t"], tz)
                     self.assertEqual(R.program_at(self.inp, local), it["p"])
+
+    def test_watched_hymn_blocks_never_get_a_jazz_intro(self):
+        jingles = [
+            *[{"id": ref, "kind": "program_intro", "program": "jazz", "dur": 10}
+              for ref in sorted(JAZZ_PROGRAM_INTROS)],
+            *[{"id": ref, "kind": "program_intro", "program": "watched", "dur": 10}
+              for ref in sorted(WATCHED_PROGRAM_INTROS)],
+            {"id": "program_intro__generic", "kind": "program_intro", "dur": 8},
+            {"id": "station-id", "kind": "station_id", "dur": 6},
+        ]
+        for station_path in (R.DEFAULT_STATION, R.APP / "radio/station.json"):
+            inp = inputs(station_path)
+            with self.subTest(station=inp.station["station"]):
+                inp.jingles = jingles
+                days = list(R.replay(inp, date(2026, 12, 2)))
+                intros = [it for d in days for it in d["items"]
+                          if it["k"] == "jingle" and it.get("jk") == "program_intro"]
+                rows = assert_no_jazz_intro_in_watched(self, days)
+                self.assertTrue(rows, "synthetic replay has no watched program_intro row to check")
+                self.assertTrue({it["ref"] for it in rows} & WATCHED_PROGRAM_INTROS)
+                for jazz in sorted(JAZZ_PROGRAM_INTROS):
+                    with self.assertRaises(AssertionError):
+                        assert_no_jazz_intro_in_watched(self, [{"items": [dict(rows[0], ref=jazz)]}])
+                watched = next(it for it in intros if it.get("p") == "watched")
+                self.assertEqual(assert_no_jazz_intro_in_watched(self, [{"items": [watched]}]), [watched])
+                jazz_rows = [it for it in intros if it.get("p") == "jazz" and it["ref"] in JAZZ_PROGRAM_INTROS]
+                self.assertTrue(jazz_rows, "synthetic replay has no Jazz on the Bones program_intro row to check")
+                self.assertEqual(assert_no_jazz_intro_in_watched(self, [{"items": [jazz_rows[0]]}]), [])
 
     def test_no_video_rest_relaxation(self):
         relaxed = [it for d in self.days for it in d["items"] if "video_rest" in it.get("relaxed", [])]

@@ -232,3 +232,30 @@ const { slider } = await import(path.join(HERE, "js/controls.js"));
     "playQueue must adopt the TV volume before playQueueAt(start)");
   console.log("PASS 6: served app parity, projector radio volume & queue volume adoption verified");
 }
+
+// 7. P04: channel-specific surfaces must include every bitmap referenced by app.js.
+{
+  const appSrc = fs.readFileSync(path.join(HERE, "app.js"), "utf-8");
+  const assets = [
+    "corner-bug-empty-v-e04a42f3b147.png",
+    "corner-bug-empty-v-1948-b8ad4b24b680.png",
+    "corner-bug-radio-1c4b4f60827f.png",
+    "corner-bug-music-box-0-plus-0842ed28b86b.png",
+    "channel-plate-empty-v-363b3895e4a1.png",
+  ];
+  for (const name of assets) {
+    assert.ok(appSrc.includes(name), `app.js must reference ${name}`);
+    const asset = path.join(HERE, "img", name);
+    assert.ok(fs.existsSync(asset) && fs.statSync(asset).size > 0, `missing channel surface asset: ${name}`);
+  }
+  const indexSrc = fs.readFileSync(path.join(HERE, "index.html"), "utf-8");
+  const servedCssName = indexSrc.match(/<link rel="stylesheet" href="(style-channel-graphics-[a-f0-9]+\.css)">/)?.[1];
+  assert.ok(servedCssName, "index.html must load a content-addressed channel graphics stylesheet");
+  const servedCssPath = path.join(HERE, servedCssName);
+  assert.ok(fs.existsSync(servedCssPath), `missing served channel graphics stylesheet: ${servedCssName}`);
+  const cssSrc = fs.readFileSync(servedCssPath, "utf-8");
+  assert.ok(cssSrc.includes(".channel-bug {"), "channel bug needs an overlay rule");
+  assert.ok(cssSrc.includes(".channel-bug img {"), "channel bug bitmap must fit the tube");
+  assert.ok(cssSrc.includes(".empty-v-plate img {"), "EMPTY-V plate needs a responsive width rule");
+  console.log("PASS 7: Radio, EMPTY-V and EMPTY-V:1948 surface assets verified");
+}

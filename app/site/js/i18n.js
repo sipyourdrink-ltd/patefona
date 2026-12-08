@@ -354,6 +354,11 @@ export const I18N = {
     studioWheelDesc: "В классической радиошколе Майкла Кита программный директор расчерчивает сутки по двухчасовым поясам. Нажмите на любой сектор, чтобы увидеть схему часа и открыть её строку в app/radio/station.json.",
     studioWheelAria: "Суточное клок-колесо эфира",
     studioWheelCenterTz: "МСК · 24 Ч",
+    radioAssocLabels: {
+      likely: "вероятно, в книге звучит эта же музыка",
+      assoc: "Редакция подобрала эту запись к сцене",
+      sceneAssoc: "Музыку к этой сцене подобрала редакция",
+    },
     studioWheelChipsAria: "Двухчасовые рубрики эфира",
     studioClockTypeLabel: "схема часа",
     studioClockPatternNote: "Последовательность слотов внутри часа (после сигнала точного времени :00 и получасового боя :30):",
@@ -747,6 +752,11 @@ export const I18N = {
     studioWheelDesc: "In Michael Keith's radio craft, the Program Director maps the 24-hour dial into two-hour dayparts. Select any wedge to inspect its hour slot pattern and open the matching line in app/radio/station.json.",
     studioWheelAria: "24-hour broadcast clockwheel",
     studioWheelCenterTz: "MSK · 24 H",
+    radioAssocLabels: {
+      likely: "probably the same music as in the book",
+      assoc: "Editorial selection for this scene.",
+      sceneAssoc: "Music selected by the editors for this scene.",
+    },
     studioWheelChipsAria: "Two-hour broadcast dayparts",
     studioClockTypeLabel: "hour clock",
     studioClockPatternNote: "Slot sequence across the hour (framed by :00 observatory pips and :30 half-hour chime):",

@@ -50,6 +50,18 @@ for (const [pid, pair] of Object.entries(PROGRAMS)) {
   }
 }
 
+// 1b. Runtime contracts: subkey maps consumed by name from other modules
+for (const lang of ["ru", "en"]) {
+  const labels = I18N[lang]?.radioAssocLabels;
+  if (!labels || typeof labels !== "object") {
+    fail(`I18N.${lang}.radioAssocLabels missing (radioGradeLabel reads it by grade name)`);
+    continue;
+  }
+  for (const g of ["likely", "assoc", "sceneAssoc"]) {
+    if (typeof labels[g] !== "string" || !labels[g]) fail(`I18N.${lang}.radioAssocLabels.${g} missing or empty`);
+  }
+}
+
 // 2. index.html: [data-i18n] coverage & zero hardcoded Cyrillic in body (outside bilingual <noscript>)
 const htmlRaw = fs.readFileSync(path.join(HERE, "index.html"), "utf-8");
 for (const m of htmlRaw.matchAll(/data-i18n="([^"]+)"/g)) {

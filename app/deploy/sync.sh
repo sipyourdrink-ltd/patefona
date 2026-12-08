@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # One-command redeploy of the Patefona station to the VPS: site + radio schedule/catalog/library + AI mixer code, then restart playout.
-#   app/deploy/sync.sh [--no-restart] [--dry-run] [--data-only-site] [--site-only]
+#   app/deploy/sync.sh [--no-restart] [--dry-run] [--data-only-site] [--site-only] [--prune-site]
 # --data-only-site ships the repo-tracked site/data + site/jingles files additively (no --delete), e.g. while a UI
 # change is still in progress locally. --site-only ships the page code and the same data files but skips radio.
+# --prune-site is the only way to delete anything under site/; it still excludes the host-owned set below.
 # Host-owned site/data (catalog.json, showcase*, schedule/, credits, book-music, author-pd-meta) is NEVER deleted:
 # those files are generated/kept on the host and an rsync --delete against the near-empty public tree wiped them
 # on 2026-12-08 (schedule/index.json, pinned showcase catalogues). Keep the excludes below in sync with that set.
@@ -15,15 +16,17 @@ set -euo pipefail
 APP="$(cd "$(dirname "$0")/.." && pwd)"
 HOST="${PATEFONA_SSH:?set PATEFONA_SSH to the SSH target for the radio host}"
 DEST=/srv/patefona
-RESTART=1; DRY=(); SITE_UI=1; SITE_ONLY=0
+RESTART=1; DRY=(); SITE_UI=1; SITE_ONLY=0; PRUNE_SITE=0
 for a in "$@"; do case "$a" in
   --no-restart) RESTART=0 ;;
   --dry-run) DRY=(--dry-run); RESTART=0 ;;
   --data-only-site) SITE_UI=0 ;;
   --site-only) SITE_ONLY=1 ;;
-  *) echo "usage: $0 [--no-restart] [--dry-run] [--data-only-site] [--site-only]" >&2; exit 2 ;;
+  --prune-site) PRUNE_SITE=1 ;;
+  *) echo "usage: $0 [--no-restart] [--dry-run] [--data-only-site] [--site-only] [--prune-site]" >&2; exit 2 ;;
 esac; done
 # Host-owned site/data: generated on the host or restored from backups; --delete must never touch them.
+# /idents/ is a dev symlink into the private tree and the host keeps its own ident films — never replace it.
 HOST_OWNED=(
   --exclude=/data/catalog.json
   --exclude=/data/catalog-kids.json
@@ -36,9 +39,20 @@ HOST_OWNED=(
   --exclude=/data/radio-credits.json
   --exclude=/data/radio-credits-titles-*.json
   --exclude=/data/idents-g05-*.json
+  --exclude=/idents
+  --exclude=/idents/
 )
 R=(rsync -rltz --delete --chmod=D755,F644 --exclude .DS_Store --exclude __pycache__ ${DRY[@]+"${DRY[@]}"})
 P=(rsync -rltz --chmod=D755,F644 ${DRY[@]+"${DRY[@]}"})
+# macOS ships openrsync (no GNU --chmod=D755,F644); prefer a real rsync 3.x when it is installed
+if ! rsync --chmod=D755,F644 --version >/dev/null 2>&1; then
+  RSYNC_BIN=""
+  for c in /opt/homebrew/bin/rsync /usr/local/bin/rsync; do
+    if [ -x "$c" ] && "$c" --chmod=D755,F644 --version >/dev/null 2>&1; then RSYNC_BIN="$c"; break; fi
+  done
+  [ -n "$RSYNC_BIN" ] || { echo "refusing: no rsync with GNU --chmod support (install rsync via homebrew)" >&2; exit 1; }
+  R=("$RSYNC_BIN" "${R[@]:1}"); P=("$RSYNC_BIN" "${P[@]:1}")
+fi
 
 LOCK=/tmp/patefona-sync.lock
 # the lock is a symlink whose target is the owner pid (ln -s is atomic)
@@ -61,16 +75,20 @@ fi
 
 # the scheduler appends schedule days on the host: keep it from writing while the local build lands
 [ "${#DRY[@]}" -gt 0 ] || ssh "$HOST" "cd $DEST/deploy && docker compose stop scheduler" || true
+# site/ is additive by default: the host keeps historical content-addressed bundles, tavrem/, press/, and
+# generated data that the public tree does not carry. A 2026-12-08 --delete wiped those; deletion is now
+# opt-in via --prune-site, which still excludes the host-owned set above.
+SITE_SYNC=("${P[@]}" "${HOST_OWNED[@]}")
+if [ "$PRUNE_SITE" = 1 ]; then SITE_SYNC=("${R[@]}" "${HOST_OWNED[@]}"); fi
 if [ "$SITE_UI" = 1 ]; then
-  # --delete is safe here only because HOST_OWNED keeps generated site/data and schedule/ out of scope
-  "${R[@]}" "${HOST_OWNED[@]}" --exclude 'test_*.mjs' --exclude 'tools/' "$APP/site/" "$HOST:$DEST/site/"
+  "${SITE_SYNC[@]}" --exclude 'test_*.mjs' --exclude 'tools/' "$APP/site/" "$HOST:$DEST/site/"
 else
-  # additive on purpose: the public tree holds only the repo-tracked data files; never --delete host-owned ones
-  "${P[@]}" "$APP/site/data/" "$HOST:$DEST/site/data/"
+  "${SITE_SYNC[@]}" "$APP/site/data/" "$HOST:$DEST/site/data/"
   [ -d "$APP/site/jingles" ] && "${P[@]}" "$APP/site/jingles/" "$HOST:$DEST/site/jingles/"
 fi
 if [ "$SITE_ONLY" = 1 ]; then
-  [ "${#DRY[@]}" -gt 0 ] || ssh "$HOST" "cd $DEST/deploy && docker compose up -d web scheduler"
+  if [ "${#DRY[@]}" -gt 0 ]; then echo "dry run: site only, nothing started or restarted"; exit 0; fi
+  ssh "$HOST" "cd $DEST/deploy && docker compose up -d web scheduler"
   echo "synced (site only). verify: curl -sI https://patefona.com"
   exit 0
 fi

@@ -289,8 +289,8 @@
   transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .btn:hover { background: var(--ink-2); border-color: var(--ink-2); color: var(--surface); }
-[data-theme="dark"] .btn:not(.btn--primary):not(.btn--ghost) { background: #383734; border-color: rgba(230, 226, 216, 0.20); color: #E6E2D8; }
-[data-theme="dark"] .btn:not(.btn--primary):not(.btn--ghost):hover { background: #262624; border-color: #A39E93; color: #E6E2D8; }
+[data-theme="dark"] .btn:not(.btn--primary):not(.btn--ghost) { background: var(--pill-thumb); border-color: var(--pill-thumb-border); color: var(--pill-thumb-ink); }
+[data-theme="dark"] .btn:not(.btn--primary):not(.btn--ghost):hover { background: var(--room-3); border-color: var(--ink-2); color: var(--pill-thumb-ink); }
 .btn:active { transform: translateY(1px); }
 .btn--primary { background: var(--brick-ink); border-color: var(--brick-ink); color: #F7F0DF; }
 .btn--primary:hover { background: var(--brick-deep); border-color: var(--brick-deep); color: #F7F0DF; box-shadow: var(--sh-1); }

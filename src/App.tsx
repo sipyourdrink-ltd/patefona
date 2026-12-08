@@ -1,0 +1,39 @@
+import React, { useEffect } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { TopBar } from "./components/TopBar";
+import { AirView } from "./views/AirView";
+import { ShelfView } from "./views/ShelfView";
+import { FindView } from "./views/FindView";
+import { AboutView } from "./views/AboutView";
+import { SiteFooter } from "./components/SiteFooter";
+import { usePreferences } from "./lib/usePreferences";
+
+export function App() {
+  const prefs = usePreferences();
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = prefs.theme;
+    document.documentElement.dataset.variant = prefs.variant;
+    document.documentElement.dataset.skin = prefs.skin;
+    document.documentElement.lang = prefs.lang;
+  }, [prefs.theme, prefs.variant, prefs.skin, prefs.lang]);
+
+  return (
+    <>
+      <TopBar prefs={prefs} />
+      <main id="main" className="pf-main">
+        <Routes>
+          <Route path="/" element={<Navigate to="/air" replace />} />
+          <Route path="/air" element={<AirView prefs={prefs} />} />
+          <Route path="/shelf" element={<ShelfView prefs={prefs} />} />
+          <Route path="/shelf/:id" element={<ShelfView prefs={prefs} />} />
+          <Route path="/find" element={<FindView prefs={prefs} />} />
+          <Route path="/about" element={<AboutView prefs={prefs} />} />
+          <Route path="/credits" element={<AboutView prefs={prefs} initialTab="credits" />} />
+          <Route path="*" element={<AirView prefs={prefs} />} />
+        </Routes>
+      </main>
+      <SiteFooter prefs={prefs} />
+    </>
+  );
+}

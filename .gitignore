@@ -1,0 +1,12 @@
+.superpowers/
+node_modules/
+dist/
+*.mp3
+*.wav
+*.mp4
+*.webm
+*.woff2
+*.png
+*.woff
+.DS_Store
+*.local

@@ -145,6 +145,7 @@
 .pf [hidden] { display: none !important; }
 .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 60; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: var(--r-xs); }
+.skip:focus-visible { outline-offset: 0; }
 .skip:focus { left: 8px; }
 
 .eyebrow, .kicker, .section-title { font: 700 var(--fs-xs)/1.25 var(--sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-2); }
@@ -292,7 +293,33 @@
 [data-theme="dark"] .btn:not(.btn--primary):not(.btn--ghost):hover { background: #262624; border-color: #A39E93; color: #E6E2D8; }
 .btn:active { transform: translateY(1px); }
 .btn--primary { background: var(--brick-ink); border-color: var(--brick-ink); color: #F7F0DF; }
-.btn--primary:hover { background: var(--brick-deep); border-color: var(--brick-deep); color: #F7F0DF; }
+.btn--primary:hover { background: var(--brick-deep); border-color: var(--brick-deep); color: #F7F0DF; box-shadow: var(--sh-1); }
+.btn--primary:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):active,
+.btn--primary[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) { background: var(--brick-deep); border-color: var(--brick-deep); color: #F7F0DF; box-shadow: var(--sh-inset); }
+/* Premium signal-feedback layer (solid tokens only; no new shadows, gradients, glow or loops)
+   One signature move: the track signal lamp + meta reveal. Nav is a quiet underline,
+   showcase is a tonal panel lift, primary confirms the click via tokens. */
+.nav a { position: relative; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px;
+  background: var(--line-2); transition: right var(--t-fast) var(--ease);
+}
+.nav a:hover::after, .nav a:focus-visible::after { right: 0; }
+.nav a[aria-current="page"]::after { background: var(--brick-ink); right: 0; }
+.track { position: relative; }
+.track::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--brick-ink); opacity: 0; transition: opacity var(--t-fast) var(--ease);
+}
+.track:hover::before, .track:focus-visible::before, .track[aria-current="true"]::before { opacity: 1; }
+.track__where { opacity: 0; transform: translateY(-2px); transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.track:hover .track__where, .track:focus-visible .track__where, .track[aria-current="true"] .track__where { opacity: 1; transform: none; }
+.sc-card { border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface); padding: var(--s-3); transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+.sc-card:hover, .sc-card:focus-within { border-color: var(--ink); background: var(--paper-2); }
+@media (prefers-reduced-motion: reduce) {
+  .track__where { transform: none; }
+  .nav a::after { transition: none; }
+}
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
 .btn--ghost:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
 .btn--xl { min-height: 52px; padding: 0 var(--s-5); font-size: var(--fs-m); }

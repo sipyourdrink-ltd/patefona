@@ -253,8 +253,53 @@ for (const [absRel, { spec, importers }] of [...missingModules].sort(([a], [b]) 
   fail(`[missing content-addressed module] ${absRel} ("${spec}", imported by ${[...new Set(importers)].sort().join(", ")}) is not present in this checkout`);
 }
 
+// 5d. js/versions.json: every versioned module keeps its sha12 and the exact ?v= its importers must use.
+//     Browsers hold a ?v= URL for hours (Cloudflare Browser Cache TTL), so a content change without a bump
+//     ships stale code — this gate fails instead. After editing a file: refresh its {v, sha12} here AND the
+//     importers' ?v= query in the same commit.
+{
+  const versionsPath = path.join(HERE, "js", "versions.json");
+  if (!fs.existsSync(versionsPath)) {
+    fail("js/versions.json is missing (cache-bust gate)");
+  } else {
+    const versions = JSON.parse(fs.readFileSync(versionsPath, "utf-8"));
+    const importersByTarget = new Map();
+    for (const file of walkJs(HERE)) {
+      if (/^test_.*\.mjs$/.test(path.basename(file)) || file.includes(`${path.sep}vendor${path.sep}`)) continue;
+      const src = stripJsComments(fs.readFileSync(file, "utf-8"));
+      for (const m of src.matchAll(/\bfrom\s+"(\.[^"]+)"/g)) {
+        const spec = m[1];
+        const qIdx = spec.indexOf("?");
+        const bare = (qIdx === -1 ? spec : spec.slice(0, qIdx)).replace(/^\.\//, "");
+        const query = qIdx === -1 ? "" : spec.slice(qIdx + 1);
+        const relFile = path.relative(HERE, file);
+        const target = relFile.includes(`${path.sep}js${path.sep}`) || relFile.startsWith(`js${path.sep}`)
+          ? bare.replace(/^\.\.\//, "")
+          : `js/${bare.replace(/^js\//, "")}`;
+        const norm = bare.startsWith("js/") ? bare : (relFile.startsWith("js/") ? `js/${bare}` : `js/${bare.replace(/^js\//, "")}`);
+        const rec = importersByTarget.get(norm) || { queries: new Set(), importers: new Set() };
+        if (query.startsWith("v=")) rec.queries.add(query.slice(2));
+        rec.importers.add(relFile);
+        importersByTarget.set(norm, rec);
+      }
+    }
+    for (const [rel, rec] of Object.entries(versions)) {
+      const p = path.join(HERE, rel);
+      if (!fs.existsSync(p)) { fail(`js/versions.json lists missing file "${rel}"`); continue; }
+      const actual = sha12(p);
+      if (actual !== rec.sha12) {
+        fail(`[versions.json stale sha] ${rel}: sha12 ${rec.sha12} but file is ${actual}; update js/versions.json and every ?v=${rec.v} import in the same commit`);
+      }
+      const imported = importersByTarget.get(rel);
+      if (imported && imported.queries.size && !imported.queries.has(rec.v)) {
+        fail(`[versions.json v drift] ${rel}: importers use ?v=${[...imported.queries].join(",")} but js/versions.json pins v=${rec.v} (from ${[...imported.importers].sort().join(", ")})`);
+      }
+    }
+  }
+}
+
 if (failures.length) {
   console.error(`❌ test_i18n FAILED (${failures.length} issue(s)):\n- ` + failures.join("\n- "));
   process.exit(1);
 }
-console.log(`✅ test_i18n PASSED: ${ruKeys.length} UI keys in 1:1 RU/EN parity, 0 hardcoded UI strings, 100% playlist/author/book EN coverage.`);
+console.log(`✅ test_i18n PASSED: ${ruKeys.length} UI keys in 1:1 RU/EN parity, 0 hardcoded UI strings, 100% playlist/author/book EN coverage, cache-bust versions pinned.`);

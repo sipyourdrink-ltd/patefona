@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # One-command redeploy of the Patefona station to the VPS: site + radio schedule/catalog/library + AI mixer code, then restart playout.
-#   app/deploy/sync.sh [--no-restart] [--dry-run] [--data-only-site]
-# --data-only-site ships site/data and site/jingles but not the page code (html/css/js), e.g. while a UI change
-# is still in progress locally.
+#   app/deploy/sync.sh [--no-restart] [--dry-run] [--data-only-site] [--site-only]
+# --data-only-site ships the repo-tracked site/data + site/jingles files additively (no --delete), e.g. while a UI
+# change is still in progress locally. --site-only ships the page code and the same data files but skips radio.
+# Host-owned site/data (catalog.json, showcase*, schedule/, credits, book-music, author-pd-meta) is NEVER deleted:
+# those files are generated/kept on the host and an rsync --delete against the near-empty public tree wiped them
+# on 2026-12-08 (schedule/index.json, pinned showcase catalogues). Keep the excludes below in sync with that set.
 # Host: SSH target in ${PATEFONA_SSH:?} (user `deploy`), dir /srv/patefona, compose project `patefona`.
 # Ships no credentials: the Icecast passwords are generated on the host (/srv/patefona/secrets, 0600) and the
 # mixer's API keys live only in /srv/patefona/mixer-secrets/mixer.env (0600, created on the host).
@@ -12,13 +15,28 @@ set -euo pipefail
 APP="$(cd "$(dirname "$0")/.." && pwd)"
 HOST="${PATEFONA_SSH:?set PATEFONA_SSH to the SSH target for the radio host}"
 DEST=/srv/patefona
-RESTART=1; DRY=(); SITE_UI=1
+RESTART=1; DRY=(); SITE_UI=1; SITE_ONLY=0
 for a in "$@"; do case "$a" in
   --no-restart) RESTART=0 ;;
   --dry-run) DRY=(--dry-run); RESTART=0 ;;
   --data-only-site) SITE_UI=0 ;;
-  *) echo "usage: $0 [--no-restart] [--dry-run] [--data-only-site]" >&2; exit 2 ;;
+  --site-only) SITE_ONLY=1 ;;
+  *) echo "usage: $0 [--no-restart] [--dry-run] [--data-only-site] [--site-only]" >&2; exit 2 ;;
 esac; done
+# Host-owned site/data: generated on the host or restored from backups; --delete must never touch them.
+HOST_OWNED=(
+  --exclude=/data/catalog.json
+  --exclude=/data/catalog-kids.json
+  --exclude=/data/showcase.json
+  --exclude=/data/showcase-*.json
+  --exclude=/data/schedule/
+  --exclude=/data/author-pd-meta.json
+  --exclude=/data/book-music-cc0.json
+  --exclude=/data/book-music-cc0.csv
+  --exclude=/data/radio-credits.json
+  --exclude=/data/radio-credits-titles-*.json
+  --exclude=/data/idents-g05-*.json
+)
 R=(rsync -rltz --delete --chmod=D755,F644 --exclude .DS_Store --exclude __pycache__ ${DRY[@]+"${DRY[@]}"})
 P=(rsync -rltz --chmod=D755,F644 ${DRY[@]+"${DRY[@]}"})
 
@@ -44,11 +62,20 @@ fi
 # the scheduler appends schedule days on the host: keep it from writing while the local build lands
 [ "${#DRY[@]}" -gt 0 ] || ssh "$HOST" "cd $DEST/deploy && docker compose stop scheduler" || true
 if [ "$SITE_UI" = 1 ]; then
-  "${R[@]}" --exclude 'test_*.mjs' --exclude 'tools/' "$APP/site/" "$HOST:$DEST/site/"
+  # --delete is safe here only because HOST_OWNED keeps generated site/data and schedule/ out of scope
+  "${R[@]}" "${HOST_OWNED[@]}" --exclude 'test_*.mjs' --exclude 'tools/' "$APP/site/" "$HOST:$DEST/site/"
 else
-  "${R[@]}" "$APP/site/data/" "$HOST:$DEST/site/data/"
-  "${R[@]}" "$APP/site/jingles/" "$HOST:$DEST/site/jingles/"
+  # additive on purpose: the public tree holds only the repo-tracked data files; never --delete host-owned ones
+  "${P[@]}" "$APP/site/data/" "$HOST:$DEST/site/data/"
+  [ -d "$APP/site/jingles" ] && "${P[@]}" "$APP/site/jingles/" "$HOST:$DEST/site/jingles/"
 fi
+if [ "$SITE_ONLY" = 1 ]; then
+  [ "${#DRY[@]}" -gt 0 ] || ssh "$HOST" "cd $DEST/deploy && docker compose up -d web scheduler"
+  echo "synced (site only). verify: curl -sI https://patefona.com"
+  exit 0
+fi
+# radio tree is mandatory for a full sync: a missing library used to abort mid-run after the scheduler was stopped
+[ -d "$APP/radio/library" ] || { echo "refusing: $APP/radio/library is missing (use --site-only for a UI/data-only deploy)" >&2; exit 1; }
 # radio, in the order a running playout can live with: new files first (no --delete), then the catalog and
 # code that name them, then the schedule that plays them, and only then drop files nothing refers to any more
 "${P[@]}" "$APP/radio/library/" "$HOST:$DEST/radio/library/"

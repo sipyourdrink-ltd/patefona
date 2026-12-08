@@ -209,9 +209,9 @@ const { slider } = await import(path.join(HERE, "js/controls.js"));
 //    queue playback adopts the TV channel's own volume.
 {
   const appSrc = fs.readFileSync(path.join(HERE, "app.js"), "utf-8");
-  const servedSrc = fs.readFileSync(path.join(HERE, "app-radio-am-continuity-59a9a4383c3b.js"), "utf-8");
+  const servedSrc = fs.readFileSync(path.join(HERE, "app-radio-am-continuity-c588a891a4a3.js"), "utf-8");
   assert.equal(servedSrc, appSrc,
-    "index.html loads app-radio-am-continuity-59a9a4383c3b.js; it must be byte-identical to app.js");
+    "index.html loads app-radio-am-continuity-c588a891a4a3.js; it must be byte-identical to app.js");
 
   assert.ok(!appSrc.includes("{ emit: false }"), "P04 volume adoption must not pass redundant { emit: false }");
   const applyBody = appSrc.match(/function applyChannelVolume\(v\)\s*\{([\s\S]*?)\n\}/)?.[1] || "";

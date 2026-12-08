@@ -523,8 +523,31 @@ export const DIRECT_STREAMS = [
 
 export const COMBINED_M3U_URL = "https://tv.patefona.com/tv/patefona-streams.m3u";
 
-export function renderStreamsHtml(lang, t) {
+export function refreshListenDirectory(root, lang, kidsOnly) {
+  const list = root.querySelector("[data-listen-directory]");
+  if (!list) return;
+  const previews = [...root.querySelectorAll("[data-d115-preview]")];
+  const previewHadFocus = kidsOnly && previews.some(row => row.contains(document.activeElement));
+  for (const row of previews) row.hidden = kidsOnly;
+  const adult = [...list.querySelectorAll("[data-adult-listing]")];
+  if (!kidsOnly) {
+    if (!adult.length) list.insertAdjacentHTML("afterbegin", renderListenDirectoryGroups(lang, false));
+    return;
+  }
+  const needsFocus = previewHadFocus || adult.some(card => card.contains(document.activeElement));
+  for (const card of adult) card.remove();
+  if (needsFocus) list.querySelector("a")?.focus({ preventScroll: true });
+}
+
+export function renderStreamsHtml(lang, t, { isKids = false } = {}) {
   const isRu = lang === "ru";
+  const historicalSignalsCredit = isRu
+    ? "Исторические сигналы времени: голоса и звуковые эффекты созданы ИИ (ElevenLabs)"
+    : "Historical time signals: AI-generated voices and sound effects (ElevenLabs)";
+  const showcaseLink = `<a href="#showcase">${esc(t.navShowcase)}</a>`;
+  const monroviaPreview = isRu
+    ? `Записи «Монровия, 1972» пока доступны только в витрине «${showcaseLink}».`
+    : `The Monrovia 1972 recordings are currently available only as previews in ${showcaseLink}.`;
   const cards = DIRECT_STREAMS.map((s) => {
     const loc = isRu ? s.ru : s.en;
     const dlControl = s.m3uHref
@@ -535,6 +558,8 @@ export function renderStreamsHtml(lang, t) {
         <div>
           <h3 class="stream-card__title">${esc(loc.title)}</h3>
           <p class="stream-card__note">${esc(loc.note)}</p>
+          ${s.adultRadio ? `<p class="stream-card__note">${esc(historicalSignalsCredit)}</p>
+          <p class="stream-card__note" data-d115-preview${isKids ? " hidden" : ""}>${monroviaPreview}</p>` : ""}
         </div>
         <span class="licence-badge">${esc(s.spec)}</span>
       </div>
@@ -559,6 +584,7 @@ export function renderStreamsHtml(lang, t) {
       <p><a class="btn btn--primary" href="${esc(COMBINED_M3U_URL)}" download="patefona-streams.m3u">${icon("dl")}${esc(t.downloadAllM3u)}</a></p>
 
       <ul class="stream-list">${cards}</ul>
+      ${renderListenElsewhereHtml(isRu, isKids)}
 
       <section class="prose__sec">
         <h2 class="prose__h2">Google Chrome App, Android TV и свои плееры</h2>
@@ -567,7 +593,7 @@ export function renderStreamsHtml(lang, t) {
 
       <section class="prose__sec">
         <h2 class="prose__h2">Памятка для залов и заведений</h2>
-        <p class="prose__p">В прямых потоках авторы каждого произведения проверяются по сроку охраны, а открытые лицензии и источники указаны в разделе <a href="#credits">${esc(t.credits)}</a> (без рекламы и без DRM; о любой неточности пишите на <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Это не является универсальной юридической гарантией для любой юрисдикции: правила публичного исполнения в коммерческих помещениях различаются по странам — пожалуйста, используйте поток записей до 1926 г. (<code>radio-world-warm.mp3</code>) или сверяйтесь с правилами местных авторских обществ (PRO), где это применимо.</p>
+        <p class="prose__p">В прямых потоках авторы каждого произведения проверяются по сроку охраны, а открытые лицензии и источники указаны в разделе <a href="#credits">${esc(t.credits)}</a> (без рекламы и без DRM; о любой неточности пишите на <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Для кафе и других публичных пространств выберите подходящий региональный поток и проверьте местные условия публичного исполнения и условия конкретных лицензий. Географический фильтр станции не является универсальным разрешением на публичное использование записей.</p>
         <p class="prose__p">Если Патефона звучит у вас в кофейне, книжном магазине, мастерской или читальном зале — пришлите, пожалуйста, одну фотографию на <a href="mailto:studio@patefona.com">studio@patefona.com</a> (для Алекса). Нам будет очень тепло знать, где крутятся эти пластинки. Будьте добры.</p>
         <p class="prose__p">Правовые вопросы, атрибуция и поддержка инфраструктурой: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
       </section>
@@ -583,6 +609,7 @@ export function renderStreamsHtml(lang, t) {
     <p><a class="btn btn--primary" href="${esc(COMBINED_M3U_URL)}" download="patefona-streams.m3u">${icon("dl")}${esc(t.downloadAllM3u)}</a></p>
 
     <ul class="stream-list">${cards}</ul>
+    ${renderListenElsewhereHtml(isRu, isKids)}
 
     <section class="prose__sec">
       <h2 class="prose__h2">Chrome App, Android TV &amp; custom players</h2>
@@ -591,7 +618,7 @@ export function renderStreamsHtml(lang, t) {
 
     <section class="prose__sec">
       <h2 class="prose__h2">A gentle note on public spaces</h2>
-      <p class="prose__p">On direct streams, each work's writers are checked against the applicable copyright term and open licences are listed on <a href="#credits">${esc(t.credits)}</a> (no ads, no DRM; report any mistake to <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). Because public-performance rules vary by country, we do not offer a blanket legal warranty across jurisdictions — venues should use the pre-1926 feed (<code>radio-world-warm.mp3</code>) or check local performing-rights (PRO) rules where applicable.</p>
+      <p class="prose__p">On direct streams, each work's writers are checked against the applicable copyright term and open licences are listed on <a href="#credits">${esc(t.credits)}</a> (no ads, no DRM; report any mistake to <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>). For cafés and other public spaces, choose the appropriate regional stream and check local public-performance requirements and the terms of the recordings' licences. The station's geographic filter is not a universal permission for public use.</p>
       <p class="prose__p">If you put Patefona on in your café, bookshop, gallery, or reading room, we would love to see a photo — send a note to <a href="mailto:studio@patefona.com">studio@patefona.com</a> (to Alex). Be kind.</p>
       <p class="prose__p">Rights, attribution, or in-kind infrastructure enquiries: <a href="mailto:concerns@patefona.com">concerns@patefona.com</a>.</p>
     </section>

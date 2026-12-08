@@ -60,6 +60,10 @@ export const I18N = {
     tv1948Idle: "Кинескоп 1948: нажмите «Включить эфир» для прямого видеопотока",
     tv1948Off: "Видеопоток «EMPTY-V: 1948» сейчас недоступен",
     tv1948MusicPrefix: "Музыка",
+    tv1948BrahmsMusicTitle: "Трио для кларнета ля минор, соч. 114: III. Andantino grazioso",
+    tv1948T17MusicTitle: "Струнный квартет № 6 си-бемоль мажор, соч. 18 № 6: III. Скерцо. Аллегро",
+    tv1948T17Credit: "Режиссёр и сценарист — Lau Lauritzen Sr. · оператор — Hugo J. Fischer · Nordisk Films Kompagni",
+    tv1948T17Source: "Датский институт кино через Wikimedia Commons",
     upNext: "Дальше в эфире", why: "Почему играет этот трек",
     whyNote: {
       named: "Музыка прямо названа в тексте книги.",
@@ -109,6 +113,8 @@ export const I18N = {
     lamp_clean: "Чистый", lamp_warm: "Ламповый", lamp_am: "АМ 1926",
     lampShort_clean: "Чист", lampShort_warm: "Ламп", lampShort_am: "АМ",
     lampSwitching: "Переключаем поток без паузы…",
+    toneAmPending: "Подключаем AM. Текущий звук продолжается.",
+    toneAmFallback: "AM недоступен. Включён чистый звук.",
     bg: "Фоновый режим", bgAria: "Фоновый режим эквалайзера",
     bg_off: "Выкл", bg_room: "Комната", bg_living: "Гостиная", bg_cafe: "Кафе",
     bgShort_off: "Выкл", bgShort_room: "Комната", bgShort_living: "Гостиная", bgShort_cafe: "Кафе",
@@ -135,6 +141,25 @@ export const I18N = {
     shelfTitle: "Полка", shelfLead: "Подборки по книгам и темам. Каждый трек привязан к конкретной главе и сцене.",
     tracks: (n) => `${n} ${plural(n, "трек", "трека", "треков")}`, hours: (h, m) => (h ? `${h} ч ` : "") + `${String(m).padStart(2, "0")} мин`,
     playAll: "Слушать по порядку", openYt: "Открыть плейлист на YouTube", back: "Ко всей полке", ytOnly: "только на YouTube", kind_OST: "Саундтрек книги", kind_MIX: "Тема",
+    // shelf editorial & external book playlists
+    externalBookPlaylistsTitle: "Книжные подборки на YouTube",
+    externalBookPlaylistsOpen: "Открыть подборку на YouTube",
+    externalBookPlaylists: [
+      {
+        title: "12 стульев: лёд тронулся",
+        description: "Музыкальные упоминания, цитаты и переклички из романа Ильфа и Петрова — по ходу книги. Подробности связи указаны в описании подборки.",
+      },
+      {
+        title: "Золотой телёнок: пилите, Шура",
+        description: "От матчиша на клаксоне до музыкальных цитат Паниковского: ещё один маршрут по звуку у Ильфа и Петрова.",
+      },
+    ],
+    shelfFriedChicken: "Цыплёнок жареный",
+    shelfFriedChickenMeta: "Григорий Белых и Л. Пантелеев · «Республика ШКИД» · 1927",
+    shelfFriedChickenBody: `<p class="prose__p">В <a href="https://www.100bestbooks.ru/files/Panteleev_Respublika_Shkid.pdf#page=199" rel="noopener">главе «Птенцы оперяются»</a> Янкель возвращается из отпуска. Он насвистывает и напевает «Цыплёнка жареного», отбивая такт каблуками. У дверей ШКИД он перестаёт петь, услышав предупреждение дежурного. В книге приведены куплеты песни.</p>
+        <p class="prose__p">Та же песня звучит в «Выборгской стороне», третьем фильме трилогии о Максиме. <a href="https://www.shostakovich.ru/394ru" rel="noopener">Издатель партитуры</a> отмечает, что в фильме её поют под гитару. <a href="https://www.boosey.com/downloads/schostakowitsch_werkverzeichnis.pdf#page=139" rel="noopener">По каталогу Дымбу играет Михаил Жаров</a>. Фильм снят в 1938 году и <a href="https://www.shostakovich.ru/143ru" rel="noopener">вышел 2 февраля 1939 года</a>.</p>
+        <p class="prose__p">На «Полке» песня также связана с «Мандатом» в постановке Сергея Женовача. В карточке этой сцены указано исполнение Бориса Рубашкина.</p>`,
+    shelfFriedChickenCatalogue: "В каталоге Ленфильма",
     // find
     findTitle: "Найти сцену", findLabel: "Книга, автор, эпоха или настроение", findBtn: "Найти сцены", findPh: "Бернстайн, Булгаков, 1920-е или джаз",
     examples: ["Бернстайн", "Булгаков", "Швейк", "1920-е", "джаз", "дорога", "Заводной апельсин"],
@@ -381,6 +406,15 @@ export const I18N = {
     studioOpenTitle: "Открытый код, ключи и данные",
     studioOpenRepoDesc: "исходный код ротатора, плейаута, веб-шкафа и MCP-сервера",
     studioOpenJwksDesc: "публичный ключ Ed25519 станции для проверки суточных квитанций",
+    // tavrem preview (constructed language)
+    tavremPreview: {
+      intro: "Пример искусственного языка станции",
+      title: "Следующая пластинка.",
+      gloss: "Следующая пластинка. Вы слушаете Патефону.",
+      link: "Слушать примеры и читать справочник",
+      href: "/tavrem/#examples",
+      close: "Закрыть",
+    },
   },
   en: {
     docTitle: "Patefona — Music Heard Inside Books",
@@ -430,6 +464,10 @@ export const I18N = {
     tv1948Idle: "EMPTY-V: 1948 · press “Tune in” to start the live kinescope stream",
     tv1948Off: "The “EMPTY-V: 1948” video stream is offline right now",
     tv1948MusicPrefix: "Music",
+    tv1948BrahmsMusicTitle: "Clarinet Trio in A Minor, Op. 114: III. Andantino grazioso",
+    tv1948T17MusicTitle: "String Quartet No. 6 in B-flat Major, Op. 18 No. 6: III. Scherzo. Allegro",
+    tv1948T17Credit: "Direction and screenplay by Lau Lauritzen Sr. · Cinematography by Hugo J. Fischer · Nordisk Films Kompagni",
+    tv1948T17Source: "Danish Film Institute via Wikimedia Commons",
     upNext: "Coming up", why: "Why this track is playing",
     whyNote: {
       named: "The music is explicitly named in the book's text.",
@@ -478,6 +516,8 @@ export const I18N = {
     lamp_clean: "Clean", lamp_warm: "Valve", lamp_am: "AM 1926",
     lampShort_clean: "Clean", lampShort_warm: "Valve", lampShort_am: "AM",
     lampSwitching: "Crossfading stream…",
+    toneAmPending: "Connecting AM. Current audio continues.",
+    toneAmFallback: "AM unavailable. Playing Clean.",
     bg: "Background Mode", bgAria: "Background Mode equalizer",
     bg_off: "Off", bg_room: "My Room", bg_living: "Living Room", bg_cafe: "Cafe",
     bgShort_off: "Off", bgShort_room: "Room", bgShort_living: "Living", bgShort_cafe: "Cafe",
@@ -502,6 +542,25 @@ export const I18N = {
     shelfTitle: "Shelf", shelfLead: "Collections by book and theme. Every recording is anchored to a chapter and scene.",
     tracks: (n) => `${n} track${n === 1 ? "" : "s"}`, hours: (h, m) => (h ? `${h} h ` : "") + `${String(m).padStart(2, "0")} min`,
     playAll: "Play in order", openYt: "Open playlist on YouTube", back: "All collections", ytOnly: "YouTube only", kind_OST: "Book soundtrack", kind_MIX: "Theme",
+    // shelf editorial & external book playlists
+    externalBookPlaylistsTitle: "Book playlists on YouTube",
+    externalBookPlaylistsOpen: "Open the playlist on YouTube",
+    externalBookPlaylists: [
+      {
+        title: "The Twelve Chairs: the ice is moving",
+        description: "Musical mentions, quotations and connections from Ilf and Petrov's novel, following the book. The playlist notes explain each link.",
+      },
+      {
+        title: "The Little Golden Calf: keep sawing, Shura",
+        description: "From a maxixe played on a car horn to Panikovsky's musical quotations: another route through Ilf and Petrov in sound.",
+      },
+    ],
+    shelfFriedChicken: "Fried Chicken",
+    shelfFriedChickenMeta: "Grigory Belykh and L. Panteleyev · The Republic of ShKID · 1927",
+    shelfFriedChickenBody: `<p class="prose__p">In the chapter <a href="https://www.100bestbooks.ru/files/Panteleev_Respublika_Shkid.pdf#page=199" rel="noopener">“The Fledglings Grow Their Feathers”</a>, Yankel returns from leave. He whistles and sings “Fried Chicken”, keeping time with his heels. He stops at the school door after a warning from the attendant. The book gives verses of the song.</p>
+        <p class="prose__p">The same song appears in The Vyborg Side, the third film in the Maxim trilogy. <a href="https://www.shostakovich.ru/394ru" rel="noopener">The score publisher</a> notes that it is sung with guitar in the film. <a href="https://www.boosey.com/downloads/schostakowitsch_werkverzeichnis.pdf#page=139" rel="noopener">The catalogue credits Mikhail Zharov as Dymba</a>. The film was made in 1938 and <a href="https://www.shostakovich.ru/143ru" rel="noopener">premiered on 2 February 1939</a>.</p>
+        <p class="prose__p">The Shelf also connects the song to Sergei Zhenovach’s production of The Mandate. That scene’s card credits a performance by Boris Rubashkin.</p>`,
+    shelfFriedChickenCatalogue: "Lenfilm catalogue",
     findTitle: "Find a scene", findLabel: "Book, author, era or mood", findBtn: "Search scenes", findPh: "Bernstein, Bulgakov, 1920s or jazz",
     examples: ["Bernstein", "Bulgakov", "Švejk", "1920s", "jazz", "road", "Clockwork Orange"],
     findHint: (ns, na) => `Searches ${ns} book scenes${na ? ` & ${Number(na).toLocaleString("en-US")} archival pressings` : ""}: author, title, conductor, chapter and music.`,
@@ -740,6 +799,14 @@ export const I18N = {
     studioOpenTitle: "Open Source, Keys & Public Data",
     studioOpenRepoDesc: "source code for rotator, playout, web cabinet, and MCP server",
     studioOpenJwksDesc: "station public Ed25519 key for checking signed daily receipts",
+    tavremPreview: {
+      intro: "A sample of the station’s constructed language",
+      title: "Next record.",
+      gloss: "Next record. You’re listening to Patefona.",
+      link: "Hear examples and read the reference",
+      href: "/tavrem/en/#examples",
+      close: "Close",
+    },
   },
 };
 

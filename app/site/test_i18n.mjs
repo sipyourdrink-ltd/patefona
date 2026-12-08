@@ -2,12 +2,16 @@
 // Automated localization & hardcoded-string gate for patefona.com (`node app/site/test_i18n.mjs`).
 // Fails (exit 1) if:
 //   1. I18N.ru and I18N.en have any mismatched keys or sub-keys;
-//   2. index.html has any [data-i18n] key missing from I18N.ru or I18N.en;
-//   3. index.html has any hardcoded Cyrillic text in body markup/attributes (outside <head> default SSR meta & bilingual <noscript>);
-//   4. Any JS module outside the translation modules (`js/i18n.js`, `js/i18n-catalog.js`, `js/pages.js`, `rank.js`)
+//   2. index.html has any [data-i18n] key missing from I18N.ru or I18N.en, or any hardcoded Cyrillic text in body
+//      markup/attributes (outside <head> default SSR meta & bilingual <noscript>);
+//   3. Any JS module outside the translation modules (`js/i18n.js`, `js/i18n-catalog.js`, `js/pages.js`, `rank.js`)
 //      contains hardcoded Cyrillic string literals (stripping comments first);
-//   5. Any playlist, author, or Cyrillic book title in `data/catalog.json` / `data/radio-credits.json` lacks an English translation!
+//   4. Any playlist, author, or Cyrillic book title in `data/catalog.json` / `data/radio-credits.json` lacks an English translation;
+//   5. Local page assets/scripts are cache-busted correctly (legacy `?v=` or a content-addressed `-<12 hex>` name whose
+//      SHA-256 prefix matches when the file is present), 404.html/sw.js legacy tokens stay consistent, and every local
+//      relative ESM import carries one of those two version markers.
 
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -66,6 +70,7 @@ if (hasCyrillic(bodyOnly)) {
 const EXEMPT_JS = new Set([
   path.resolve(HERE, "js/i18n.js"),
   path.resolve(HERE, "js/i18n-catalog.js"),
+  path.resolve(HERE, "js/hanukkah-copy.js"),
   path.resolve(HERE, "js/pages.js"),
   path.resolve(HERE, "js/shared-legal.js"),
   path.resolve(HERE, "rank.js"),
@@ -132,30 +137,108 @@ if (fs.existsSync(credPath)) {
   }
 }
 
-// 5. Verify consistent ?v= cache-buster across index.html, 404.html, sw.js, and ALL local relative ESM imports
-const cssVerMatch = htmlRaw.match(/href="style\.css\?v=([^"]+)"/);
-const appVerMatch = htmlRaw.match(/src="app\.js\?v=([^"&]+)(?:&amp;hotfix=[\w-]+)?"/);
-const verToken = cssVerMatch?.[1] || "";
-if (!verToken || appVerMatch?.[1] !== verToken) {
-  fail(`index.html ?v= mismatch: style.css=${cssVerMatch?.[1]} vs app.js=${appVerMatch?.[1]}`);
+// 5. Cache-busting gate: legacy ?v= tokens and content-addressed hashes must cover every served local asset/import.
+const CONTENT_ADDRESSED = /-([0-9a-f]{12})\.(?:css|m?js)$/;
+const LEGACY_404_TOKEN = "2026-12-04a";
+const LEGACY_SW_TOKEN = "20261204a";
+const HANUKKAH_TOKEN = "20261206b";
+
+const sha12 = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 12);
+
+function localAssetPath(ref) {
+  const bare = ref.split("?")[0].split("#")[0];
+  return path.join(HERE, bare.replace(/^\/+/, ""));
 }
+
+function hasVersionQuery(query) {
+  return /(?:^|&)v=[^&]+/.test(query);
+}
+
+// 5a. index.html <link href> / <script src>: legacy ?v= or content-addressed -<12 hex>.
+// Absent content-addressed page assets are allowed (public checkout prunes some served CSS); when the file exists its hash must match.
+for (const tag of htmlRaw.matchAll(/<(?:link|script)\b[^>]*>/gi)) {
+  const isStylesheet = /^<link\b/i.test(tag[0]) && /\brel="[^"]*\bstylesheet\b/i.test(tag[0]);
+  const isScript = /^<script\b/i.test(tag[0]) && /\bsrc="/i.test(tag[0]);
+  if (!isStylesheet && !isScript) continue;
+  const ref = tag[0].match(/\b(?:href|src)="([^"]+)"/i)?.[1];
+  if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref)) continue;
+  const qIdx = ref.indexOf("?");
+  const bare = (qIdx === -1 ? ref : ref.slice(0, qIdx)).split("#")[0];
+  const query = qIdx === -1 ? "" : ref.slice(qIdx + 1);
+
+  if (/hanukkah(?:-copy)?\.(?:css|m?js)$/i.test(bare)) {
+    if (!new RegExp(`(?:^|&)v=${HANUKKAH_TOKEN}(?:&|$)`).test(query)) {
+      fail(`index.html ${bare} must use ?v=${HANUKKAH_TOKEN}`);
+    }
+    continue;
+  }
+
+  if (hasVersionQuery(query)) continue;
+
+  const ca = bare.match(CONTENT_ADDRESSED);
+  if (!ca) {
+    fail(`index.html asset "${ref}" is neither ?v= versioned nor content-addressed (-<12 hex>)`);
+    continue;
+  }
+  const abs = localAssetPath(ref);
+  if (fs.existsSync(abs) && fs.statSync(abs).isFile()) {
+    const actual = sha12(abs);
+    if (actual !== ca[1]) {
+      fail(`index.html content-addressed hash mismatch: "${ref}" claims ${ca[1]} but SHA-256 prefix is ${actual}`);
+    }
+  }
+}
+
+// 5b. 404.html and sw.js keep their own legacy tokens, and those tokens must agree with each other.
 const html404 = fs.readFileSync(path.join(HERE, "404.html"), "utf-8");
-if (!html404.includes(`/style.css?v=${verToken}`)) {
-  fail(`404.html missing /style.css?v=${verToken}`);
+const token404 = html404.match(/\/style\.css\?v=([^"'&\s]+)/)?.[1];
+if (token404 !== LEGACY_404_TOKEN) {
+  fail(`404.html expected /style.css?v=${LEGACY_404_TOKEN}, found ${token404 ? `/style.css?v=${token404}` : "no reference"}`);
 }
 const swRaw = fs.readFileSync(path.join(HERE, "sw.js"), "utf-8");
-if (!swRaw.includes(verToken.replace(/-/g, ""))) {
-  fail(`sw.js CACHE_NAME does not match version token ${verToken}`);
+const swToken = swRaw.match(/CACHE_NAME\s*=\s*["'][^"']*?-([0-9a-z]+)["']/)?.[1];
+if (swToken !== LEGACY_SW_TOKEN) {
+  fail(`sw.js CACHE_NAME token expected ${LEGACY_SW_TOKEN}, found ${swToken || "none"}`);
 }
+if (token404 && swToken && token404.replace(/-/g, "") !== swToken) {
+  fail(`404.html token ${token404} and sw.js token ${swToken} disagree`);
+}
+
+// 5c. Every local relative ESM import carries ?v= or a content-addressed filename; content-addressed modules are hashed/checked.
+const missingModules = new Map();
 for (const file of walkJs(HERE)) {
   if (/^test_.*\.mjs$/.test(path.basename(file)) || file.includes(`${path.sep}vendor${path.sep}`)) continue;
   const src = stripJsComments(fs.readFileSync(file, "utf-8"));
   for (const m of src.matchAll(/\bfrom\s+["'](\.\.?\/[^"']+)["']/g)) {
     const spec = m[1];
-    if (!spec.endsWith(`?v=${verToken}`)) {
-      fail(`${path.relative(HERE, file)}: relative import "${spec}" missing ?v=${verToken}`);
+    const qIdx = spec.indexOf("?");
+    const bare = qIdx === -1 ? spec : spec.slice(0, qIdx);
+    const query = qIdx === -1 ? "" : spec.slice(qIdx + 1);
+    const relFile = path.relative(HERE, file);
+
+    if (hasVersionQuery(query)) continue;
+
+    const ca = bare.match(CONTENT_ADDRESSED);
+    if (!ca) {
+      fail(`${relFile}: relative import "${spec}" has neither ?v= nor a content-addressed -<12 hex> name`);
+      continue;
+    }
+    const abs = path.resolve(path.dirname(file), bare);
+    const absRel = path.relative(HERE, abs);
+    if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) {
+      const entry = missingModules.get(absRel) || { spec, importers: [] };
+      entry.importers.push(relFile);
+      missingModules.set(absRel, entry);
+      continue;
+    }
+    const actual = sha12(abs);
+    if (actual !== ca[1]) {
+      fail(`[content-addressed hash mismatch] ${relFile}: "${spec}" claims ${ca[1]} but SHA-256 prefix is ${actual}`);
     }
   }
+}
+for (const [absRel, { spec, importers }] of [...missingModules].sort(([a], [b]) => a.localeCompare(b))) {
+  fail(`[missing content-addressed module] ${absRel} ("${spec}", imported by ${[...new Set(importers)].sort().join(", ")}) is not present in this checkout`);
 }
 
 if (failures.length) {

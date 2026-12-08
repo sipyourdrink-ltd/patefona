@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const COPY = window.HANUKKAH_COPY;
   const exhibit = '/hanukkah/index.html';
   const preference = 'pf:hn:hidden';
   const preview = new URLSearchParams(location.search);
@@ -26,7 +27,7 @@
   }
 
   function tubes(n) {
-    return `<div class="hn-tubes" role="img" aria-label="${label(`${n} of 8 lights`, `${n} из 8 ламп`)}">${lightOrder.map((i) =>
+    return `<div class="hn-tubes" role="img" aria-label="${label(...COPY.labels.lights).replace('{n}', n)}">${lightOrder.map((i) =>
       `<span class="hn-tube ${i === 0 ? 'hn-shamash' : ''} ${n > 0 && i <= n ? 'hn-lit' : ''}"><i><b></b></i><small>${i === 0 ? 'S' : '0' + i}</small></span>`).join('')}</div>`;
   }
 
@@ -52,7 +53,7 @@
     if (!previewing && n === 0) return;
 
     const toggle = insert('#top', 'hn-toggle',
-      `<button type="button">${hidden ? label('Show decorations', 'Показать украшения') : label('Hide decorations', 'Скрыть украшения')}</button>`);
+      `<button type="button">${hidden ? label(...COPY.labels.show) : label(...COPY.labels.hide)}</button>`);
     toggle?.querySelector('button').addEventListener('click', () => {
       hidden = !hidden;
       try { localStorage.setItem(preference, hidden ? '1' : '0'); } catch { /* Still works for this page. */ }
@@ -64,28 +65,25 @@
     const bulbs = Array.from({ length: 8 }, (_, i) =>
       `<path d="M${i * 100} 1q50 25 100 0"/><ellipse cx="${i * 100 + 50}" cy="18" rx="3" ry="5"/>`).join('');
     const garland = insert('#top', 'hn-garland', `<svg viewBox="0 0 800 30" aria-hidden="true">${bulbs}</svg>`, { link: true });
-    garland?.setAttribute('aria-label', label('Open Hanukkah gallery', 'Открыть ханукальную галерею'));
+    garland?.setAttribute('aria-label', label(...COPY.labels.openGallery));
     insert('#stage', 'hn-bank',
-      `<span class="hn-bank-label">${label('MIRACLE CIRCUIT', 'ЦЕПЬ ЧУДА')} · 0${n}/08</span>${tubes(n)}<span class="hn-keepsakes" aria-hidden="true"><i class="hn-doughnut"></i><i class="hn-jug"></i></span>`, { link: true });
+      `<span class="hn-bank-label">${label(...COPY.labels.miracleCircuit)} · 0${n}/08</span>${tubes(n)}<span class="hn-keepsakes" aria-hidden="true"><i class="hn-doughnut"></i><i class="hn-jug"></i></span>`, { link: true });
     insert('.set__meters', 'hn-oil',
-      `<span>${label('OIL RESERVE', 'ЗАПАС МАСЛА')}</span><i aria-hidden="true"></i><small>${label('100% · STILL FULL', '100% · ВСЁ ЕЩЁ ПОЛОН')}</small>`,
+      `<span>${label(...COPY.labels.oilReserve)}</span><i aria-hidden="true"></i><small>${label(...COPY.labels.stillFull)}</small>`,
       { position: 'beforeend' });
     insert('#onair', 'hn-stamp',
-      label('MIRACLE APPROVED RETROACTIVELY', 'ЧУДО УТВЕРЖДЕНО ЗАДНИМ ЧИСЛОМ'), { link: true, position: 'beforeend' });
+      label(...COPY.labels.miracleStamp), { link: true, position: 'beforeend' });
 
     const memo = insert('#why', 'hn-memo',
-      `<small>${label('INTERNAL MEMORANDUM № 08', 'СЛУЖЕБНАЯ ЗАПИСКА № 08')}</small>
-      <p>${label('The oil was supposed to last one day. Accounting has been notified.',
-        'Масла должно было хватить на сутки. Бухгалтерия уведомлена.')}</p>
-      <button type="button" class="hn-spin" aria-label="${label('Spin the dreidel', 'Вращать савивон')}">פ</button>
+      `<small>${label(...COPY.labels.memorandum)}</small>
+      <p>${label(...COPY.labels.oilNotice)}</p>
+      <button type="button" class="hn-spin" aria-label="${label(...COPY.labels.spin)}">פ</button>
       <span aria-live="polite"></span>
-      <p><a href="${exhibit}${russian() ? '?lang=ru' : ''}">${label('Open the Hanukkah gallery', 'Открыть ханукальную галерею')}</a></p>`);
+      <p><a href="${exhibit}${russian() ? '?lang=ru' : ''}">${label(...COPY.labels.openGalleryLink)}</a></p>`);
     const spin = memo?.querySelector('button');
     spin?.addEventListener('click', () => {
       const face = Math.floor(Math.random() * 4);
-      const messages = russian()
-        ? ['Сбой не найден.', 'Продолжайте вещание.', 'Бухгалтерия возражает.', 'Чудо утверждено.']
-        : ['No fault found.', 'Carry on broadcasting.', 'Accounting objects.', 'Miracle approved.'];
+      const messages = russian() ? COPY.spinMessages[1] : COPY.spinMessages[0];
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         spin.animate([{ transform: 'rotateY(0)' }, { transform: 'translateY(-8px) rotateY(360deg)' },
           { transform: 'rotateY(720deg)' }], { duration: 460, easing: 'ease-out' });
@@ -93,34 +91,14 @@
       spin.textContent = ['נ', 'ג', 'ה', 'פ'][face];
       memo.querySelector('[aria-live]').textContent = messages[face];
     });
-    insert('#siteFooter', 'hn-footer', label('Powered by an accounting discrepancy.', 'Работает на бухгалтерском расхождении.'),
+    insert('#siteFooter', 'hn-footer', label(...COPY.labels.poweredBy),
       { link: true, position: 'beforeend' });
   }
 
-  const scenes = [
-    { id: 'receiver', en: ['The last receiver', 'Every station on the dial has gone quiet. At the far end, someone is still taking requests.', 'Tune the dial', 'Haifa calling. Is anyone still listening?', 'The request was for another hour of broadcasting.'], ru: ['Последний приёмник', 'Все станции на шкале замолчали. На самом краю ещё принимают заявки.', 'Повернуть ручку', 'Говорит Хайфа. Кто-нибудь ещё слушает?', 'Поступила заявка на ещё один час эфира.'] },
-    { id: 'televisor', en: ['The mechanical televisor', 'The picture is thirty lines high. That is enough for one flame, provided it stands still.', 'Lock the picture', 'Frame locked. The flame declined to stand still.', 'The camera has agreed to call the flicker a special effect.'], ru: ['Механический телевизор', 'В кадре тридцать строк. Для одного пламени хватит, если оно будет стоять смирно.', 'Поймать кадр', 'Кадр пойман. Пламя отказалось стоять смирно.', 'Оператор согласился считать мерцание спецэффектом.'] },
-    { id: 'shellac', en: ['The shellac archive', 'The disc has a crack at the third bar. The drummer heard it once and insisted on keeping it.', 'Lower the needle', '78 rpm. The crack is now in the rhythm section.', 'Side B includes the same crack, in a different key.'], ru: ['Шеллаковый архив', 'На третьем такте пластинка треснула. Барабанщик услышал и настоял, чтобы так и оставили.', 'Опустить иглу', '78 оборотов. Трещина теперь в ритм-секции.', 'На стороне Б та же трещина, в другой тональности.'], notes: [196, 233, 294, 262], wave: 'triangle' },
-    { id: 'opera', en: ['Opera by telephone', 'The soprano is across town. The operator has promised to keep everyone else off the line.', 'Ring the soprano', 'She picked up on the high note.', 'The operator is charging for the encore.'], ru: ['Опера по телефону', 'Сопрано на другом конце города. Телефонистка обещала никого больше не соединять.', 'Позвонить сопрано', 'Она сняла трубку на верхней ноте.', 'Телефонистка выставила счёт за бис.'], notes: [392, 494, 587, 784], wave: 'sine' },
-    { id: 'harpsichord', en: ['Harpsichord bulletin', 'The telegraph key broke. The morning bulletin will be plucked in D minor.', 'Pluck the bulletin', 'News received. The weather is in the left hand.', 'The right hand denies there was ever a cloud.'], ru: ['Сводка для клавесина', 'Телеграфный ключ сломался. Утренние новости исполняются в ре миноре.', 'Сыграть сводку', 'Новости приняты. Погода — в левой руке.', 'Правая рука отрицает сам факт облачности.'], notes: [293.66, 349.23, 440, 587.33], wave: 'triangle' },
-    { id: 'organ', en: ['Organ on emergency power', 'The mains failed at vespers. The organist connected eight pipes to the reserve.', 'Open the organ stop', 'Three pipes responding. Nobody tell the power company.', 'The building trembled. The meter reported a modest evening.'], ru: ['Орган на аварийном питании', 'К вечерней службе отключили электричество. Органист подключил восемь труб к резерву.', 'Открыть регистр', 'Три трубы отвечают. Только не говорите электрикам.', 'Здание задрожало. Счётчик доложил, что вечер прошёл спокойно.'], notes: [130.81, 164.81, 196], wave: 'sine' },
-    { id: 'wire', en: ['The midnight wire', 'The bulletin travels by Morse. Anything the operator cannot spell is transmitted as a pause.', 'Key the wire', '···  −−−  ···   /   STILL ON AIR', 'Confirmation received. The pause was especially clear.'], ru: ['Полуночный телеграф', 'Сводка идёт азбукой Морзе. Если телеграфист не знает слова, он передаёт паузу.', 'Передать сигнал', '···  −−−  ···   /   ЭФИР ПРОДОЛЖАЕТСЯ', 'Подтверждение получено. Паузу особенно хорошо разобрали.'] },
-    { id: 'cinema', en: ['Newsreel of tomorrow', 'Film is scarce. The same tram passes in every shot, including the one about the end of the world.', 'Advance the film', 'Frame 48. The tram is still running.', 'Frame 49. It has stopped to let the apocalypse cross.'], ru: ['Завтрашняя кинохроника', 'Плёнки мало. Во всех кадрах едет один трамвай, включая кадр о конце света.', 'Прокрутить плёнку', 'Кадр 48. Трамвай всё ещё едет.', 'Кадр 49. Трамвай пропускает конец света.'] },
-    { id: 'canteen', en: ['The canteen ledger', 'One jar of oil. Eight doughnuts. The station accountant would prefer that nobody write this down.', 'Break open a sufganiyah', 'Strawberry jam. Entered as nonessential transmitter fluid.', 'The second half has been transferred to the night shift.'], ru: ['Книга учёта буфета', 'Один кувшин масла. Восемь пончиков. Бухгалтер просил нигде об этом не писать.', 'Разломить суфганию', 'Клубничное варенье. Записали как вспомогательную жидкость передатчика.', 'Вторую половину списали на ночную смену.'] },
-    { id: 'end', en: ['After the end', 'The world ended at 23:59. The midnight program started on time.', 'Leave a message on air', 'To the next shift: the oil is in the cupboard.', 'Message logged. No forwarding address required.'], ru: ['После конца света', 'Мир кончился в 23:59. Полуночная передача началась по расписанию.', 'Оставить сообщение в эфире', 'Следующей смене: масло в шкафу.', 'Сообщение записано. Обратный адрес не требуется.'] },
-  ];
+  const scenes = COPY.scenes;
 
   function startExhibit(demo) {
-    const copy = {
-      home: ['← Patefona', '← Патефона'],
-      kicker: ['HAIFA · DECEMBER 1926 · AN IMAGINARY STATION', 'ХАЙФА · ДЕКАБРЬ 1926 · ВЫМЫШЛЕННАЯ СТАНЦИЯ'],
-      title: ['The Last Broadcast', 'Последний эфир'],
-      intro: ['The ministry allotted oil for one night. The station put ten programs on the schedule.',
-        'Министерство выделило масло на одну ночь. Станция поставила в сетку десять передач.'],
-      night: ['Preview night', 'Посмотреть ночь'],
-      back: ['Return to the broadcast', 'Вернуться в эфир'],
-      bernstein: ['Miracles with Receipts at Bernstein ↗', 'Ханукальная выставка Bernstein ↗'],
-    };
+    const copy = COPY.copy;
     const tuner = demo.querySelector('#exhibit-tuner');
     const panel = demo.querySelector('#exhibit-scene');
     const slider = demo.querySelector('#night');
@@ -190,7 +168,7 @@
       panel.setAttribute('aria-labelledby', tabs[active].id);
       demo.querySelector('#exhibit-title').textContent = title;
       demo.querySelector('#exhibit-story').textContent = story;
-      const audible = scene.notes ? label(' (sound)', ' (звук)') : '';
+      const audible = scene.notes ? label(...COPY.labels.sound) : '';
       action.textContent = command + audible;
       result.textContent = step === 0 ? '' : scene[document.documentElement.lang][step === 1 ? 3 : 4];
       for (const [i, tab] of tabs.entries()) {
@@ -217,11 +195,11 @@
       for (const element of demo.querySelectorAll('[data-copy]')) {
         element.textContent = label(...copy[element.dataset.copy]);
       }
-      document.title = label('The Last Broadcast · Patefona', 'Последний эфир · Патефона');
-      tuner.setAttribute('aria-label', label('Choose a broadcast', 'Выберите передачу'));
+      document.title = label(...COPY.labels.documentTitle);
+      tuner.setAttribute('aria-label', label(...COPY.labels.chooseBroadcast));
       language.textContent = label('RU', 'EN');
       language.lang = label('ru', 'en');
-      language.setAttribute('aria-label', label('Русский', 'English'));
+      language.setAttribute('aria-label', label(...COPY.labels.languageName));
       drawLamps();
       drawScene();
     }

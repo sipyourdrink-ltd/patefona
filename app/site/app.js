@@ -10,11 +10,11 @@
 
 import { rank, norm, decadeOf } from "./rank.js?v=2026-12-04d";
 import config from "./config.js?v=2026-12-04d";
-import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n-studio-plan-c2139a191440.js";
+import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-04d";
 import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-04d";
 import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-04d";
 import { slider, radiogroup } from "./js/controls.js?v=2026-12-04d";
-import { initSpatial } from "./js/spatial-tavrem-598eb9ecc077.js";
+import { initSpatial } from "./js/spatial.js?v=2026-12-04d";
 import { Radio } from "./js/radio-am-continuity-1aaaf53cd6c6.js";
 import { TvHls } from "./js/tv-hls-adult-am-1756958dc79c.js";
 import { Instruments } from "./js/instruments.js?v=2026-12-04d";
@@ -40,7 +40,7 @@ import {
   renderPrivacyHtml,
   renderNotFoundHtml,
   renderSharedFooter,
-} from "./js/pages-d115-streams-c630894e7da2.js";
+} from "./js/pages.js?v=2026-12-04d";
 import {
   renderSceneLinksHtml,
   sceneGlossaryKeys,
@@ -51,7 +51,7 @@ import {
   renderShowcaseHtml,
   bindShowcaseActions,
 } from "./js/cabinet-extras-adult-am-06d2eebc7f5e.js";
-import { renderStudioHtml, bindStudioActions } from "./js/studio-dated-plan-57fbdf717b88.js";
+import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-04a";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);
@@ -1342,30 +1342,12 @@ document.addEventListener("click", (e) => { if (!$("#skinSheet").hidden && !e.ta
 
 const tavremPicker = $("#tavrem-picker");
 const tavremPreview = $("#tavrem-preview");
-const tavremCopy = {
-  "ru": {
-    "intro": "Пример искусственного языка станции",
-    "title": "Следующая пластинка.",
-    "gloss": "Следующая пластинка. Вы слушаете Патефону.",
-    "link": "Слушать примеры и читать справочник",
-    "href": "/tavrem/#examples",
-    "close": "Закрыть"
-  },
-  "en": {
-    "intro": "A sample of the station’s constructed language",
-    "title": "Next record.",
-    "gloss": "Next record. You’re listening to Patefona.",
-    "link": "Hear examples and read the reference",
-    "href": "/tavrem/en/#examples",
-    "close": "Close"
-  }
-};
 
 function syncTavremPreview() {
   const kids = state.channel === "kids";
   tavremPicker.hidden = kids;
   if (kids && tavremPreview.open) tavremPreview.close();
-  const copy = tavremCopy[lang];
+  const copy = T().tavremPreview;
   $("#tavrem-preview-intro").textContent = copy.intro;
   $("#tavrem-preview-title").textContent = copy.title;
   $("#tavrem-preview-gloss").textContent = copy.gloss;
@@ -1378,7 +1360,7 @@ function syncTavremPreview() {
 function openTavremPreview() {
   if (state.channel === "kids" || tavremPreview.open) return;
   if (typeof tavremPreview.showModal === "function") tavremPreview.showModal();
-  else location.assign(tavremCopy[lang].href);
+  else location.assign(T().tavremPreview.href);
 }
 
 tavremPicker.addEventListener("click", openTavremPreview);
@@ -1486,8 +1468,7 @@ function syncToneControl() {
   }
   const fallback = state.channel === "tv1948" ? tvHls.amFallback : state.channel === "radio" && radio.amFallback;
   const pending = state.channel === "radio" && radio.standby?.url === radio.urls.am && Boolean(radio.urls.am);
-  const message = pending ? (lang === "ru" ? "Подключаем AM. Текущий звук продолжается." : "Connecting AM. Current audio continues.")
-    : fallback ? (lang === "ru" ? "AM недоступен. Включён чистый звук." : "AM unavailable. Playing Clean.") : "";
+  const message = pending ? T().toneAmPending : fallback ? T().toneAmFallback : "";
   if ($("#amFallback").textContent !== message) $("#amFallback").textContent = message;
 }
 
@@ -1638,12 +1619,10 @@ function tv1948Meta(n = tvHls.now) {
   let musicTitle = String(n.music_title || "").trim();
   if (n.id === "t11-brahms-trio-livligdrom-1916" && n.music_id === "c9b4ca40b6a") {
     title = "En livlig drøm (1916)";
-    musicTitle = lang === "ru" ? "Трио для кларнета ля минор, соч. 114: III. Andantino grazioso"
-      : "Clarinet Trio in A Minor, Op. 114: III. Andantino grazioso";
+    musicTitle = T().tv1948BrahmsMusicTitle;
   } else if (exactT17) {
     title = "Dansegalskab (1917)";
-    musicTitle = lang === "ru" ? "Струнный квартет № 6 си-бемоль мажор, соч. 18 № 6: III. Скерцо. Аллегро"
-      : "String Quartet No. 6 in B-flat Major, Op. 18 No. 6: III. Scherzo. Allegro";
+    musicTitle = T().tv1948T17MusicTitle;
   }
   const composer = String(n.composer || n.music_composer || "").trim();
   const performer = exactT17 ? "Musopen String Quartet" : String(n.music_performer || n.performer || "").trim();
@@ -1655,12 +1634,8 @@ function tv1948Meta(n = tvHls.now) {
 
 function tv1948FilmCredit(meta, className) {
   if (!meta.exactT17) return "";
-  const credit = lang === "ru"
-    ? "Режиссёр и сценарист — Lau Lauritzen Sr. · оператор — Hugo J. Fischer · Nordisk Films Kompagni"
-    : "Direction and screenplay by Lau Lauritzen Sr. · Cinematography by Hugo J. Fischer · Nordisk Films Kompagni";
-  const source = lang === "ru"
-    ? "Датский институт кино через Wikimedia Commons"
-    : "Danish Film Institute via Wikimedia Commons";
+  const credit = T().tv1948T17Credit;
+  const source = T().tv1948T17Source;
   const layout = className === "tv-rail__scene" ? ' style="-webkit-line-clamp: unset; line-clamp: unset"' : "";
   return `<p class="${className}"${layout} data-t17-film-credit>${esc(credit)} · <a href="https://commons.wikimedia.org/wiki/File:Dansegalskab_(1917).webm" target="_blank" rel="noopener noreferrer">${esc(source)}</a></p>`;
 }
@@ -3063,40 +3038,20 @@ document.addEventListener("error", (e) => {
 }, true);
 
 const EXTERNAL_BOOK_PLAYLISTS = [
-  {
-    "url": "https://www.youtube.com/playlist?list=PLArkQxwysXdw",
-    "title": {
-      "ru": "12 стульев: лёд тронулся",
-      "en": "The Twelve Chairs: the ice is moving"
-    },
-    "description": {
-      "ru": "Музыкальные упоминания, цитаты и переклички из романа Ильфа и Петрова — по ходу книги. Подробности связи указаны в описании подборки.",
-      "en": "Musical mentions, quotations and connections from Ilf and Petrov's novel, following the book. The playlist notes explain each link."
-    }
-  },
-  {
-    "url": "https://www.youtube.com/playlist?list=PLWWQFLGmcEdM",
-    "title": {
-      "ru": "Золотой телёнок: пилите, Шура",
-      "en": "The Little Golden Calf: keep sawing, Shura"
-    },
-    "description": {
-      "ru": "От матчиша на клаксоне до музыкальных цитат Паниковского: ещё один маршрут по звуку у Ильфа и Петрова.",
-      "en": "From a maxixe played on a car horn to Panikovsky's musical quotations: another route through Ilf and Petrov in sound."
-    }
-  }
+  "https://www.youtube.com/playlist?list=PLArkQxwysXdw",
+  "https://www.youtube.com/playlist?list=PLWWQFLGmcEdM",
 ];
 
 function renderExternalBookPlaylists() {
   if (state.channel === "kids" || window.__pfKidsActive === true) return "";
-  const ru = lang === "ru";
+  const t = T();
   return `<section class="prose prose__sec" aria-labelledby="external-book-playlists">
-    <h2 class="prose__h2" id="external-book-playlists">${ru ? "Книжные подборки на YouTube" : "Book playlists on YouTube"}</h2>
+    <h2 class="prose__h2" id="external-book-playlists">${t.externalBookPlaylistsTitle}</h2>
     <ul class="stream-list">
-      ${EXTERNAL_BOOK_PLAYLISTS.map(book => `<li class="stream-card">
-        <h3 class="stream-card__title">${esc(book.title[lang])}</h3>
-        <p class="stream-card__note">${esc(book.description[lang])}</p>
-        <a class="btn btn--ghost" href="${esc(book.url)}" rel="noopener">${ru ? "Открыть подборку на YouTube" : "Open the playlist on YouTube"}</a>
+      ${EXTERNAL_BOOK_PLAYLISTS.map((url, i) => `<li class="stream-card">
+        <h3 class="stream-card__title">${esc(t.externalBookPlaylists[i].title)}</h3>
+        <p class="stream-card__note">${esc(t.externalBookPlaylists[i].description)}</p>
+        <a class="btn btn--ghost" href="${esc(url)}" rel="noopener">${t.externalBookPlaylistsOpen}</a>
       </li>`).join("")}
     </ul>
   </section>`;
@@ -3104,20 +3059,13 @@ function renderExternalBookPlaylists() {
 
 function renderShelfEditorial() {
   if (state.channel === "kids" || window.__pfKidsActive === true) return "";
-  const ru = lang === "ru";
+  const t = T();
   return `<div id="shelf-editorial">
     <article class="prose prose__sec" aria-labelledby="shelf-fried-chicken">
-      <h2 class="prose__h2" id="shelf-fried-chicken">${ru ? "Цыплёнок жареный" : "Fried Chicken"}</h2>
-      <p class="meta">${ru
-        ? "Григорий Белых и Л. Пантелеев · «Республика ШКИД» · 1927"
-        : "Grigory Belykh and L. Panteleyev · The Republic of ShKID · 1927"}</p>
-      ${ru ? `<p class="prose__p">В <a href="https://www.100bestbooks.ru/files/Panteleev_Respublika_Shkid.pdf#page=199" rel="noopener">главе «Птенцы оперяются»</a> Янкель возвращается из отпуска. Он насвистывает и напевает «Цыплёнка жареного», отбивая такт каблуками. У дверей ШКИД он перестаёт петь, услышав предупреждение дежурного. В книге приведены куплеты песни.</p>
-        <p class="prose__p">Та же песня звучит в «Выборгской стороне», третьем фильме трилогии о Максиме. <a href="https://www.shostakovich.ru/394ru" rel="noopener">Издатель партитуры</a> отмечает, что в фильме её поют под гитару. <a href="https://www.boosey.com/downloads/schostakowitsch_werkverzeichnis.pdf#page=139" rel="noopener">По каталогу Дымбу играет Михаил Жаров</a>. Фильм снят в 1938 году и <a href="https://www.shostakovich.ru/143ru" rel="noopener">вышел 2 февраля 1939 года</a>.</p>
-        <p class="prose__p">На «Полке» песня также связана с «Мандатом» в постановке Сергея Женовача. В карточке этой сцены указано исполнение Бориса Рубашкина.</p>`
-      : `<p class="prose__p">In the chapter <a href="https://www.100bestbooks.ru/files/Panteleev_Respublika_Shkid.pdf#page=199" rel="noopener">“The Fledglings Grow Their Feathers”</a>, Yankel returns from leave. He whistles and sings “Fried Chicken”, keeping time with his heels. He stops at the school door after a warning from the attendant. The book gives verses of the song.</p>
-        <p class="prose__p">The same song appears in The Vyborg Side, the third film in the Maxim trilogy. <a href="https://www.shostakovich.ru/394ru" rel="noopener">The score publisher</a> notes that it is sung with guitar in the film. <a href="https://www.boosey.com/downloads/schostakowitsch_werkverzeichnis.pdf#page=139" rel="noopener">The catalogue credits Mikhail Zharov as Dymba</a>. The film was made in 1938 and <a href="https://www.shostakovich.ru/143ru" rel="noopener">premiered on 2 February 1939</a>.</p>
-        <p class="prose__p">The Shelf also connects the song to Sergei Zhenovach’s production of The Mandate. That scene’s card credits a performance by Boris Rubashkin.</p>`}
-      <div><a class="btn btn--ghost" href="https://www.lenfilm.ru/cinema/filmography/annotation_catalog/337/" rel="noopener">${ru ? "В каталоге Ленфильма" : "Lenfilm catalogue"}</a></div>
+      <h2 class="prose__h2" id="shelf-fried-chicken">${t.shelfFriedChicken}</h2>
+      <p class="meta">${t.shelfFriedChickenMeta}</p>
+      ${t.shelfFriedChickenBody}
+      <div><a class="btn btn--ghost" href="https://www.lenfilm.ru/cinema/filmography/annotation_catalog/337/" rel="noopener">${t.shelfFriedChickenCatalogue}</a></div>
     </article>
     ${renderExternalBookPlaylists()}
   </div>`;

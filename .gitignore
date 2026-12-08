@@ -10,3 +10,4 @@ dist/
 *.woff
 .DS_Store
 *.local
+.sdd/ops/rollback-react-site/

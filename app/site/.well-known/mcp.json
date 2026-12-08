@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.patefona/mcp",
+  "title": "Patefona Literary Broadcasting MCP Server",
+  "version": "1.0.0",
+  "description": "24/7 non-commercial radio of public-domain 78 rpm records mixed with music tied to scenes in novels, plus late-1940s KVN-49 HLS television: live now-playing quotes, admitted public-domain and open-licensed recordings, 720 book scenes in the catalogue, Ed25519 broadcast receipts, and 1-call setup for TVs, Sonos/AirPlay/Cast speakers, Home Assistant, and computers.",
+  "websiteUrl": "https://patefona.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.patefona.com/mcp",
+      "supportedProtocolVersions": ["2025-06-18", "2025-03-26", "2024-11-05"]
+    }
+  ],
+  "_meta": {
+    "com.patefona/skill": "https://patefona.com/SKILL.md",
+    "com.patefona/streamsM3u": "https://tv.patefona.com/tv/patefona-streams.m3u",
+    "com.patefona/llmsTxt": "https://patefona.com/llms.txt"
+  }
+}

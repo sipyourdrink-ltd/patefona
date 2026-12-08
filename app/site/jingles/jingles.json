@@ -1,0 +1,949 @@
+{
+ "jingles": [
+  {
+   "dur": 6.07,
+   "file": "jingles/liner__en__fresh-air-2.mp3",
+   "id": "liner__en__fresh-air-2",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "6b8326339f9b4758ffb874ce84eda0a0f6d5eca6afdc7aabc3d3abf9cf25421c"
+  },
+  {
+   "dur": 6.76,
+   "file": "jingles/liner__en__fresh-air.mp3",
+   "id": "liner__en__fresh-air",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "9e06b664b8c15e5f3ab3bb63e6246d5c88ffb4d9fe7e60ce45292aad4a3c0fa6"
+  },
+  {
+   "dur": 7.11,
+   "file": "jingles/liner__en__older-than-radio-2.mp3",
+   "id": "liner__en__older-than-radio-2",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "c973724ae1c2ae8709aca0188ed1cbc8d48ee02686252b9ed4999e3adf546155"
+  },
+  {
+   "dur": 7.64,
+   "file": "jingles/liner__en__older-than-radio.mp3",
+   "id": "liner__en__older-than-radio",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "9883d263a3c142ce8557c9c4af7bafa1dcefa4e93e1d490848e9583faee68ade"
+  },
+  {
+   "dur": 6.17,
+   "file": "jingles/liner__en__older-than-us-2.mp3",
+   "id": "liner__en__older-than-us-2",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "327fb6d48a012e8165e93848a3f8d93fb75cabcc1316b841132e0c2d197d412c"
+  },
+  {
+   "dur": 6.85,
+   "file": "jingles/liner__en__older-than-us.mp3",
+   "id": "liner__en__older-than-us",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "d787744e6736653be5c17cff02f7cdcd15a352237285ad9005fc781e96dc3757"
+  },
+  {
+   "dur": 7.29,
+   "file": "jingles/liner__en__on-our-conscience-2.mp3",
+   "id": "liner__en__on-our-conscience-2",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "a38e9d23386becc5666e3dd0e12972809c1affded06e55ee9a9b4c92c499c570"
+  },
+  {
+   "dur": 8.47,
+   "file": "jingles/liner__en__on-our-conscience.mp3",
+   "id": "liner__en__on-our-conscience",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "85eabd44d27b45efa9cb9485286cbfdc04b9cfb50cd781dd95e6b274550787f6"
+  },
+  {
+   "dur": 6.72,
+   "file": "jingles/liner__en__quiet-in-the-hallway-2.mp3",
+   "id": "liner__en__quiet-in-the-hallway-2",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "f8ba6ffa8a7d24c7244447ff9a78c4bd16f71cab2cfd335ef5a5c27a8dd01f9f"
+  },
+  {
+   "dur": 7.34,
+   "file": "jingles/liner__en__quiet-in-the-hallway.mp3",
+   "id": "liner__en__quiet-in-the-hallway",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "6fe9a91e8878848c7845d9fd297f7cb0a0600e7bb3e30f36638297b2ac9c5fb7"
+  },
+  {
+   "dur": 6.89,
+   "file": "jingles/liner__en__winding-is-free-2.mp3",
+   "id": "liner__en__winding-is-free-2",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "769a5e82b0150e271401381250c6cb45d132d806f8c4e56e1c2b5c22621b0ce0"
+  },
+  {
+   "dur": 7.24,
+   "file": "jingles/liner__en__winding-is-free.mp3",
+   "id": "liner__en__winding-is-free",
+   "kind": "liner",
+   "lang": "en",
+   "program": null,
+   "sha256": "4aa00f2dbbb7969e9623ba69d4451a09e3e750f3b7cbbc4f661cc0af2baa2a3e"
+  },
+  {
+   "dur": 6.38,
+   "file": "jingles/liner__ru__efir-svezhiy-2.mp3",
+   "id": "liner__ru__efir-svezhiy-2",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "03b5e0fb2625bea92568b47c7d5d47f82cb67a0e78f47c25ff82599c08561499"
+  },
+  {
+   "dur": 7.73,
+   "file": "jingles/liner__ru__efir-svezhiy.mp3",
+   "id": "liner__ru__efir-svezhiy",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "a152b811ece211af14cd04f0b634507824df0680efd7b959a718b872da332740"
+  },
+  {
+   "dur": 7.0,
+   "file": "jingles/liner__ru__na-nashey-sovesti-2.mp3",
+   "id": "liner__ru__na-nashey-sovesti-2",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "d024cddc37df2ab4d7a3a4f07fabba15554f408edaa9c8486d0278639169afb3"
+  },
+  {
+   "dur": 7.98,
+   "file": "jingles/liner__ru__na-nashey-sovesti.mp3",
+   "id": "liner__ru__na-nashey-sovesti",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "ddd28c2530a4b388bfadea43039ae37778f5fcc3eec7a53cfcd4650eb5a51bd0"
+  },
+  {
+   "dur": 7.31,
+   "file": "jingles/liner__ru__ruchku-besplatno-2.mp3",
+   "id": "liner__ru__ruchku-besplatno-2",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "8a13fd1c39390d179335abaebe08fd7a27d59e0c15f60c92227af34e21647c53"
+  },
+  {
+   "dur": 8.36,
+   "file": "jingles/liner__ru__ruchku-besplatno.mp3",
+   "id": "liner__ru__ruchku-besplatno",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "a593b5ab41636517aafb9f12280c19dae7207568549365d51bb102048b88cc42"
+  },
+  {
+   "dur": 6.94,
+   "file": "jingles/liner__ru__starshe-nas-2.mp3",
+   "id": "liner__ru__starshe-nas-2",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "2119483f8159771fbbf7e82625df14c70e71f8899d8e4b1afa2251bbac678397"
+  },
+  {
+   "dur": 8.28,
+   "file": "jingles/liner__ru__starshe-nas.mp3",
+   "id": "liner__ru__starshe-nas",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "1cd1f97a27e49760c2bcbe5ce102f3ffd8225ca395730420a0ec7f4c250c2463"
+  },
+  {
+   "dur": 6.84,
+   "file": "jingles/liner__ru__starshe-radio-2.mp3",
+   "id": "liner__ru__starshe-radio-2",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "45c158c056006c183d94e664b2c2f06c03b28db7d12bce0f6821ee12d51a58dd"
+  },
+  {
+   "dur": 8.6,
+   "file": "jingles/liner__ru__starshe-radio.mp3",
+   "id": "liner__ru__starshe-radio",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "892b7366a505607ae15f798d47400421d8ccce5fa5a9ed123a67169114bcff68"
+  },
+  {
+   "dur": 7.54,
+   "file": "jingles/liner__ru__tishina-v-koridore-2.mp3",
+   "id": "liner__ru__tishina-v-koridore-2",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "76e83decbb930ef2dd29d656d05b620ef911738ebdb142b032c653e465a21533"
+  },
+  {
+   "dur": 9.01,
+   "file": "jingles/liner__ru__tishina-v-koridore.mp3",
+   "id": "liner__ru__tishina-v-koridore",
+   "kind": "liner",
+   "lang": "ru",
+   "program": null,
+   "sha256": "8fb40d289a7eca01c99beca1cc7a76db1d1025373f3b5397a49dccc7ac3cebc2"
+  },
+  {
+   "dur": 11.47,
+   "file": "jingles/program_intro__en__cats-whisky-and-records-2__murakami.mp3",
+   "id": "program_intro__en__cats-whisky-and-records-2__murakami",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "murakami",
+   "sha256": "b03ddc117f52e85922008a3748f8cc0fffc48e55d4a9f10cab48549e7dcbdc16"
+  },
+  {
+   "dur": 12.11,
+   "file": "jingles/program_intro__en__cats-whisky-and-records__murakami.mp3",
+   "id": "program_intro__en__cats-whisky-and-records__murakami",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "murakami",
+   "sha256": "5494335601c1c7d0cfe404a3d01ef0ef0704919af156c23ccf4a6c13aecb22ef"
+  },
+  {
+   "dur": 10.8,
+   "file": "jingles/program_intro__en__classics-in-the-kommunalka__kommunal.mp3",
+   "id": "program_intro__en__classics-in-the-kommunalka__kommunal",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "kommunal",
+   "sha256": "84bf64d159f2748e66fd6ddd72f909995edbbe6b5e8bf75f1b2e90f27b0073a1"
+  },
+  {
+   "dur": 9.48,
+   "file": "jingles/program_intro__en__electric-sheep-2__sheep.mp3",
+   "id": "program_intro__en__electric-sheep-2__sheep",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "sheep",
+   "sha256": "91ec26634bc2ccf4f5c0caafb16fef2ec7c85b3f72153c926fd21c8aee6b7bad"
+  },
+  {
+   "dur": 10.11,
+   "file": "jingles/program_intro__en__electric-sheep__sheep.mp3",
+   "id": "program_intro__en__electric-sheep__sheep",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "sheep",
+   "sha256": "424b28ec27a640038984b1a03bd4a68cf34e99f850c34e60ae993b5f6418141f"
+  },
+  {
+   "dur": 13.6,
+   "file": "jingles/program_intro__en__end-of-the-line__road.mp3",
+   "id": "program_intro__en__end-of-the-line__road",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "road",
+   "sha256": "bbd960601be6515d5f252a4fbd529e0df5c214bbd04328ca628d01bd0b06cfec"
+  },
+  {
+   "dur": 13.12,
+   "file": "jingles/program_intro__en__jazz-on-bones__jazz.mp3",
+   "id": "program_intro__en__jazz-on-bones__jazz",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "jazz",
+   "sha256": "f31511f889bed23d0a9c3263189566145c4db001f207a37208cb2fd056052423"
+  },
+  {
+   "dur": 9.84,
+   "file": "jingles/program_intro__en__keep-away__spooky.mp3",
+   "id": "program_intro__en__keep-away__spooky",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "spooky",
+   "sha256": "b942da5e577d92043797cf7f63cfce764218490272f678e710fb5f4433bfa3e3"
+  },
+  {
+   "dur": 11.6,
+   "file": "jingles/program_intro__en__nep-gramophone__nep.mp3",
+   "id": "program_intro__en__nep-gramophone__nep",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "nep",
+   "sha256": "65d11e959eda9b362b23226d599050368e1f58dead4da54fefd95d59c1ed25cd"
+  },
+  {
+   "dur": 10.26,
+   "file": "jingles/program_intro__en__night-highway-2__highway.mp3",
+   "id": "program_intro__en__night-highway-2__highway",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "highway",
+   "sha256": "10fd2f4dae271809bcff55cb092417e2457e86dea81c47eef13167a75fe4b061"
+  },
+  {
+   "dur": 10.36,
+   "file": "jingles/program_intro__en__night-highway__highway.mp3",
+   "id": "program_intro__en__night-highway__highway",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "highway",
+   "sha256": "eacf96c4be11af6aa667b1698829d39139c4ce9287c9fb577c776166057863fe"
+  },
+  {
+   "dur": 9.6,
+   "file": "jingles/program_intro__en__out-of-step__march.mp3",
+   "id": "program_intro__en__out-of-step__march",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "march",
+   "sha256": "a6a103a354b3e31684d899ad3309667dbe18bc030cf48bcc6c60d2f593e77efa"
+  },
+  {
+   "dur": 9.84,
+   "file": "jingles/program_intro__en__proud-to-be-an-idiot__fools.mp3",
+   "id": "program_intro__en__proud-to-be-an-idiot__fools",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "fools",
+   "sha256": "c5c7d8cb1f230bb8184f5aa20af89e270c071450a7bc3affc3a0386401512faf"
+  },
+  {
+   "dur": 9.86,
+   "file": "jingles/program_intro__en__songs-under-surveillance__watched.mp3",
+   "id": "program_intro__en__songs-under-surveillance__watched",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "watched",
+   "sha256": "aaf95b50307ae3af576dfc2ab95e5885e26a317d550dcdbb505eb0a48561bf8c"
+  },
+  {
+   "dur": 10.74,
+   "file": "jingles/program_intro__en__the-magic-mountain-2__mountain.mp3",
+   "id": "program_intro__en__the-magic-mountain-2__mountain",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "mountain",
+   "sha256": "433e6215bb78cb48e26b01fd0b6018df45c46ccb6b9af171cc10a622188e04dc"
+  },
+  {
+   "dur": 11.14,
+   "file": "jingles/program_intro__en__the-magic-mountain__mountain.mp3",
+   "id": "program_intro__en__the-magic-mountain__mountain",
+   "kind": "program_intro",
+   "lang": "en",
+   "program": "mountain",
+   "sha256": "17a9c0729050f898c96d56a9a0d90157e3f7c11d8052054a265b2fd23447736f"
+  },
+  {
+   "dur": 9.78,
+   "file": "jingles/program_intro__ru__chur-menya__spooky.mp3",
+   "id": "program_intro__ru__chur-menya__spooky",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "spooky",
+   "sha256": "db530ae368992ad4f774df6e72b59ffbff6d19f8f2dbdb83f45021b20dce6c62"
+  },
+  {
+   "dur": 9.78,
+   "file": "jingles/program_intro__ru__dzhaz-na-ryobrakh__jazz.mp3",
+   "id": "program_intro__ru__dzhaz-na-ryobrakh__jazz",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "jazz",
+   "sha256": "8a954ac5e3e8507fad4f2beb00f3156f3fcb91256094ce3ebe1169cd7cdc66f9"
+  },
+  {
+   "dur": 9.73,
+   "file": "jingles/program_intro__ru__elektroovtsy-2__sheep.mp3",
+   "id": "program_intro__ru__elektroovtsy-2__sheep",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "sheep",
+   "sha256": "5ca41402640b5656348c304b3bbc721af8b91aa088dcf5b3fc61e901c339eb0a"
+  },
+  {
+   "dur": 9.75,
+   "file": "jingles/program_intro__ru__elektroovtsy__sheep.mp3",
+   "id": "program_intro__ru__elektroovtsy__sheep",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "sheep",
+   "sha256": "a729d163e1a1f99802137b6d6111654fbed02a4b2b0f702014ff7b1f5caed6d6"
+  },
+  {
+   "dur": 14.46,
+   "file": "jingles/program_intro__ru__gramofon-nepa__nep.mp3",
+   "id": "program_intro__ru__gramofon-nepa__nep",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "nep",
+   "sha256": "336b3a3b66febe053cc03f4199ab49ff055ed549b2a283d75e0993d88ce6e989"
+  },
+  {
+   "dur": 10.66,
+   "file": "jingles/program_intro__ru__idiot-i-gorzhus__fools.mp3",
+   "id": "program_intro__ru__idiot-i-gorzhus__fools",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "fools",
+   "sha256": "5dea0ec2ee1eff805dcb440d8fd385a380ab3396aa49ce984802eec43c96851a"
+  },
+  {
+   "dur": 12.4,
+   "file": "jingles/program_intro__ru__klassika-v-kommunalke-2__kommunal.mp3",
+   "id": "program_intro__ru__klassika-v-kommunalke-2__kommunal",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "kommunal",
+   "sha256": "67f719d0be292b1943fa17d9d00871740de427e66fca7d0c870bbf312cc160ba"
+  },
+  {
+   "dur": 11.52,
+   "file": "jingles/program_intro__ru__klassika-v-kommunalke__kommunal.mp3",
+   "id": "program_intro__ru__klassika-v-kommunalke__kommunal",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "kommunal",
+   "sha256": "f8afbe5b1a5fa19d9543da58f6b31e794186718ccc0ddb7a9344ec3f935cf7cd"
+  },
+  {
+   "dur": 10.46,
+   "file": "jingles/program_intro__ru__kot-viski-plastinki-2__murakami.mp3",
+   "id": "program_intro__ru__kot-viski-plastinki-2__murakami",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "murakami",
+   "sha256": "13d87d0888b52f6f0d42a183e7884a61a2813f78940cee22cc0d76275dc21615"
+  },
+  {
+   "dur": 12.09,
+   "file": "jingles/program_intro__ru__kot-viski-plastinki__murakami.mp3",
+   "id": "program_intro__ru__kot-viski-plastinki__murakami",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "murakami",
+   "sha256": "cfe75b67ee75d8e373d01ec7f40a1f7ee957c15607c5b2c35f56ceae7a68909b"
+  },
+  {
+   "dur": 11.2,
+   "file": "jingles/program_intro__ru__ne-v-nogu__march.mp3",
+   "id": "program_intro__ru__ne-v-nogu__march",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "march",
+   "sha256": "2da86c7e98a71e21e0356d12f39435330ef1034d4f5077f051ee5f3d06d85046"
+  },
+  {
+   "dur": 9.52,
+   "file": "jingles/program_intro__ru__nochnaya-trassa-2__highway.mp3",
+   "id": "program_intro__ru__nochnaya-trassa-2__highway",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "highway",
+   "sha256": "35989a00e091efcea117c5446055e3fe58a5e62f131fb959eca7205e5d24c20d"
+  },
+  {
+   "dur": 10.39,
+   "file": "jingles/program_intro__ru__nochnaya-trassa__highway.mp3",
+   "id": "program_intro__ru__nochnaya-trassa__highway",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "highway",
+   "sha256": "2f4587f6c66dfb0072f5c1c22e7550272e9fd870b5556aff79f25596d4fce104"
+  },
+  {
+   "dur": 10.2,
+   "file": "jingles/program_intro__ru__pesni-pod-nadzorom__watched.mp3",
+   "id": "program_intro__ru__pesni-pod-nadzorom__watched",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "watched",
+   "sha256": "fb74b68647da0fb0ff6392a650b54fa7602608c6e1b9a8e1e8da015cffe63f76"
+  },
+  {
+   "dur": 12.58,
+   "file": "jingles/program_intro__ru__poezd-dalshe-ne-idyot__road.mp3",
+   "id": "program_intro__ru__poezd-dalshe-ne-idyot__road",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "road",
+   "sha256": "c3501b8807519bdcdffdea9ea39d28d6e8c358b2eb4470c25be143ed97b82b6a"
+  },
+  {
+   "dur": 9.52,
+   "file": "jingles/program_intro__ru__volshebnaya-gora-2__mountain.mp3",
+   "id": "program_intro__ru__volshebnaya-gora-2__mountain",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "mountain",
+   "sha256": "7be432cf228c32d09fc796aef68dc55f33b96fbb5dd280afd8ecd4ff83c0e9e5"
+  },
+  {
+   "dur": 10.05,
+   "file": "jingles/program_intro__ru__volshebnaya-gora__mountain.mp3",
+   "id": "program_intro__ru__volshebnaya-gora__mountain",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "mountain",
+   "sha256": "9b6a757a19d7faf2ce0eaecf85351bdd0740346069e5cfb9c0e755d7bd0c53ae"
+  },
+  {
+   "dur": 9.32,
+   "file": "jingles/program_intro__ru__vsya-polka-2__shelf.mp3",
+   "id": "program_intro__ru__vsya-polka-2__shelf",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "shelf",
+   "sha256": "c722592656c2b7d9ffaa578a0d41c958da9f4d57877d8338a04a5504807c7246"
+  },
+  {
+   "dur": 10.05,
+   "file": "jingles/program_intro__ru__vsya-polka__shelf.mp3",
+   "id": "program_intro__ru__vsya-polka__shelf",
+   "kind": "program_intro",
+   "lang": "ru",
+   "program": "shelf",
+   "sha256": "e21a81fa68c58e1e9290f0c4a663e7a387c30190df7b0ebd2ec5fa31a8972ff2"
+  },
+  {
+   "dur": 7.6,
+   "file": "jingles/station_id__en__dont-touch-the-needle-2.mp3",
+   "id": "station_id__en__dont-touch-the-needle-2",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "5fc435e0c2da9a732b669f08ee9fb4129af4dc6c6ebc2b3c1a19fc27448a99c7"
+  },
+  {
+   "dur": 8.37,
+   "file": "jingles/station_id__en__dont-touch-the-needle.mp3",
+   "id": "station_id__en__dont-touch-the-needle",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "6f837a73549bfc80393c6c021e8e245554f1d1a67a56cac99df77050a593a6d7"
+  },
+  {
+   "dur": 7.9,
+   "file": "jingles/station_id__en__free-as-air-2.mp3",
+   "id": "station_id__en__free-as-air-2",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "99b88b4caca8fa066167ab6d0b9cd48b0febb22f39717b38658a7b2177a6c0a8"
+  },
+  {
+   "dur": 8.32,
+   "file": "jingles/station_id__en__free-as-air.mp3",
+   "id": "station_id__en__free-as-air",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "4181c3ea25831097d5202962b007e5208b346185c61f3e9aefc5e35a5411f6a0"
+  },
+  {
+   "dur": 8.64,
+   "file": "jingles/station_id__en__milonga-patefona.mp3",
+   "id": "station_id__en__milonga-patefona",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "2d15267e20bf97700d066df4b0fdbc6cb3096237c2224517ea386ed97426c7fe"
+  },
+  {
+   "dur": 7.88,
+   "file": "jingles/station_id__en__outlived-its-gramophones-2.mp3",
+   "id": "station_id__en__outlived-its-gramophones-2",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "78a22e14c3de9348f74793ee14dff7efdfebf36694f5ac3cdeda677df657dcb4"
+  },
+  {
+   "dur": 8.06,
+   "file": "jingles/station_id__en__outlived-its-gramophones.mp3",
+   "id": "station_id__en__outlived-its-gramophones",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "a5e3ad59d24b3426d602cc97677d8f6e6b361c86134f424a91f48675b59ee897"
+  },
+  {
+   "dur": 16.04,
+   "file": "jingles/station_id__en__tango-books-not-included.mp3",
+   "id": "station_id__en__tango-books-not-included",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "f205cd31b2277b5f6a66337094b3ab44336fbd96edd863c8fd1d1195b51a27cd"
+  },
+  {
+   "dur": 13.2,
+   "file": "jingles/station_id__en__tango-hush.mp3",
+   "id": "station_id__en__tango-hush",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "dc61d5338df92228ddaacfbfa268e8c227b4defedc16bc56416881da3d3c75cb"
+  },
+  {
+   "dur": 9.6,
+   "file": "jingles/station_id__en__tango-this-is-patefona.mp3",
+   "id": "station_id__en__tango-this-is-patefona",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "e0751b22f64aa67b402b9d4588149fa017d37e074ec6816b79151a282633fe48"
+  },
+  {
+   "dur": 10.46,
+   "file": "jingles/station_id__en__tango-tragic-air.mp3",
+   "id": "station_id__en__tango-tragic-air",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "8fb9bedd958c8340a2e27a6ca22926673e6b60a2ac1b283e40687e676004b245"
+  },
+  {
+   "dur": 6.75,
+   "file": "jingles/station_id__en__tv-picture-where-available-2.mp3",
+   "id": "station_id__en__tv-picture-where-available-2",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "409f0576153c601bb1870ac9354168b46e78b3478f544809e167eabef03495eb"
+  },
+  {
+   "dur": 7.24,
+   "file": "jingles/station_id__en__tv-picture-where-available.mp3",
+   "id": "station_id__en__tv-picture-where-available",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "1a2db4200663de034ad0317246c90612e582858cc50bc1867ae8fd0f53c39333"
+  },
+  {
+   "dur": 9.92,
+   "file": "jingles/station_id__en__vals-patefona.mp3",
+   "id": "station_id__en__vals-patefona",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "3b5745b99b10d605b8019654f0402699880110da3e0746cfeb391b589018d206"
+  },
+  {
+   "dur": 7.98,
+   "file": "jingles/station_id__en__winds-itself-2.mp3",
+   "id": "station_id__en__winds-itself-2",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "c38a2009c1f135e2a6f28a2744fb899c979b94616f61cb2c8f62dcf039145dab"
+  },
+  {
+   "dur": 8.25,
+   "file": "jingles/station_id__en__winds-itself.mp3",
+   "id": "station_id__en__winds-itself",
+   "kind": "station_id",
+   "lang": "en",
+   "program": null,
+   "sha256": "ff2b62ead507c5d6e38a3f0f1ef6cf1ccb2e2baec173426dfe1f077d8223e08a"
+  },
+  {
+   "dur": 8.86,
+   "file": "jingles/station_id__ru__besplatno-kak-vozdukh-2.mp3",
+   "id": "station_id__ru__besplatno-kak-vozdukh-2",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "def2c6f4a438f3c2cbe7875203bad4fc5fa8c0dab3ac0ef806167b68c8e1429a"
+  },
+  {
+   "dur": 9.66,
+   "file": "jingles/station_id__ru__besplatno-kak-vozdukh.mp3",
+   "id": "station_id__ru__besplatno-kak-vozdukh",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "785da158499d8f6d82e06ed93bd88dd3dac76a0586f873431835eee027ecbe05"
+  },
+  {
+   "dur": 8.26,
+   "file": "jingles/station_id__ru__govorit-krutitsya-sama-2.mp3",
+   "id": "station_id__ru__govorit-krutitsya-sama-2",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "9416ca268a8bd30766a98c978ca02ddda2121cfe750e65f3a6b99b37db30e59f"
+  },
+  {
+   "dur": 8.76,
+   "file": "jingles/station_id__ru__govorit-krutitsya-sama.mp3",
+   "id": "station_id__ru__govorit-krutitsya-sama",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "1e2570b0e020b0d696c7c3932f20f054deeb53a00f1a54fafdae71afbaa5cd77"
+  },
+  {
+   "dur": 8.38,
+   "file": "jingles/station_id__ru__perezhila-grammofony-2.mp3",
+   "id": "station_id__ru__perezhila-grammofony-2",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "ca16e44faaeeccbdefaf9e64715bf89d9dc5105ec0515146f7311c7fbf33e70c"
+  },
+  {
+   "dur": 8.28,
+   "file": "jingles/station_id__ru__perezhila-grammofony.mp3",
+   "id": "station_id__ru__perezhila-grammofony",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "ef2336464dbbf45a819ef78b18e12f6a84b352d0065e953d720c5b7b28af6075"
+  },
+  {
+   "dur": 8.41,
+   "file": "jingles/station_id__ru__plastinku-ne-trogat-2.mp3",
+   "id": "station_id__ru__plastinku-ne-trogat-2",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "a9da4cea91aed9b55d3bc1c202cc6053733933594c9fa2fb814342e0f5198b97"
+  },
+  {
+   "dur": 9.33,
+   "file": "jingles/station_id__ru__plastinku-ne-trogat.mp3",
+   "id": "station_id__ru__plastinku-ne-trogat",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "6f8c02622efc2d68fbe01a1474bd6b13a58436b17c9c4bc9f3b59ab7c74f2b46"
+  },
+  {
+   "dur": 10.0,
+   "file": "jingles/station_id__ru__tango-govorit-patefona.mp3",
+   "id": "station_id__ru__tango-govorit-patefona",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "2ba70939c3eca1971e9a31ba7f4ce6156ea7e49276c48ca1ca42555292726fe1"
+  },
+  {
+   "dur": 11.2,
+   "file": "jingles/station_id__ru__tango-knigi-otdelno.mp3",
+   "id": "station_id__ru__tango-knigi-otdelno",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "9bfb9d78189525dd09aa0f847979cb80527c776e3bb8003784169ab22ef7bd72"
+  },
+  {
+   "dur": 12.0,
+   "file": "jingles/station_id__ru__tango-tishe.mp3",
+   "id": "station_id__ru__tango-tishe",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "3fd480dd81acccbf04236a447970efd5f64ca5b91ec7e86ba03fd24d65c0831b"
+  },
+  {
+   "dur": 9.78,
+   "file": "jingles/station_id__ru__tango-tragicheskiy-efir.mp3",
+   "id": "station_id__ru__tango-tragicheskiy-efir",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "22b7aa00c7c187d760525d78e34ba7df290605bc6c1db760ecdb104e42c09aea"
+  },
+  {
+   "dur": 7.5,
+   "file": "jingles/station_id__ru__tv-izobrazhenie-2.mp3",
+   "id": "station_id__ru__tv-izobrazhenie-2",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "63f960e19acfc6ee2a935c9ba7592b42787b901afe556991d7955a8601790992"
+  },
+  {
+   "dur": 8.7,
+   "file": "jingles/station_id__ru__tv-izobrazhenie.mp3",
+   "id": "station_id__ru__tv-izobrazhenie",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "4858a29637abfc3c00c05ac74964f4737706d0ec5ffdab8177e28d9ad791ce96"
+  },
+  {
+   "dur": 10.32,
+   "file": "jingles/station_id__ru__vals-patefona.mp3",
+   "id": "station_id__ru__vals-patefona",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "7b72313b3d3e743087c811cdaad923f2a56ed391c80b00b54456e3febebb994f"
+  },
+  {
+   "dur": 9.25,
+   "file": "jingles/station_id__ru__vremya-moskovskoe-2.mp3",
+   "id": "station_id__ru__vremya-moskovskoe-2",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "bf91e567c53e47c45e29e039e4a23dccaebae1d0e46287bf7eeb1bec6bb4caa0"
+  },
+  {
+   "dur": 9.51,
+   "file": "jingles/station_id__ru__vremya-moskovskoe.mp3",
+   "id": "station_id__ru__vremya-moskovskoe",
+   "kind": "station_id",
+   "lang": "ru",
+   "program": null,
+   "sha256": "eafed8c2016707e5a9596ced7fe98c390a2caa6e66bdbb9d5720b5973abd50f4"
+  },
+  {
+   "dur": 9.2,
+   "file": "jingles/sweeper__any__bandoneon-vzdokh.mp3",
+   "id": "sweeper__any__bandoneon-vzdokh",
+   "kind": "sweeper",
+   "lang": "any",
+   "program": null,
+   "sha256": "5d2eef56faa4e4e5e95b6347170e218e3c79ed257e396050a255319c4fc70278"
+  },
+  {
+   "dur": 7.43,
+   "file": "jingles/sweeper__en__dont-touch-that-dial-2.mp3",
+   "id": "sweeper__en__dont-touch-that-dial-2",
+   "kind": "sweeper",
+   "lang": "en",
+   "program": null,
+   "sha256": "e427615223237521c2fef90cafbddca3f5f618d7a6d8cb90be6da624d69bbb84"
+  },
+  {
+   "dur": 7.85,
+   "file": "jingles/sweeper__en__dont-touch-that-dial.mp3",
+   "id": "sweeper__en__dont-touch-that-dial",
+   "kind": "sweeper",
+   "lang": "en",
+   "program": null,
+   "sha256": "ed62b8bbd65f2212cb2083d71d9753720765340e1657853187a7cc3cc10a859b"
+  },
+  {
+   "dur": 4.75,
+   "file": "jingles/sweeper__en__fresh-needle-2.mp3",
+   "id": "sweeper__en__fresh-needle-2",
+   "kind": "sweeper",
+   "lang": "en",
+   "program": null,
+   "sha256": "ec4a7b23c16eaa601eda4ce50c07d353e02e691ad87a55a73c975ed0747d8989"
+  },
+  {
+   "dur": 4.64,
+   "file": "jingles/sweeper__en__fresh-needle.mp3",
+   "id": "sweeper__en__fresh-needle",
+   "kind": "sweeper",
+   "lang": "en",
+   "program": null,
+   "sha256": "5e88a37a1b62df504c9758a82f33c66ac2506f318a709a492349dd6d10832a48"
+  },
+  {
+   "dur": 4.52,
+   "file": "jingles/sweeper__en__other-side-2.mp3",
+   "id": "sweeper__en__other-side-2",
+   "kind": "sweeper",
+   "lang": "en",
+   "program": null,
+   "sha256": "aba6b8fd3bc8423bd44a7ec0bf50be645fe75bdd32f8f6d47e8e514e53681b57"
+  },
+  {
+   "dur": 4.77,
+   "file": "jingles/sweeper__en__other-side.mp3",
+   "id": "sweeper__en__other-side",
+   "kind": "sweeper",
+   "lang": "en",
+   "program": null,
+   "sha256": "a5d5a323548354b0d0853f8b803f4b9b1ad4100be2f8962a1fbe02b67e497ba4"
+  },
+  {
+   "dur": 5.92,
+   "file": "jingles/sweeper__ru__ne-pereklyuchaytes-2.mp3",
+   "id": "sweeper__ru__ne-pereklyuchaytes-2",
+   "kind": "sweeper",
+   "lang": "ru",
+   "program": null,
+   "sha256": "6a01401a8727122575f5f79d7e5b658e73df35f167f908fcaa52eeeb86fba92c"
+  },
+  {
+   "dur": 6.1,
+   "file": "jingles/sweeper__ru__ne-pereklyuchaytes.mp3",
+   "id": "sweeper__ru__ne-pereklyuchaytes",
+   "kind": "sweeper",
+   "lang": "ru",
+   "program": null,
+   "sha256": "1f400449da634b120d39deba74daef74d02adac033ceafc022634bcec89d3178"
+  },
+  {
+   "dur": 5.43,
+   "file": "jingles/sweeper__ru__perevernyom-plastinku-2.mp3",
+   "id": "sweeper__ru__perevernyom-plastinku-2",
+   "kind": "sweeper",
+   "lang": "ru",
+   "program": null,
+   "sha256": "70e95822a3d57375b73305fb9f6497840e463f374b0f29a0cf7675c74886bfb7"
+  },
+  {
+   "dur": 5.9,
+   "file": "jingles/sweeper__ru__perevernyom-plastinku.mp3",
+   "id": "sweeper__ru__perevernyom-plastinku",
+   "kind": "sweeper",
+   "lang": "ru",
+   "program": null,
+   "sha256": "aabce1ac80d7719e51045e77d41f63d12a2c39f63132589f7c50925201681002"
+  },
+  {
+   "dur": 4.96,
+   "file": "jingles/sweeper__ru__sleduyushchaya-storona-2.mp3",
+   "id": "sweeper__ru__sleduyushchaya-storona-2",
+   "kind": "sweeper",
+   "lang": "ru",
+   "program": null,
+   "sha256": "9121836960a40fee0f0ee7a09a6dcd1bcd234d7b3097880fe018ff2058c1f02e"
+  },
+  {
+   "dur": 4.91,
+   "file": "jingles/sweeper__ru__sleduyushchaya-storona.mp3",
+   "id": "sweeper__ru__sleduyushchaya-storona",
+   "kind": "sweeper",
+   "lang": "ru",
+   "program": null,
+   "sha256": "5b40b7568caa579ce0d2665cb2f0e1600fd4202b6af5471f3e0248adc834919b"
+  }
+ ]
+}

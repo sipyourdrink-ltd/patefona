@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "generated": "2026-12-02",
+  "count": 17,
+  "ai_disclosure": {
+    "ru": "Видео: Google Veo (Flow) + кинескопный тракт КВН-49 · Голос и SFX: синтез ИИ (ElevenLabs)",
+    "en": "Video: Google Veo (Flow) + 1948 KVN-49 CRT chain · Voice & SFX: AI-synthesised (ElevenLabs)"
+  },
+  "spots": [
+    {
+      "id": "ssc-01-haifa-tube-adoption",
+      "series": "ssc",
+      "era": "1936 Cinematic Searchlight Newsreel",
+      "title_ru": "Усыновление радиолампы",
+      "title_en": "Legal Vacuum-Tube Adoption",
+      "vo_ru": "Может ли вдовый счетовод по закону усыновить перегоревшую радиолампу и завещать ей жилплощадь? Далее — в хронике «Печальный век»!",
+      "vo_en": "Can a widowed bookkeeper legally adopt a burned-out radio tube and leave it his apartment? Next, on Sick Sad Century!",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 11.52,
+      "video": {
+        "ru": "idents/ssc-01-haifa-tube-adoption__ru.mp4",
+        "en": "idents/ssc-01-haifa-tube-adoption__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 11.52,
+        "en": 10.24
+      }
+    },
+    {
+      "id": "ssc-02-cockroach-spiritualist-union",
+      "series": "ssc",
+      "era": "1908 Art Nouveau Magic Lantern & Early Cinema",
+      "title_ru": "Спиритический профсоюз насекомых",
+      "title_en": "The Ectoplasmic Roach Local 14",
+      "vo_ru": "Кухонные жуки вызвали дух Ференца Листа через блюдце и требуют выходной по вторникам! Подробности — в программе «Печальный век».",
+      "vo_en": "Kitchen beetles have summoned the ghost of Franz Liszt through a saucer and are demanding Tuesdays off! Details next, on Sick Sad Century.",
+      "voice": "contralto",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/ssc-02-cockroach-spiritualist-union__ru.mp4",
+        "en": "idents/ssc-02-cockroach-spiritualist-union__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.24
+      }
+    },
+    {
+      "id": "ssc-03-phrenology-foxtrot",
+      "series": "ssc",
+      "era": "1926 Silent Title Card & Art Deco Jazz Revue",
+      "title_ru": "Френология фокстрота",
+      "title_en": "The Bump of Syncopation",
+      "vo_ru": "Врачи бьют тревогу: танцы под саксофон в резиновых галошах увеличивают шишку мелкого хулиганства на четыре миллиметра! В эфире — «Печальный век»!",
+      "vo_en": "Physicians sound the alarm: dancing to saxophone music in rubber galoshes enlarges the skull's larceny bump by four millimeters! Next, on Sick Sad Century!",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 11.52,
+      "video": {
+        "ru": "idents/ssc-03-phrenology-foxtrot__ru.mp4",
+        "en": "idents/ssc-03-phrenology-foxtrot__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 11.52,
+        "en": 14.08
+      }
+    },
+    {
+      "id": "ssc-04-gramophone-hypnosis-mannequin",
+      "series": "ssc",
+      "era": "1934 Tabloid Crime Newsreel",
+      "title_ru": "Побег с восковым манекеном",
+      "title_en": "Eloping with Wax",
+      "vo_ru": "Пластинка с аргентинским танго, прокрученная задом наперёд, убедила трёх провизоров сбежать в Батум с витринным манекеном! Не переключайтесь — «Печальный век».",
+      "vo_en": "A tango record spun backward convinced three respectable pharmacists to elope with a department-store mannequin! Stay tuned for Sick Sad Century.",
+      "voice": "contralto",
+      "ai_badge": "ai",
+      "duration_s": 10.88,
+      "video": {
+        "ru": "idents/ssc-04-gramophone-hypnosis-mannequin__ru.mp4",
+        "en": "idents/ssc-04-gramophone-hypnosis-mannequin__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.88,
+        "en": 11.52
+      }
+    },
+    {
+      "id": "ssc-05-poltergeist-sublet-tax",
+      "series": "ssc",
+      "era": "1943 Early Experimental Television",
+      "title_ru": "Квартплата с того света",
+      "title_en": "Ectoplasm Municipal Assessment",
+      "vo_ru": "Призрак статского советника гремит цепями за обоями каждую полночь — и теперь управдом требует с него доплату за излишки площади! Сегодня в «Печальном веке»!",
+      "vo_en": "A Tsarist councillor's ghost rattles chains behind the wallpaper every midnight — and the housing committee wants back rent for the square footage! Tonight, on Sick Sad Century!",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 14.08,
+      "video": {
+        "ru": "idents/ssc-05-poltergeist-sublet-tax__ru.mp4",
+        "en": "idents/ssc-05-poltergeist-sublet-tax__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 14.08,
+        "en": 12.8
+      }
+    },
+    {
+      "id": "ssc-06-radium-barbershop-quartet",
+      "series": "ssc",
+      "era": "1926 Art Deco Variety Broadcast",
+      "title_ru": "Светящийся квартет",
+      "title_en": "Glow-in-the-Dark Baritones",
+      "vo_ru": "Хор часовых мастеров полощет горло радиевым эликсиром и теперь может петь без верхнего света! Ослепительный репортаж — в «Печальном веке»!",
+      "vo_en": "This watchmakers' choir gargles radium tonic before rehearsal and no longer pays an electric bill! A radiant report, next on Sick Sad Century!",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 11.52,
+      "video": {
+        "ru": "idents/ssc-06-radium-barbershop-quartet__ru.mp4",
+        "en": "idents/ssc-06-radium-barbershop-quartet__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 11.52,
+        "en": 13.44
+      }
+    },
+    {
+      "id": "ssc-07-weeping-clockwork-notary",
+      "series": "ssc",
+      "era": "1911 Central European Curiosity Reel",
+      "title_ru": "Плачущий автомато-нотариус",
+      "title_en": "The Weeping Brass Notary",
+      "vo_ru": "Заводной нотариус из Праги был собран для заверения завещаний, но на третьей сотне бумаг научился плакать машинным маслом! Далее — «Печальный век».",
+      "vo_en": "Built in Prague to stamp last wills without emotion, this clockwork notary has begun weeping heavy machine oil! Next, on Sick Sad Century.",
+      "voice": "contralto",
+      "ai_badge": "ai",
+      "duration_s": 10.88,
+      "video": {
+        "ru": "idents/ssc-07-weeping-clockwork-notary__ru.mp4",
+        "en": "idents/ssc-07-weeping-clockwork-notary__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.88,
+        "en": 12.16
+      }
+    },
+    {
+      "id": "ssc-08-pigeon-ministry-hostage",
+      "series": "ssc",
+      "era": "1939 Municipal Crisis Newsreel",
+      "title_ru": "Забастовка почтовых голубей",
+      "title_en": "Carrier Pigeons on Strike",
+      "vo_ru": "Курьерские голуби засели на карнизе министерства и отказываются отдавать секретные депеши без двойной пайки семечек! Смотрите «Печальный век»!",
+      "vo_en": "Ministry carrier pigeons have barricaded themselves on a stone cornice and refuse to surrender confidential dispatches without double rations! Watch Sick Sad Century!",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 12.8,
+      "video": {
+        "ru": "idents/ssc-08-pigeon-ministry-hostage__ru.mp4",
+        "en": "idents/ssc-08-pigeon-ministry-hostage__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 12.8,
+        "en": 13.44
+      }
+    },
+    {
+      "id": "mtv-01-starewicz-beetles",
+      "series": "mtv",
+      "era": "1912 Ladislas Starewicz Stop-Motion Entomology",
+      "title_ru": "Жуки-чертёжники Старевича",
+      "title_en": "Starewicz Draftsman Beetles",
+      "vo_ru": "Патефона. Ручная сборка.",
+      "vo_en": "Patefona. Assembled by hand.",
+      "voice": "contralto",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/mtv-01-starewicz-beetles__ru.mp4",
+        "en": "idents/mtv-01-starewicz-beetles__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.24
+      }
+    },
+    {
+      "id": "mtv-02-claymation-two-headed-carnival",
+      "series": "mtv",
+      "era": "1928 Sideshow Claymation (Colossal Pictures / Švankmajer homage)",
+      "title_ru": "Пластилиновый кунсткамерный бюст",
+      "title_en": "Sideshow Claymation Bust",
+      "vo_ru": "Патефона. Глазам не верьте.",
+      "vo_en": "Patefona. Adjust nothing.",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/mtv-02-claymation-two-headed-carnival__ru.mp4",
+        "en": "idents/mtv-02-claymation-two-headed-carnival__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.24
+      }
+    },
+    {
+      "id": "mtv-04-xray-charleston-skeleton",
+      "series": "mtv",
+      "era": "1928 Röntgen Fluoroscope Laboratory",
+      "title_ru": "Рентгеновский чарльстон",
+      "title_en": "Fluoroscope Charleston",
+      "vo_ru": "Патефона. Просвечивает насквозь.",
+      "vo_en": "Patefona. Right through the ribs.",
+      "voice": "contralto",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/mtv-04-xray-charleston-skeleton__ru.mp4",
+        "en": "idents/mtv-04-xray-charleston-skeleton__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.24
+      }
+    },
+    {
+      "id": "mtv-05-shellac-branding-iron",
+      "series": "mtv",
+      "era": "1931 Industrial Foundry & Shellac Press",
+      "title_ru": "Горячее клеймо по шеллаку",
+      "title_en": "Hot Shellac Cattle Brand",
+      "vo_ru": "Патефона. Выжжено в эфире.",
+      "vo_en": "Patefona. Branded on air.",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/mtv-05-shellac-branding-iron__ru.mp4",
+        "en": "idents/mtv-05-shellac-branding-iron__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.24
+      }
+    },
+    {
+      "id": "mtv-06-burned-nitrate-gate",
+      "series": "mtv",
+      "era": "1924 Projector Gate Jam & Blistering Nitrate",
+      "title_ru": "Застрявший в кадровом окне нитрат",
+      "title_en": "Nitrate Gate Meltdown",
+      "vo_ru": "Патефона. Плёнка негорючая. Почти.",
+      "vo_en": "Patefona. Almost non-flammable.",
+      "voice": "contralto",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/mtv-06-burned-nitrate-gate__ru.mp4",
+        "en": "idents/mtv-06-burned-nitrate-gate__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.24
+      }
+    },
+    {
+      "id": "mtv-07-anamorphic-hardware-shop",
+      "series": "mtv",
+      "era": "1927 Constructivist Kinetic Shopfront",
+      "title_ru": "Скобяная лавка точных приборов",
+      "title_en": "Anamorphic Hardware Window",
+      "vo_ru": "Патефона. Точная механика.",
+      "vo_en": "Patefona. Precision hardware.",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/mtv-07-anamorphic-hardware-shop__ru.mp4",
+        "en": "idents/mtv-07-anamorphic-hardware-shop__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.24
+      }
+    },
+    {
+      "id": "gtc-01-complaints-about-1926",
+      "series": "gtc",
+      "era": "1948 KVN-49 Optical Monoscope Calibration Card",
+      "title_ru": "Приём жалоб на 1926 год прекращён",
+      "title_en": "Complaints About 1926 Closed",
+      "vo_ru": "Внимание. Приём жалоб на тысяча девятьсот двадцать шестой год временно прекращён по техническим причинам. Дежурный ушёл за кефиром.",
+      "vo_en": "Attention please. Complaints regarding the year nineteen twenty-six have been suspended for technical reasons. The duty officer stepped out for kefir.",
+      "voice": "baritone",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/gtc-01-complaints-about-1926__ru.mp4",
+        "en": "idents/gtc-01-complaints-about-1926__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.88
+      }
+    },
+    {
+      "id": "gtc-02-do-not-adjust-wednesday",
+      "series": "gtc",
+      "era": "1949 Soviet/BBC Studio Synchronizing Slide",
+      "title_ru": "Не крутите ручку настройки",
+      "title_en": "Do Not Adjust Your Set",
+      "vo_ru": "Граждане радиослушатели и телезрители. Не крутите ручку настройки: ваш приёмник полностью исправен. Просто так сегодня выглядит среда.",
+      "vo_en": "Listeners and viewers: please do not adjust your receiver. The apparatus is in full working order. This is simply what Wednesday looks like.",
+      "voice": "contralto",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/gtc-02-do-not-adjust-wednesday__ru.mp4",
+        "en": "idents/gtc-02-do-not-adjust-wednesday__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 10.88
+      }
+    },
+    {
+      "id": "gtc-03-lost-property-1937",
+      "series": "gtc",
+      "era": "1935 Cracked Glass Lantern Notice",
+      "title_ru": "Бюро находок радиоузла",
+      "title_en": "Broadcast Lost-and-Found",
+      "vo_ru": "Объявление. Бюро находок радиоузла просит владельца забрать забытый в аппаратной тысяча девятьсот тридцать седьмой год. Хранение платное.",
+      "vo_en": "Station notice. The lost-and-found desk asks the owner of the year nineteen thirty-seven, left behind in Studio B, to collect it before closing. Storage fees apply.",
+      "voice": "contralto",
+      "ai_badge": "ai",
+      "duration_s": 10.24,
+      "video": {
+        "ru": "idents/gtc-03-lost-property-1937__ru.mp4",
+        "en": "idents/gtc-03-lost-property-1937__en.mp4"
+      },
+      "duration_by_lang": {
+        "ru": 10.24,
+        "en": 13.44
+      }
+    }
+  ]
+}

@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "site": "patefona.com",
+  "repo": "https://github.com/sipyourdrink-ltd/legal",
+  "ref": "f828f9c4b54587104d2b789054bce607289012c5",
+  "fetchedAt": "2026-12-03",
+  "legalPublished": true,
+  "footer": {
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30",
+    "operatorDisclosure": {
+      "en": "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+      "ru": "Sip Your Drink — незарегистрированное студийное имя частного лица Алекса Черныша (Alex Chernysh, Хайфа, Израиль), а не зарегистрированная компания или юридическое лицо (независимо от домена sipyourdrink.ltd и названия организации sipyourdrink-ltd на GitHub).",
+      "he": "Sip Your Drink הוא שם סטודיו לא מאוגד של אלכס צ'רניש (Alex Chernysh), אדם פרטי בחיפה, ישראל, ואינו חברה רשומה או תאגיד בע\"מ (על אף הדומיין sipyourdrink.ltd ושם הארגון sipyourdrink-ltd ב-GitHub)."
+    },
+    "credit": {
+      "href": "https://alexchernysh.com",
+      "label": "alexchernysh.com",
+      "locales": {
+        "en": {
+          "prefix": "Made by one person",
+          "suffix": "Please be kind."
+        },
+        "ru": {
+          "prefix": "Сделано одним человеком",
+          "suffix": "Пожалуйста, будьте снисходительны."
+        },
+        "he": {
+          "prefix": "נבנה על ידי אדם אחד",
+          "suffix": "נא לגלות התחשבות."
+        }
+      }
+    },
+    "links": {
+      "default": [
+        {
+          "key": "terms",
+          "label": "Terms",
+          "href": "/terms"
+        },
+        {
+          "key": "privacy",
+          "label": "Privacy",
+          "href": "/privacy"
+        },
+        {
+          "key": "notFound",
+          "label": "404",
+          "href": "/404"
+        }
+      ],
+      "bySite": {
+        "sipyourdrink.ltd": [
+          {
+            "key": "terms",
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "key": "privacy",
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          {
+            "key": "notFound",
+            "label": "404",
+            "href": "/404"
+          }
+        ],
+        "bernstein.run": [
+          {
+            "key": "terms",
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "key": "privacy",
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          {
+            "key": "notFound",
+            "label": "404",
+            "href": "/404"
+          }
+        ],
+        "patefona.com": [
+          {
+            "key": "about",
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "key": "terms",
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "key": "privacy",
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          {
+            "key": "notFound",
+            "label": "404",
+            "href": "/404"
+          }
+        ],
+        "regularcv.com": [
+          {
+            "key": "terms",
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "key": "privacy",
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          {
+            "key": "notFound",
+            "label": "404",
+            "href": "/404"
+          }
+        ],
+        "getandantino.com": [
+          {
+            "key": "terms",
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "key": "privacy",
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          {
+            "key": "notFound",
+            "label": "404",
+            "href": "/404"
+          }
+        ],
+        "glyphshift.app": [
+          {
+            "key": "terms",
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "key": "privacy",
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          {
+            "key": "notFound",
+            "label": "404",
+            "href": "/404"
+          }
+        ],
+        "alexchernysh.com": [
+          {
+            "key": "terms",
+            "label": "Terms",
+            "href": "/terms"
+          },
+          {
+            "key": "privacy",
+            "label": "Privacy",
+            "href": "/privacy"
+          },
+          {
+            "key": "notFound",
+            "label": "404",
+            "href": "/404"
+          }
+        ]
+      }
+    }
+  },
+  "notFound": {
+    "schemaVersion": 1,
+    "updatedAt": "2026-11-30",
+    "locales": {
+      "en": {
+        "title": "Page not found",
+        "statement": "The page you’re looking for doesn’t exist.",
+        "question": "Do you though?",
+        "home": "Go home"
+      },
+      "ru": {
+        "title": "Страница не найдена",
+        "statement": "Страницы, которую вы ищете, не существует.",
+        "question": "А вы существуете?",
+        "home": "На главную"
+      },
+      "he": {
+        "title": "העמוד לא נמצא",
+        "statement": "העמוד שחיפשת אינו קיים.",
+        "question": "ואתה כן?",
+        "home": "חזרה לעמוד הבית"
+      }
+    },
+    "art": {
+      "name": "sisyphus-ouroboros",
+      "viewBox": "0 0 240 240",
+      "serpent": "M 90.2 26.7 L 90.6 25.7 L 93.9 24.6 L 97.2 23.6 L 100.5 22.8 L 103.9 22.1 L 107.3 21.5 L 110.8 21.0 L 114.2 20.6 L 117.7 20.3 L 121.2 20.2 L 124.7 20.2 L 128.2 20.3 L 131.6 20.6 L 135.1 20.9 L 138.6 21.4 L 142.0 22.0 L 145.5 22.8 L 148.9 23.6 L 152.3 24.6 L 155.6 25.7 L 158.9 26.9 L 162.2 28.2 L 165.4 29.7 L 168.6 31.2 L 171.7 32.9 L 174.7 34.7 L 177.7 36.5 L 180.7 38.5 L 183.5 40.6 L 186.3 42.8 L 189.0 45.1 L 191.7 47.5 L 194.2 50.0 L 196.7 52.6 L 199.1 55.2 L 201.3 58.0 L 203.5 60.8 L 205.6 63.7 L 207.6 66.7 L 209.5 69.7 L 211.2 72.9 L 212.9 76.0 L 214.4 79.3 L 215.9 82.6 L 217.2 85.9 L 218.4 89.3 L 219.5 92.7 L 220.4 96.2 L 221.3 99.7 L 222.0 103.3 L 222.6 106.8 L 223.0 110.4 L 223.4 114.0 L 223.6 117.6 L 223.6 121.2 L 223.6 124.8 L 223.4 128.5 L 223.1 132.1 L 222.7 135.7 L 222.1 139.2 L 221.4 142.8 L 220.6 146.3 L 219.6 149.8 L 219.1 151.6 A 104.0 104.0 0 1 1 83.6 22.6 L 87.8 33.8 A 92.0 92.0 0 1 0 207.7 147.9 L 208.1 146.4 L 209.0 143.3 L 209.8 140.2 L 210.5 137.1 L 211.1 133.9 L 211.6 130.7 L 211.9 127.5 L 212.2 124.3 L 212.3 121.1 L 212.4 117.9 L 212.3 114.6 L 212.1 111.4 L 211.8 108.2 L 211.4 105.0 L 210.9 101.8 L 210.3 98.6 L 209.6 95.5 L 208.7 92.3 L 207.8 89.2 L 206.7 86.2 L 205.5 83.1 L 204.3 80.1 L 202.9 77.2 L 201.4 74.3 L 199.8 71.4 L 198.2 68.6 L 196.4 65.9 L 194.5 63.2 L 192.6 60.6 L 190.5 58.0 L 188.4 55.5 L 186.1 53.1 L 183.8 50.8 L 181.4 48.5 L 179.0 46.4 L 176.4 44.3 L 173.8 42.3 L 171.1 40.4 L 168.3 38.5 L 165.5 36.8 L 162.6 35.2 L 159.7 33.7 L 156.7 32.3 L 153.6 30.9 L 150.5 29.7 L 147.4 28.6 L 144.2 27.6 L 141.0 26.7 L 137.7 26.0 L 134.5 25.3 L 131.2 24.8 L 127.8 24.3 L 124.5 24.0 L 121.1 23.8 L 117.8 23.7 L 114.4 23.7 L 111.0 23.9 L 107.7 24.1 L 104.3 24.5 L 101.0 25.0 L 97.7 25.6 L 94.3 26.4 L 91.1 27.2 Z M 67.0 37.6 L 68.7 34.7 L 72.1 34.5 L 70.3 37.3 Z M 58.1 44.0 L 59.5 40.9 L 62.8 40.4 L 61.4 43.4 Z M 50.0 51.5 L 51.0 48.2 L 54.3 47.3 L 53.2 50.5 Z M 42.7 59.7 L 43.4 56.4 L 46.6 55.1 L 45.8 58.4 Z M 36.5 68.8 L 36.8 65.4 L 39.8 63.7 L 39.4 67.1 Z M 31.2 78.4 L 31.2 75.0 L 34.0 73.1 L 33.9 76.4 Z M 27.2 88.6 L 26.7 85.3 L 29.2 83.0 L 29.6 86.4 Z M 24.2 99.2 L 23.4 95.9 L 25.7 93.4 L 26.4 96.7 Z M 22.5 110.1 L 21.3 106.9 L 23.3 104.2 L 24.4 107.3 Z M 22.0 121.1 L 20.5 118.1 L 22.1 115.1 L 23.6 118.1 Z M 22.7 132.1 L 20.9 129.2 L 22.2 126.1 L 24.0 128.9 Z M 24.7 142.9 L 22.5 140.3 L 23.5 137.0 L 25.6 139.6 Z M 27.9 153.4 L 25.4 151.0 L 26.0 147.7 L 28.4 150.1 Z M 32.2 163.5 L 29.5 161.4 L 29.7 158.1 L 32.3 160.2 Z M 37.6 173.1 L 34.7 171.3 L 34.5 167.9 L 37.4 169.7 Z M 44.1 182.0 L 41.0 180.6 L 40.4 177.2 L 43.4 178.7 Z M 51.5 190.1 L 48.3 189.0 L 47.3 185.8 L 50.5 186.9 Z M 59.8 197.3 L 56.5 196.6 L 55.2 193.5 L 58.4 194.2 Z M 68.8 203.6 L 65.4 203.3 L 63.8 200.3 L 67.1 200.7 Z M 78.5 208.8 L 75.1 208.9 L 73.1 206.1 L 76.5 206.1 Z M 88.7 212.9 L 85.3 213.3 L 83.1 210.8 L 86.4 210.4 Z M 99.3 215.8 L 96.0 216.6 L 93.5 214.3 L 96.8 213.6 Z M 110.2 217.5 L 107.0 218.7 L 104.2 216.7 L 107.4 215.6 Z M 121.1 218.0 L 118.1 219.5 L 115.1 217.9 L 118.2 216.4 Z M 132.1 217.2 L 129.3 219.1 L 126.1 217.8 L 129.0 216.0 Z M 142.9 215.3 L 140.3 217.5 L 137.1 216.5 L 139.7 214.4 Z M 153.5 212.1 L 151.1 214.6 L 147.8 214.0 L 150.1 211.6 Z M 163.6 207.8 L 161.5 210.5 L 158.1 210.3 L 160.2 207.7 Z M 173.1 202.4 L 171.4 205.3 L 168.0 205.4 L 169.8 202.6 Z M 182.0 195.9 L 180.6 199.0 L 177.3 199.5 L 178.7 196.5 Z M 190.1 188.5 L 189.1 191.7 L 185.8 192.6 L 186.9 189.5 Z M 197.4 180.2 L 196.7 183.5 L 193.5 184.8 L 194.3 181.5 Z M 203.6 171.1 L 203.3 174.5 L 200.3 176.2 L 200.7 172.8 Z M 208.8 161.4 L 208.9 164.8 L 206.1 166.8 L 206.1 163.4 Z M 212.9 151.2 L 213.3 154.6 L 210.8 156.9 L 210.4 153.5 Z M 215.8 140.7 L 216.6 143.9 L 214.4 146.4 L 213.6 143.2 Z M 217.5 129.9 L 218.7 133.0 L 216.7 135.6 L 215.7 132.6 Z M 218.0 119.0 L 219.4 121.8 L 217.9 124.6 L 216.5 121.8 Z M 217.3 108.1 L 219.0 110.7 L 217.8 113.5 L 216.2 110.9 Z M 215.4 97.4 L 217.3 99.7 L 216.4 102.5 L 214.6 100.2 Z M 212.3 86.9 L 214.3 88.9 L 213.8 91.7 L 211.8 89.7 Z M 208.0 76.9 L 210.2 78.6 L 210.0 81.3 L 207.9 79.6 Z M 202.7 67.4 L 204.9 68.8 L 205.1 71.3 L 202.9 70.0 Z M 196.4 58.6 L 198.6 59.6 L 199.0 62.0 L 196.8 61.0 Z M 189.1 50.5 L 191.3 51.2 L 191.9 53.4 L 189.8 52.7 Z M 181.0 43.3 L 183.1 43.7 L 183.9 45.7 L 181.9 45.2 Z M 172.2 37.0 L 174.1 37.2 L 175.0 38.9 L 173.1 38.7 Z M 162.7 31.8 L 164.4 31.8 L 165.5 33.2 L 163.7 33.2 Z",
+      "head": "M 79.1 24.4 L 79.9 24.0 L 80.6 23.4 L 81.3 22.8 L 81.9 22.2 L 82.6 21.4 L 83.2 20.6 L 83.9 19.8 L 84.5 19.0 L 85.3 18.1 L 86.1 17.3 L 87.0 16.5 L 88.1 15.8 L 89.1 15.2 L 90.3 14.5 L 91.5 14.0 L 92.9 13.4 L 94.4 13.0 L 96.0 12.5 L 97.6 12.2 L 99.3 11.9 L 101.1 11.7 L 102.9 11.6 L 104.7 11.6 L 106.5 11.6 L 107.6 11.7 L 108.8 11.8 L 109.9 11.9 L 111.0 12.0 L 112.0 12.2 L 113.1 12.3 L 114.0 12.5 L 115.0 12.7 L 115.9 12.9 L 116.7 13.2 L 117.5 13.5 L 118.2 13.8 L 118.7 14.1 L 119.0 14.4 L 119.3 14.8 L 119.5 15.2 L 119.6 15.6 L 119.6 16.0 L 119.6 16.4 L 119.5 16.7 L 119.3 17.0 L 119.0 17.3 L 118.7 17.4 L 118.3 17.5 L 116.8 17.5 L 115.1 17.7 L 113.0 17.9 L 110.8 18.2 L 108.5 18.7 L 106.0 19.3 L 103.6 20.0 L 101.1 20.9 L 98.8 22.0 L 96.5 23.1 L 94.5 24.3 L 92.7 25.7 L 94.4 25.9 L 96.2 26.2 L 97.9 26.4 L 99.6 26.5 L 101.3 26.7 L 102.9 26.8 L 104.5 26.8 L 106.1 26.9 L 107.6 26.9 L 109.0 27.0 L 110.4 27.0 L 111.8 27.0 L 112.2 27.0 L 112.6 27.2 L 112.9 27.4 L 113.1 27.6 L 113.3 27.9 L 113.4 28.3 L 113.4 28.6 L 113.3 28.9 L 113.2 29.2 L 113.0 29.5 L 112.6 29.8 L 112.2 29.9 L 111.0 30.2 L 109.6 30.6 L 108.2 30.9 L 106.6 31.2 L 105.0 31.6 L 103.4 32.0 L 101.7 32.3 L 100.0 32.7 L 98.4 33.0 L 96.7 33.4 L 95.2 33.7 L 93.6 33.9 L 92.7 34.1 L 91.9 34.2 L 91.0 34.2 L 90.1 34.3 L 89.3 34.4 L 88.5 34.4 L 87.7 34.5 L 86.9 34.6 L 86.1 34.7 L 85.3 34.9 L 84.6 35.1 L 83.8 35.4 Z M 100.3 15.3 a 1.8 1.8 0 1 0 3.6 0 a 1.8 1.8 0 1 0 -3.6 0 Z",
+      "boulder": "M 208.8 121.2 Q 210.5 124.2 210.1 127.6 L 209.4 133.8 Q 209.0 137.1 206.5 139.5 L 199.7 146.2 Q 197.3 148.6 194.2 150.1 L 184.3 154.9 Q 181.3 156.3 178.3 154.8 L 169.8 150.3 Q 166.8 148.8 164.2 146.5 L 157.8 140.9 Q 155.3 138.7 155.4 135.3 L 155.7 122.9 Q 155.8 119.5 157.4 116.5 L 162.4 107.0 Q 163.9 104.0 167.3 103.5 L 177.8 101.8 Q 181.1 101.2 184.5 101.6 L 193.8 102.8 Q 197.2 103.2 199.1 106.0 L 203.9 113.1 Q 205.8 116.0 207.5 118.9 Z",
+      "facets": "M 164.2 120.8 L 169.0 111.5 M 169.9 110.9 L 175.9 109.9 M 190.0 144.0 L 182.5 147.7",
+      "figure": "M 142.9 188.7 L 158.7 175.7 L 147.5 164.5 L 134.6 180.4 Z M 134.3 180.7 L 124.6 194.2 L 130.9 199.8 L 143.2 188.4 Z M 125.7 193.2 L 111.7 202.6 L 114.4 207.4 L 129.8 200.6 Z M 111.1 206.5 L 114.5 211.0 L 118.2 208.7 L 115.8 203.7 Z M 138.6 190.0 L 155.2 191.4 L 156.8 183.1 L 140.8 178.4 Z M 151.5 186.2 L 147.6 202.6 L 152.8 204.3 L 159.5 188.9 Z M 150.6 206.8 L 158.2 203.7 L 156.8 199.5 L 148.9 201.5 Z M 155.8 172.8 L 166.5 165.8 L 163.4 160.4 L 152.0 166.1 Z M 167.8 162.3 L 163.7 148.1 L 158.7 149.3 L 161.7 163.8 Z M 154.1 173.4 L 166.8 172.0 L 166.5 165.8 L 153.7 165.7 Z M 169.6 169.5 L 172.4 155.0 L 167.3 153.8 L 163.4 168.1 Z M 133.2 184.1 a 5.9 5.9 0 1 0 11.8 0 a 5.9 5.9 0 1 0 -11.8 0 Z M 145.7 169.6 a 7.9 7.9 0 1 0 15.9 0 a 7.9 7.9 0 1 0 -15.9 0 Z M 123.8 196.7 a 4.3 4.3 0 1 0 8.5 0 a 4.3 4.3 0 1 0 -8.5 0 Z M 110.5 204.9 a 2.8 2.8 0 1 0 5.5 0 a 2.8 2.8 0 1 0 -5.5 0 Z M 114.0 209.7 a 2.2 2.2 0 1 0 4.4 0 a 2.2 2.2 0 1 0 -4.4 0 Z M 151.4 187.2 a 4.3 4.3 0 1 0 8.5 0 a 4.3 4.3 0 1 0 -8.5 0 Z M 147.5 203.2 a 2.8 2.8 0 1 0 5.5 0 a 2.8 2.8 0 1 0 -5.5 0 Z M 146.8 204.2 a 2.8 2.8 0 1 0 5.5 0 a 2.8 2.8 0 1 0 -5.5 0 Z M 155.2 201.6 a 2.2 2.2 0 1 0 4.4 0 a 2.2 2.2 0 1 0 -4.4 0 Z M 161.6 163.2 a 3.1 3.1 0 1 0 6.3 0 a 3.1 3.1 0 1 0 -6.3 0 Z M 158.7 148.8 a 2.6 2.6 0 1 0 5.2 0 a 2.6 2.6 0 1 0 -5.2 0 Z M 163.3 168.9 a 3.1 3.1 0 1 0 6.3 0 a 3.1 3.1 0 1 0 -6.3 0 Z M 167.2 154.5 a 2.6 2.6 0 1 0 5.2 0 a 2.6 2.6 0 1 0 -5.2 0 Z",
+      "headCircle": {
+        "cx": 157.5,
+        "cy": 157.7,
+        "r": 5.5
+      }
+    }
+  },
+  "terms": {
+    "schemaVersion": 1,
+    "site": "patefona.com",
+    "docType": "terms",
+    "version": "1.0.3",
+    "effectiveDate": "2026-12-02",
+    "updatedAt": "2026-12-03",
+    "operator": {
+      "name": "Alex Chernysh",
+      "studioName": "Sip Your Drink",
+      "legalStatus": "individual",
+      "registeredCompany": false,
+      "city": "Haifa",
+      "country": "Israel",
+      "contactEmail": "concerns@patefona.com",
+      "governingLaw": "State of Israel",
+      "venue": "Competent courts of Haifa, Israel (subject to mandatory consumer-law carve-out)"
+    },
+    "defaultLocale": "en",
+    "supportedLocales": [
+      "en",
+      "ru"
+    ],
+    "locales": {
+      "en": {
+        "lang": "en",
+        "dir": "ltr",
+        "eyebrow": "Terms · patefona.com",
+        "title": "Terms of Use",
+        "updatedLabel": "Effective date: 2026-12-02 · Last updated: 2026-12-03",
+        "summary": "Terms for listening to Patefona radio and 1948 TV streams, YouTube embeds, AI synthesis disclosures, listener broadcast reports, public-space streaming notes, and MCP tools.",
+        "operatorDisclosure": "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+        "sections": [
+          {
+            "id": "scope",
+            "heading": "1. Scope and operator",
+            "paragraphs": [
+              "These Terms of Use govern patefona.com, a non-commercial cultural literary radio and 1948 kinescope TV station operated by Alex Chernysh, an individual in Haifa, Israel, including its web player, direct MP3 and HLS streams (/radio.mp3, /radio-warm.mp3, /radio-world.mp3, /radio-world-warm.mp3, /radio-kids.mp3, /radio-kids-warm.mp3, and tv.patefona.com), literary schedules, AI shelf curation (/api/mix), double opt-in email dispatches (/api/subscribe and /api/mix/subscribe), listener broadcast-issue reports (/api/report and /api/mix/report), cross-site mini-players, and the stateless Model Context Protocol endpoint (mcp.patefona.com / POST /mcp).",
+              "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle)."
+            ]
+          },
+          {
+            "id": "media-and-copyright",
+            "heading": "2. Broadcast media, copyright, and AI synthesis disclosure",
+            "paragraphs": [
+              "YouTube embeds (TV & Shelf): Video programmes on the TV channel and literary Shelves play directly from YouTube via the official YouTube IFrame Player (www.youtube-nocookie.com / www.youtube.com/iframe_api) without video proxying, stream ripping, or placing WebGL/canvas overlays over the YouTube video frame. Rights to embedded videos remain with their respective copyright holders, and playback is subject to the YouTube Terms of Service (https://www.youtube.com/t/terms).",
+              "Archival radio, silent cinema & regional feeds: On Patefona's own radio streams and silent-cinema HLS channel, each work's writers are checked against the applicable copyright term, and open-licensed sources and individual attributions are published on #credits (radio-credits.json); please report any copyright or attribution error to concerns@patefona.com. Regional world streams (/radio-world.mp3 and /radio-world-warm.mp3) select pre-1926 archival recordings and open-licensed works for jurisdictions such as the United States where 17 U.S.C. § 1401 grants federal protection to certain 1926–1972 sound recordings. Brief literary quotes appear strictly for bibliographic, critical, and educational context.",
+              "AI synthesis transparency: Station announcer voices and sound effects are AI-synthesised using ElevenLabs Voice/SFX, musical station IDs and programme intros are AI-synthesised using Suno, and the short TV 1948 station bumpers use AI-generated picture, voice, and sound effects (labelled as such). Zero ElevenLabs Music tracks are broadcast on air.",
+              "Public spaces, cafés & bookshops: Streams carry no advertisements and no DRM, but because public-performance and collecting-society (PRO) rules vary by country, we make no blanket legal warranty for commercial public performance across jurisdictions. Venues should select the pre-1926/open-licensed feed (radio-world-warm.mp3) and verify any local PRO obligations where applicable."
+            ]
+          },
+          {
+            "id": "ai-mix-and-mcp",
+            "heading": "3. AI shelf curation (/api/mix) and MCP server",
+            "paragraphs": [
+              "Pressing \"Curate with AI\" sends your short thematic query (up to 200 characters, rate-limited to 5/minute and 30/day per IP) to /api/mix to match archival scenes; suggestions are AI-assisted and may be imperfect, and you must not enter personal or confidential data into search queries.",
+              "mcp.patefona.com (POST /mcp, rate-limited to 60 requests/minute per IP) and /SKILL.md provide read-only broadcast metadata and optional CLI/LAN playback command recipes (e.g., FFmpeg, ADB, Chromecast, Sonos). Any command executed by you or your AI agent on local devices runs entirely at your own discretion and responsibility."
+            ]
+          },
+          {
+            "id": "acceptable-use",
+            "heading": "4. Acceptable use",
+            "paragraphs": [
+              "Listen, share links, and tune in freely for personal and cultural enjoyment. You must not scrape endpoints at abusive rates, circumvent IP rate limits, submit third parties' email addresses or personal data to /api/subscribe or /api/report, inject adversarial prompts into /api/mix, strip Creative Commons attributions, or send malicious traffic."
+            ]
+          },
+          {
+            "id": "no-warranty",
+            "heading": "5. No warranty and limitation of liability",
+            "paragraphs": [
+              "Patefona is operated free of charge as a cultural project \"as is\" and \"as available\" without warranties of any kind. To the maximum extent permitted by law, Alex Chernysh is not liable for stream downtime, third-party YouTube availability, AI curation errors, jurisdictional public-performance claims, or local LAN/device configuration actions. Nothing here limits statutory rights that cannot be waived under applicable law."
+            ]
+          },
+          {
+            "id": "governing-law",
+            "heading": "6. Governing law and jurisdiction",
+            "paragraphs": [
+              "These terms are governed by the laws of the State of Israel, without regard to conflict-of-laws principles. Any dispute arising out of or relating to these terms or the site shall be brought exclusively before the competent courts in Haifa, Israel, except to the extent mandatory consumer-protection or data-protection laws in your country of residence grant you an unwaivable right to bring proceedings in your local courts or rely on mandatory local protections. If any provision is held unenforceable, the remaining provisions remain in full force."
+            ]
+          },
+          {
+            "id": "changes-and-contact",
+            "heading": "7. Changes and contact",
+            "paragraphs": [
+              "Updates to these terms advance the effective and last-updated dates at the top of this page. Continued use after an update takes effect constitutes acceptance.",
+              "Copyright, attribution, takedown, or legal enquiries: concerns@patefona.com · General listener notes: studio@patefona.com."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "lang": "ru",
+        "dir": "ltr",
+        "eyebrow": "Условия · patefona.com",
+        "title": "Условия использования",
+        "updatedLabel": "Дата вступления в силу: 2026-12-02 · Обновлено: 2026-12-03",
+        "summary": "Правила использования радио- и ТВ-эфира Патефоны, плеера YouTube, раскрытие ИИ-синтеза голоса, заставок и джинглов, сигналы слушателей об эфире, примечание для кафе и работа с MCP.",
+        "operatorDisclosure": "Sip Your Drink — незарегистрированное студийное имя частного лица Алекса Черныша (Alex Chernysh, Хайфа, Израиль), а не зарегистрированная компания или юридическое лицо (независимо от домена sipyourdrink.ltd и названия организации sipyourdrink-ltd на GitHub).",
+        "sections": [
+          {
+            "id": "scope",
+            "heading": "1. Область действия и оператор",
+            "paragraphs": [
+              "Настоящие Условия использования регулируют работу некоммерческой культурно-просветительской литературной радио- и ТВ-станции patefona.com, управляемой частным лицом Алексом Чернышом (Alex Chernysh, Хайфа, Израиль), включая веб-плеер, прямые потоки MP3 и HLS (/radio.mp3, /radio-warm.mp3, /radio-world.mp3, /radio-world-warm.mp3, /radio-kids.mp3, /radio-kids-warm.mp3 и tv.patefona.com), расписания, ИИ-подбор книжных полок (/api/mix), подписку с двойным подтверждением (/api/subscribe и /api/mix/subscribe), сигналы слушателей о работе эфира (/api/report и /api/mix/report), встроенные мини-плееры на родственных сайтах и сервер Model Context Protocol (mcp.patefona.com / POST /mcp).",
+              "Sip Your Drink — незарегистрированное студийное имя частного лица Алекса Черныша (Alex Chernysh, Хайфа, Израиль), а не зарегистрированная компания или юридическое лицо (независимо от домена sipyourdrink.ltd и названия организации sipyourdrink-ltd на GitHub)."
+            ]
+          },
+          {
+            "id": "media-and-copyright",
+            "heading": "2. Медиаконтент, авторские права и раскрытие ИИ-синтеза",
+            "paragraphs": [
+              "Видео YouTube («ТВ» и «Полки»): видеопрограммы воспроизводятся напрямую через официальный встроенный плеер YouTube (www.youtube-nocookie.com / www.youtube.com/iframe_api) без проксирования, скачивания видеопотока или наложения модифицирующих WebGL/canvas-слоёв поверх кадра YouTube. Все права на видео принадлежат их правообладателям; просмотр регулируется Условиями использования YouTube (https://www.youtube.com/t/terms).",
+              "Архивное радио, немое кино и региональные потоки: в собственных радиопотоках и на HLS-канале немого кино авторы каждого произведения проверяются по применимому сроку охраны, а источники и индивидуальная атрибуция открытых лицензий публикуются в разделе #credits (radio-credits.json); о любой неточности атрибуции или прав сообщите на concerns@patefona.com. Международные потоки (/radio-world.mp3 и /radio-world-warm.mp3) отбирают архивные записи до 1926 года и произведения под свободными лицензиями с учётом правил юрисдикций вроде США (17 U.S.C. § 1401 — федеральная охрана ряда звукозаписей 1926–1972 гг.). Краткие книжные цитаты приводятся исключительно в библиографических, критических и просветительских целях.",
+              "Прозрачность ИИ-синтеза: голоса дикторов и звуковые эффекты эфира синтезированы с помощью ElevenLabs (Voice/SFX), музыкальные позывные станции и вступления к программам — с помощью Suno, а короткие эфирные заставки «ТВ 1948» используют сгенерированные ИИ видео, голос и звуковые эффекты (помечены как таковые). Музыкальная генерация ElevenLabs Music в эфире не используется.",
+              "Публичные пространства, кофейни и книжные лавки: потоки не содержат рекламы и DRM, однако правила публичного исполнения и сборов авторских обществ (PRO) различаются по странам, поэтому мы не даём универсальной юридической гарантии для коммерческих помещений во всех юрисдикциях. Заведениям рекомендуется использовать поток записей до 1926 года (radio-world-warm.mp3) и при необходимости сверяться с местными правилами PRO."
+            ]
+          },
+          {
+            "id": "ai-mix-and-mcp",
+            "heading": "3. ИИ-подбор полок (/api/mix) и MCP-сервер",
+            "paragraphs": [
+              "Кнопка «Подобрать по смыслу» отправляет короткий тематический запрос (до 200 символов; лимит 5/мин и 30/сутки на IP) в /api/mix для подбора литературных сцен; ответы формируются с участием языковой модели и могут содержать неточности — не вводите в строку поиска персональные или конфиденциальные данные.",
+              "Эндпоинт mcp.patefona.com (POST /mcp, лимит 60 запросов/мин на IP) и файл /SKILL.md предоставляют справочные данные эфира и примеры команд запуска на локальных устройствах (FFmpeg, ADB, Chromecast, Sonos). Любые команды на своих устройствах вы или ваш ИИ-агент выполняете по собственному усмотрению и под свою ответственность."
+            ]
+          },
+          {
+            "id": "acceptable-use",
+            "heading": "4. Правила допустимого использования",
+            "paragraphs": [
+              "Слушать эфир, делиться ссылками и подключать прямые потоки для личного и культурного прослушивания можно свободно. Запрещены высокочастотный парсинг, обход лимитов API, ввод чужих email-адресов или персональных данных третьих лиц в формы /api/subscribe и /api/report, prompt-инъекции в /api/mix, удаление атрибуции Creative Commons и отправка вредоносного трафика."
+            ]
+          },
+          {
+            "id": "no-warranty",
+            "heading": "5. Отказ от гарантий и ограничение ответственности",
+            "paragraphs": [
+              "Станция работает бесплатно по принципу «как есть» (as is) без каких-либо гарантий. В максимальной степени, допустимой законом, Алекс Черныш не несёт ответственности за перерывы вещания, доступность роликов на YouTube, неточности ИИ-подбора, требования местных обществ коллективного управления правами или настройку вашего локального оборудования. Ничто в настоящих условиях не ограничивает права, от которых нельзя отказаться по закону."
+            ]
+          },
+          {
+            "id": "governing-law",
+            "heading": "6. Применимое право и подсудность",
+            "paragraphs": [
+              "Настоящие условия регулируются правом Государства Израиль без учёта коллизионных норм. Споры подлежат рассмотрению исключительно в компетентных судах города Хайфа (Израиль), за исключением случаев, когда императивные нормы о защите прав потребителей или персональных данных страны вашего проживания предоставляют вам неотчуждаемое право обратиться в местный суд или опираться на обязательные местные гарантии. Недействительность отдельного положения не влияет на действительность остальных условий."
+            ]
+          },
+          {
+            "id": "changes-and-contact",
+            "heading": "7. Изменения условий и связь",
+            "paragraphs": [
+              "При обновлении условий даты вступления в силу и редакции вверху страницы обновляются. Продолжение пользования сайтом означает согласие с обновлённой редакцией.",
+              "Вопросы авторских прав, атрибуции и юридические обращения: concerns@patefona.com · Письма в редакцию: studio@patefona.com."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "privacy": {
+    "schemaVersion": 1,
+    "site": "patefona.com",
+    "docType": "privacy",
+    "version": "1.0.3",
+    "effectiveDate": "2026-12-02",
+    "updatedAt": "2026-12-03",
+    "operator": {
+      "name": "Alex Chernysh",
+      "studioName": "Sip Your Drink",
+      "legalStatus": "individual",
+      "registeredCompany": false,
+      "city": "Haifa",
+      "country": "Israel",
+      "contactEmail": "concerns@patefona.com",
+      "governingLaw": "State of Israel",
+      "venue": "Competent courts of Haifa, Israel (subject to mandatory consumer-law carve-out)"
+    },
+    "defaultLocale": "en",
+    "supportedLocales": [
+      "en",
+      "ru"
+    ],
+    "locales": {
+      "en": {
+        "lang": "en",
+        "dir": "ltr",
+        "eyebrow": "Privacy · patefona.com",
+        "title": "Privacy Policy",
+        "updatedLabel": "Effective date: 2026-12-02 · Last updated: 2026-12-03",
+        "summary": "Plain server-log document counter (no script or visitor ID), consent-only Umami analytics, browser storage keys, OpenRouter /api/mix cache, user-initiated /api/report logs, inbound email routing, Resend double opt-in, and YouTube embeds.",
+        "operatorDisclosure": "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+        "sections": [
+          {
+            "id": "controller",
+            "heading": "1. Data controller and voluntary provision",
+            "paragraphs": [
+              "patefona.com is operated by Alex Chernysh, an individual in Haifa, Israel, who is the data controller for personal data processed through this station. Privacy and data-rights contact: concerns@patefona.com.",
+              "Sip Your Drink is an unincorporated studio name of Alex Chernysh, an individual operating in Haifa, Israel, and is not a registered company or limited-liability entity (notwithstanding the sipyourdrink.ltd domain and sipyourdrink-ltd GitHub organization handle).",
+              "Notice under Section 11 of the Israeli Privacy Protection Law, 5741-1981 (Amendment 13): you have no statutory duty to provide personal data to listen to Patefona. Radio streams, schedules, and archive credits work without accounts or forms. Entering an email for dispatches, submitting an AI curation phrase to /api/mix, sending an optional on-air issue report to /api/report (with or without a reply email), emailing studio@patefona.com or concerns@patefona.com, or opting into Umami analytics and listening notes is entirely voluntary; withholding or declining them leaves every broadcast stream open to you (only email dispatches, AI shelf curation, or direct replies require those respective inputs)."
+            ]
+          },
+          {
+            "id": "visit-one-analytics",
+            "heading": "2. Plain server-log document counter (GDPR Art. 6(1)(f), no browser script)",
+            "paragraphs": [
+              "patefona.com runs zero advertising networks, zero Google Analytics, zero Meta pixels, zero session replay, zero canvas/WebGL/hardware SHA fingerprinting, and keeps Cloudflare Web Analytics turned off. Before consent, no analytics script, pixel, or counter endpoint sends data from your browser.",
+              "To count basic page demand and monitor availability, our Caddy reverse proxy on Netcup GmbH (European Union) writes an access-restricted document request log (/var/log/caddy/patefona-pages.log, mode 0600) strictly for an allow-list of static document paths (/, /index.html, /SKILL.md, /llms.txt, /THIRD_PARTY.md). Requests to /radio*.mp3, /api/*, /mcp*, and static assets are skipped and never written to this log. At write time, every IP address field (remote_ip, client_ip, CF-Connecting-IP, CF-Connecting-IPv6, X-Forwarded-For, X-Real-Ip, True-Client-Ip, X-Mcp-Client-Ip) is truncated to /24 (IPv4) or /48 (IPv6); query strings, remote port, Cookie, Authorization, Proxy-Authorization, Set-Cookie, and Cf-Ray headers are stripped; and Referer is cut to its host name only. Other standard request headers (for example User-Agent, Accept-Encoding, Cf-Visitor, and Cf-IPCountry) are not stripped and remain in the raw log until it is deleted. Raw log files are kept for at most 7 days (enforced by 168-hour rotation and a nightly 00:15 UTC pruning timer), are never copied to other server logs, are never shipped to external log collectors, and are not included in any host backup.",
+              "Each night at 00:15 UTC, an aggregation job rolls those raw document logs into a plain daily count table (/var/lib/patefona-page-counts/daily_counts.csv) with five columns: utc_day, path, referrer_host, country (from Cloudflare's CF-IPCountry header), and requests. The raw 7-day log holds the browser's user-agent string; the daily counts do not, and it is used only to drop known bots. No visitor ID, IP or User-Agent hash, session, «unique visitors» count, or per-visit row is built; the Kids channel (#kids, /radio-kids*.mp3) and all stream requests are excluded and never reconstructed; and the daily counts are never joined with Umami, email, or subscriber records. Any referrer host (other than direct) or country with fewer than 5 requests on a given UTC day is collapsed into «other». Because the resulting daily CSV holds only aggregate counts without identifiers (referrer hosts and countries with fewer than 5 requests a day are merged into «other»; a single row can still show a count below 5), it is retained without an expiry date.",
+              "Legal basis and your right to object: The short-lived raw document log (up to 7 days) and its nightly aggregation rely on GDPR Article 6(1)(f) (legitimate interest in basic station audience and availability measurement). You have the right to object under GDPR Article 21. Because IP addresses are truncated to /24 or /48 at write time and no visitor identifier is stored, we normally cannot tell which lines relate to you (GDPR Articles 11 and 12(2)). If you write to concerns@patefona.com with the approximate time of your visit and your network address, we will act on your objection where that lets us find the lines. The daily counts hold no address and no identifier, and we cannot link a row to a person."
+            ]
+          },
+          {
+            "id": "visit-two-telemetry",
+            "heading": "3. Optional opt-in Umami analytics & listening notes (GDPR Art. 6(1)(a) & ePrivacy Art. 5(3))",
+            "paragraphs": [
+              "Nothing is sent to our self-hosted EU Umami instance (analytics.alexchernysh.com, Umami 3.1.0, hosted on Netcup GmbH in the EU) before your explicit consent — neither pageviews nor custom events fire on a passive visit. Passive first visits write zero visit counters or timestamps to your browser; a non-identifying boolean flag (patefona:engaged = 1) is stored locally only after you actively interact with station playback or controls. You can enable or decline Umami analytics and listening notes at any time with the switch on the Privacy page (#privacy); the site shows no prompt for it.",
+              "Only if you explicitly switch it on with the toggle on #privacy (setting patefona:telemetry = \"granted\", under GDPR Article 6(1)(a) and ePrivacy Directive Article 5(3)) does the page script send pageviews and pseudonymous listening events to Umami. Umami runs with a daily-rotating server salt (SALT_ROTATION=day), sets zero cookies, keeps no cross-day visitor ID, uses the IP transiently in memory only for country/region/city lookup and salted session-ID derivation without storing raw IP addresses, and keeps rows for up to 24 months (enforced by a daily database retention timer). For each consented visit, Umami stores one pseudonymous visit row (browser, OS, device type, screen dimensions, language, country, region, city, and the daily-salted session ID — pseudonymous while that session ID exists, not anonymous; the script also holds a transient signed session token in page memory during the session).",
+              "Consented events cover playback starts and listening or section-reading dwell durations (listen-start, listen-dwell, stream-play, section-dwell with dwell_s buckets), channel switches and track skips carrying public catalogue work and book titles (channel-switch, track-skip with from_work, from_book, to_work, heard_s, after_s), literary shelf opens and plays (shelf-open, shelf-play with playlist, book, grade), tone, room EQ, and theme control presets (filter-change, filter-keep), numeric search hit counts without query text (find-search with scene_hits and archive_hits; ai-mix-request with UI language), and newsletter submit counts without email addresses (subscribe-submit with UI language). URL query strings and hash fragments (such as #find?q=...) are stripped before sending, raw search queries and email addresses are never sent to Umami, and Umami is unconditionally suppressed on the Kids 0+ channel and whenever Global Privacy Control (Sec-GPC: 1), Do Not Track (DNT: 1), patefona:analytics_off, or umami:disabled is active. Withdrawing consent at any time with the #privacy toggle (patefona:telemetry = \"declined\"; GDPR Art. 7(3)) stops all Umami requests immediately without affecting any station feature, and does not affect the lawfulness of processing prior to withdrawal."
+            ]
+          },
+          {
+            "id": "browser-storage",
+            "heading": "4. Browser storage and offline Service Worker cache",
+            "paragraphs": [
+              "patefona.com sets zero HTTP cookies of its own. All preference keys below stay strictly inside your browser on your device and are never transmitted to our servers:"
+            ],
+            "bullets": [
+              "Station UI preferences (localStorage, written when you adjust controls): patefona:theme, patefona:skin, patefona:variant, patefona:lang, patefona:channel, patefona:lamp, patefona:bg, patefona:volume, patefona:deck_open (whether the receiver controls are expanded on small screens), and post-interaction boolean patefona:engaged.",
+              "Privacy & telemetry choices (localStorage): patefona:telemetry (\"granted\" or \"declined\"), patefona:analytics_off, and read-only umami:disabled.",
+              "PWA Service Worker Cache Storage (patefona-shell-v3-*): caches static application shell files (HTML, CSS, JS, fonts, icons) locally for fast startup; live audio/video streams and /api/* requests are never cached in Service Worker storage."
+            ]
+          },
+          {
+            "id": "email-ai-and-streams",
+            "heading": "5. Email dispatches, inbound email, AI curation (/api/mix), on-air issue reports (/api/report), YouTube, streams & MCP",
+            "paragraphs": [
+              "Each interactive station feature processes only the data required for that action:"
+            ],
+            "bullets": [
+              "Double opt-in email dispatches (/api/subscribe and /api/mix/subscribe, GDPR Art. 6(1)(a)): Submitting your email checks our Resend Audience to prevent duplicate prompts and sends one confirmation message from Patefona <studio@patefona.com> with a 24-hour HMAC-SHA256 link (/api/subscribe/confirm). Your subscription activates only when you click that link (note that clicking /api/subscribe/confirm or /api/subscribe/unsubscribe carries the address and HMAC token in the HTTPS URL handled by Cloudflare and our origin server, with query strings redacted from application logs). Every dispatch includes a one-click List-Unsubscribe link that marks your Resend contact unsubscribed: true; to permanently erase your contact record from Resend, email concerns@patefona.com.",
+              "Inbound email to studio@patefona.com and concerns@patefona.com: Messages you send to these addresses are received by Cloudflare Email Routing (Cloudflare, Inc.) and forwarded to an operator mailbox hosted by Google LLC (Gmail), where they are processed solely to handle and reply to your enquiry, copyright notice, or privacy request. Legal basis: GDPR Article 6(1)(f), answering what you send us; for privacy requests and copyright notices also Article 6(1)(c) where a law requires us to act or to keep a record. Retention: messages are kept only while the matter is open and are deleted within 12 months after it is closed, unless a legal duty or a legal claim requires a longer record.",
+              "AI shelf curation (POST /api/mix, user-initiated): Pressing \"Curate with AI\" forwards only your normalised query string (capped at 200 characters, stripped of cookies and IP address) to OpenRouter, Inc. (United States, :free model routing, where upstream model providers process prompt text under OpenRouter's terms — please do not enter names, emails, or personal data). To speed up repeat literary queries, our EU server stores the normalised query text and matched book-scene IDs without IP or user identifiers in cache.jsonl, and enforces in-memory IP rate limits (5/min, 30/day).",
+              "On-air issue reports (POST /api/report and /api/mix/report, user-initiated, GDPR Art. 6(1)(f) & Art. 6(1)(a)): Clicking Send in \"Something off on air?\" submits your chosen issue tag (repeat, volume/silence, bad track, or other), optional one-line note (up to 280 characters), optional reply email (up to 160 characters; omitted in the UI and unconditionally stripped server-side on the Kids 0+ channel), server and client timestamps, current channel/track/schedule slot, player settings (mount, stream path, room EQ, volume, skin, theme, theme mode, language), coarse browser and OS family enums (never your raw User-Agent or a device fingerprint), and playback buffer/error counters (4 KB request cap; hidden honeypot submissions are discarded without storage). No IP address, cookie, or visitor identifier is written to report files (your client IP key — IPv4 /32 or IPv6 /64 prefix — is checked only transiently in memory to enforce a 6-reports-per-10-minutes rate limit, and aggregate non-personal counts by category and channel update internal station monitoring metrics). Reports are stored in access-restricted monthly files (mode 0600, directory mode 0700) on our EU server (Netcup GmbH), keeping the current and prior two calendar months of files (up to roughly 90 days, pruned automatically when new reports arrive); if you include a reply email, it is used solely to follow up on that report and is never added to mailing lists or shared with third parties.",
+              "YouTube embeds (TV & Shelf): Starting a YouTube-backed video loads www.youtube.com/iframe_api and www.youtube-nocookie.com from Google Ireland Ltd / Google LLC, exposing your IP and browser headers to Google and allowing Google to set or read cookies/localStorage on YouTube domains under Google's Privacy Policy (https://policies.google.com/privacy).",
+              "Direct audio/HLS streams, Icecast logs, cross-site mini-players & MCP: Streaming /radio*.mp3, tv.patefona.com HLS segments, or pressing Play on embedded Patefona mini-players on sister sites operated by Alex Chernysh (configured with preload=\"none\") sends standard HTTP stream requests through Cloudflare to our Netcup (EU) servers without cookies; Cloudflare's CF-IPCountry header is read transiently in memory to select EU vs World streams and is never stored per listener. Stream requests are excluded from the Caddy document log described in Section 2. The internal Icecast media server writes an access log (access.log, capped at 10,000 KB ≈ 10 MB with in-place overwrite on roll, no rotated archives, no time-based retention, excluded from host backups) that records only internal loopback (127.0.0.1) and Docker bridge (172.x) proxy addresses — never public listener IP addresses. Stateless POST /mcp requests on mcp.patefona.com set no cookies and use in-memory IP rate limiting (60/min)."
+            ]
+          },
+          {
+            "id": "processors-and-transfers",
+            "heading": "6. Service providers and international transfers",
+            "paragraphs": [
+              "Personal data is never sold. Processors and cross-border transfer safeguards are:"
+            ],
+            "bullets": [
+              "Netcup GmbH and European HLS streaming infrastructure (European Union): Origin hosting for patefona.com, mcp.patefona.com, the 7-day mode-0600 Caddy document log and daily thresholded aggregate CSV, /api/mix cache, mode-0600 /api/report logs (3-calendar-month retention), analytics.alexchernysh.com (Umami 3.1.0), and tv.patefona.com HLS segments (EU adequacy).",
+              "Cloudflare, Inc. (EU/US): Edge CDN, TLS, DDoS protection, transient CF-IPCountry routing header, and Cloudflare Email Routing for inbound email to studio@patefona.com and concerns@patefona.com (EU-US Data Privacy Framework and Standard Contractual Clauses).",
+              "Resend, Inc. / Amazon SES (United States): Double opt-in email delivery and subscriber list storage (Standard Contractual Clauses).",
+              "OpenRouter, Inc. (United States): AI query routing strictly when you press \"Curate with AI\" on /api/mix (Standard Contractual Clauses / user-requested processing).",
+              "Google Ireland Ltd / Google LLC (EU/US): YouTube IFrame Player delivery when you play TV or Shelf videos, and operator mailbox hosting (Gmail) for inbound email forwarded to studio@patefona.com and concerns@patefona.com (EU-US Data Privacy Framework)."
+            ]
+          },
+          {
+            "id": "your-rights",
+            "heading": "7. Your privacy rights, supervisory authorities, and updates",
+            "paragraphs": [
+              "Under the GDPR (Articles 7(3), 15–22, and 21) and the Israeli Privacy Protection Law, 5741-1981 (Sections 13–14 — זכות עיון, תיקון ומחיקה), you may request access to, correction of, deletion of, restriction of, or a copy of personal data held about you, withdraw consent, or object to processing. Email concerns@patefona.com and we will respond within 30 days.",
+              "You have the right to lodge a complaint with your local EU/EEA or UK data-protection supervisory authority, or in Israel with the Privacy Protection Authority (הרשות להגנת הפרטיות, gov.il). Policy updates advance the effective and last-updated dates at the top of this page."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "lang": "ru",
+        "dir": "ltr",
+        "eyebrow": "Приватность · patefona.com",
+        "title": "Политика приватности",
+        "updatedLabel": "Дата вступления в силу: 2026-12-02 · Обновлено: 2026-12-03",
+        "summary": "Серверный подсчёт запросов страниц по логам без скриптов и ID, аналитика Umami строго по согласию, ключи localStorage, кэш /api/mix, сигналы /api/report, маршрутизация входящей почты, Resend и YouTube.",
+        "operatorDisclosure": "Sip Your Drink — незарегистрированное студийное имя частного лица Алекса Черныша (Alex Chernysh, Хайфа, Израиль), а не зарегистрированная компания или юридическое лицо (независимо от домена sipyourdrink.ltd и названия организации sipyourdrink-ltd на GitHub).",
+        "sections": [
+          {
+            "id": "controller",
+            "heading": "1. Контролёр данных и добровольность",
+            "paragraphs": [
+              "Оператором и контролёром персональных данных сайта patefona.com выступает частное лицо Алекс Черныш (Alex Chernysh, Хайфа, Израиль). Контакт по вопросам приватности и прав субъектов данных: concerns@patefona.com.",
+              "Sip Your Drink — незарегистрированное студийное имя частного лица Алекса Черныша (Alex Chernysh, Хайфа, Израиль), а не зарегистрированная компания или юридическое лицо (независимо от домена sipyourdrink.ltd и названия организации sipyourdrink-ltd на GitHub).",
+              "Уведомление по ст. 11 Закона Израиля о защите приватности 5741-1981 (с учётом Поправки 13): закон не обязывает вас предоставлять какие-либо персональные данные для прослушивания Патефоны. Эфир, расписания и архивные справки открыты без регистрации. Ввод почты для рассылки, отправка запроса ИИ-подбора в /api/mix, отправка сигнала о неполадке в эфире в /api/report (с обратным адресом или без него), обращение по почте на studio@patefona.com или concerns@patefona.com и включение аналитики Umami и заметок прослушивания полностью добровольны; отказ от них не ограничивает доступ к эфиру (недоступны будут лишь письма рассылки, ИИ-поиск по смыслу или личный ответ на обращение)."
+            ]
+          },
+          {
+            "id": "visit-one-analytics",
+            "heading": "2. Серверный подсчёт запросов страниц по логам (ст. 6(1)(f) GDPR, без скриптов в браузере)",
+            "paragraphs": [
+              "На patefona.com нет рекламных сетей, Google Analytics, пикселей соцсетей, записи сессий и снятия цифровых отпечатков браузера или устройства (canvas/WebGL/SHA), а Cloudflare Web Analytics отключён. До вашего согласия никакой аналитический скрипт, пиксель или счётчик из браузера не отправляется.",
+              "Для базового учёта запросов страниц и контроля доступности наш обратный прокси Caddy на сервере Netcup GmbH (ЕС) ведёт защищённый журнал запросов документов (/var/log/caddy/patefona-pages.log, режим доступа 0600) строго по белому списку путей (/, /index.html, /SKILL.md, /llms.txt, /THIRD_PARTY.md). Запросы к /radio*.mp3, /api/*, /mcp* и статическим ресурсам пропускаются и в этот лог не записываются. Непосредственно при записи все поля IP-адреса (remote_ip, client_ip, CF-Connecting-IP, CF-Connecting-IPv6, X-Forwarded-For, X-Real-Ip, True-Client-Ip, X-Mcp-Client-Ip) усекаются до /24 (IPv4) и /48 (IPv6); query-параметры, удалённый порт и заголовки Cookie, Authorization, Proxy-Authorization, Set-Cookie и Cf-Ray удаляются; заголовок Referer обрезается до одного имени хоста. Остальные стандартные заголовки запроса (например, User-Agent, Accept-Encoding, Cf-Visitor и Cf-IPCountry) не удаляются и остаются в сыром журнале до его удаления. Сырые файлы журнала хранятся не более 7 дней (ротация 168 часов и еженощный таймер очистки в 00:15 UTC), не копируются в другие логи сервера, не пересылаются во внешние системы сбора логов и не входят ни в одну резервную копию хоста.",
+              "Каждую ночь в 00:15 UTC задача агрегации сводит сырые логи документов в таблицу дневных сумм (/var/lib/patefona-page-counts/daily_counts.csv) с пятью колонками: utc_day, path, referrer_host, country (из заголовка Cloudflare CF-IPCountry) и requests. В сыром 7-дневном журнале хранится строка user-agent браузера; в дневных суммах её нет, и используется она только для отсева известных ботов. Никакие идентификаторы посетителей, хеши IP или User-Agent, сессии, «уникальные посетители» и построчные визиты не формируются; детский канал (#kids, /radio-kids*.mp3) и аудиопотоки полностью исключены и не восстанавливаются; агрегат никогда не объединяется с Umami, почтой или списком подписчиков. Любой хост реферера (кроме direct) или код страны, набравший менее 5 запросов за сутки UTC, сворачивается в «other». Поскольку итоговый CSV содержит только агрегированные суммы без идентификаторов (хосты рефереров и страны, набравшие меньше 5 запросов за сутки, сводятся в «other»; отдельная строка всё же может содержать число меньше 5), он хранится бессрочно.",
+              "Правовое основание и право на возражение: краткосрочный сырой журнал документов (до 7 дней) и его ночная агрегация основаны на ст. 6(1)(f) GDPR (законный интерес в базовой оценке востребованности и доступности станции). Вы вправе возразить по ст. 21 GDPR. Поскольку IP-адреса усекаются до /24 или /48 при записи и идентификатор посетителя не создаётся, мы обычно не можем определить, какие строки относятся к вам (ст. 11 и 12(2) GDPR). Если вы напишете на concerns@patefona.com примерное время визита и свой сетевой адрес, мы выполним возражение там, где это позволит найти строки. Суточные суммы не содержат ни адреса, ни идентификатора, и связать строку с человеком мы не можем."
+            ]
+          },
+          {
+            "id": "visit-two-telemetry",
+            "heading": "3. Добровольная аналитика Umami и заметки прослушивания по согласию (ст. 6(1)(a) GDPR и ст. 5(3) ePrivacy)",
+            "paragraphs": [
+              "На наш собственный экземпляр Umami в ЕС (analytics.alexchernysh.com, Umami 3.1.0 на базе Netcup GmbH) до вашего явного согласия не отправляется ничего — ни просмотры страниц, ни события прослушивания. При пассивном первом открытии сайта счётчики визитов и метки времени в браузер не записываются; неидентифицирующий булев флаг взаимодействия (patefona:engaged = 1) сохраняется локально только после явного запуска плеера или элементов управления. Разрешить или отклонить аналитику Umami и заметки прослушивания можно в любой момент переключателем на странице «Приватность» (#privacy); отдельного запроса сайт не показывает.",
+              "Только при вашем явном согласии (включение переключателя на странице #privacy, устанавливающее patefona:telemetry = \"granted\", на основании ст. 6(1)(a) GDPR и ст. 5(3) Директивы ePrivacy) браузер отправляет в Umami просмотры страниц и псевдонимизированные события прослушивания. Сервер Umami использует ежедневно ротируемую соль (SALT_ROTATION=day), не устанавливает cookie, не формирует межсуточный идентификатор посетителя, использует IP только в оперативной памяти для определения страны/региона/города и расчёта солёного идентификатора сессии без сохранения исходного IP и хранит записи до 24 месяцев (с ежедневным таймером очистки БД). Для каждого визита с согласием Umami сохраняет одну псевдонимизированную строку визита (браузер, ОС, тип устройства, разрешение экрана, язык, страна, регион, город и суточный солёный session ID — данные являются псевдонимизированными, а не анонимными, пока существует этот ID; скрипт также удерживает подписанный токен сессии в памяти страницы на время визита).",
+              "События при согласии включают старт эфира и длительность прослушивания и чтения разделов (listen-start, listen-dwell, stream-play, section-dwell с секундами dwell_s), переключение волны и смена пластинки с названиями произведений и книг из публичного каталога станции (channel-switch, track-skip с полями from_work, from_book, to_work, heard_s, after_s), открытие и запуск книжных полок (shelf-open, shelf-play с полями playlist, book, grade), переключение и сохранение тембра, комнатного EQ и темы оформления (filter-change, filter-keep), число совпадений в поиске без текста запроса (find-search с полями scene_hits и archive_hits; ai-mix-request с языком интерфейса) и факт отправки формы подписки без адреса почты (subscribe-submit с языком интерфейса). Query-параметры и хеш-фрагменты URL (включая #find?q=...) очищаются до отправки, тексты поисковых запросов и email-адреса никогда не передаются в Umami, а отправка полностью блокируется на детском канале 0+ и при сигналах Global Privacy Control (Sec-GPC: 1), Do Not Track (DNT: 1) или флагах patefona:analytics_off / umami:disabled. Отзыв согласия в любой момент переключателем на странице #privacy (patefona:telemetry = \"declined\"; ст. 7(3) GDPR) мгновенно прекращает отправку всех запросов в Umami без какого-либо ущерба для функций станции и без влияния на законность обработки до отзыва."
+            ]
+          },
+          {
+            "id": "browser-storage",
+            "heading": "4. Хранилище браузера и офлайн-кэш Service Worker",
+            "paragraphs": [
+              "Собственный код patefona.com не устанавливает HTTP-cookie. Все перечисленные ниже настройки хранятся исключительно в вашем браузере и никогда не передаются на сервер:"
+            ],
+            "bullets": [
+              "Настройки плеера и оформления (localStorage, при изменении ручек управления): patefona:theme, patefona:skin, patefona:variant, patefona:lang, patefona:channel, patefona:lamp, patefona:bg, patefona:volume, patefona:deck_open (развёрнуты ли элементы управления приёмником на малых экранах) и булев флаг взаимодействия patefona:engaged.",
+              "Настройки приватности (localStorage): patefona:telemetry (\"granted\" или \"declined\"), patefona:analytics_off и читаемый ключ umami:disabled.",
+              "Локальный кэш оболочки PWA (Cache Storage patefona-shell-v3-*): Service Worker (sw.js) сохраняет статические файлы интерфейса (HTML, CSS, JS, шрифты, иконки) для быстрого открытия; живые потоки и запросы к /api/* в Cache Storage не кэшируются."
+            ]
+          },
+          {
+            "id": "email-ai-and-streams",
+            "heading": "5. Почтовая подписка, входящая почта, ИИ-подбор (/api/mix), сигналы об эфире (/api/report), YouTube, потоки и MCP",
+            "paragraphs": [
+              "Каждая интерактивная функция обрабатывает ровно те данные, которые нужны для её выполнения:"
+            ],
+            "bullets": [
+              "Подписка на редкие весточки (/api/subscribe и /api/mix/subscribe, ст. 6(1)(a) GDPR): при вводе адреса сервер проверяет список в Resend (чтобы не слать дубликаты) и отправляет одно письмо от Patefona <studio@patefona.com> с HMAC-SHA256 ссылкой подтверждения на 24 часа (/api/subscribe/confirm). Подписка активируется только после клика по ссылке (при переходе по ссылкам подтверждения и отписки адрес и подпись передаются в HTTPS-URL через Cloudflare и сервер станции с редактированием query-параметров в логах приложения). Ссылка отписки в один клик (List-Unsubscribe) ставит контакту статус unsubscribed: true; для полного удаления записи из Resend напишите на concerns@patefona.com.",
+              "Входящие письма на studio@patefona.com и concerns@patefona.com: письма, направленные на эти адреса, принимаются службой Cloudflare Email Routing (Cloudflare, Inc.) и пересылаются в почтовый ящик оператора на базе Google LLC (Gmail), где обрабатываются исключительно для рассмотрения вашего обращения, уведомления о правах или запроса о персональных данных и ответа на него. Правовое основание: ст. 6(1)(f) GDPR, ответ на ваше обращение; для запросов о персональных данных и уведомлений о правах также ст. 6(1)(c), если закон обязывает нас действовать или хранить запись. Срок хранения: письма хранятся, пока обращение остаётся открытым, и удаляются в течение 12 месяцев после его закрытия, если закон или правовой спор не требует хранить запись дольше.",
+              "ИИ-подбор книжной полки (POST /api/mix, по нажатию кнопки): нормализованная строка запроса (до 200 символов, без cookie и без IP-адреса посетителя) передаётся в OpenRouter, Inc. (США, маршрутизация :free-моделей, где провайдеры моделей обрабатывают текст по правилам OpenRouter — пожалуйста, не вводите в поиск имена, почту и личные данные). Для ускорения повторных запросов нормализованный текст и коды найденных сцен без IP и идентификаторов сохраняются в серверном кэше cache.jsonl (ЕС), а защита от перегрузки (5/мин и 30/сутки) работает по префиксу IP в оперативной памяти.",
+              "Сигналы «Что-то не так в эфире?» (POST /api/report и /api/mix/report, только по нажатию «Отправить», ст. 6(1)(f) и ст. 6(1)(a) GDPR): отправка формы передаёт выбранную метку (повтор, громкость/тишина, проблемный трек, другое), необязательный короткий комментарий (до 280 символов), необязательный email для ответа (до 160 символов; скрыт в интерфейсе и принудительно очищается на сервере для детского канала «Детская шкатулка» 0+), серверную и клиентскую метки времени, текущий канал, трек и слот сетки, режим тракта, пути потока, эквалайзера, громкости, корпуса и темы оформления, укрупнённое семейство браузера и ОС (без сырого User-Agent и без отпечатка устройства) и технические счётчики буфера/ошибок плеера (лимит тела запроса — 4 КБ; скрытые ловушки для ботов отбрасываются без записи). IP-адрес, cookie и идентификаторы посетителя в файлы сигналов не записываются (ключ клиентского IP — адрес IPv4 /32 или префикс IPv6 /64 — проверяется только в оперативной памяти для лимита 6 отправок за 10 минут, а обезличенные суммарные счётчики по категориям и каналам обновляют внутренние метрики мониторинга эфира). Записи хранятся в защищённых помесячных файлах (режим доступа 0600, каталог 0700) на нашем сервере в ЕС (Netcup GmbH): сохраняются файлы за текущий и два предыдущих календарных месяца (до ~90 дней, более старые помесячные файлы автоматически удаляются при поступлении новых сигналов); указанный email используется исключительно для ответа по обращению и никогда не добавляется в рассылку или не передаётся третьим лицам.",
+              "Плеер YouTube («ТВ» и «Полки»): запуск видеопрограммы загружает www.youtube.com/iframe_api и www.youtube-nocookie.com от Google Ireland Ltd / Google LLC, передавая Google ваш IP и заголовки браузера; Google может использовать собственные cookie/localStorage на доменах YouTube согласно Политике конфиденциальности Google (https://policies.google.com/privacy).",
+              "Прямые потоки, журнал Icecast, мини-плееры на родственных сайтах и MCP: прослушивание /radio*.mp3, HLS-потока tv.patefona.com или нажатие Play во встроенном мини-плеере Патефоны на других сайтах Алекса Черныша (preload=\"none\") передаёт стандартный HTTP-запрос потока через Cloudflare на серверы Netcup (ЕС) без cookie; заголовок CF-IPCountry читается только в памяти для выбора регионального потока (ЕС / Мир) и не сохраняется. Запросы к аудиопотокам исключены из журнала документов Caddy, описанного в разделе 2. Внутренний медиасервер Icecast ведёт локальный журнал access.log (лимит 10 000 КБ ≈ 10 МБ с перезаписью на месте при заполнении, без архивов ротации и без временного хранения; исключён из резервных копий хоста), в который попадают только внутренние адреса прокси (127.0.0.1 и подсеть Docker bridge 172.x) — публичные IP-адреса слушателей в Icecast не записываются. Безсессионный POST /mcp на mcp.patefona.com не ставит cookie и ограничивает частоту в памяти (60/мин на IP)."
+            ]
+          },
+          {
+            "id": "processors-and-transfers",
+            "heading": "6. Подрядчики (процессоры) и трансграничная передача",
+            "paragraphs": [
+              "Мы никогда не продаём персональные данные. Инфраструктурные провайдеры и правовые механизмы передачи:"
+            ],
+            "bullets": [
+              "Netcup GmbH и европейская HLS-инфраструктура вещания (Европейский союз): основной хостинг patefona.com, mcp.patefona.com, 7-дневного защищённого журнала документов Caddy (режим 0600) и порогового дневного CSV-агрегата, кэша /api/mix, защищённых логов сигналов /api/report (хранение 3 календарных месяца), analytics.alexchernysh.com (Umami 3.1.0) и HLS-потока tv.patefona.com (адекватный уровень защиты ЕЭЗ).",
+              "Cloudflare, Inc. (ЕС/США): сеть доставки (CDN), TLS, защита от DDoS, временный заголовок маршрутизации CF-IPCountry и служба Cloudflare Email Routing для входящих писем на studio@patefona.com и concerns@patefona.com (EU-US Data Privacy Framework и Стандартные договорные оговорки ЕС — SCCs).",
+              "Resend, Inc. / Amazon SES (США): отправка писем подтверждения и хранение списка подписчиков (Стандартные договорные оговорки — SCCs).",
+              "OpenRouter, Inc. (США): маршрутизация запросов ИИ-поиска исключительно при нажатии кнопки в /api/mix (SCCs / запрос пользователя).",
+              "Google Ireland Ltd / Google LLC (ЕС/США): встроенный плеер YouTube при запуске видео на канале «ТВ» и «Полках», а также почтовый ящик оператора (Gmail) для входящей почты, пересылаемой на studio@patefona.com и concerns@patefona.com (EU-US DPF)."
+            ]
+          },
+          {
+            "id": "your-rights",
+            "heading": "7. Ваши права, надзорные органы и изменения",
+            "paragraphs": [
+              "В соответствии с GDPR (ст. 7(3), 15–22 и 21) и Законом Израиля о защите приватности 5741-1981 (ст. 13–14 — право на ознакомление, исправление и удаление данных, זכות עיון ותיקון מידע) вы вправе запросить доступ к своим данным, их исправление, удаление, ограничение обработки или копию, а также отозвать согласие или заявить возражение. Напишите на concerns@patefona.com — мы ответим в течение 30 дней.",
+              "Вы также вправе подать жалобу в надзорный орган по защите данных в вашей стране ЕС/ЕЭЗ или Великобритании либо в Управление по защите приватности Израиля (הרשות להגנת הפרטיות, gov.il). При изменении политики даты вверху страницы обновляются."
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

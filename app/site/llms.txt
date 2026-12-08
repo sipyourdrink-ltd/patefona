@@ -1,0 +1,31 @@
+# Patefona (patefona.com)
+
+> 24/7 non-commercial radio station of public-domain 78 rpm records mixed with music tied to scenes in novels (admitted public-domain and open-licensed recordings, 720 book scenes with quotes in the catalogue, 31 curated book & theme shelves), plus a late-1940s KVN-49 HLS television channel. Made by one person (Alex Chernysh). Zero ads, zero DRM.
+
+## Agent & MCP Entry Points
+
+- [MCP Server (Streamable HTTP JSON-RPC 2.0)](https://mcp.patefona.com/mcp): Anonymous `POST` endpoint exposing 8 tools (`now_playing`, `list_streams`, `setup_device`, `search_archive`, `get_schedule`, `curate_for_activity`, `get_broadcast_receipt`, and `verify_day_receipt`).
+- [MCP Server Card (`/.well-known/mcp.json`)](https://patefona.com/.well-known/mcp.json): SEP-1649 discovery document.
+- [Agent Skill (`/SKILL.md`)](https://patefona.com/SKILL.md): Drop-in `SKILL.md` with LAN discovery and playback recipes for Android TV, Chromecast, Apple TV/HomePod, Sonos/WiiM, Home Assistant, Smart TVs, and macOS/Linux/Windows CLI (including 6-stage FFmpeg Background Mode).
+
+## Direct Streams & Playlists
+
+- [Combined M3U Playlist](https://tv.patefona.com/tv/patefona-streams.m3u): All radio & TV channels in one `.m3u`.
+- [Radio I · Valve / Warm](https://patefona.com/radio-warm.mp3): 128 kbps MP3, warm room speaker voicing.
+- [Radio I · Clean](https://patefona.com/radio.mp3): 128 kbps MP3, uncoloured transfer.
+- [Radio I (World) · Pre-1926 recordings](https://patefona.com/radio-world-warm.mp3): Pre-1926 archival recordings and open-licensed works with warm room voicing (writers checked against the applicable copyright term; report any error to concerns@patefona.com).
+- [Radio II · Cinema 1948 Audio](https://tv.patefona.com/tv/audio.m3u8): 128 kbps AAC HLS audio-only cinema accompaniment.
+- [TV 1948 · Late-1940s KVN-49 Kinescope Video](https://tv.patefona.com/tv/live.m3u8): 4:3 H.264 + AAC HLS 24/7 silent cinema & early actualities.
+
+## Site Sections & Public Data
+
+- [Station Player (`/#air`)](https://patefona.com/#air): 3 cabinet variants (`Atelier`, `Console`, `Folio`) × 3 eras (`1948`, `1926`, `Plain`), live oscillograph, 6-stage Background Mode EQ, Android TV 10-foot D-pad mode, and standalone Chrome PWA.
+- [Book & Theme Shelf (`/#shelf`)](https://patefona.com/#shelf): 31 literary soundtracks and thematic shelves (`data/catalog.json`).
+- [For Cafés & Spaces (`/#streams`)](https://patefona.com/#streams): Direct URLs, `.m3u` files, and public-venue guidance.
+- [MCP & AI Agents (`/#mcp`)](https://patefona.com/#mcp): 1-click prompt, Cursor deeplink, Claude CLI command, and `SKILL.md` download.
+- [Credits & Licences (`/#credits`)](https://patefona.com/#credits): Per-recording performer, licence, and source URLs (`data/radio-credits.json`).
+
+## Contact
+
+- Book/music discoveries, GitHub contributions (`https://github.com/sipyourdrink-ltd/patefona`), café photos: `studio@patefona.com` (to Alex)
+- Rights, attribution, takedowns, or privacy inquiries: `concerns@patefona.com`

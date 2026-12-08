@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "alg": "EdDSA",
+      "crv": "Ed25519",
+      "kid": "patefona-ed25519-20261201",
+      "kty": "OKP",
+      "use": "sig",
+      "x": "UNzFfn2DumASzBBVagg_fCHDxq45241xHMVq2EtzhKc"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "patefona",
+      "type": "skill-md",
+      "description": "Stream, search, verify broadcast receipts, and set up Patefona (patefona.com) — 24/7 non-commercial radio of public-domain 78 rpm records & literary scenes plus late-1940s KVN-49 television — on any TV, Sonos/AirPlay/Cast speaker, Home Assistant, café sound system, or computer via MCP or direct MP3/HLS/.m3u URLs.",
+      "url": "https://patefona.com/SKILL.md",
+      "digest": "sha256:f71d8b90e1a64851a98397ec2e5e7cedb7f51a4acbe75da90c7c6337345409a5"
+    }
+  ]
+}

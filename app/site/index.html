@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru" data-skin="tr1948" data-variant="atelier">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Патефона — музыка, которая звучит в книгах</title>
+<meta name="description" content="Музыка, которую слышат герои книг: сцена, глава и запись. Эфир по расписанию: ТВ и радио.">
+<meta name="theme-color" content="#EFE5CF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Patefona">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/PT_Serif-Web-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PT_Sans-Narrow-Web-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<!-- ?v=: Cloudflare gives .js/.css a 4 h browser TTL over nginx's no-cache; bump on every code deploy -->
+<link rel="stylesheet" href="style.css?v=2026-12-04a">
+<script>
+  window.patefonaBeforeSend = function (type, payload) {
+    try {
+      var qs = new URLSearchParams(location.search);
+      var rawCh = localStorage.getItem("patefona:channel");
+      var storedCh = rawCh === "kids" ? "kids" : (rawCh ? JSON.parse(rawCh) : null);
+      var kids = window.__pfKidsActive === true || qs.get("channel") === "kids" || /^#kids(?:[/?]|$)/i.test(location.hash) || storedCh === "kids";
+      if (kids) {
+        window.__pfKidsActive = true;
+        return false;
+      }
+      if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1" || window.doNotTrack === "1") return false;
+      if (localStorage.getItem("umami:disabled") === "true" || localStorage.getItem("umami.disabled") === "1") return false;
+      if (JSON.parse(localStorage.getItem("patefona:analytics_off") || "false") === true) return false;
+      if (type === "event" || (payload && payload.name)) {
+        if (JSON.parse(localStorage.getItem("patefona:telemetry") || "null") !== "granted") return false;
+      }
+      if (payload && typeof payload === "object") {
+        var clean = function (u) {
+          if (typeof u !== "string" || !u) return u;
+          try { var x = new URL(u, location.origin); x.search = ""; x.hash = ""; return x.toString(); }
+          catch (e) { return u.split(/[?#]/)[0]; }
+        };
+        if (payload.url) payload.url = clean(payload.url);
+        if (payload.referrer) payload.referrer = clean(payload.referrer);
+      }
+    } catch (e) {
+      if (window.__pfKidsActive === true || type === "event") return false;
+    }
+    return payload;
+  };
+  (function () {
+    var d = document.documentElement, q = new URLSearchParams(location.search);
+    var storedChBoot = null;
+    try {
+      var rc = localStorage.getItem("patefona:channel");
+      storedChBoot = rc === "kids" ? "kids" : (rc ? JSON.parse(rc) : null);
+    } catch (e) {}
+    if (q.get("channel") === "kids" || /^#kids(?:[/?]|$)/i.test(location.hash) || storedChBoot === "kids") {
+      window.__pfKidsActive = true;
+    }
+    try { var s = JSON.parse(localStorage.getItem("patefona:skin")); if (s) d.dataset.skin = s; } catch (e) {}
+    try { var v = JSON.parse(localStorage.getItem("patefona:variant")); if (v) d.dataset.variant = v; } catch (e) {}
+    try { if (JSON.parse(localStorage.getItem("patefona:deck_open")) === true) d.dataset.deckOpen = "true"; } catch (e) {}
+    var tm = "system";
+    try { var st = JSON.parse(localStorage.getItem("patefona:theme")); if (st === "light" || st === "dark" || st === "system") tm = st; } catch (e) {}
+    if (q.get("theme") === "light" || q.get("theme") === "dark" || q.get("theme") === "system") tm = q.get("theme");
+    d.dataset.themeMode = tm;
+    d.dataset.theme = tm === "system" ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : tm;
+    if (q.get("skin")) d.dataset.skin = q.get("skin");
+    if (q.get("variant")) d.dataset.variant = q.get("variant");
+    if (q.get("lang") === "en" || q.get("lang") === "ru") {
+      d.lang = q.get("lang");
+    }
+    if (/Android TV|Android.*TV|AFT[A-Z0-9]+|Silk\/|BRAVIA|SmartTV|SMART-TV|GoogleTV|SHIELD|MIBOX|Tizen|Web0S|VIDAA|NetCast|HbbTV|CrKey|TV Bro/i.test(navigator.userAgent) || q.has("tv")) {
+      d.dataset.device = "tv";
+    }
+  })();
+</script>
+<script type="module" src="app.js?v=2026-12-04a&amp;hotfix=v2-1"></script>
+<link rel="stylesheet" href="/hanukkah.css?v=20261206b">
+</head>
+<body class="pf">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="wordmark" id="wordmark" href="#air" aria-label="Patefona">
+    <svg class="wordmark__p" viewBox="80 56 680 888" aria-hidden="true">
+      <path fill="currentColor" fill-rule="evenodd" d="M140 84L500 84A238 238 0 0 1 500 560L252 560L252 873L140 916L140 560L92 560L92 476L140 476ZM196 112A28 28 0 1 0 196.1 112ZM252 180L252 464L488 464A142 142 0 0 0 488 180Z"/>
+    </svg><span class="wordmark__slash" aria-hidden="true"><svg viewBox="820 56 400 888"><polygon fill="currentColor" points="1098,118 1192,118 936,922 842,922"/></svg></span><span class="wordmark__mid" aria-hidden="true"><svg viewBox="710 112 3500 888"><g class="wordmark__ate" fill="none" stroke="currentColor" stroke-width="92" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6"><path d="M770 942L985 232L1200 942M835 730L1135 730"/><path d="M1310 232L1790 232M1550 232L1550 942"/><path d="M2320 232L1940 232L1940 942L2330 942M1940 578L2255 578"/></g><g class="wordmark__fon" fill="none" stroke="currentColor" stroke-width="92" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6"><path d="M2860 232L2490 232L2490 942M2490 578L2795 578"/><polygon points="3020,336 3124,232 3366,232 3470,336 3470,838 3366,942 3124,942 3020,838"/><path d="M3660 942L3660 232L4080 942L4080 232"/></g></svg></span><svg class="wordmark__a" viewBox="60 56 880 888" aria-hidden="true">
+      <path fill="currentColor" fill-rule="evenodd" d="M500 70.8A148 148 0 1 1 499.9 70.8ZM500 166.8A52 52 0 1 0 500.1 166.8ZM412 320L84 916L217.3 872.9L500 359.2L782.7 872.9L916 916L588 320L500 348.8Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6" d="M242 648Q330 694 408 682L500 770L592 682Q670 694 758 648"/>
+    </svg>
+  </a>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a href="#air" data-tab="air" data-i18n="tabAir">On air</a>
+    <a href="#shelf" data-tab="shelf" data-i18n="tabShelf">Shelf</a>
+    <a href="#find" data-tab="find" data-i18n="tabFind">Find</a>
+    <a href="#about" data-tab="about" data-i18n="tabAbout">About</a>
+  </nav>
+  <div class="top__end">
+    <button class="btn btn--ghost install-btn" id="installApp" type="button" hidden data-i18n="installApp">Install App</button>
+    <div class="variants" id="variants" role="radiogroup" aria-label="Cabinet variant"></div>
+    <div class="skins" id="skins" role="radiogroup" aria-label="Player era"></div>
+    <button class="skin-pick" id="skinPick" type="button" aria-label="Player era" aria-haspopup="true" aria-expanded="false"></button>
+    <div class="theme-switch" id="themeSwitch" role="radiogroup" aria-label="Color theme"></div>
+    <button class="pull-cord" id="pullCord" type="button" aria-label="Pull lamp cord">
+      <svg class="pull-cord__svg" viewBox="0 0 24 58" aria-hidden="true">
+        <path class="pull-cord__mount" d="M7 0h10v3.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="currentColor"/>
+        <line class="pull-cord__line" x1="12" y1="5.5" x2="12" y2="33" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>
+        <circle class="pull-cord__bead" cx="12" cy="35.5" r="2.2" fill="currentColor"/>
+        <path class="pull-cord__acorn" d="M7.5 40.5h9l1 3H6.5z" fill="currentColor"/>
+        <path class="pull-cord__acorn-body" d="M7.2 43.5h9.6c0 5.4-2.4 9.5-4.8 11.4-2.4-1.9-4.8-6-4.8-11.4z" fill="currentColor"/>
+        <circle class="pull-cord__tip" cx="12" cy="55.8" r="1.4" fill="currentColor"/>
+      </svg>
+    </button>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">EN</button>
+  </div>
+  <div class="sheet" id="skinSheet" role="radiogroup" aria-label="Player era" hidden></div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="view-air" class="view" aria-labelledby="h-onair">
+    <div class="air" id="air">
+      <div class="col col--stage">
+        <section class="stage" id="stage" aria-label="Station player">
+          <div class="set" id="set" data-screen="off" data-meters="idle" data-channel="radio">
+            <div class="set__body">
+              <div class="set__screen">
+                <div class="set__tube">
+                  <div class="player" id="playerBox"><div id="yt"></div></div>
+                  <div class="screen-card" id="screenCard" aria-live="polite"></div>
+                  <div class="tube-fx" aria-hidden="true"></div>
+                </div>
+                <p class="lens-label" data-i18n="lensLabel">Televisor · 30 lines</p>
+              </div>
+
+              <div class="set__meters" aria-hidden="true">
+                <div class="scope">
+                  <span class="scope__glass"><canvas></canvas></span>
+                  <span class="ctl__label" id="scopeLabel" data-i18n="scope">Oscillograph</span>
+                </div>
+                <div class="galvo">
+                  <span class="galvo__face"><span class="galvo__needle"></span><span class="galvo__pivot"></span></span>
+                  <span class="ctl__label" data-i18n="galvo">Modulation</span>
+                </div>
+                <div class="eye" data-level="0"></div>
+                <div class="tubes" data-level="0">
+                  <span class="tube"><span class="tube__window"></span><small data-tube="0">Detector</small></span>
+                  <span class="tube"><span class="tube__window"></span><small data-tube="1">AF I</small></span>
+                  <span class="tube"><span class="tube__window"></span><small data-tube="2">AF II</small></span>
+                </div>
+                <div class="bars" data-level="0"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="set__deck">
+                <div class="set__deck-secondary" id="deckSecondary">
+                  <div class="ctl vernier" id="tuner" role="slider" aria-label="Channel">
+                    <span class="vernier__face"><span class="vernier__st vernier__st--tv" data-i18n="tv">TV</span><span class="vernier__index"></span><span class="vernier__dial" id="tunerDial"></span><span class="vernier__st vernier__st--radio" data-i18n="radio">Radio</span></span>
+                    <span class="ctl__label" data-i18n="tuner">Channel</span>
+                  </div>
+
+                  <div class="ctl ctl--lamp" id="lamp" role="radiogroup" aria-label="Tone" data-value="warm">
+                    <span class="ctl__label" data-i18n="lamp">Tone</span>
+                    <div class="lamp__opts">
+                      <button type="button" role="radio" data-v="clean" aria-label="Clean" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="lampShort_clean">Clean</span><span class="lg" data-i18n="lamp_clean">Clean</span></button>
+                      <button type="button" role="radio" data-v="warm" aria-label="Valve" aria-checked="true" tabindex="0"><span class="sh" data-i18n="lampShort_warm">Valve</span><span class="lg" data-i18n="lamp_warm">Valve</span></button>
+                      <button type="button" role="radio" data-v="am" aria-label="AM 1926" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="lampShort_am">AM</span><span class="lg" data-i18n="lamp_am">AM 1926</span></button>
+                    </div>
+                  </div>
+
+                  <div class="ctl ctl--bg" id="bgEq" role="radiogroup" aria-label="Background Mode" data-value="off">
+                    <span class="ctl__label" data-i18n="bg">Background Mode</span>
+                    <div class="bg__opts">
+                      <button type="button" role="radio" data-v="off" aria-label="Off" aria-checked="true" tabindex="0"><span class="sh" data-i18n="bgShort_off">Off</span><span class="lg" data-i18n="bg_off">Off</span></button>
+                      <button type="button" role="radio" data-v="room" aria-label="My Room" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_room">Room</span><span class="lg" data-i18n="bg_room">My Room</span></button>
+                      <button type="button" role="radio" data-v="living" aria-label="Living Room" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_living">Living</span><span class="lg" data-i18n="bg_living">Living Room</span></button>
+                      <button type="button" role="radio" data-v="cafe" aria-label="Cafe" aria-checked="false" tabindex="-1"><span class="sh" data-i18n="bgShort_cafe">Cafe</span><span class="lg" data-i18n="bg_cafe">Cafe</span></button>
+                    </div>
+                  </div>
+
+                  <div class="ctl ctl--era-mobile" id="deckEra">
+                    <span class="ctl__label" data-i18n="skinsAria">Player era</span>
+                    <div class="lamp__opts" id="deckSkins" role="radiogroup" aria-label="Player era"></div>
+                  </div>
+                </div>
+
+                <div class="ctl ctl--volume" id="volume" role="slider" aria-label="Volume">
+                  <span class="ctl__label" data-i18n="volume">Volume</span>
+                  <span class="slider__track"><span class="slider__fill" id="volFill"></span><span class="slider__thumb" id="volThumb"></span></span>
+                  <span class="vol-readout" id="volReadout">80%</span>
+                </div>
+
+                <button class="deck-toggle" id="deckToggle" type="button" aria-expanded="false" aria-controls="deckSecondary flipSetBtn">
+                  <span data-i18n="receiverControls">Receiver controls</span>
+                </button>
+              </div>
+
+              <div class="dialrow">
+                <span class="nameplate" aria-hidden="true"><i class="pilot"></i><span id="nameplateText">PATEFONA</span></span>
+                <div class="dial" id="dial" role="img" aria-label="Broadcast schedule scale"></div>
+              </div>
+              <p class="plate" aria-hidden="true">PATEFONA</p>
+            </div>
+            <div class="set__rear" id="setRear" hidden></div>
+
+            <div class="set__caption">
+              <p class="set__track" id="setTrack" aria-live="polite"></p>
+              <button class="rack-flip" id="flipSetBtn" type="button" aria-pressed="false" aria-controls="setRear"><span data-flip-label data-i18n="flipRearBtn">Rear panel</span><kbd class="rack-flip__kbd" aria-hidden="true">Tab</kbd></button>
+              <a class="more" href="#credits" id="creditsLink" data-i18n="credits">Credits and licences</a>
+              <button class="airplay" id="airplay" type="button" aria-label="AirPlay" hidden></button>
+            </div>
+          </div>
+        </section>
+        <section class="why" id="why" aria-labelledby="h-why"></section>
+      </div>
+
+      <div class="col col--info">
+        <article class="onair onair--card" id="onair" aria-labelledby="h-onair">
+          <div class="onair__head">
+            <span class="eyebrow" id="onairEyebrow" data-i18n="onairNow">On air now</span>
+            <div class="onair__head-end">
+              <span class="stamp" id="stamp" data-i18n="now">Scheduled</span>
+              <button class="icon-btn" id="copyChannelLink" type="button" aria-label="Copy link" title="Copy link"></button>
+            </div>
+          </div>
+          <h2 class="onair__program" id="h-onair">…</h2>
+          <div class="onair__actions">
+            <button class="btn btn--primary btn--xl" id="tuneBtn" type="button" aria-label="Tune in"></button>
+            <div class="seg seg--lg" id="channel" role="radiogroup" aria-label="Broadcast channel">
+              <button type="button" role="radio" data-v="tv" aria-label="TV" aria-checked="false" tabindex="-1"></button>
+              <button type="button" role="radio" data-v="tv1948" aria-label="TV 1948" aria-checked="false" tabindex="-1"></button>
+              <button type="button" role="radio" data-v="radio" aria-label="Radio" aria-checked="true" tabindex="0"></button>
+              <button type="button" role="radio" data-v="kids" aria-label="Kids 0+" aria-checked="false" tabindex="-1"></button>
+            </div>
+          </div>
+          <p class="onair__hint" id="onairHint" hidden></p>
+          <hr class="rule">
+          <div class="onair__now" id="onairNow"></div>
+          <div class="onair__tools" id="onairTools">
+            <button class="report-trigger" id="reportBtn" type="button" aria-expanded="false" aria-controls="reportPop" data-i18n-aria="reportBtn">Something off on air?</button>
+          </div>
+          <div class="report-pop" id="reportPop" hidden></div>
+          <div id="onairPassAlong" hidden></div>
+        </article>
+        <section class="next" id="next" aria-labelledby="h-next"></section>
+        <p class="mono" id="proof"></p>
+      </div>
+
+      <!-- TV only: 10-foot rail beside the set and D-pad control row -->
+      <aside class="tv-rail" id="tvRail" aria-live="polite"></aside>
+      <div class="tv-ctl" id="tvCtl"></div>
+      <p class="tv-hint" id="tvHint"></p>
+    </div>
+  </section>
+
+  <section id="view-shelf" class="view page" hidden aria-labelledby="h-shelf"></section>
+  <section id="view-find" class="view page" hidden aria-labelledby="h-find"></section>
+  <section id="view-credits" class="view page" hidden aria-labelledby="h-credits"></section>
+  <section id="view-studio" class="view page" hidden aria-labelledby="h-studio"></section>
+  <section id="view-showcase" class="view page" hidden aria-labelledby="h-showcase"></section>
+  <section id="view-about" class="view page" hidden aria-labelledby="h-about"></section>
+  <section id="view-pricing" class="view page" hidden aria-labelledby="h-pricing"></section>
+  <section id="view-streams" class="view page" hidden aria-labelledby="h-streams"></section>
+  <section id="view-mcp" class="view page" hidden aria-labelledby="h-mcp"></section>
+  <section id="view-terms" class="view page" hidden aria-labelledby="h-terms"></section>
+  <section id="view-privacy" class="view page" hidden aria-labelledby="h-privacy"></section>
+  <section id="view-404" class="view page" hidden aria-labelledby="h-notfound"></section>
+</main>
+
+<aside class="telemetry-slip" id="telemetrySlip" hidden></aside>
+
+<footer class="site-footer" id="siteFooter">
+  <p class="site-footer__note">
+    <span data-i18n="footerBefore">Made by one person · </span><a href="https://alexchernysh.com" rel="noopener" data-i18n="footerSite">alexchernysh.com</a>
+  </p>
+  <nav class="site-footer__nav" id="footerNav" aria-label="Information and legal">
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#showcase" data-i18n="navShowcase">IDs &amp; Clocks</a>
+    <a href="#streams" data-i18n="navStreams">For Cafés &amp; Spaces</a>
+    <a href="#mcp" data-i18n="navMcp">MCP</a>
+    <a href="#pricing" data-i18n="navPricing">Pricing</a>
+    <a href="#credits" data-i18n="navCredits">Licences</a>
+    <a href="#terms" id="footerTerms" data-i18n="navTerms">Terms</a>
+    <a href="#privacy" id="footerPrivacy" data-i18n="navPrivacy">Privacy</a>
+    <a href="#404">404</a>
+  </nav>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<noscript><p class="notice">Patefona requires JavaScript to run the broadcast clock and shelf. / Станции нужен JavaScript для работы расписания и полки.</p></noscript>
+<script defer src="/js/hanukkah.js?v=20261206b"></script>
+</body>
+</html>

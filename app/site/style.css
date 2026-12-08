@@ -316,9 +316,18 @@
 .track:hover .track__where, .track:focus-visible .track__where, .track[aria-current="true"] .track__where { opacity: 1; transform: none; }
 .sc-card { border-radius: var(--r-m); border: 1px solid var(--line); background: var(--surface); padding: var(--s-3); transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
 .sc-card:hover, .sc-card:focus-within { border-color: var(--ink); background: var(--paper-2); }
+.onair--card { border-color: var(--line-2); }
+.next__item { transition: background var(--t-fast) var(--ease); }
+.next__item:hover { background: var(--surface); }
+.tile:hover .tile__name, .tile:focus-visible .tile__name { color: var(--link); }
+.tile .cover { transition: transform var(--t-mid) var(--ease), border-color var(--t-fast) var(--ease), box-shadow var(--t-mid) var(--ease); }
+.tile:hover .cover, .tile:focus-visible .cover { transform: translateY(-2px); }
+.cover__kind { letter-spacing: .22em; }
+.why__fact dt { letter-spacing: .14em; }
 @media (prefers-reduced-motion: reduce) {
   .track__where { transform: none; }
   .nav a::after { transition: none; }
+  .tile:hover .cover, .tile:focus-visible .cover { transform: none; }
 }
 .btn--ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
 .btn--ghost:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }

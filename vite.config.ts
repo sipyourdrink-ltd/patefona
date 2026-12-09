@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin, type ProxyOptions } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { VitePWA } from "vite-plugin-pwa";
+import { serwist } from "@serwist/vite";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Agent as HttpsAgent } from "node:https";
@@ -49,25 +49,12 @@ export default defineConfig({
     readOnlyPublicResources(),
     react(),
     tailwindcss(),
-    VitePWA({
-      registerType: "autoUpdate",
-      includeAssets: ["img/icon.svg", "robots.txt", "manifest.webmanifest"],
-      manifest: false,
-      workbox: {
-        globPatterns: ["**/*.{js,css,html,woff2,svg,png}"],
-        navigateFallbackDenylist: [/^\/(?:radio|nowplaying|status-json|media\/|idents\/|jingles\/|data\/|api\/|tv-proxy\/|\.well-known\/)/],
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => /^\/(radio|idents\/|status-json\.xsl|nowplaying|api\/|tv-proxy\/)/.test(url.pathname) || /\.(mp3|mp4|m3u8?|ts|wav)$/i.test(url.pathname),
-            handler: "NetworkOnly",
-          },
-          {
-            urlPattern: ({ url }) => /\.(json|html)$/i.test(url.pathname),
-            handler: "NetworkFirst",
-            options: { cacheName: "patefona-data" },
-          },
-        ],
-      },
+    serwist({
+      swSrc: "src/sw.ts",
+      swDest: "sw.js",
+      globDirectory: "dist",
+      globPatterns: ["**/*.{js,css,html,woff2,svg,png}", "robots.txt", "manifest.webmanifest"],
+      rollupFormat: "iife",
     }),
   ],
   resolve: {

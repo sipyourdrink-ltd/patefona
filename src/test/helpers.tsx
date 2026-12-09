@@ -13,7 +13,7 @@ export function makePrefs(overrides: Partial<Prefs> = {}): Prefs {
 }
 
 export function renderRoute(element: ReactElement, path = "/") {
-  return render(<MemoryRouter initialEntries={[path]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>{element}</MemoryRouter>);
+  return render(<MemoryRouter initialEntries={[path]}>{element}</MemoryRouter>);
 }
 
 export function jsonResponse(body: unknown, status = 200) {

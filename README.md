@@ -73,7 +73,7 @@ pnpm dev
 
 `/` opens `/air`. The other main views are `/shelf`, `/find`, `/studio`, `/showcase`, `/hanukkah` and `/about`. Individual shelves use `/shelf/:id`. The About view also has client routes for `/credits`, `/privacy`, `/terms`, `/pricing`, `/streams` and `/mcp`. The router accepts older links such as `/#shelf` and `/#tv1948`.
 
-For a direct visit to a client route, the web server needs to return `index.html`. Streams, static assets and API requests such as `POST /mcp` use their own handlers.
+A static host needs to serve `index.html` for direct visits to receiver views and keep streams and assets on their own paths. The repository’s Caddy configuration forwards direct `/mcp` requests to the protocol server. Open `/#mcp` for the receiver’s MCP information page. [Caddy routes](app/deploy/patefona.caddy)
 
 Run the type, React and legacy checks and build `dist/`, then run Chromium against the production preview.
 

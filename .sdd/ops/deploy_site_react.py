@@ -1,23 +1,25 @@
-"""Ship the Patefona React site (dist/) to the live host without touching scheduler data.
+"""Prepare or apply an additive Patefona site overlay.
 
-  python3 -I .sdd/ops/deploy_site_react.py check     # refuse on a key-shaped string or missing dist/
-  python3 -I .sdd/ops/deploy_site_react.py save      # host site code -> .sdd/ops/rollback-react-site/
-  python3 -I .sdd/ops/deploy_site_react.py dry-run   # rsync -n --delete
-  python3 -I .sdd/ops/deploy_site_react.py deploy    # rsync for real, then GET https://patefona.com/
-  python3 -I .sdd/ops/deploy_site_react.py rollback  # put saved code back
-
-Host: ssh alias vps-deploy, /srv/patefona/site, served by the `web` container (nginx) behind Caddy.
-Runtime data, media and verification keys are excluded from both transfer and
-deletion. This script always resolves dist/ from the repository, not the caller's
-working directory. `check` is local only; every other mode contacts the host.
+check validates the local dist. dry-run itemizes changes without writing the host.
+save captures a fresh, immutable code snapshot. deploy first saves the current
+site, overlays dist, then checks the served routes, worker and manifest.
+rollback [snapshot-ID] overlays the selected snapshot (latest by default).
+Runtime inputs are excluded in both directions. Old hashed assets stay available
+to cached clients. Nginx configuration installation and rollback are separate.
 """
+
+import fcntl
+import hashlib
+import json
 import os
 import pathlib
 import re
 import subprocess
 import sys
+import tempfile
+import urllib.error
 import urllib.request
-import fcntl
+import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
@@ -31,98 +33,163 @@ PROTECTED_PATHS = (
     "/.well-known/", "/nowplaying*.json", "/status-json.xsl", ".DS_Store",
 )
 EXCL = [part for pattern in PROTECTED_PATHS for part in ("--exclude", pattern)]
-
+ENTRY_FILES = ("index.html", "sw.js", "manifest.webmanifest")
+REACT_ROUTES = ("/air", "/shelf", "/shelf/OST1", "/find", "/studio", "/showcase", "/hanukkah",
+                "/about", "/pricing", "/streams", "/mcp", "/terms", "/privacy", "/credits")
+MISSING_ROUTES = ("/__patefona_missing__", "/assets/__patefona_missing__.js", "/api/__patefona_missing__")
 KEY_RE = re.compile(r"(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,})")
+ENTRY_RE = re.compile(r"""<script\b[^>]*\bsrc=["'](/assets/[\w.-]+\.js)["']""")
+
+
+def react_entry(site):
+    shell = (site / "index.html").read_text(errors="replace")
+    if 'id="root"' not in shell:
+        return None
+    match = ENTRY_RE.search(shell)
+    if not match or not (site / match.group(1).lstrip("/")).is_file():
+        raise ValueError("React index must reference an existing script in /assets/")
+    return match.group(1)
+
+
+def require_entries(site):
+    for name in ENTRY_FILES:
+        path = site / name
+        if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+            raise ValueError(f"Missing or invalid site file: {name}")
 
 
 def check() -> int:
-    if not DIST.is_dir():
-        print("dist/ missing — run `pnpm build` first", file=sys.stderr)
+    try:
+        require_entries(DIST)
+        if react_entry(DIST) is None:
+            raise ValueError("dist/index.html must reference a built React entry in /assets/")
+        for path in DIST.rglob("*"):
+            if path.is_symlink():
+                raise ValueError(f"Build contains a symlink: {path.relative_to(DIST)}")
+            if path.is_file() and path.suffix in {".js", ".html", ".css", ".json"}:
+                if KEY_RE.search(path.read_text(errors="ignore")):
+                    print(f"Key-shaped string in {path.relative_to(DIST)}", file=sys.stderr)
+                    return 3
+    except (OSError, ValueError) as error:
+        print(error, file=sys.stderr)
         return 2
-    index = DIST / "index.html"
-    if not index.is_file() or not (DIST / "assets").is_dir():
-        print("dist/ is not a Vite build — index.html and assets/ are required", file=sys.stderr)
-        return 2
-    shell = index.read_text(errors="ignore")
-    if 'id="root"' not in shell or not re.search(r'src="/assets/[^"?]+\.js', shell):
-        print("dist/index.html is not the built React entrypoint", file=sys.stderr)
-        return 2
-    for path in DIST.rglob("*"):
-        if path.is_file() and path.suffix in {".js", ".html", ".css", ".json"}:
-            text = path.read_text(errors="ignore")
-            if KEY_RE.search(text):
-                print(f"key-shaped string in {path}", file=sys.stderr)
-                return 3
     print("check OK")
     return 0
 
 
 def rsync_command(source: pathlib.Path, destination: str, *, dry: bool = False) -> list[str]:
-    # A trailing slash copies the build contents into site/, never site/dist/.
-    return [
-        "rsync", "-az", "--delete", "--delay-updates",
-        *EXCL,
-        *(["-n"] if dry else []),
-        str(source.resolve()) + "/", destination,
-    ]
+    # Checksums also catch same-size worker/manifest updates with identical mtimes.
+    return ["rsync", "-az", "--checksum", "--delay-updates", "--itemize-changes", *EXCL,
+            *(["-n"] if dry else []), str(source.resolve()) + "/", destination]
 
 
-def rsync(dry: bool) -> int:
-    rc = check()
-    if rc:
-        return rc
-    with LOCK.open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        return subprocess.call(rsync_command(DIST, DEST, dry=dry))
+def inventory(site):
+    files = {}
+    for path in site.rglob("*"):
+        name = path.relative_to(site).as_posix()
+        if path.is_symlink():
+            files[name] = "link:" + os.readlink(path)
+        elif path.is_file():
+            digest = hashlib.sha256()
+            with path.open("rb") as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(block)
+            files[name] = digest.hexdigest()
+    return files
 
 
 def save() -> int:
     ROLLBACK.mkdir(parents=True, exist_ok=True)
-    return subprocess.call(["rsync", "-az", *EXCL, DEST, str(ROLLBACK) + "/"])
+    with tempfile.TemporaryDirectory(dir=ROLLBACK, prefix=".capturing-") as tmp:
+        stage = pathlib.Path(tmp)
+        snapshot = stage / "snapshot"
+        site = snapshot / "site"
+        site.mkdir(parents=True)
+        rc = subprocess.call(["rsync", "-az", *EXCL, DEST, str(site) + "/"])
+        if rc:
+            return rc
+        require_entries(site)
+        react_entry(site)  # An existing React release must also have its entry asset.
+        receipt = {"destination": DEST, "files": inventory(site)}
+        (snapshot / "receipt.json").write_text(json.dumps(receipt, sort_keys=True))
+        name = "snapshot-" + uuid.uuid4().hex
+        snapshot.rename(ROLLBACK / name)
+        pointer = stage / "current"
+        pointer.write_text(name + "\n")
+        pointer.replace(ROLLBACK / "current")
+    print(f"Saved snapshot {name}")
+    return 0
 
 
-def head_check(*, expect_react: bool = True) -> int:
-    try:
-        with urllib.request.urlopen(URL, timeout=10) as r:
-            body = r.read().decode("utf-8", "ignore")
-            if 'id="root"' in body or (not expect_react and 'id="set"' in body):
-                print("GET / OK — expected site shell present")
-                return 0
-            print("GET / returned unexpected markup", file=sys.stderr)
+def rollback_site(name):
+    if name is None:
+        name = (ROLLBACK / "current").read_text().strip()
+    if not re.fullmatch(r"snapshot-[0-9a-f]{32}", name):
+        raise ValueError("Invalid rollback snapshot ID")
+    snapshot = ROLLBACK / name
+    site = snapshot / "site"
+    require_entries(site)
+    receipt = json.loads((snapshot / "receipt.json").read_text())
+    if receipt != {"destination": DEST, "files": inventory(site)}:
+        raise ValueError("Snapshot destination or files do not match its receipt")
+    return site
+
+
+def head_check(site) -> int:
+    index = (site / "index.html").read_bytes()
+    expected = {"/": index}
+    entry = react_entry(site)
+    if entry:
+        expected.update(dict.fromkeys(REACT_ROUTES, index))
+        expected[entry] = (site / entry.lstrip("/")).read_bytes()
+    for name in ENTRY_FILES[1:]:
+        expected["/" + name] = (site / name).read_bytes()
+
+    for path, body in [*expected.items(), *((route, None) for route in MISSING_ROUTES)]:
+        url = URL.rstrip("/") + path
+        request = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                if body is None or response.geturl() != url or response.read(len(body) + 1) != body:
+                    print(f"GET {path} returned an unexpected response", file=sys.stderr)
+                    return 4
+        except urllib.error.HTTPError as error:
+            if body is None and error.code == 404 and error.geturl() == url:
+                continue
+            print(f"GET {path} returned HTTP {error.code}", file=sys.stderr)
             return 4
-    except Exception as e:
-        print(f"GET / failed: {e}", file=sys.stderr)
-        return 5
+        except (OSError, ValueError) as error:
+            print(f"GET {path} failed: {error}", file=sys.stderr)
+            return 5
+    print("Served site, PWA and missing-route checks passed")
+    return 0
 
 
 def main() -> int:
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
-    if cmd == "check":
-        return check()
-    if cmd == "save":
-        return save()
-    if cmd == "dry-run":
-        return rsync(dry=True)
-    if cmd == "deploy":
+    args = sys.argv[1:] or ["check"]
+    cmd = args[0]
+    if cmd not in {"check", "save", "dry-run", "deploy", "rollback"} or len(args) > (2 if cmd == "rollback" else 1):
+        print(__doc__, file=sys.stderr)
+        return 1
+    if cmd in {"check", "dry-run", "deploy"}:
         rc = check()
-        if rc:
+        if cmd == "check" or rc:
             return rc
-        rc = rsync(dry=False)
-        if rc:
-            return rc
-        return head_check()
-    if cmd == "rollback":
-        if not (ROLLBACK / "index.html").is_file():
-            print("rollback snapshot missing — refusing an empty --delete sync", file=sys.stderr)
-            return 2
-        with LOCK.open("w") as lock:
+    try:
+        with LOCK.open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            rc = subprocess.call(rsync_command(ROLLBACK, DEST))
-        if rc:
-            return rc
-        return head_check(expect_react=False)
-    print(__doc__)
-    return 1
+            if cmd == "dry-run":
+                return subprocess.call(rsync_command(DIST, DEST, dry=True))
+            if cmd in {"save", "deploy"}:
+                rc = save()
+                if cmd == "save" or rc:
+                    return rc
+            source = rollback_site(args[1] if len(args) == 2 else None) if cmd == "rollback" else DIST
+            rc = subprocess.call(rsync_command(source, DEST))
+            return rc or head_check(source)
+    except (OSError, ValueError) as error:
+        print(error, file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

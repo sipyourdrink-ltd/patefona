@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Design tokens — mirror of app/site/style.css :root.
+   Kept as CSS variables so legacy islands and new Tailwind utilities
+   read from the same source of truth. */
+@theme {
+  --color-bg: #EFE5CF;
+  --color-paper: #EFE5CF;
+  --color-paper-2: #E4D7B9;
+  --color-surface: #F7F0DF;
+  --color-well: #E4D7B9;
+  --color-ink: #1C1A17;
+  --color-ink-2: #4B443A;
+  --color-ink-3: #4B443A;
+  --color-line: #C8BBA4;
+  --color-line-2: #9E8E70;
+  --color-link: #244945;
+  --color-brick: #9A2E24;
+  --color-brick-deep: #7A221A;
+  --color-teal: #244945;
+  --color-mustard: #C9932E;
+  --color-phosphor: #7CF0A6;
+  --color-room: #1C1A17;
+  --color-room-2: #221F1B;
+  --color-room-3: #2C2822;
+  --color-room-ink: #EFE5CF;
+  --color-room-ink-2: #C8BDA8;
+
+  --font-serif: "PT Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "PT Sans Narrow", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --shadow-1: 0 1px 0 rgba(28, 26, 23, 0.10);
+  --shadow-2: 0 10px 24px -14px rgba(28, 26, 23, 0.34);
+  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.42);
+
+  --transition-fast: 160ms;
+  --transition-mid: 240ms;
+  --transition-slow: 420ms;
+  --ease-default: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Dark theme — activated by html[data-theme="dark"] */
+[data-theme="dark"] {
+  --color-bg: #191918;
+  --color-paper: #191918;
+  --color-paper-2: #262624;
+  --color-surface: #22211F;
+  --color-well: #141413;
+  --color-ink: #E6E2D8;
+  --color-ink-2: #A39E93;
+  --color-ink-3: #A39E93;
+  --color-line: rgba(230, 226, 216, 0.09);
+  --color-line-2: rgba(230, 226, 216, 0.20);
+  --color-link: #A8CCC3;
+  --color-mustard: #C9932E;
+  --color-room: #141413;
+  --color-room-2: #22211F;
+  --color-room-3: #262624;
+  --color-room-ink: #E6E2D8;
+  --color-room-ink-2: #A39E93;
+}
+
+/* Shared component rules are imported from legacy.css by main.tsx after these tokens. */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

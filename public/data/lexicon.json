@@ -1,0 +1,381 @@
+{
+ "note": "Query lexicon for the closed-world ranker (site/rank.js). Moods and themes point at playlists; aliases map other spellings to the sheet's author names.",
+ "themes": [
+  {
+   "words": [
+    "дорога",
+    "поезд",
+    "электричка",
+    "путешествие",
+    "автомобиль",
+    "америка",
+    "road",
+    "train",
+    "travel",
+    "journey",
+    "trip",
+    "car"
+   ],
+   "playlists": [
+    "MIX10",
+    "OST3"
+   ]
+  },
+  {
+   "words": [
+    "война",
+    "армия",
+    "солдат",
+    "марш",
+    "фронт",
+    "war",
+    "army",
+    "soldier",
+    "march",
+    "military"
+   ],
+   "playlists": [
+    "MIX1"
+   ]
+  },
+  {
+   "words": [
+    "дурак",
+    "идиот",
+    "блаженный",
+    "пьяница",
+    "пьянство",
+    "fool",
+    "idiot",
+    "holy fool",
+    "drunk",
+    "booze"
+   ],
+   "playlists": [
+    "MIX2"
+   ]
+  },
+  {
+   "words": [
+    "антиутопия",
+    "надзор",
+    "тоталитаризм",
+    "власть",
+    "диктатура",
+    "пропаганда",
+    "dystopia",
+    "surveillance",
+    "totalitarian",
+    "big brother",
+    "propaganda"
+   ],
+   "playlists": [
+    "MIX3"
+   ]
+  },
+  {
+   "words": [
+    "нэп",
+    "1920",
+    "1920-е",
+    "двадцатые",
+    "жулик",
+    "аферист",
+    "мошенник",
+    "twenties",
+    "roaring twenties",
+    "con man",
+    "swindler",
+    "hustler"
+   ],
+   "playlists": [
+    "MIX4",
+    "OST1",
+    "OST2"
+   ]
+  },
+  {
+   "words": [
+    "джаз",
+    "свинг",
+    "запрет",
+    "эмиграция",
+    "стиляги",
+    "jazz",
+    "swing",
+    "banned",
+    "emigration",
+    "exile"
+   ],
+   "playlists": [
+    "MIX5"
+   ]
+  },
+  {
+   "words": [
+    "классика",
+    "опера",
+    "симфония",
+    "бах",
+    "бетховен",
+    "коммуналка",
+    "classical",
+    "opera",
+    "symphony",
+    "bach",
+    "beethoven"
+   ],
+   "playlists": [
+    "MIX6"
+   ]
+  },
+  {
+   "words": [
+    "мистика",
+    "нечисть",
+    "смерть",
+    "страх",
+    "ведьма",
+    "призрак",
+    "ужас",
+    "хэллоуин",
+    "mystic",
+    "ghost",
+    "death",
+    "fear",
+    "horror",
+    "witch",
+    "spooky",
+    "halloween"
+   ],
+   "playlists": [
+    "MIX7"
+   ]
+  },
+  {
+   "words": [
+    "абсурд",
+    "миниатюра",
+    "нелепость",
+    "сюрреализм",
+    "absurd",
+    "surreal",
+    "miniature",
+    "nonsense"
+   ],
+   "playlists": [
+    "MIX8"
+   ]
+  },
+  {
+   "words": [
+    "фантастика",
+    "космос",
+    "робот",
+    "будущее",
+    "инопланетяне",
+    "sci-fi",
+    "science fiction",
+    "space",
+    "robot",
+    "future",
+    "aliens"
+   ],
+   "playlists": [
+    "MIX9"
+   ]
+  },
+  {
+   "words": [
+    "сатира",
+    "смешно",
+    "юмор",
+    "ирония",
+    "satire",
+    "funny",
+    "humor",
+    "humour",
+    "irony"
+   ],
+   "playlists": [
+    "MIX8",
+    "MIX2"
+   ]
+  },
+  {
+   "words": [
+    "грусть",
+    "тоска",
+    "меланхолия",
+    "одиночество",
+    "sad",
+    "melancholy",
+    "longing",
+    "lonely",
+    "blue"
+   ],
+   "playlists": [
+    "MIX5",
+    "MIX6",
+    "MIX10"
+   ]
+  },
+  {
+   "words": [
+    "весело",
+    "праздник",
+    "танцы",
+    "танго",
+    "фокстрот",
+    "party",
+    "dance",
+    "tango",
+    "foxtrot",
+    "happy"
+   ],
+   "playlists": [
+    "MIX4",
+    "MIX5"
+   ]
+  },
+  {
+   "words": [
+    "церковь",
+    "молитва",
+    "хор",
+    "литургия",
+    "church",
+    "prayer",
+    "choir",
+    "liturgy",
+    "sacred"
+   ],
+   "playlists": [
+    "MIX6",
+    "MIX7"
+   ]
+  },
+  {
+   "words": [
+    "романс",
+    "цыгане",
+    "цыганский",
+    "romance",
+    "gypsy",
+    "romani"
+   ],
+   "playlists": [
+    "MIX4",
+    "MIX6"
+   ]
+  }
+ ],
+ "aliases": {
+  "ilf": "Ильф и Петров",
+  "petrov": "Ильф и Петров",
+  "ilf and petrov": "Ильф и Петров",
+  "ильф": "Ильф и Петров",
+  "петров": "Ильф и Петров",
+  "12 chairs": "Двенадцать стульев",
+  "twelve chairs": "Двенадцать стульев",
+  "12 стульев": "Двенадцать стульев",
+  "остап": "Двенадцать стульев",
+  "ostap": "Двенадцать стульев",
+  "bender": "Двенадцать стульев",
+  "golden calf": "Золотой телёнок",
+  "little golden calf": "Золотой телёнок",
+  "bulgakov": "Булгаков",
+  "heart of a dog": "Собачье сердце",
+  "master and margarita": "Мастер и Маргарита",
+  "gogol": "Гоголь",
+  "viy": "Вий",
+  "hasek": "Гашек",
+  "hašek": "Гашек",
+  "schweik": "Швейк",
+  "svejk": "Швейк",
+  "švejk": "Швейк",
+  "good soldier": "Швейк",
+  "kharms": "Хармс",
+  "harms": "Хармс",
+  "orwell": "Оруэлл",
+  "1984": "1984",
+  "animal farm": "Скотный двор",
+  "vonnegut": "Воннегут",
+  "slaughterhouse": "Бойня номер пять",
+  "cat's cradle": "Колыбель для кошки",
+  "heller": "Хеллер",
+  "catch-22": "Уловка-22",
+  "catch 22": "Уловка-22",
+  "burgess": "Бёрджесс",
+  "бёрджесс": "Бёрджесс",
+  "берджесс": "Бёрджесс",
+  "clockwork orange": "Заводной апельсин",
+  "asimov": "Азимов",
+  "sheckley": "Шекли",
+  "lem": "Лем",
+  "solaris": "Солярис",
+  "dovlatov": "Довлатов",
+  "genis": "Генис",
+  "erofeev": "Ерофеев",
+  "yerofeyev": "Ерофеев",
+  "moscow-petushki": "Москва — Петушки",
+  "moscow to the end of the line": "Москва — Петушки",
+  "петушки": "Москва — Петушки",
+  "platonov": "Платонов",
+  "sorokin": "Сорокин",
+  "erdman": "Эрдман",
+  "the suicide": "Самоубийца",
+  "kafka": "Кафка",
+  "saramago": "Сарамаго",
+  "pynchon": "Пинчон",
+  "cortazar": "Кортасар",
+  "cortázar": "Кортасар",
+  "skvorecky": "Шкворецкий",
+  "škvorecký": "Шкворецкий",
+  "toole": "Тул",
+  "confederacy of dunces": "Сговор остолопов",
+  "keret": "Керет",
+  "saunders": "Сондерс",
+  "bernstein": "бернстайн",
+  "leonard bernstein": "бернстайн",
+  "бернштейн": "бернстайн",
+  "леонард бернштейн": "бернстайн",
+  "pratchett": "пратчетт",
+  "terry pratchett": "пратчетт",
+  "rushdie": "рушди",
+  "salman rushdie": "рушди",
+  "tartt": "тартт",
+  "donna tartt": "тартт",
+  "chbosky": "чбоски",
+  "wallflower": "тихоней",
+  "vikram seth": "сет",
+  "murakami": "мураками",
+  "haruki murakami": "мураками",
+  "ishiguro": "исигуро",
+  "hesse": "гессе",
+  "mann": "манн",
+  "kundera": "кундера",
+  "suskind": "зюскинд",
+  "süskind": "зюскинд",
+  "baldwin": "болдуин",
+  "ellison": "эллисон",
+  "fitzgerald": "фицджеральд",
+  "tolstoy": "толстой",
+  "dostoevsky": "достоевский",
+  "nabokov": "набоков",
+  "strugatsky": "стругацкие",
+  "brodsky": "бродский",
+  "pelevin": "пелевин",
+  "bach": "бах",
+  "beethoven": "бетховен",
+  "mozart": "моцарт",
+  "mahler": "малер",
+  "g mahler": "малер",
+  "gustav mahler": "малер",
+  "brahms": "брамс",
+  "ellington": "эллингтон",
+  "duke ellington": "эллингтон",
+  "miles davis": "майлс дэвис",
+  "beatles": "beatles"
+ }
+}

@@ -1,0 +1,184 @@
+import { useEffect, useRef, useState } from "react";
+import type { Channel, Lang } from "./usePreferences";
+import { I18N, PROGRAMS } from "./i18n-full.ts";
+import { localizeAuthor, localizeBook, localizeChapter } from "./i18nCatalog.ts";
+
+export const TV_HLS_URL = "https://tv.patefona.com/tv/live.m3u8";
+export const TV_NOW_URL = "https://tv.patefona.com/tv/now.json";
+interface Scene { id: number; vid?: string; music?: string; author?: string; book?: string; chapter?: string; scene?: string; grade?: string; en?: { music?: string; book?: string; chapter?: string; scene?: string } }
+interface Catalog { scenes: Scene[]; playlists?: { key: string; ids: string[] }[]; videos: Record<string, { title?: string; channel?: string; dur?: number; playable?: boolean; embeddable?: boolean }> }
+interface Credit { id: string; artist?: string; composer?: string; licence?: string; licence_url?: string; page?: string; source?: string; label?: string; catalog_no?: string; matrix?: string; year?: string | number; scene?: number; book?: string }
+interface ScheduleItem { t: number; d: number; p: string; ref: string; k: string; s?: number; h?: string }
+interface Day { start: number; end: number; items: ScheduleItem[] }
+interface ScheduleIndex { days: { date: string; start: number; end: number }[] }
+export interface NowPlaying {
+  title: string; artist?: string; composer?: string; album?: string; licence?: string; licenceUrl?: string; source?: string; sourceUrl?: string;
+  programme?: string; program?: string; time?: string; until?: string; startsAt?: number; duration?: number; videoId?: string; ref?: string; hash?: string; scope?: string;
+  book?: string; author?: string; chapter?: string; scene?: string; grade?: string; isPressing?: boolean; selected?: boolean; musicTitle?: string;
+}
+export interface ScheduleSlot { time: string; program: string; title?: string; artist?: string; active?: boolean; startsAt?: number }
+export interface TvInterstitial { key: string; ref: string; startsAt: number; endsAt: number; video?: string; audio?: string; videoOffset?: number; videoDuration?: number; disclosure?: string; synthetic: boolean }
+export interface BroadcastData { now: NowPlaying | null; schedule: ScheduleSlot[]; loading: boolean; error: string | null; queue?: { ids: string[]; index: number }; interstitial?: TvInterstitial }
+const pendingBroadcast: BroadcastData = { now: null, schedule: [], loading: true, error: null };
+interface IdentSpot { video?: Partial<Record<Lang, string>>; duration_s?: number; duration_by_lang?: Partial<Record<Lang, number>>; disclosure?: Partial<Record<Lang, string>> }
+interface Idents { count?: number; spots?: IdentSpot[]; ai_disclosure?: Partial<Record<Lang, string>>; scheduled_spots?: Record<string, IdentSpot>; scheduled_rotation?: { protected_stock_slots?: string[]; start_at: number; min_slot_s: number; spot: IdentSpot } }
+const WITHDRAWN_IDENTS = new Set(["station_id__ru__vremya-moskovskoe", "station_id__ru__vremya-moskovskoe-2"]);
+const PINNED_IDENTS = "data/idents-g05-4baf33bc9425.json";
+const mediaPath = (value: unknown, directory: "jingles" | "idents") => typeof value === "string" && new RegExp(`^/?${directory}/[A-Za-z0-9_./-]+\\.(?:mp3|mp4|webm|wav)$`).test(value) && !value.split("/").includes("..") ? `/${value.replace(/^\//, "")}` : undefined;
+const safeUrl = (value: unknown) => {
+  if (typeof value !== "string") return undefined;
+  try { const url = new URL(value); return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined; } catch { return undefined; }
+};
+const hhmm = (seconds: number, lang: Lang) => new Date(seconds * 1000).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", hour12: false });
+const programName = (id: string, lang: Lang) => PROGRAMS[id as keyof typeof PROGRAMS]?.[lang === "ru" ? 0 : 1] ?? id;
+const copyForProgram = (program: string, lang: Lang) => (I18N[lang].progDesc as Record<string, string>)[program] || (I18N[lang] as unknown as Record<string, string>)[`kidsDaypartDesc_${program}`] || "";
+function sceneMetadata(scene: Scene | undefined, lang: Lang) {
+  if (!scene) return {};
+  return { book: localizeBook(scene.book || "", scene.en?.book, lang), author: localizeAuthor(scene.author || "", lang),
+    chapter: lang === "en" && scene.en?.chapter ? scene.en.chapter : localizeChapter(scene.chapter || "", lang),
+    scene: lang === "en" && scene.en?.scene ? scene.en.scene : scene.scene, grade: scene.grade };
+}
+
+/** radio.json is configuration; live titles come from nowplaying[-kids].json. */
+export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo?: string, playlistKey?: string) {
+  const [state, setState] = useState({ ...pendingBroadcast, channel });
+  const cache = useRef(new Map<string, unknown>());
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    let timer: ReturnType<typeof setTimeout>;
+    let expired = false;
+    setState({ ...pendingBroadcast, channel });
+    async function json<T>(url: string, immutable = false): Promise<T> {
+      if (immutable && cache.current.has(url)) return cache.current.get(url) as T;
+      const response = await fetch(url, { cache: immutable ? "default" : "no-store", signal, credentials: "omit" });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json() as T;
+      if (immutable) cache.current.set(url, data);
+      return data;
+    }
+    async function timeline(time: number) {
+      const index = await json<ScheduleIndex>("/data/schedule/index.json");
+      const dayIndex = index.days.findIndex((day) => day.start <= time && time < day.end);
+      if (dayIndex < 0) return null;
+      const day = await json<Day>(`/data/schedule/${index.days[dayIndex].date}.json`, true);
+      const itemIndex = day.items.findIndex((item) => item.t <= time && time < item.t + item.d);
+      if (itemIndex < 0) return null;
+      let items = day.items.slice(itemIndex);
+      if (index.days[dayIndex + 1]) {
+        const nextDay = await json<Day>(`/data/schedule/${index.days[dayIndex + 1].date}.json`, true).catch(() => null);
+        if (nextDay) items = [...items, ...nextDay.items];
+      }
+      return { current: day.items[itemIndex], following: items.filter((item) => item.t > time && item.k === "music"), dayItems: day.items };
+    }
+    async function scheduledIdentsActive() {
+      const probe = new AbortController();
+      const timeout = setTimeout(() => probe.abort(), 600);
+      try {
+        const response = await fetch("/index.html", { cache: "no-store", headers: { Range: "bytes=0-1023" }, redirect: "error", signal: probe.signal });
+        const total = Number(/^bytes 0-1023\/(\d+)$/.exec(response.headers.get("Content-Range") || "")?.[1]);
+        if (response.status !== 206 || !Number.isSafeInteger(total) || total < 1024) return false;
+        const bytes = await response.arrayBuffer();
+        return bytes.byteLength === 1024 && new TextDecoder().decode(bytes).includes(`<meta name="patefona-g05" content="${PINNED_IDENTS}">`);
+      } catch { return false; } finally { clearTimeout(timeout); }
+    }
+    async function interstitial(cue: ScheduleItem, dayItems: ScheduleItem[]): Promise<TvInterstitial> {
+      const value: TvInterstitial = { key: cue.h || `${cue.t}:${cue.ref}`, ref: cue.ref, startsAt: cue.t, endsAt: cue.t + cue.d, synthetic: true };
+      const [manifest, jingles] = await Promise.all([
+        json<Idents>(`/${PINNED_IDENTS}`, true).then((data) => {
+          if (!data.spots?.length || data.spots.length !== data.count || !data.spots.every((spot) => spot.video?.ru)) throw new Error("Invalid ident manifest");
+          return data;
+        }).catch(() => json<Idents>("/data/idents.json", true)).catch(() => null),
+        WITHDRAWN_IDENTS.has(cue.ref) || /^(synthetic|time):/.test(cue.ref) ? Promise.resolve(null) : json<{ jingles: { id: string; file: string }[] }>("/jingles/jingles.json", true).catch(() => null),
+      ]);
+      value.audio = mediaPath(jingles?.jingles?.find((entry) => entry.id === cue.ref)?.file, "jingles");
+      value.synthetic = !value.audio;
+      const spots = manifest?.spots;
+      if (!manifest || !spots?.length) return value;
+      const seed = parseInt((cue.h || "0").slice(0, 6), 16) || 0;
+      const rotation = manifest.scheduled_rotation;
+      const eligible = rotation?.protected_stock_slots && dayItems.find((item) => item.k === "jingle" && item.t >= rotation.start_at && item.d >= rotation.min_slot_s && !rotation.protected_stock_slots!.includes(item.h || ""));
+      const special = manifest.scheduled_spots?.[cue.h || ""] || (eligible?.h === cue.h ? rotation?.spot : undefined);
+      const useSpecial = special && cue.t + cue.d - Date.now() / 1000 >= (special.duration_s || 0) + 1 && await scheduledIdentsActive();
+      const spot = useSpecial ? special : spots[seed % spots.length];
+      const duration = spot.duration_by_lang?.[lang] || spot.duration_s || 10.24;
+      const offset = useSpecial ? 0 : Math.max(0, Date.now() / 1000 - cue.t);
+      const remaining = cue.t + cue.d - Date.now() / 1000;
+      if (remaining >= Math.min(9, Math.max(6, duration - 1.2)) && offset < duration - 1.2 && (!useSpecial || remaining >= duration + 1)) {
+        value.video = mediaPath(spot.video?.[lang] || spot.video?.ru, "idents");
+        value.videoOffset = offset;
+        value.videoDuration = duration;
+        value.disclosure = spot.disclosure?.[lang] || manifest.ai_disclosure?.[lang];
+      }
+      return value;
+    }
+    async function poll() {
+      const time = Date.now() / 1000;
+      const t = I18N[lang];
+      let schedule: ScheduleSlot[] = [];
+      let nextPoll = 15_000;
+      try {
+        if (channel === "tv1948") {
+          const data = await json<Record<string, unknown>>(TV_NOW_URL);
+          const now: NowPlaying = { title: String(data.title || ""), artist: String(data.music_performer || data.performer || ""), composer: String(data.composer || data.music_composer || ""), musicTitle: String(data.music_title || ""), licence: String(data.music_licence || data.licence || ""), licenceUrl: safeUrl(data.music_licence_url || data.licence_url), sourceUrl: safeUrl(data.music_source_url || data.music_page || data.source_url), programme: t.tv1948 };
+          if (data.id === "t11-brahms-trio-livligdrom-1916" && data.music_id === "c9b4ca40b6a") { now.title = "En livlig drøm (1916)"; now.musicTitle = t.tv1948BrahmsMusicTitle; }
+          else if (data.id === "t17-beethoven-dansegalskab-1917" && data.music_id === "c205d726561") { now.title = "Dansegalskab (1917)"; now.musicTitle = t.tv1948T17MusicTitle; now.artist = "Musopen String Quartet"; }
+          if (!expired) setState({ channel, now, schedule, loading: false, error: null });
+          return;
+        }
+        const catalogPromise = json<Catalog>("/data/catalog.json", true).catch(() => null);
+        if (channel === "tv") {
+          const [catalog, aired] = await Promise.all([catalogPromise, selectedVideo ? null : timeline(time).catch(() => null)]);
+          if (!catalog) throw new Error(t.netError);
+          const selected = selectedVideo && /^[\w-]{11}$/.test(selectedVideo) && catalog.videos[selectedVideo]?.playable !== false && catalog.videos[selectedVideo]?.embeddable !== false && catalog.videos[selectedVideo] ? selectedVideo : undefined;
+          const queueIds = selected && playlistKey ? catalog.playlists?.find((playlist) => playlist.key === playlistKey)?.ids.filter((id) => /^[\w-]{11}$/.test(id) && catalog.videos[id] && catalog.videos[id].playable !== false && catalog.videos[id].embeddable !== false) : undefined;
+          const queue = queueIds?.includes(selected || "") ? { ids: queueIds, index: queueIds.indexOf(selected!) } : undefined;
+          if (!selected && aired?.current) nextPoll = Math.max(250, Math.min(15_000, (aired.current.t + aired.current.d - Date.now() / 1000) * 1000 + 200));
+          const bumper = !selected && aired?.current.k === "jingle" ? await interstitial(aired.current, aired.dayItems) : undefined;
+          // Match the vanilla player's explicit retired-anthem guard for autorotation.
+          // A catalogue link remains an intentional, user-selected request.
+          const item = [...(aired?.current?.k === "music" ? [aired.current] : []), ...(aired?.following || [])]
+            .find((entry) => entry.ref !== "8HLUpWIW860" && catalog.videos[entry.ref]?.playable !== false && catalog.videos[entry.ref]?.embeddable !== false && catalog.videos[entry.ref]);
+          const videoId = selected || (item?.ref && catalog.videos[item.ref]?.playable !== false && catalog.videos[item.ref] ? item.ref : undefined);
+          const scene = catalog.scenes.find((entry) => selected ? entry.vid === selected : entry.id === item?.s) || catalog.scenes.find((entry) => entry.vid === videoId);
+          schedule = (aired?.following || []).slice(0, 5).map((next) => ({ time: hhmm(next.t, lang), startsAt: next.t, program: next.p, title: catalog.videos[next.ref]?.title || programName(next.p, lang), artist: sceneMetadata(catalog.scenes.find((entry) => entry.id === next.s), lang).book }));
+          if (selected) schedule = (queue ? queue.ids.slice(queue.index + 1, queue.index + 6) : []).map((id, index) => ({ time: String(queue!.index + index + 2).padStart(2, "0"), program: "", title: catalog.videos[id].title || "", artist: sceneMetadata(catalog.scenes.find((entry) => entry.vid === id), lang).book }));
+          const now: NowPlaying | null = videoId ? { title: lang === "en" && scene?.en?.music ? scene.en.music : catalog.videos[videoId]?.title || scene?.music || "", ...sceneMetadata(scene, lang), programme: selected ? sceneMetadata(scene, lang).book : programName(item?.p || "", lang), program: item?.p, videoId, selected: Boolean(selected), startsAt: selected ? undefined : item?.t, duration: selected ? undefined : item?.d, time: selected || !item ? undefined : hhmm(item.t, lang), hash: selected ? undefined : item?.h } : null;
+          if (now?.selected) now.duration = catalog.videos[now.videoId!]?.dur;
+          if (!expired) setState({ channel, now, schedule, loading: false, error: now || bumper ? null : t.scheduleGone, queue, interstitial: bumper });
+          return;
+        }
+        const creditsPromise = json<{ credits: Credit[] }>("/data/radio-credits.json", true).catch(() => ({ credits: [] }));
+        const config: { status?: string; stream?: string } = channel === "radio" ? await json<{ status?: string; stream?: string }>("/data/radio.json", true).catch(() => ({})) : {};
+        let data: Record<string, unknown>;
+        try {
+          data = await json<Record<string, unknown>>(channel === "kids" ? "/nowplaying-kids.json" : "/nowplaying.json");
+          if (typeof data.title !== "string" || !data.title.trim()) throw new Error("Missing live title");
+        } catch {
+          const statusPath = typeof config.status === "string" && /^\/(?!\/)/.test(config.status) ? config.status : "/status-json.xsl";
+          const status = await json<{ icestats?: { source?: Record<string, unknown> | Record<string, unknown>[] } }>(statusPath);
+          const sources = status.icestats?.source;
+          const list = Array.isArray(sources) ? sources : sources ? [sources] : [];
+          const match = list.find((source) => { const mount = new URL(String(source.listenurl || "/"), window.location.origin).pathname; return channel === "kids" ? /^\/radio-kids(?:-warm)?\.mp3$/.test(mount) : /^\/radio(?:-(?:eu|world))?(?:-warm)?\.mp3$/.test(mount); });
+          if (!match || typeof match.title !== "string" || !match.title.trim()) throw new Error(t.netError);
+          data = { title: match.title };
+        }
+        const [catalog, credits] = await Promise.all([catalogPromise, creditsPromise]);
+        const ref = typeof data.ref === "string" ? data.ref : undefined;
+        const credit = credits.credits.find((item) => item.id === ref);
+        const scene = catalog?.scenes.find((item) => item.id === credit?.scene);
+        const hour = new Date().getHours();
+        const program = typeof data.p === "string" ? data.p : channel === "kids" ? (hour >= 7 && hour < 13 ? "morning_tales" : hour >= 13 && hour < 20 ? "music_box" : "bedtime") : "";
+        if (channel === "kids") schedule = ([['07:00', 'morning_tales'], ['13:00', 'music_box'], ['20:00', 'bedtime']] as const).map(([time, id]) => ({ time, program: id, title: programName(id, lang), artist: copyForProgram(id, lang), active: program === id }));
+        const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ...sceneMetadata(scene, lang), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
+        if (channel === "kids" && ref === "gcbcac23163" && now.title === "Franz Drdla — Serenade No. 1 in A major · Erika Morini (violin) & Sándor Vas (1923)") now.title = "Enrico Toselli — Serenade (Rimpianto), Op. 6 No. 1 · Erika Morini (violin) & Sándor Vas (1923)";
+        if (!expired) setState({ channel, now, schedule, loading: false, error: null });
+      } catch {
+        if (!expired) setState((previous) => ({ ...previous, schedule: schedule.length ? schedule : previous.schedule, loading: false, error: t.netError }));
+      } finally { if (!expired) timer = setTimeout(poll, nextPoll); }
+    }
+    void poll();
+    return () => { expired = true; controller.abort(); clearTimeout(timer); };
+  }, [channel, lang, selectedVideo, playlistKey]);
+  return state.channel === channel ? state : pendingBroadcast;
+}

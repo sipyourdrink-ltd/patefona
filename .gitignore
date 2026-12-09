@@ -21,3 +21,23 @@ app/mixer/cache.jsonl
 app/mixer/eval/
 app/branding/*.png
 app/branding/tmp/
+.superpowers/
+node_modules/
+dist/
+*.mp3
+*.wav
+*.mp4
+*.webm
+*.woff2
+*.png
+*.woff
+.DS_Store
+*.local
+.sdd/ops/rollback-react-site/
+
+# Licensed local fonts are part of the reproducible frontend build.
+!public/fonts/*.woff2
+!public/img/icon*.png
+playwright-report/
+test-results/
+artifacts/

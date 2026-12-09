@@ -1,0 +1,31 @@
+import { Link } from "react-router-dom";
+import type { Prefs } from "../lib/usePreferences";
+import { I18N } from "../lib/i18n-full.ts";
+import type { BroadcastData } from "../lib/useNowPlaying";
+
+export function WhyPlaying({ prefs, broadcast }: { prefs: Prefs; broadcast: BroadcastData }) {
+  const s = I18N[prefs.lang];
+  const { now } = broadcast;
+  let note: string = s.whyRadioIdle;
+  if (prefs.channel === "tv1948") note = s.whyTv1948Note;
+  else if (prefs.channel === "kids") note = s.kidsNote;
+  else if (prefs.channel === "tv") note = (s.whyNote as Record<string, string>)[now?.grade || ""] || "";
+  else if (now && !now.book) note = now.isPressing ? s.whyRadioPressing(now.programme) : s.whyRadioArchive(now.programme);
+  else if (now?.book) note = "";
+  return (
+    <section className="why" aria-labelledby="why-heading">
+      <h2 className="section-title" id="why-heading">{s.why}</h2>
+      <p className="scene__book">{[now?.author, now?.book || now?.programme].filter(Boolean).join(" · ")}</p>
+      {now?.chapter && <p className="scene__chapter">{now.chapter}</p>}
+      {prefs.channel === "tv" && now?.scene && <blockquote className="scene__quote">{now.scene}</blockquote>}
+      {note && <p className="why__note">{note}</p>}
+      <dl className="why__facts">
+        {now?.musicTitle && <div className="why__fact"><dt>{s.whyFactMusic}</dt><dd>{now.musicTitle}</dd></div>}
+        {now?.composer && <div className="why__fact"><dt>{s.whyFactComposer}</dt><dd>{now.composer}</dd></div>}
+        {now?.album && <div className="why__fact"><dt>{s.whyFactPressing}</dt><dd>{now.album}</dd></div>}
+        {now?.licence && <div className="why__fact"><dt>{s.licence}</dt><dd>{now.licence} · <Link to="/credits">{s.credits}</Link></dd></div>}
+        {now?.sourceUrl && <div className="why__fact"><dt>{s.whyFactSource}</dt><dd><a href={now.sourceUrl} target="_blank" rel="noopener noreferrer">{now.source || s.source}</a></dd></div>}
+      </dl>
+    </section>
+  );
+}

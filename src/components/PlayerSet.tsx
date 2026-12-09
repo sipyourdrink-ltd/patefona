@@ -1,0 +1,109 @@
+import { useCallback, useRef, useState } from "react";
+import * as Slider from "@radix-ui/react-slider";
+import type { Prefs } from "../lib/usePreferences";
+import { I18N } from "../lib/i18n-full.ts";
+import { cn } from "../lib/cn";
+import { useOscillograph, useGalvoNeedle } from "../lib/useInstruments";
+import type { Playback } from "../views/AirView";
+import { YouTubeFrame } from "./YouTubeFrame";
+import { RearPanel } from "./RearPanel";
+
+type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
+export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; playback: Playback; active?: boolean }) {
+  const s = I18N[prefs.lang];
+  const { broadcast: { now, schedule, interstitial: cue }, radio, tv, status, engaged } = playback;
+  const [isRearFlipped, setRearFlipped] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const needleRef = useRef<HTMLDivElement>(null);
+  const tubeRef = useRef<HTMLDivElement>(null);
+  const [fullscreenError, setFullscreenError] = useState(false);
+  const cabinetRef = useRef<HTMLElement>(null);
+  const flipButtonRef = useRef<HTMLButtonElement>(null);
+  const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
+  const hardwareVolume = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  const identShowing = active && !isRearFlipped && playback.interstitial.active && playback.interstitial.videoShowing;
+  const videoVisible = active && !isRearFlipped && (prefs.channel === "tv1948" || prefs.channel === "tv" && playback.youtubeRequested && !!now?.videoId && !cue);
+  const videoShown = identShowing || videoVisible && (prefs.channel === "tv" || tv.hasSource);
+  const video = tv.videoRef.current as FullscreenVideo | null;
+  const canFullscreen = videoShown && prefs.channel === "tv1948" && (
+    (document.fullscreenEnabled && typeof tubeRef.current?.requestFullscreen === "function") ||
+    typeof video?.webkitEnterFullscreen === "function"
+  );
+  async function enterFullscreen() {
+    if (!canFullscreen || !video) return;
+    setFullscreenError(false);
+    try {
+      if (document.fullscreenEnabled && tubeRef.current?.requestFullscreen) await tubeRef.current.requestFullscreen();
+      else video.webkitEnterFullscreen?.();
+    } catch { setFullscreenError(true); }
+  }
+  useOscillograph(radio.analyserRef, canvasRef, active && !isRearFlipped && audioChannel);
+  useGalvoNeedle(radio.analyserRef, needleRef, active && !isRearFlipped && audioChannel);
+  const flip = useCallback(() => {
+    if (!isRearFlipped) {
+      playback.stopYoutube();
+      if (prefs.channel === "tv1948") tv.pause();
+    }
+    setRearFlipped(!isRearFlipped);
+  }, [isRearFlipped, playback.stopYoutube, prefs.channel, tv.pause]);
+  const idle = prefs.channel === "kids" ? s.kidsIdle : prefs.channel === "tv1948" ? s.tv1948Idle : prefs.channel === "tv" ? s.scheduleGone : s.radioIdle;
+  const radioProgram = prefs.channel === "radio" ? now?.programme || s.radio : undefined;
+  const dial = radioProgram
+    ? [{ time: now?.time || "", program: radioProgram, title: radioProgram, active: true }]
+    : schedule.slice(0, 5);
+
+  return (
+    <section ref={cabinetRef} className="set" data-side={isRearFlipped ? "rear" : "front"} data-channel={prefs.channel} data-status={status} data-state={status} data-screen={videoShown ? "video" : "card"} data-ident={identShowing ? "on" : "off"} data-hls={videoShown && prefs.channel === "tv1948" ? "on" : "off"} data-lamp={radio.lamp} data-bg={radio.bgMode} aria-label={s.playerAria}>
+      <div className="set__body" hidden={isRearFlipped} style={isRearFlipped ? { display: "none" } : undefined}>
+        <div className="set__screen">
+          <div className="set__tube" ref={tubeRef}>
+            {prefs.channel === "tv1948" && <video ref={tv.videoRef} className="hls-video" playsInline preload="none" aria-label={s.tv1948} hidden={!videoShown} />}
+            {prefs.channel === "tv" && videoVisible && now?.videoId && <div className="player"><YouTubeFrame videoId={now.videoId} onReady={playback.onYoutubeReady} onStateChange={playback.onYoutubeState} onError={playback.onYoutubeError} /></div>}
+            {playback.interstitial.active && cue?.video && <video ref={playback.interstitial.videoRef} className="ident-video" playsInline preload="none" aria-label={s.jingle} hidden={!identShowing} />}
+            {!videoShown && <div className="screen-card" id="screenCard">
+              <div className="ident">
+                <div className="ident__disc" aria-hidden="true" />
+                <div className="ident__plate">
+                  <div className="ident__tag">{s.identTag}</div>
+                  <div className="ident__line">{now?.title || "—"}</div>
+                  <div className="ident__sub">{radioProgram ? [radioProgram, now?.artist || idle].join(" · ") : now?.artist || idle}</div>
+                </div>
+              </div>
+            </div>}
+          </div>
+          {canFullscreen && <button className="btn btn--ghost hls-fullscreen" type="button" onClick={enterFullscreen}>{s.tvFullscreen}</button>}
+          {canFullscreen && fullscreenError && <p role="status">{s.tvFullscreenFailed}</p>}
+          {identShowing && cue?.disclosure && <p className="ident-credit">{cue.disclosure}</p>}
+        </div>
+        <div className="set__meters" aria-label={s.metersIdle}>
+          <div className="scope"><div className="scope__glass"><canvas ref={canvasRef} data-testid="oscillograph" width={320} height={78} aria-label={s.scope} /></div><div className="ctl__label">{s.scope}</div></div>
+          <div className="galvo"><div className="galvo__face"><div ref={needleRef} className="galvo__needle" /><div className="galvo__pivot" /></div><div className="ctl__label">{s.galvo}</div></div>
+        </div>
+        <div className="set__deck">
+          <div className="ctl"><div className="ctl__label">{s.lamp}</div><div className="lamp__opts" role="radiogroup" aria-label={s.lamp}>
+            {(["clean", "warm", "am"] as const).map((mode) => <button key={mode} type="button" role="radio" aria-checked={radio.lamp === mode} disabled={!audioChannel || mode === "am" && !radio.dspAvailable} onClick={() => radio.setTone(mode)}>{s[`lamp_${mode}`]}</button>)}
+          </div></div>
+          <div className="ctl"><div className="ctl__label">{s.bg}</div><div className="bg__opts" role="radiogroup" aria-label={s.bgAria}>
+            {([["off", "off"], ["my_room", "room"], ["living_room", "living"], ["cafe", "cafe"]] as const).map(([mode, key]) => <button key={mode} type="button" role="radio" aria-checked={radio.bgMode === mode} disabled={!audioChannel || mode !== "off" && !radio.dspAvailable} onClick={() => radio.setBackgroundMode(mode)}>{s[`bg_${key}`]}</button>)}
+          </div></div>
+          <div className="ctl ctl--volume"><div className="ctl__label">{s.volume}</div>
+            <Slider.Root className="slider" value={[Math.round(radio.volume * 100)]} onValueChange={([value]) => radio.setVolume(value / 100)} max={100} step={1} disabled={hardwareVolume} title={hardwareVolume ? s.volumeIos : s.volume}>
+              <Slider.Track className="slider__track"><Slider.Range className="slider__fill" /></Slider.Track><Slider.Thumb className="slider__thumb" aria-label={s.volume} />
+            </Slider.Root>
+            <button type="button" className="vol-readout" onClick={radio.toggleMute} aria-pressed={radio.muted} aria-label={s.volume} title={s.volume}>{radio.muted ? "M" : `${Math.round(radio.volume * 100)}%`}</button>
+            {hardwareVolume && <small className="meta">{s.volumeIos}</small>}
+          </div>
+        </div>
+        <div className="dialrow"><div className="nameplate"><span className="pilot" data-live={status === "playing"} aria-hidden="true" />Patefona</div><div className="dial" aria-hidden="true">
+          {dial.map((slot, i) => <div key={`${slot.time}-${slot.program}`} className={cn("dial__mark", slot.active && "dial__mark--now")} style={{ left: `${i * 20 + 10}%` }}><i>{slot.title || slot.program}</i><b>{slot.time}</b></div>)}<div className="dial__ptr" style={{ left: "10%" }} />
+        </div></div>
+        <div className="set__caption"><div className="set__track"><b>{now?.title || "—"}</b>{now?.artist && ` · ${now.artist}`}</div>
+          <button type="button" className={cn("btn", engaged ? "btn--ghost" : "btn--primary")} onClick={playback.toggle} aria-busy={status === "loading" || status === "reconnecting"} disabled={prefs.channel === "tv" && !now?.videoId && !cue}>{engaged ? s.pause : s.tuneIn}</button>
+          <button ref={flipButtonRef} type="button" className="rack-flip" aria-pressed={isRearFlipped} onClick={flip}>{s.flipRearBtn}<kbd className="rack-flip__kbd">Tab</kbd></button>
+        </div>
+      </div>
+      <RearPanel isFlipped={isRearFlipped} onFlip={flip} lang={prefs.lang} lamp={radio.lamp} onSelectLamp={audioChannel ? radio.setTone : undefined} dspDisabled={!audioChannel || !radio.dspAvailable} cabinetRef={cabinetRef} flipButtonRef={flipButtonRef} isAirActive={active} />
+    </section>
+  );
+}

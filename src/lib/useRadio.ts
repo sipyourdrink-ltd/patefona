@@ -1,0 +1,693 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { BackgroundModeGraph } from "../../app/site/js/background-eq.js";
+import type { Channel } from "./usePreferences";
+
+export type AudioStatus = "idle" | "loading" | "playing" | "paused" | "off" | "error" | "reconnecting";
+export type ToneLamp = "clean" | "warm" | "am";
+export type BgMode = "off" | "my_room" | "living_room" | "cafe";
+
+interface RadioState {
+  status: AudioStatus;
+  volume: number;
+  muted: boolean;
+  lamp: ToneLamp;
+  bgMode: BgMode;
+  error: string | null;
+}
+
+interface Streams {
+  clean: string;
+  warm: string;
+}
+
+const TV_AUDIO = { clean: "/tv/audio.mp3", warm: "/tv/audio.mp3" };
+const STREAMS: Record<Channel, Streams> = {
+  radio: { clean: "/radio.mp3", warm: "/radio-warm.mp3" },
+  kids: { clean: "/radio-kids.mp3", warm: "/radio-kids-warm.mp3" },
+  tv: TV_AUDIO,
+  tv1948: TV_AUDIO,
+};
+
+const INITIAL_STATE: RadioState = {
+  status: "idle",
+  volume: 0.8,
+  muted: false,
+  lamp: "warm",
+  bgMode: "off",
+  error: null,
+};
+
+const BACKGROUND_PRESETS = { off: "off", my_room: "room", living_room: "living", cafe: "cafe" } as const;
+const RECONNECT_DELAYS = [600, 1500, 3000, 6000, 10000, 15000];
+const STARTUP_MS = 10000;
+const FREEZE_MS = 8000;
+const CROSSFADE_MS = 100;
+const dbToLin = (db: number) => 10 ** (db / 20);
+
+type RadioAudio = HTMLAudioElement & { webkitCurrentPlaybackTargetIsWireless?: boolean };
+type AudioRef = { current: HTMLAudioElement | null };
+type AnalyserRef = { current: AnalyserNode | null };
+
+function isIOS() {
+  return /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function usesNativeAudio() {
+  const ua = navigator.userAgent;
+  return isIOS() || (/Safari/i.test(ua) &&
+    !/chrome|chromium|crios|fxios|fxa|edg|opr|opios|vivaldi|brave|duckduckgo|yandex|samsungbrowser|ucbrowser|android/i.test(ua));
+}
+
+function lowPerformance() {
+  const perf = new URLSearchParams(window.location.search).get("perf");
+  if (perf === "low") return true;
+  if (perf === "high") return false;
+  const { deviceMemory } = navigator as Navigator & { deviceMemory?: number };
+  return (navigator.hardwareConcurrency || 4) <= 2 || (deviceMemory || 4) <= 2 ||
+    /Android TV|Android.*TV|AFT[A-Z0-9]+|Silk[/]|BRAVIA|SmartTV|SMART-TV|HBBTV|NetCast|Tizen|Web0S|VIDAA|CrKey|TV Bro/i.test(navigator.userAgent);
+}
+
+function message(error: unknown) {
+  return error instanceof Error ? error.message || error.name : String(error);
+}
+
+function playErrorName(error: unknown): string {
+  return error instanceof DOMException ? error.name : "";
+}
+
+function releaseAudio(audio: HTMLAudioElement) {
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+}
+
+function makeGraph(ctx: AudioContext, audio: HTMLAudioElement, state: RadioState) {
+  const lowPerf = lowPerformance();
+  const gain = (value: number) => {
+    const node = ctx.createGain();
+    node.gain.value = value;
+    return node;
+  };
+  const filter = (type: BiquadFilterType, frequency: number, q = 0.707, db = 0) => {
+    const node = ctx.createBiquadFilter();
+    node.type = type;
+    node.frequency.value = frequency;
+    node.Q.value = q;
+    node.gain.value = db;
+    return node;
+  };
+  const chain = (...nodes: AudioNode[]) => {
+    for (let i = 1; i < nodes.length; i++) nodes[i - 1].connect(nodes[i]);
+  };
+
+  const input = gain(1);
+  const mix = gain(1);
+  const tones = {
+    clean: gain(Number(state.lamp === "clean")),
+    warm: gain(Number(state.lamp === "warm")),
+    am: gain(Number(state.lamp === "am")),
+  };
+  chain(input, tones.clean, mix);
+
+  const valve = ctx.createWaveShaper();
+  valve.curve = Float32Array.from({ length: 4096 }, (_, i) =>
+    Math.tanh((i * 2) / 4095 - 1 + 0.05) - Math.tanh(0.05));
+  valve.oversample = lowPerf ? "2x" : "4x";
+  const valveOutput = filter("lowpass", 12000);
+  chain(input, gain(dbToLin(4)), valve, filter("highpass", 18), gain(dbToLin(-4)),
+    filter("peaking", 180, 0.8, 1.5), filter("highshelf", 6500, 0.707, -3),
+    valveOutput, tones.warm, mix);
+
+  const detector = ctx.createWaveShaper();
+  const bias = Math.tanh(1.4 * 0.08);
+  const curve = Float32Array.from({ length: 2048 }, (_, i) =>
+    Math.tanh(1.4 * ((i * 2) / 2047 - 1 + 0.08)) - bias);
+  const peak = Math.max(Math.abs(curve[0]), Math.abs(curve[curve.length - 1]));
+  detector.curve = curve.map((value) => value / peak);
+  detector.oversample = "2x";
+  const slope = (1.4 * (1 - bias ** 2)) / peak;
+  const amInput = filter("highpass", 300);
+  chain(valveOutput, amInput, filter("highpass", 300), filter("lowpass", 3000),
+    filter("lowpass", 3000), gain(1.6), detector, gain(1.25 / (1.6 * slope)), tones.am, mix);
+
+  const sampleRate = ctx.sampleRate;
+  const hiss = ctx.createBuffer(1, sampleRate * 2, sampleRate);
+  const hissSamples = hiss.getChannelData(0);
+  for (let i = 0; i < hissSamples.length; i++) hissSamples[i] = Math.random() * 2 - 1;
+
+  const crackle = ctx.createBuffer(1, sampleRate * 9, sampleRate);
+  const crackleSamples = crackle.getChannelData(0);
+  for (let i = 0; i < crackleSamples.length; i++) crackleSamples[i] = (Math.random() * 2 - 1) * 0.004;
+  for (let pulse = 0; pulse < Math.floor(9 * 2.6); pulse++) {
+    const start = Math.floor(Math.random() * crackleSamples.length);
+    const amplitude = (0.15 + Math.random() * 0.55) * (Math.random() < 0.5 ? -1 : 1);
+    const length = Math.floor(sampleRate * (0.0006 + Math.random() * 0.003));
+    for (let i = 0; i < length && start + i < crackleSamples.length; i++) {
+      crackleSamples[start + i] += amplitude * Math.exp(-i / (length / 4)) * (Math.random() * 0.6 + 0.4);
+    }
+  }
+
+  const hissSource = ctx.createBufferSource();
+  hissSource.buffer = hiss;
+  hissSource.loop = true;
+  const hissGain = gain(0);
+  chain(hissSource, filter("bandpass", 2200, 0.6), hissGain, amInput);
+  hissSource.start(0, Math.random() * 2);
+
+  const crackleSource = ctx.createBufferSource();
+  crackleSource.buffer = crackle;
+  crackleSource.loop = true;
+  const crackleGain = gain(0);
+  chain(crackleSource, crackleGain, amInput);
+  crackleSource.start();
+
+  const background = new BackgroundModeGraph(ctx, { lowPerf });
+  background.setMode(BACKGROUND_PRESETS[state.bgMode]);
+  const output = gain(state.muted ? 0 : state.volume);
+  const analyser = ctx.createAnalyser();
+  analyser.fftSize = 1024;
+  analyser.smoothingTimeConstant = 0.55;
+  mix.connect(background.input);
+  chain(background.output, output, analyser, ctx.destination);
+  ctx.createMediaElementSource(audio).connect(input);
+  return { ctx, tones, hissGain, crackleGain, background, output, analyser };
+}
+
+interface Standby {
+  audio: RadioAudio;
+  url: string;
+  cleanup: () => void;
+}
+
+interface Fade {
+  outgoing: RadioAudio;
+  fraction: number;
+  timer: number;
+}
+
+// Media events and timers read one synchronous state, independent of React's render timing.
+class RadioController {
+  private state = INITIAL_STATE;
+  private urls = STREAMS.radio;
+  private audio: RadioAudio;
+  private unbindPrimary: () => void = () => {};
+  private graph: ReturnType<typeof makeGraph> | null = null;
+  private graphUnavailable = false;
+  private standby: Standby | null = null;
+  private fade: Fade | null = null;
+  private activeUrl = "";
+  private intended = false;
+  private loadId = 0;
+  private attempts = 0;
+  private watchdog?: number;
+  private retry?: number;
+  private suspend?: number;
+  private lastProgress = 0;
+  private lastTime = 0;
+  private hasPlayed = false;
+
+  constructor(
+    private readonly audioRef: AudioRef,
+    private readonly analyserRef: AnalyserRef,
+    private readonly publish: (state: RadioState) => void,
+  ) {
+    this.audio = this.createAudio();
+    this.bindPrimary(this.audio);
+    window.addEventListener("online", this.onOnline);
+  }
+
+  private update(patch: Partial<RadioState>) {
+    this.state = { ...this.state, ...patch };
+    this.publish(this.state);
+  }
+
+  private createAudio(): RadioAudio {
+    const audio = new Audio();
+    audio.preload = "none";
+    audio.crossOrigin = "anonymous";
+    audio.volume = this.state.volume;
+    audio.muted = this.state.muted || this.state.volume === 0;
+    audio.setAttribute("x-webkit-airplay", "allow");
+    return audio;
+  }
+
+  private bindPrimary(audio: RadioAudio) {
+    this.unbindPrimary();
+    this.audio = audio;
+    this.audioRef.current = audio;
+
+    const onPlaying = () => {
+      if (this.intended && this.activeUrl && !audio.paused) this.markPlaying();
+    };
+    const onWaiting = () => {
+      if (this.intended && !this.standby && this.state.status === "playing") {
+        this.update({ status: "loading" });
+        this.route();
+      }
+    };
+    const onStalled = () => {
+      if (!this.intended || this.standby || this.retry !== undefined) return;
+      if (this.recordProgress()) return;
+      if (audio.paused || Date.now() - this.lastProgress >= 4000) {
+        this.scheduleReconnect("The audio stream stalled.");
+      }
+    };
+    const onError = () => {
+      if (this.activeUrl) this.scheduleReconnect(audio.error?.message || "The audio stream failed.");
+    };
+    const onEnded = () => this.scheduleReconnect("The live stream ended.");
+    const onWireless = () => {
+      if (!audio.webkitCurrentPlaybackTargetIsWireless) return;
+      this.update({ lamp: this.state.lamp === "am" ? "warm" : this.state.lamp, bgMode: "off" });
+      this.route();
+    };
+    const listeners = {
+      playing: onPlaying,
+      waiting: onWaiting,
+      stalled: onStalled,
+      error: onError,
+      ended: onEnded,
+      webkitcurrentplaybacktargetiswirelesschanged: onWireless,
+    };
+    for (const [event, listener] of Object.entries(listeners)) audio.addEventListener(event, listener);
+    this.unbindPrimary = () => {
+      for (const [event, listener] of Object.entries(listeners)) audio.removeEventListener(event, listener);
+    };
+  }
+
+  private audioContext() {
+    return window.AudioContext ??
+      (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  }
+
+  private canUseGraph() {
+    return !this.graphUnavailable && !usesNativeAudio() &&
+      !this.audio.webkitCurrentPlaybackTargetIsWireless && Boolean(this.audioContext());
+  }
+
+  private ensureGraph() {
+    if (this.graph) return true;
+    const AudioContext = this.audioContext();
+    if (!AudioContext || !this.canUseGraph()) return false;
+    let ctx: AudioContext | undefined;
+    try {
+      ctx = new AudioContext();
+      this.graph = makeGraph(ctx, this.audio, this.state);
+      this.analyserRef.current = this.graph.analyser;
+      this.applyVolume();
+      return true;
+    } catch {
+      void ctx?.close().catch(() => {});
+      this.graphUnavailable = true;
+      return false;
+    }
+  }
+
+  private resumeGraph() {
+    window.clearTimeout(this.suspend);
+    void this.graph?.ctx.resume().catch(() => {});
+  }
+
+  private route() {
+    const graph = this.graph;
+    if (!graph) return;
+    const { ctx, tones, hissGain, crackleGain, background } = graph;
+    const { lamp, bgMode, status } = this.state;
+    for (const tone of ["clean", "warm", "am"] as const) {
+      tones[tone].gain.setTargetAtTime(Number(tone === lamp), ctx.currentTime, 0.032);
+    }
+    const amPlaying = lamp === "am" && status === "playing";
+    hissGain.gain.setTargetAtTime(amPlaying ? 0.012 : 0, ctx.currentTime, 0.05);
+    crackleGain.gain.setTargetAtTime(amPlaying ? 0.35 : 0, ctx.currentTime, 0.05);
+    const preset = BACKGROUND_PRESETS[bgMode];
+    if (background.mode !== preset) background.setMode(preset);
+  }
+
+  private applyVolume() {
+    const { volume, muted } = this.state;
+    const quiet = muted || volume === 0;
+    this.audio.muted = quiet;
+    if (this.graph) {
+      this.audio.volume = 1;
+      const { ctx, output } = this.graph;
+      const target = quiet ? 0 : volume;
+      output.gain.cancelScheduledValues(ctx.currentTime);
+      if (ctx.state === "running") output.gain.setTargetAtTime(target, ctx.currentTime, 0.02);
+      else output.gain.value = target;
+    } else {
+      this.audio.volume = volume * (this.fade?.fraction ?? 1);
+    }
+    if (this.fade) {
+      this.fade.outgoing.volume = volume * (1 - this.fade.fraction);
+      this.fade.outgoing.muted = quiet;
+    }
+  }
+
+  private targetUrl() {
+    return this.graph || this.state.lamp === "clean" ? this.urls.clean : this.urls.warm;
+  }
+
+  private clearRetry() {
+    window.clearTimeout(this.retry);
+    this.retry = undefined;
+  }
+
+  private resetProgress() {
+    this.lastProgress = Date.now();
+    this.lastTime = Number.isFinite(this.audio.currentTime) ? this.audio.currentTime : 0;
+  }
+
+  private markPlaying() {
+    this.clearRetry();
+    this.attempts = 0;
+    this.hasPlayed = true;
+    this.resetProgress();
+    this.update({ status: "playing", error: null });
+    this.route();
+  }
+
+  private recordProgress() {
+    const time = this.audio.currentTime;
+    if (this.audio.paused || !Number.isFinite(time) || time <= this.lastTime + 0.05) return false;
+    this.lastTime = time;
+    this.lastProgress = Date.now();
+    this.attempts = 0;
+    if (this.state.status !== "playing") this.markPlaying();
+    return true;
+  }
+
+  private checkWatchdog = () => {
+    if (!this.intended || this.standby || this.retry !== undefined) return;
+    // Silent MP3 frames still advance the media clock.
+    const limit = this.hasPlayed ? FREEZE_MS : STARTUP_MS;
+    if (!this.recordProgress() && Date.now() - this.lastProgress >= limit) {
+      this.scheduleReconnect("The audio stream stopped advancing.");
+    }
+  };
+
+  private scheduleReconnect(error: string, delay?: number) {
+    if (!this.intended || this.standby || (this.retry !== undefined && delay === undefined)) return;
+    this.clearRetry();
+    this.finishFade();
+    if (this.attempts >= RECONNECT_DELAYS.length) {
+      this.stop("off", error);
+      return;
+    }
+    const wait = delay ?? RECONNECT_DELAYS[this.attempts];
+    this.attempts++;
+    this.update({ status: "reconnecting", error });
+    this.route();
+    this.retry = window.setTimeout(() => {
+      this.retry = undefined;
+      if (this.intended) void this.startStream(true);
+    }, wait);
+  }
+
+  private onOnline = () => {
+    if (!this.intended || (this.state.status !== "loading" && this.state.status !== "reconnecting")) return;
+    this.attempts = 0;
+    this.scheduleReconnect(this.state.error ?? "Reconnecting after the network returned.", 150);
+  };
+
+  private async startStream(reconnect = false) {
+    this.clearRetry();
+    this.abortStandby();
+    this.finishFade();
+    const audio = this.audio;
+    const id = ++this.loadId;
+    const target = this.targetUrl();
+    this.activeUrl = target;
+    this.hasPlayed = false;
+    this.resumeGraph();
+    this.applyVolume();
+
+    try {
+      audio.pause();
+      audio.src = reconnect ? target + (target.includes("?") ? "&" : "?") + "_r=" + Date.now() : target;
+      if (reconnect) audio.load();
+      this.resetProgress();
+      this.watchdog ??= window.setInterval(this.checkWatchdog, 2000);
+      await audio.play();
+    } catch (error) {
+      if (!this.intended || id !== this.loadId) return;
+      const name = playErrorName(error);
+      if (name === "NotAllowedError") this.stop("off", message(error));
+      else if (name !== "AbortError") this.scheduleReconnect(message(error));
+    }
+  }
+
+  private abortStandby() {
+    const standby = this.standby;
+    if (!standby) return;
+    this.standby = null;
+    standby.cleanup();
+    releaseAudio(standby.audio);
+  }
+
+  private finishFade() {
+    const fade = this.fade;
+    if (!fade) return;
+    this.fade = null;
+    window.clearInterval(fade.timer);
+    releaseAudio(fade.outgoing);
+    this.applyVolume();
+  }
+
+  private swapDeck(url: string) {
+    this.finishFade();
+    if (this.standby?.url === url) return;
+    this.abortStandby();
+    if (url === this.activeUrl) return;
+
+    const audio = this.createAudio();
+    const outgoing = this.audio;
+    audio.preload = "auto";
+    audio.muted = true;
+    const commit = () => {
+      if (!this.intended || this.standby?.audio !== audio) return;
+      cleanup();
+      this.standby = null;
+      ++this.loadId;
+      this.activeUrl = url;
+      this.bindPrimary(audio);
+
+      // iOS manages media volume itself. Hand off as soon as the new deck plays.
+      if (!isIOS() && !outgoing.paused && !outgoing.ended &&
+          !outgoing.webkitCurrentPlaybackTargetIsWireless && this.state.volume > 0 && !this.state.muted) {
+        const started = Date.now();
+        const timer = window.setInterval(() => {
+          if (!this.fade) return;
+          this.fade.fraction = Math.min(1, (Date.now() - started) / CROSSFADE_MS);
+          if (this.fade.fraction >= 1) this.finishFade();
+          else this.applyVolume();
+        }, 16);
+        this.fade = { outgoing, fraction: 0, timer };
+      } else {
+        releaseAudio(outgoing);
+      }
+      this.applyVolume();
+      this.markPlaying();
+    };
+    const fail = () => {
+      if (this.standby?.audio !== audio) return;
+      this.abortStandby();
+      const error = "The standby audio stream did not start.";
+      if (outgoing.paused || outgoing.ended || outgoing.error ||
+          (this.activeUrl !== this.urls.clean && this.activeUrl !== this.urls.warm)) {
+        this.scheduleReconnect(error);
+      } else {
+        this.update({ error });
+      }
+    };
+    const timer = window.setTimeout(fail, STARTUP_MS);
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      audio.removeEventListener("playing", commit);
+      audio.removeEventListener("error", fail);
+      audio.removeEventListener("ended", fail);
+    };
+    this.standby = { audio, url, cleanup };
+    audio.addEventListener("playing", commit);
+    audio.addEventListener("error", fail);
+    audio.addEventListener("ended", fail);
+    audio.src = url;
+    void audio.play().catch(fail);
+  }
+
+  private tune() {
+    if (!this.intended) return;
+    if (!this.graph && this.state.status === "playing") {
+      this.swapDeck(this.targetUrl());
+    } else if (this.activeUrl !== this.targetUrl()) {
+      this.update({ status: "loading", error: null });
+      this.route();
+      void this.startStream();
+    }
+  }
+
+  setChannel(channel: Channel) {
+    const urls = STREAMS[channel];
+    if (this.urls === urls) return;
+    this.urls = urls;
+    this.attempts = 0;
+    this.tune();
+  }
+
+  async play() {
+    if (this.intended) return;
+    this.intended = true;
+    this.attempts = 0;
+    this.update({ status: "loading", error: null });
+    if (!this.ensureGraph() && (this.state.lamp === "am" || this.state.bgMode !== "off")) {
+      this.update({ lamp: this.state.lamp === "am" ? "warm" : this.state.lamp, bgMode: "off" });
+    }
+    this.route();
+    try {
+      const { audioSession } = navigator as Navigator & { audioSession?: { type: string } };
+      if (audioSession) audioSession.type = "playback";
+    } catch {
+      // Audio Session support is optional.
+    }
+    await this.startStream();
+  }
+
+  private stop(status: "paused" | "off", error: string | null = null) {
+    this.intended = false;
+    ++this.loadId;
+    this.attempts = 0;
+    this.clearRetry();
+    window.clearInterval(this.watchdog);
+    this.watchdog = undefined;
+    this.abortStandby();
+    this.finishFade();
+    this.activeUrl = "";
+    releaseAudio(this.audio);
+    this.update({ status, error });
+    this.route();
+    window.clearTimeout(this.suspend);
+    if (this.graph) {
+      const { ctx } = this.graph;
+      this.suspend = window.setTimeout(() => { void ctx.suspend().catch(() => {}); }, 300);
+    }
+  }
+
+  pause() {
+    this.stop("paused");
+  }
+
+  setVolume(value: number) {
+    const volume = Math.max(0, Math.min(1, Number(value) || 0));
+    this.update({ volume, muted: volume === 0 });
+    this.applyVolume();
+  }
+
+  setTone(lamp: ToneLamp) {
+    if (lamp === "am" && !this.canUseGraph()) {
+      this.update({ error: "AM tone requires Web Audio." });
+      return;
+    }
+    this.update({ lamp, error: null });
+    this.route();
+    this.tune();
+  }
+
+  setBackgroundMode(bgMode: BgMode) {
+    if (bgMode !== "off" && !this.canUseGraph()) {
+      this.update({ error: "Background Mode requires Web Audio." });
+      return;
+    }
+    this.update({ bgMode, error: null });
+    this.route();
+  }
+
+  dispose() {
+    this.intended = false;
+    ++this.loadId;
+    this.clearRetry();
+    window.clearInterval(this.watchdog);
+    window.clearTimeout(this.suspend);
+    window.removeEventListener("online", this.onOnline);
+    this.abortStandby();
+    this.finishFade();
+    this.unbindPrimary();
+    releaseAudio(this.audio);
+    this.audioRef.current = null;
+    this.analyserRef.current = null;
+    if (this.graph) {
+      window.clearTimeout(this.graph.background._discTimer);
+      void this.graph.ctx.close().catch(() => {});
+      this.graph = null;
+    }
+  }
+}
+
+interface ChannelLevel { volume: number; lastAudible: number }
+
+function readChannelLevel(channel: Channel): ChannelLevel {
+  const fallback = INITIAL_STATE.volume;
+  const read = (key: string, defaultValue: number) => {
+    try {
+      const raw = localStorage.getItem(`patefona:volume${key}`);
+      if (raw === null) return defaultValue;
+      const percent: unknown = JSON.parse(raw);
+      if (typeof percent !== "number" || !Number.isFinite(percent)) return defaultValue;
+      return Math.max(0, Math.min(100, Math.round(percent))) / 100;
+    } catch { return defaultValue; }
+  };
+  const volume = read(`:${channel}`, read("", fallback));
+  return { volume, lastAudible: volume || read(`:${channel}:unmuted`, fallback) || fallback };
+}
+
+export function useRadio(channel: Channel, enabled = true) {
+  const [state, setState] = useState<RadioState>(INITIAL_STATE);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const analyserRef = useRef<AnalyserNode | null>(null);
+  const controller = useRef<RadioController | null>(null);
+  const levels = useRef<Partial<Record<Channel, ChannelLevel>>>({});
+
+  useEffect(() => {
+    try {
+      const radio = new RadioController(audioRef, analyserRef, setState);
+      controller.current = radio;
+      return () => {
+        controller.current = null;
+        radio.dispose();
+      };
+    } catch (error) {
+      setState({ ...INITIAL_STATE, status: "error", error: message(error) });
+    }
+  }, []);
+
+  useEffect(() => {
+    const level = levels.current[channel] ??= readChannelLevel(channel);
+    controller.current?.setVolume(level.volume);
+    if (enabled) controller.current?.setChannel(channel);
+    else controller.current?.pause();
+  }, [channel, enabled]);
+
+  const play = useCallback(async () => { await controller.current?.play(); }, []);
+  const pause = useCallback(() => controller.current?.pause(), []);
+  const setVolume = useCallback((value: number) => {
+    if (!Number.isFinite(value)) return;
+    const volume = Math.max(0, Math.min(1, value));
+    const previous = levels.current[channel] ?? readChannelLevel(channel);
+    const lastAudible = volume || previous.lastAudible;
+    levels.current[channel] = { volume, lastAudible };
+    controller.current?.setVolume(volume);
+    try {
+      const key = `patefona:volume:${channel}`;
+      localStorage.setItem(key, JSON.stringify(Math.round(volume * 100)));
+      if (volume === 0) localStorage.setItem(`${key}:unmuted`, JSON.stringify(Math.round(lastAudible * 100)));
+    } catch { /* Controls also work when browser storage is unavailable. */ }
+  }, [channel]);
+  const toggleMute = useCallback(() => {
+    const level = levels.current[channel] ?? readChannelLevel(channel);
+    setVolume(level.volume === 0 ? level.lastAudible : 0);
+  }, [channel, setVolume]);
+  const setTone = useCallback((lamp: ToneLamp) => controller.current?.setTone(lamp), []);
+  const setBackgroundMode = useCallback((mode: BgMode) => controller.current?.setBackgroundMode(mode), []);
+
+  const dspAvailable = !usesNativeAudio() && Boolean(window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
+  return { ...state, play, pause, setVolume, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef, dspAvailable };
+}

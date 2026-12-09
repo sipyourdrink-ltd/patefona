@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { test, expect } from "./fixtures";
 
 test("Radio supplies the dial, standby card, report and TV-layout rail without requesting the video grid", async ({ page }) => {
@@ -92,17 +92,12 @@ for (const skin of ["tr1948", "ap1926"]) {
 }
 
 test("native fullscreen and TV-layout exit keep the same playing HLS element and sound level", async ({ page }) => {
-  // Generate a short, local HLS input so the test exercises the real decoder and Hls.js.
-  const segment = execFileSync("ffmpeg", [
-    "-nostdin", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc2=size=160x120:rate=10",
-    "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=44100", "-t", "24",
-    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-threads", "1",
-    "-g", "10", "-c:a", "aac", "-f", "mpegts", "pipe:1",
-  ], { maxBuffer: 8 * 1024 * 1024 });
+  // Synthetic 4:3 H.264 picture with a frame border and 440 Hz AAC audio.
+  const segment = readFileSync(new URL("./media/fullscreen.mpegts", import.meta.url));
   const headers = { "access-control-allow-origin": "*" };
   await page.route("**/tv/live.m3u8", (route) => route.fulfill({
     contentType: "application/vnd.apple.mpegurl", headers,
-    body: "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:24\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:24,\nparity.ts\n#EXT-X-ENDLIST\n",
+    body: "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:16\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:16.064,\nparity.ts\n#EXT-X-ENDLIST\n",
   }));
   await page.route("**/tv/parity.ts", (route) => route.fulfill({ contentType: "video/mp2t", headers, body: segment }));
   await page.addInitScript(() => localStorage.setItem("patefona:volume:tv1948", "40"));

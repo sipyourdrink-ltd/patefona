@@ -4,7 +4,7 @@ const f=await fixture("candidate-a");
 function radioOnly(s) {
   assert.equal(s.channel,"radio");
   assert.equal(s.nextHidden,true);assert.equal(s.next.trim(),"");
-  for(const text of [s.heading,s.eyebrow,s.dial,s.railProgram||"",s.railNext||""])
+  for(const text of [s.heading,s.eyebrow,s.dial,s.screenCard||"",s.railProgram||"",s.railNext||""])
     assert.doesNotMatch(text,/Jazz on Bones|NEP Gramophone/);
 }
 try {
@@ -17,6 +17,7 @@ try {
   const radio=await f.snapshot(page,"radio-after-tv");
   radioOnly(radio);assert.equal(radio.heading,"Songs Under Surveillance");
   assert.match(radio.dial,/Songs Under Surveillance/);
+  assert.match(radio.screenCard,/Songs Under Surveillance/);
   await page.locator('#channel [data-v="tv1948"]').click();
   const hls=await f.snapshot(page,"tv1948-has-own-source");
   assert.equal(hls.heading,"EMPTY-V: 1948");assert.equal(hls.nextHidden,true);

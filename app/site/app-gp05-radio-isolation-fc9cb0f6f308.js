@@ -2704,6 +2704,7 @@ async function setChannel(ch, { fromRoute = false } = {}) {
   else if (!was) {
     if (!isAudioChannel(ch) && radio.busy) radio.pause();
     if (ch !== "tv1948" && tvHls.busy) { tvHls.pause(); delete set.dataset.hls; }
+    if (state.shown?.kind === "standby") showCard("standby");
     syncMetersState();
     renderAir();
   }
@@ -2728,6 +2729,7 @@ radio.addEventListener("metadata", () => {
 });
 
 radio.addEventListener("change", () => {
+  if (state.channel === "radio" && state.mode === "idle" && state.shown?.kind === "standby") showCard("standby");
   syncMetersState();
   if (isAudioChannel() && state.mode === "live") {
     if (radio.state === "off") showCard("nosignal", { sub: state.channel === "kids" ? T().kidsOff : T().radioOff });

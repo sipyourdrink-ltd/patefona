@@ -39,7 +39,7 @@ docker run --rm --network none --cpus 2 --memory 1536m --shm-size=256m -e GP05_S
 
 On a remote host, launch through Termalin `job_start` and retain its ID until `job_status` reports completion. The suite closes its pages, browser, HTTP server and Xvfb; do not leave a recorder or watcher running.
 
-The output includes labelled screenshots, per-tab WebM recordings, a Playwright trace and `receipt.json`. WebM is a visual recording; mute evidence also includes RMS measurements from the actual output analyser after volume gain. Fullscreen acceptance compares the same video element ID, source, increasing media time, selected channel and media lifecycle events before and after OS Escape and the standard exit API. Native transport controls are not introduced by the fullscreen fix.
+The output includes labelled screenshots, per-tab WebM recordings, a Playwright trace and `receipt.json`. WebM is a visual recording; mute evidence also includes RMS measurements from the actual output analyser after volume gain. Fullscreen acceptance compares the same video element ID, source, increasing media time, selected channel and media lifecycle events before and after OS Escape and the standard exit API. Standard fullscreen targets the existing tube container so Chromium does not add a second native transport/volume panel. The WebKit video fallback is present but has no real-device acceptance in this run.
 
 ## Targeted checks and limits
 

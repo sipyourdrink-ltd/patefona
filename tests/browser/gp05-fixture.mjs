@@ -160,6 +160,7 @@ export async function fixture(name) {
         eyebrow: document.querySelector("#onairEyebrow")?.textContent,
         next: document.querySelector("#next")?.textContent, nextHidden: document.querySelector("#next")?.hidden,
         dial: document.querySelector("#dial")?.textContent,
+        screenCard: (() => { const el = document.querySelector("#screenCard"); return el && getComputedStyle(el).display !== "none" ? el.textContent : ""; })(),
         railProgram: document.querySelector(".tv-rail__program")?.textContent,
         railNext: document.querySelector("#tvNext")?.textContent,
         device: document.documentElement.dataset.device || null, hash: location.hash,

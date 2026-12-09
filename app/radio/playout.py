@@ -281,10 +281,14 @@ def title_of(it: dict, catalog: dict) -> str:
         sc = next((s for s in catalog["scenes"] if s.get("vid") == it["ref"]), {})
         name = Path(a["title"]).stem.replace("_", " ").strip()
         book = (sc.get("book") or sc.get("author") or "").strip()  # multi-story rows have no book
-        title = f"{name} · {book}" if book else name
+        suffix = f" · {book}" if book else ""
         if a.get("association"):  # association recording: label (RU/EN) and, for CC BY / BY-SA, attribution
-            title += " · " + (a.get("title_suffix") or "ассоциация / association")
-        return title[:240]
+            suffix += " · " + (a.get("title_suffix") or "ассоциация / association")
+        # 1000 Unicode characters need at most 4000 UTF-8 bytes, leaving room for
+        # StreamTitle='...'; inside ICY's 4080-byte metadata block. Reserve the
+        # book/attribution before shortening an unusually long recording name.
+        suffix = suffix[:1000]
+        return name[:1000 - len(suffix)] + suffix
     if it["k"] == "lost":
         sc = next((s for s in catalog["scenes"] if s.get("id") == it.get("s")), {})
         return f"∅ {sc.get('music', 'lost recording')}"[:240]

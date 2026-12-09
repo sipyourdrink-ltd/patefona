@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
 import { PlayerSet } from "../components/PlayerSet";
 import { OnAirCard } from "../components/OnAirCard";
@@ -9,6 +9,7 @@ import type { YouTubePlayer } from "../components/YouTubeFrame";
 import { useNowPlaying, TV_HLS_URL, type TvInterstitial } from "../lib/useNowPlaying";
 import { useRadio, type AudioStatus } from "../lib/useRadio";
 import { useTvHls } from "../lib/useTvHls";
+import { I18N } from "../lib/i18n-full";
 
 function useTvInterstitial(cue: TvInterstitial | undefined, enabled: boolean, volume: number, muted: boolean) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -226,6 +227,28 @@ export type Playback = ReturnType<typeof useBroadcastPlayback>;
 
 export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boolean }) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const tvLayout = active && new URLSearchParams(location.search).get("layout") === "tv";
+  const s = I18N[prefs.lang];
+  const setTvLayout = useCallback((enabled: boolean) => {
+    const query = new URLSearchParams(location.search);
+    query.set("channel", prefs.channel);
+    if (enabled) query.set("layout", "tv");
+    else query.delete("layout");
+    navigate({ pathname: "/air", search: query.toString() }, { replace: true });
+  }, [location.search, navigate, prefs.channel]);
+  useEffect(() => {
+    if (!tvLayout) return;
+    document.documentElement.dataset.device = "tv";
+    const exit = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !document.fullscreenElement) setTvLayout(false);
+    };
+    window.addEventListener("keydown", exit);
+    return () => {
+      delete document.documentElement.dataset.device;
+      window.removeEventListener("keydown", exit);
+    };
+  }, [tvLayout, setTvLayout]);
   const [selectedVideo, setSelectedVideo] = useState<string>();
   const [playlistKey, setPlaylistKey] = useState<string>();
   const [selectedOffset, setSelectedOffset] = useState(0);
@@ -246,16 +269,33 @@ export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boole
   }, [location.pathname, location.search, location.key, location.state, active, prefs.channel, prefs.setChannel]);
   const onNextVideo = useCallback((video: string) => { setSelectedVideo(video); setSelectedOffset(0); }, []);
   const playback = useBroadcastPlayback(prefs, active, selectedVideo, playlistKey, selectedOffset, playRequest, onNextVideo);
+  const { now, schedule } = playback.broadcast;
   return (
-    <div className="air" id="view-air">
+    <div className={tvLayout ? "air tv" : "air"} id="view-air">
       <div className="col col--stage">
         <PlayerSet prefs={prefs} playback={playback} active={active} />
         <WhyPlaying prefs={prefs} broadcast={playback.broadcast} />
       </div>
       <div className="col col--info">
-        <OnAirCard prefs={prefs} playback={playback} />
+        <OnAirCard prefs={prefs} playback={playback} onTvLayout={() => setTvLayout(true)} />
         <ProgrammeGrid prefs={prefs} broadcast={playback.broadcast} />
       </div>
+      {tvLayout && <>
+        <aside className="tv-rail" aria-label={s.onairNow}>
+          <div className="tv-rail__top"><span className="tv-rail__station">{s.stationName}</span><button type="button" className="tv-btn" onClick={() => setTvLayout(false)}>{s.tvExit}</button></div>
+          <p className="tv-rail__program">{now?.programme || s[prefs.channel]}</p>
+          <p className="tv-rail__now">{now?.title || "—"}</p>
+          {now?.artist && <p className="tv-rail__book">{now.artist}</p>}
+          {schedule.length > 0 && <div className="tv-rail__next">{schedule.slice(0, 2).map((slot) => <p key={`${slot.time}-${slot.program}`}><time>{slot.time}</time>{slot.title || slot.program}</p>)}</div>}
+        </aside>
+        <div className="tv-ctl" aria-label={s.playerAria}>
+          <button type="button" className="tv-btn" onClick={playback.toggle} disabled={prefs.channel === "tv" && !now?.videoId && !playback.broadcast.interstitial}>{playback.engaged ? s.pause : s.tuneIn}</button>
+          <select className="tv-btn" value={prefs.channel} aria-label={s.channelAria} onChange={(event) => prefs.setChannel(event.target.value as Prefs["channel"])}>
+            {(["radio", "kids", "tv", "tv1948"] as const).map((channel) => <option value={channel} key={channel}>{s[channel]}</option>)}
+          </select>
+          <input type="range" min="0" max="100" value={Math.round(playback.radio.volume * 100)} aria-label={s.volume} onChange={(event) => playback.radio.setVolume(event.target.valueAsNumber / 100)} />
+        </div>
+      </>}
     </div>
   );
 }

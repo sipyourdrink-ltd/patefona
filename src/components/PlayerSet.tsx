@@ -8,12 +8,16 @@ import type { Playback } from "../views/AirView";
 import { YouTubeFrame } from "./YouTubeFrame";
 import { RearPanel } from "./RearPanel";
 
+type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
 export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; playback: Playback; active?: boolean }) {
   const s = I18N[prefs.lang];
   const { broadcast: { now, schedule, interstitial: cue }, radio, tv, status, engaged } = playback;
   const [isRearFlipped, setRearFlipped] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const needleRef = useRef<HTMLDivElement>(null);
+  const tubeRef = useRef<HTMLDivElement>(null);
+  const [fullscreenError, setFullscreenError] = useState(false);
   const cabinetRef = useRef<HTMLElement>(null);
   const flipButtonRef = useRef<HTMLButtonElement>(null);
   const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
@@ -21,6 +25,19 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
   const identShowing = active && !isRearFlipped && playback.interstitial.active && playback.interstitial.videoShowing;
   const videoVisible = active && !isRearFlipped && (prefs.channel === "tv1948" || prefs.channel === "tv" && playback.youtubeRequested && !!now?.videoId && !cue);
   const videoShown = identShowing || videoVisible && (prefs.channel === "tv" || tv.hasSource);
+  const video = tv.videoRef.current as FullscreenVideo | null;
+  const canFullscreen = videoShown && prefs.channel === "tv1948" && (
+    (document.fullscreenEnabled && typeof tubeRef.current?.requestFullscreen === "function") ||
+    typeof video?.webkitEnterFullscreen === "function"
+  );
+  async function enterFullscreen() {
+    if (!canFullscreen || !video) return;
+    setFullscreenError(false);
+    try {
+      if (document.fullscreenEnabled && tubeRef.current?.requestFullscreen) await tubeRef.current.requestFullscreen();
+      else video.webkitEnterFullscreen?.();
+    } catch { setFullscreenError(true); }
+  }
   useOscillograph(radio.analyserRef, canvasRef, active && !isRearFlipped && audioChannel);
   useGalvoNeedle(radio.analyserRef, needleRef, active && !isRearFlipped && audioChannel);
   const flip = useCallback(() => {
@@ -31,13 +48,17 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
     setRearFlipped(!isRearFlipped);
   }, [isRearFlipped, playback.stopYoutube, prefs.channel, tv.pause]);
   const idle = prefs.channel === "kids" ? s.kidsIdle : prefs.channel === "tv1948" ? s.tv1948Idle : prefs.channel === "tv" ? s.scheduleGone : s.radioIdle;
+  const radioProgram = prefs.channel === "radio" ? now?.programme || s.radio : undefined;
+  const dial = radioProgram
+    ? [{ time: now?.time || "", program: radioProgram, title: radioProgram, active: true }]
+    : schedule.slice(0, 5);
 
   return (
     <section ref={cabinetRef} className="set" data-side={isRearFlipped ? "rear" : "front"} data-channel={prefs.channel} data-status={status} data-state={status} data-screen={videoShown ? "video" : "card"} data-ident={identShowing ? "on" : "off"} data-hls={videoShown && prefs.channel === "tv1948" ? "on" : "off"} data-lamp={radio.lamp} data-bg={radio.bgMode} aria-label={s.playerAria}>
       <div className="set__body" hidden={isRearFlipped} style={isRearFlipped ? { display: "none" } : undefined}>
         <div className="set__screen">
-          <div className="set__tube">
-            {prefs.channel === "tv1948" && <video ref={tv.videoRef} className="hls-video" playsInline controls={tv.hasSource} preload="none" aria-label={s.tv1948} hidden={!videoShown} />}
+          <div className="set__tube" ref={tubeRef}>
+            {prefs.channel === "tv1948" && <video ref={tv.videoRef} className="hls-video" playsInline preload="none" aria-label={s.tv1948} hidden={!videoShown} />}
             {prefs.channel === "tv" && videoVisible && now?.videoId && <div className="player"><YouTubeFrame videoId={now.videoId} onReady={playback.onYoutubeReady} onStateChange={playback.onYoutubeState} onError={playback.onYoutubeError} /></div>}
             {playback.interstitial.active && cue?.video && <video ref={playback.interstitial.videoRef} className="ident-video" playsInline preload="none" aria-label={s.jingle} hidden={!identShowing} />}
             {!videoShown && <div className="screen-card" id="screenCard">
@@ -46,11 +67,13 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
                 <div className="ident__plate">
                   <div className="ident__tag">{s.identTag}</div>
                   <div className="ident__line">{now?.title || "—"}</div>
-                  <div className="ident__sub">{now?.artist || idle}</div>
+                  <div className="ident__sub">{radioProgram ? [radioProgram, now?.artist || idle].join(" · ") : now?.artist || idle}</div>
                 </div>
               </div>
             </div>}
           </div>
+          {canFullscreen && <button className="btn btn--ghost hls-fullscreen" type="button" onClick={enterFullscreen}>{s.tvFullscreen}</button>}
+          {canFullscreen && fullscreenError && <p role="status">{s.tvFullscreenFailed}</p>}
           {identShowing && cue?.disclosure && <p className="ident-credit">{cue.disclosure}</p>}
         </div>
         <div className="set__meters" aria-label={s.metersIdle}>
@@ -73,7 +96,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           </div>
         </div>
         <div className="dialrow"><div className="nameplate"><span className="pilot" data-live={status === "playing"} aria-hidden="true" />Patefona</div><div className="dial" aria-hidden="true">
-          {schedule.slice(0, 5).map((slot, i) => <div key={`${slot.time}-${slot.program}`} className={cn("dial__mark", slot.active && "dial__mark--now")} style={{ left: `${i * 20 + 10}%` }}><i>{slot.title || slot.program}</i><b>{slot.time}</b></div>)}<div className="dial__ptr" style={{ left: "10%" }} />
+          {dial.map((slot, i) => <div key={`${slot.time}-${slot.program}`} className={cn("dial__mark", slot.active && "dial__mark--now")} style={{ left: `${i * 20 + 10}%` }}><i>{slot.title || slot.program}</i><b>{slot.time}</b></div>)}<div className="dial__ptr" style={{ left: "10%" }} />
         </div></div>
         <div className="set__caption"><div className="set__track"><b>{now?.title || "—"}</b>{now?.artist && ` · ${now.artist}`}</div>
           <button type="button" className={cn("btn", engaged ? "btn--ghost" : "btn--primary")} onClick={playback.toggle} aria-busy={status === "loading" || status === "reconnecting"} disabled={prefs.channel === "tv" && !now?.videoId && !cue}>{engaged ? s.pause : s.tuneIn}</button>

@@ -29,6 +29,7 @@ function createDeck() {
 const json = (value: unknown) => Promise.resolve({ ok: true, status: 200, json: async () => value } as Response);
 beforeEach(() => {
   decks = [];
+  localStorage.clear();
   vi.stubGlobal("Audio", vi.fn(createDeck));
   vi.stubGlobal("AudioContext", undefined);
   vi.stubGlobal("webkitAudioContext", undefined);
@@ -52,6 +53,28 @@ describe("radio lifecycle", () => {
     expect(decks[0].hasAttribute("src")).toBe(false);
     unmount();
     expect(decks[0].isPaused).toBe(true);
+  });
+  it("preserves legacy levels and restores each channel's own level after muting and reloading", () => {
+    localStorage.setItem("patefona:volume", "65");
+    localStorage.setItem("patefona:volume:tv1948", "40");
+    const mount = (channel: Channel) => renderHook(({ channel }: { channel: Channel }) =>
+      useRadio(channel, channel === "radio"), { initialProps: { channel } });
+    const first = mount("radio");
+    expect(first.result.current.volume).toBe(0.65);
+    expect(localStorage.getItem("patefona:volume:radio")).toBeNull();
+    act(() => first.result.current.setVolume(0.6));
+    act(() => first.result.current.toggleMute());
+    first.rerender({ channel: "tv1948" });
+    expect(first.result.current.volume).toBe(0.4);
+    expect(first.result.current.muted).toBe(false);
+    first.rerender({ channel: "radio" });
+    expect(first.result.current.muted).toBe(true);
+    first.unmount();
+    const second = mount("radio");
+    expect(second.result.current.muted).toBe(true);
+    act(() => second.result.current.toggleMute());
+    expect(second.result.current.volume).toBe(0.6);
+    expect(localStorage.getItem("patefona:volume:tv1948")).toBe("40");
   });
   it("reconnects EOF but does not reconnect advancing silent media", async () => {
     vi.useFakeTimers();
@@ -106,13 +129,13 @@ describe("radio lifecycle", () => {
 });
 
 describe("broadcast metadata contracts", () => {
-  it("uses the live endpoint and real schedule items rather than radio configuration as metadata", async () => {
+  it("keeps the Radio programme and credits isolated from the EMPTY-V schedule", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-09T12:00:00Z"));
     const time = Date.now() / 1000;
     const fetcher = vi.fn((url: string) => {
       if (url === "/data/radio.json") return json({ stream: "/radio.mp3", status: "/status-json.xsl" });
-      if (url === "/nowplaying.json") return json({ title: "Actual live recording", t: time - 5, d: 60, p: "jazz", ref: "g1", h: "abc" });
+      if (url === "/nowplaying.json") return json({ title: "Actual live recording", t: time - 5, d: 60, p: "watched", ref: "g1", h: "abc" });
       if (url === "/data/radio-credits.json") return json({ credits: [{ id: "g1", artist: "Performer", licence: "Public domain" }] });
       if (url === "/data/catalog.json") return json({ scenes: [], videos: {} });
       if (url === "/data/schedule/index.json") return json({ days: [{ date: "2026-12-09", start: time - 10, end: time + 1000 }] });
@@ -125,8 +148,9 @@ describe("broadcast metadata contracts", () => {
     expect(result.current.now?.title).toBe("Actual live recording");
     expect(result.current.now?.artist).toBe("Performer");
     expect(result.current.now?.licence).toBe("Public domain");
-    expect(result.current.schedule).toHaveLength(2);
-    expect(result.current.schedule[0].active).toBe(true);
+    expect(result.current.now?.programme).toBe("Songs Under Surveillance");
+    expect(result.current.schedule).toEqual([]);
+    expect(fetcher.mock.calls.map(([url]) => url)).not.toContain("/data/schedule/index.json");
     expect(result.current.loading).toBe(false);
   });
   it("discards stale metadata when a channel changes", async () => {

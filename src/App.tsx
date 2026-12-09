@@ -53,7 +53,7 @@ export function App() {
         query.set("video", hash.split("/")[1].split("?")[0]);
         const fragmentTime = new URLSearchParams(hash.split("?")[1]).get("t");
         if (fragmentTime && /^\d+(?:\.\d+)?$/.test(fragmentTime)) query.set("t", fragmentTime);
-      }
+      } else if (route === "tv") query.set("layout", "tv");
       navigate(`/air?${query}`, { replace: true });
     }
   }, [location.hash, location.search, navigate]);

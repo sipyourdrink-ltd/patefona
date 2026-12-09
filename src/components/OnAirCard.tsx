@@ -6,7 +6,7 @@ import { I18N } from "../lib/i18n-full.ts";
 import { cn } from "../lib/cn";
 import type { Playback } from "../views/AirView";
 
-export function OnAirCard({ prefs, playback }: { prefs: Prefs; playback: Playback }) {
+export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playback: Playback; onTvLayout: () => void }) {
   const s = I18N[prefs.lang];
   const { broadcast: { now, loading, error: metadataError }, engaged, status } = playback;
   const [reportOpen, setReportOpen] = useState(false);
@@ -19,7 +19,8 @@ export function OnAirCard({ prefs, playback }: { prefs: Prefs; playback: Playbac
     const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Other";
     const os = /iP(?:hone|ad|od)/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "Other";
     url.searchParams.set("title", `[Broadcast] ${category}`);
-    url.searchParams.set("body", `Category: ${category}\nChannel: ${prefs.channel}\nTrack: ${now?.title || "—"}\nReference: ${now?.ref || now?.videoId || "—"}\nHash: ${now?.hash || "—"}\nTone: ${playback.radio.lamp}\nBackground: ${playback.radio.bgMode}\nBrowser: ${browser}\nOS: ${os}\nTime: ${new Date().toISOString()}\n`);
+    const programme = now?.program ? `Programme: ${now.program}\n` : "";
+    url.searchParams.set("body", `Category: ${category}\nChannel: ${prefs.channel}\n${programme}Track: ${now?.title || "—"}\nReference: ${now?.ref || now?.videoId || "—"}\nHash: ${now?.hash || "—"}\nTone: ${playback.radio.lamp}\nBackground: ${playback.radio.bgMode}\nBrowser: ${browser}\nOS: ${os}\nTime: ${new Date().toISOString()}\n`);
     return url.href;
   };
   return (
@@ -46,6 +47,7 @@ export function OnAirCard({ prefs, playback }: { prefs: Prefs; playback: Playbac
         {metadataError && <p className="notice is-error" role="status">{metadataError}</p>}
       </div>
       <div className="onair__tools">
+        <button type="button" className="btn btn--ghost" onClick={onTvLayout}>{s.tvAria}</button>
         <Popover.Root open={reportOpen} onOpenChange={setReportOpen}>
           <Popover.Trigger asChild><button type="button" className="report-trigger" aria-expanded={reportOpen}><FlagIcon /> {s.reportBtn}</button></Popover.Trigger>
           <Popover.Portal><Popover.Content className="report-pop" sideOffset={6}>

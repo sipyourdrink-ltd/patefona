@@ -668,7 +668,7 @@
 .dial__mark b { display: block; font-weight: 400; font-variant-numeric: tabular-nums; }
 .dial__mark--low { top: 24px; }
 .dial__mark--now { color: var(--brick-ink); }
-.dial__ptr { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--brick-ink); }
+.dial__ptr { position: absolute; top: auto; bottom: 0; height: 11px; width: 2px; margin-left: -1px; background: var(--brick-ink); }
 
 .set__caption {
   --caption-ink: var(--room-ink); --caption-muted: var(--room-ink-2); --caption-hover: var(--room-3);
@@ -1548,6 +1548,12 @@
 }
 .set__body[hidden], .set__rear[hidden] { display: none !important; }
 .set[data-channel="tv"] .set__tube { overflow: visible; }
+.set[data-channel="tv1948"] .set__tube:fullscreen {
+  width: 100%; height: 100%; max-width: none; padding: 0; border: 0; border-radius: 0; background: #000;
+}
+.set__tube:fullscreen > .hls-video { object-fit: contain; }
+.hls-video:-webkit-full-screen { object-fit: contain; }
+.hls-fullscreen { margin-top: var(--s-2); }
 
 @media (max-width: 1100px) {
   .top { column-gap: var(--s-3); }

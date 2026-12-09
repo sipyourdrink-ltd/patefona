@@ -125,6 +125,7 @@ export const I18N = {
     airplay: "AirPlay", airplayAria: "Вывести звук радио через AirPlay", airplayOn: "Звук идёт через AirPlay",
     metersIdle: "Осциллограф и приборы ведут живой сигнал радио и синхроимпульс ТВ",
     volumeIos: "Громкость — кнопками телефона",
+    tvFullscreen: "На весь экран", tvFullscreenFailed: "Не удалось открыть полноэкранный режим.",
     credits: "Кредиты и лицензии",
     // screen cards & CRT video demo
     identTag: "Патефона · эфир",
@@ -533,6 +534,7 @@ export const I18N = {
     airplay: "AirPlay", airplayAria: "Send radio audio over AirPlay", airplayOn: "Audio routed via AirPlay",
     metersIdle: "Oscillograph & meters track the live radio signal and TV sync carrier",
     volumeIos: "Use hardware buttons for volume",
+    tvFullscreen: "Fullscreen", tvFullscreenFailed: "Could not open fullscreen.",
     credits: "Credits and licences",
     identTag: "Patefona · broadcast",
     stings: ["Seventy-eight revolutions per minute, right on schedule.", "The crackle isn't noise. It's the original packaging.", "Music the characters heard.", "No ads. No hurry."],

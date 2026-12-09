@@ -582,11 +582,6 @@ class RadioController {
     this.applyVolume();
   }
 
-  toggleMute() {
-    this.update({ muted: !this.state.muted });
-    this.applyVolume();
-  }
-
   setTone(lamp: ToneLamp) {
     if (lamp === "am" && !this.canUseGraph()) {
       this.update({ error: "AM tone requires Web Audio." });
@@ -627,11 +622,29 @@ class RadioController {
   }
 }
 
+interface ChannelLevel { volume: number; lastAudible: number }
+
+function readChannelLevel(channel: Channel): ChannelLevel {
+  const fallback = INITIAL_STATE.volume;
+  const read = (key: string, defaultValue: number) => {
+    try {
+      const raw = localStorage.getItem(`patefona:volume${key}`);
+      if (raw === null) return defaultValue;
+      const percent: unknown = JSON.parse(raw);
+      if (typeof percent !== "number" || !Number.isFinite(percent)) return defaultValue;
+      return Math.max(0, Math.min(100, Math.round(percent))) / 100;
+    } catch { return defaultValue; }
+  };
+  const volume = read(`:${channel}`, read("", fallback));
+  return { volume, lastAudible: volume || read(`:${channel}:unmuted`, fallback) || fallback };
+}
+
 export function useRadio(channel: Channel, enabled = true) {
   const [state, setState] = useState<RadioState>(INITIAL_STATE);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const controller = useRef<RadioController | null>(null);
+  const levels = useRef<Partial<Record<Channel, ChannelLevel>>>({});
 
   useEffect(() => {
     try {
@@ -647,14 +660,31 @@ export function useRadio(channel: Channel, enabled = true) {
   }, []);
 
   useEffect(() => {
+    const level = levels.current[channel] ??= readChannelLevel(channel);
+    controller.current?.setVolume(level.volume);
     if (enabled) controller.current?.setChannel(channel);
     else controller.current?.pause();
   }, [channel, enabled]);
 
   const play = useCallback(async () => { await controller.current?.play(); }, []);
   const pause = useCallback(() => controller.current?.pause(), []);
-  const setVolume = useCallback((volume: number) => controller.current?.setVolume(volume), []);
-  const toggleMute = useCallback(() => controller.current?.toggleMute(), []);
+  const setVolume = useCallback((value: number) => {
+    if (!Number.isFinite(value)) return;
+    const volume = Math.max(0, Math.min(1, value));
+    const previous = levels.current[channel] ?? readChannelLevel(channel);
+    const lastAudible = volume || previous.lastAudible;
+    levels.current[channel] = { volume, lastAudible };
+    controller.current?.setVolume(volume);
+    try {
+      const key = `patefona:volume:${channel}`;
+      localStorage.setItem(key, JSON.stringify(Math.round(volume * 100)));
+      if (volume === 0) localStorage.setItem(`${key}:unmuted`, JSON.stringify(Math.round(lastAudible * 100)));
+    } catch { /* Controls also work when browser storage is unavailable. */ }
+  }, [channel]);
+  const toggleMute = useCallback(() => {
+    const level = levels.current[channel] ?? readChannelLevel(channel);
+    setVolume(level.volume === 0 ? level.lastAudible : 0);
+  }, [channel, setVolume]);
   const setTone = useCallback((lamp: ToneLamp) => controller.current?.setTone(lamp), []);
   const setBackgroundMode = useCallback((mode: BgMode) => controller.current?.setBackgroundMode(mode), []);
 

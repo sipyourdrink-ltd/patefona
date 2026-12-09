@@ -1,0 +1,5 @@
+FROM mcr.microsoft.com/playwright/mcp@sha256:76c66ac16cb6703bc13a6c23f925da28f53a4000bd3c7781a21b1da60b4cdbe8
+USER root
+RUN apt-get update
+RUN apt-get install -y --no-install-recommends xdotool
+RUN rm -rf /var/lib/apt/lists/*

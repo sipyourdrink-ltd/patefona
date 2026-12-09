@@ -360,9 +360,8 @@ function buildReportPayload({ category, comment = "", email = "", website = "" }
       schedule_slot = { program: radio.program || kidsProgramNow(), scope: "kids" };
     } else {
       schedule_slot = {
-        program: radio.program || state.air?.block?.[2] || "",
+        program: radio.program || "",
         scope: radio.scope === "world" ? "world" : "eu",
-        ...(state.air ? { slot_start: state.air.block[0], slot_end: state.air.block[1], item_t: state.air.it.t } : {}),
       };
     }
   } else if (ch === "tv1948") {
@@ -1586,7 +1585,7 @@ function showCard(kind, data = {}) {
     } else if (state.channel === "tv1948") {
       screenCard.innerHTML = card.ident(t.identTag, t.tv1948Note, `${t.stingSub} · ${t.tv1948}`);
     } else {
-      const stProg = (state.channel === "radio" && radio.program) || state.air?.block?.[2];
+      const stProg = state.channel === "radio" ? radio.program : state.air?.block?.[2];
       screenCard.innerHTML = card.ident(t.identTag, t.stings[0], `${t.stingSub}${stProg ? ` · ${programName(stProg)}` : ""}`);
     }
   }
@@ -1680,8 +1679,11 @@ function renderOnair() {
   } else if (state.channel === "tv1948") {
     $("#onairEyebrow").textContent = `${t.onairNow} · 1948`;
     $("#h-onair").textContent = t.tv1948;
+  } else if (state.channel === "radio") {
+    $("#onairEyebrow").textContent = t.onairNow;
+    $("#h-onair").textContent = radio.program ? programName(radio.program) : t.radio;
   } else {
-    const activeProg = (state.channel === "radio" && radio.program) || a?.block?.[2] || "";
+    const activeProg = a?.block?.[2] || "";
     $("#onairEyebrow").textContent = a ? `${t.onairNow} · ${hhmm(a.block[0])}–${hhmm(a.block[1])}` : t.onairNow;
     $("#h-onair").textContent = activeProg ? programName(activeProg) : state.index ? "—" : t.onairNow;
   }
@@ -1877,14 +1879,10 @@ async function renderNext() {
     return;
   }
   if (state.channel === "radio") {
-    const blocks = state.index ? await upcomingBlocks(nowS(), 5) : [];
-    if (state.channel !== "radio") return;
-    el.hidden = !blocks.length;
-    el.innerHTML = blocks.length
-      ? `<h3 class="section-title" id="h-next">${esc(t.radioScheduleTitle)}</h3><ol class="next__list">${blocks.map((b, i) => `<li class="next__item${i === 0 ? " next__item--active" : ""}"><span class="next__time">${hhmm(b[0])}</span>
-        <div><div class="next__music">${esc(programName(b[2]))}</div>
-        <div class="next__book">${esc(t.progDesc?.[b[2]] || "")}</div></div></li>`).join("")}</ol>`
-      : "";
+    // data/schedule is the EMPTY-V video schedule. Radio's regional schedules
+    // are separate and have no public future-block feed; never label TV blocks as Radio.
+    el.hidden = true;
+    el.innerHTML = "";
     proof.innerHTML = `${esc(t.aiLabel)}<br>${renderBernsteinProofHtml(t)}`;
     return;
   }
@@ -1920,6 +1918,12 @@ async function renderDial() {
   if (state.channel === "tv1948") {
     el.setAttribute("aria-label", `${t.tv1948}, 24/7`);
     el.innerHTML = `<span class="dial__mark dial__mark--now" style="left:80%"><i>${esc(t.tv1948)}</i><b>24/7</b></span><span class="dial__ptr" style="left:80%"></span>`;
+    return;
+  }
+  if (state.channel === "radio") {
+    const name = radio.program ? programName(radio.program) : t.radio;
+    el.setAttribute("aria-label", `${t.radio}, ${name}`);
+    el.innerHTML = `<span class="dial__mark dial__mark--now" style="left:80%"><i>${esc(name)}</i></span><span class="dial__ptr" style="left:80%"></span>`;
     return;
   }
   const a = state.air;
@@ -2738,6 +2742,7 @@ radio.addEventListener("change", () => {
   }
   updateWake();
   renderOnair();
+  if (state.channel === "radio") renderDial();
   renderCaption();
   renderWhy();
   renderTvRail();
@@ -3497,8 +3502,8 @@ function renderTvRail() {
     : [tm.composer || tm.performer, tm.musicTitle, tm.licence]).filter(Boolean).join(" · ") || t.tv1948Note;
   const transport = transportView(t);
   $("#tvRail").innerHTML = `<div class="tv-rail__top"><span class="tv-rail__station">${esc(t.stationName)}</span><time class="tv-rail__clock">${hhmm(nowS())}</time>${isTvUa ? "" : `<button class="tv-btn tv-rail__exit" data-tv="exit" type="button" aria-label="${esc(t.tvExit)}">${icon("exit")}${esc(t.tvExit)}</button>`}</div>
-    <div class="onair__head"><span class="tv-rail__label">${esc(state.channel === "kids" ? "0+" : state.channel === "tv1948" ? "24/7" : a ? `${hhmm(a.block[0])}–${hhmm(a.block[1])}` : "")}</span><span class="stamp${transport.stamp}">${esc(transport.status)}</span></div>
-    <p class="tv-rail__program">${esc(state.channel === "kids" ? programName(radio.program || kidsProgramNow()) : state.channel === "tv1948" ? t.tv1948 : a ? programName(a.block[2]) : "")}</p>
+    <div class="onair__head"><span class="tv-rail__label">${esc(state.channel === "kids" ? "0+" : state.channel === "tv1948" ? "24/7" : state.channel === "radio" ? "" : a ? `${hhmm(a.block[0])}–${hhmm(a.block[1])}` : "")}</span><span class="stamp${transport.stamp}">${esc(transport.status)}</span></div>
+    <p class="tv-rail__program">${esc(state.channel === "kids" ? programName(radio.program || kidsProgramNow()) : state.channel === "tv1948" ? t.tv1948 : state.channel === "radio" ? (radio.program ? programName(radio.program) : t.radio) : a ? programName(a.block[2]) : "")}</p>
     <p class="tv-rail__label">${esc(chLabel)}</p>
     <p class="tv-rail__now">${esc(nowLine)}</p>
     ${s ? `<p class="tv-rail__book">${esc(bookLine(s))}</p><p class="tv-rail__scene">${esc(sceneText(s).scene)}</p>` : state.channel === "tv1948" ? `<p class="tv-rail__book">${esc(tv1948Sub)}</p>${tv1948FilmCredit(tm, "tv-rail__scene")}` : state.channel === "kids" ? `<p class="tv-rail__book">${esc(t.kidsNote)}</p>` : state.channel === "radio" && m.scene ? `<p class="tv-rail__book">${esc(bookLine(m.scene))}</p><p class="tv-rail__scene">${esc(radioGradeLabel(m.radioGrade, lang))}</p>` : state.channel === "radio" && m.rec ? `<p class="tv-rail__book">${esc([m.composer || m.artist, m.label, m.year, m.licence].filter(Boolean).join(" · "))}</p>` : ""}
@@ -3512,13 +3517,7 @@ function renderTvRail() {
   } else if (state.channel === "tv1948") {
     if (tvNextBox) tvNextBox.innerHTML = "";
   } else if (state.channel === "radio") {
-    upcomingBlocks(nowS(), 3).then((blocks) => {
-      const box = $("#tvNext");
-      if (!box || state.channel !== "radio") return;
-      box.innerHTML = blocks.length
-        ? `<p class="tv-rail__label">${esc(t.radioScheduleTitle)}</p>` + blocks.map((b) => `<p><time>${hhmm(b[0])}</time>${esc(programName(b[2]))}</p>`).join("")
-        : "";
-    });
+    if (tvNextBox) tvNextBox.innerHTML = "";
   } else {
     upcoming(nowS(), 2).then((list) => {
       const box = $("#tvNext");

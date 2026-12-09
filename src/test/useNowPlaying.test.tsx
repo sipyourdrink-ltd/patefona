@@ -1,0 +1,138 @@
+import { act, cleanup, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useNowPlaying } from "../lib/useNowPlaying";
+
+interface StatusRow { listenurl: string; title: string }
+type Source = StatusRow | StatusRow[];
+const row = (listenurl: string, title: string): StatusRow => ({ listenurl, title });
+const eu = row("http://icecast:8000/radio-eu.mp3", "EU clean");
+const warm = row("/radio-eu-warm.mp3", "EU warm");
+const world = row("/radio-world.mp3", "World clean");
+const kids = row("/radio-kids.mp3", "Kids clean");
+
+function deck(path: string) {
+  const audio = document.createElement("audio");
+  audio.src = path;
+  return audio;
+}
+
+function station(source: Source, stream = "/radio.mp3") {
+  const feed = { source, stream, primary: null as Record<string, unknown> | null };
+  const fetcher = vi.fn(async (url: string) => {
+    switch (url) {
+      case "/data/catalog.json": return Response.json({ scenes: [], videos: {} });
+      case "/data/radio-credits.json": return Response.json({ credits: [] });
+      case "/data/radio.json": return Response.json({ stream: feed.stream, status: "/status-json.xsl" });
+      case "/nowplaying.json":
+      case "/nowplaying-kids.json":
+        return feed.primary ? Response.json(feed.primary) : new Response(null, { status: 503 });
+      case "/status-json.xsl": return Response.json({ icestats: { source: feed.source } });
+      default: throw new Error("Unexpected request to " + url);
+    }
+  });
+  vi.stubGlobal("fetch", fetcher);
+  return { feed, fetcher };
+}
+
+const poll = (ms = 0) => act(() => vi.advanceTimersByTimeAsync(ms));
+
+beforeEach(() => { vi.useFakeTimers(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); });
+
+describe("Icecast now-playing fallback", () => {
+  it.each([
+    { active: "/radio-eu.mp3", sources: [world, eu], title: "EU clean" },
+    { active: "/radio-eu-warm.mp3?_r=42", sources: [eu, warm], title: "EU warm" },
+    { active: "/radio-world.mp3", sources: [eu, world], title: "World clean" },
+    { active: "/radio-eu.mp3", sources: [row("http://[", "Malformed"), eu], title: "EU clean" },
+  ])("selects the active deck $active independent of source order", async ({ active, sources, title }) => {
+    station(sources, "/radio-world-warm.mp3");
+    const audioRef = { current: deck(active) };
+    const { result } = renderHook(() => useNowPlaying("radio", "en", undefined, undefined, audioRef));
+    await poll();
+    expect(result.current.now?.title).toBe(title);
+    expect(result.current.error).toBeNull();
+  });
+
+  it.each([
+    { label: "missing mount", sources: [world] },
+    { label: "duplicate mount", sources: [eu, row("/radio-eu.mp3?_r=2", "Other EU title")] },
+  ])("clears the previous identity on a $label", async ({ sources }) => {
+    const { feed } = station(eu);
+    feed.primary = { title: "Previous record", ref: "previous", scope: "eu" };
+    const audioRef = { current: deck("/radio-eu.mp3") };
+    const { result } = renderHook(() => useNowPlaying("radio", "en", undefined, undefined, audioRef));
+    await poll();
+    expect(result.current.now?.ref).toBe("previous");
+    feed.primary = null;
+    feed.source = sources;
+    await poll(15_000);
+    expect(result.current.now).toBeNull();
+    expect(result.current.error).toBeTruthy();
+  });
+
+  it.each([["eu", "EU clean", "EU warm"], ["world", "World clean", "World warm"]])(
+    "preserves primary JSON and resolves the current deck on each %s fallback poll", async (scope, cleanTitle, warmTitle) => {
+      const { feed, fetcher } = station([world, eu, warm, row("/radio-world-warm.mp3", "World warm")]);
+      const audioRef = { current: deck("/radio.mp3") };
+      feed.primary = { title: "Geo JSON", scope, ref: "recording", h: "receipt" };
+      const { result } = renderHook(() => useNowPlaying("radio", "en", undefined, undefined, audioRef));
+      await poll();
+      expect(result.current.now).toMatchObject({ title: "Geo JSON", scope, ref: "recording", hash: "receipt" });
+      expect(fetcher.mock.calls.map(([url]) => url)).not.toContain("/status-json.xsl");
+
+      feed.primary = null;
+      await poll(15_000);
+      expect(result.current.now).toMatchObject({ title: cleanTitle, scope });
+      expect(result.current.now?.ref).toBeUndefined();
+      audioRef.current = deck("/radio-warm.mp3");
+      await poll(15_000);
+      expect(result.current.now).toMatchObject({ title: warmTitle, scope });
+    });
+
+  it.each([{ shape: "singleton", source: warm }, { shape: "list", source: [eu, warm] }])("uses a configured explicit mount before playback with a $shape", async ({ source }) => {
+    station(source, "/radio-eu-warm.mp3");
+    const { result } = renderHook(() => useNowPlaying("radio", "en"));
+    await poll();
+    expect(result.current.now?.title).toBe("EU warm");
+  });
+
+  it("keeps a regional alias unresolved without a known region, even with a single candidate", async () => {
+    station(world);
+    const { result } = renderHook(() => useNowPlaying("radio", "en"));
+    await poll();
+    expect(result.current.now).toBeNull();
+    expect(result.current.error).toBeTruthy();
+  });
+
+  it("keeps the Kids schedule when the selected deck has no current title", async () => {
+    const { feed } = station(kids);
+    feed.primary = { title: "Kids programme", p: "music_box" };
+    const audioRef = { current: deck("/radio-kids-warm.mp3") };
+    const { result } = renderHook(() => useNowPlaying("kids", "en", undefined, undefined, audioRef));
+    await poll();
+    const schedule = result.current.schedule;
+    expect(schedule).toHaveLength(3);
+    feed.primary = null;
+    await poll(15_000);
+    expect(result.current.now).toBeNull();
+    expect(result.current.schedule).toEqual(schedule);
+  });
+
+  it("rejects the previous adult deck while switching to Kids", async () => {
+    station([eu, kids]);
+    const audioRef = { current: deck("/radio-eu.mp3") };
+    const { result } = renderHook(() => useNowPlaying("kids", "en", undefined, undefined, audioRef));
+    await poll();
+    expect(result.current.now).toBeNull();
+    expect(result.current.error).toBeTruthy();
+  });
+
+  it("uses the exact Kids deck and keeps separate clean and warm titles", async () => {
+    station([kids, row("/radio-kids-warm.mp3", "Kids warm"), world]);
+    const audioRef = { current: deck("/radio-kids-warm.mp3") };
+    const { result } = renderHook(() => useNowPlaying("kids", "en", undefined, undefined, audioRef));
+    await poll();
+    expect(result.current.now?.title).toBe("Kids warm");
+  });
+});

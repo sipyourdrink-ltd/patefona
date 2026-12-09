@@ -101,8 +101,8 @@ function useTvInterstitial(cue: TvInterstitial | undefined, enabled: boolean, vo
 
 function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: string | undefined, playlistKey: string | undefined, selectedOffset: number, playRequest: string | null, onNextVideo: (video: string) => void) {
   const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
-  const broadcast = useNowPlaying(prefs.channel, prefs.lang, selectedVideo, playlistKey);
   const radio = useRadio(prefs.channel, audioChannel);
+  const broadcast = useNowPlaying(prefs.channel, prefs.lang, selectedVideo, playlistKey, radio.audioRef);
   const tv = useTvHls(prefs.channel === "tv1948" ? TV_HLS_URL : "");
   const youtube = useRef<YouTubePlayer | null>(null);
   const youtubeIntent = useRef(false);

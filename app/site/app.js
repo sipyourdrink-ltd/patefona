@@ -16,7 +16,7 @@ import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalytics
 import { slider, radiogroup } from "./js/controls.js?v=2026-12-04d";
 import { initSpatial } from "./js/spatial.js?v=2026-12-04d";
 import { Radio } from "./js/radio-am-continuity-1aaaf53cd6c6.js";
-import { TvHls } from "./js/tv-hls-gp05-fullscreen-d8db0d2426d7.js";
+import { TvHls } from "./js/tv-hls-gp05-fullscreen-1f4f804133ba.js";
 import { Instruments } from "./js/instruments.js?v=2026-12-04d";
 import { attachFilm } from "./js/film.js?v=2026-12-04d";
 import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-04d";

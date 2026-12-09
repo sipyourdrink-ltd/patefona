@@ -135,8 +135,10 @@ export class TvHls extends EventTarget {
     // Fullscreen changes presentation only. Keep this element and its HLS session alive.
     const presentFullscreen = (active) => {
       v.style.objectFit = active ? "contain" : "";
+      host.style.borderWidth = active ? "0" : "";
+      host.style.borderRadius = active ? "0" : "";
     };
-    v.addEventListener("fullscreenchange", () => presentFullscreen(document.fullscreenElement === v));
+    host.addEventListener("fullscreenchange", () => presentFullscreen(document.fullscreenElement === host));
     v.addEventListener("webkitbeginfullscreen", () => presentFullscreen(true));
     v.addEventListener("webkitendfullscreen", () => presentFullscreen(false));
     v.audioTracks?.addEventListener("addtrack", () => this.selectNativeAm());
@@ -393,14 +395,15 @@ export class TvHls extends EventTarget {
 
   get canFullscreen() {
     const v = this.video;
-    return !!(v && !v.hidden && (v.requestFullscreen || v.webkitEnterFullscreen));
+    return !!(v && !v.hidden && (v.parentElement?.requestFullscreen || v.webkitEnterFullscreen));
   }
 
   async enterFullscreen() {
     const v = this.video;
     if (!this.canFullscreen) return false;
     try {
-      if (v.requestFullscreen) await v.requestFullscreen();
+      // The existing tube keeps native fullscreen from introducing a second transport/volume UI.
+      if (v.parentElement?.requestFullscreen) await v.parentElement.requestFullscreen();
       else v.webkitEnterFullscreen();
       return true;
     } catch { return false; }

@@ -40,10 +40,10 @@ try {
 
   const before = await f.snapshot(tv, "before-fullscreen");
   await tv.locator("#hlsFullscreen").click();
-  await tv.waitForFunction(() => document.fullscreenElement === document.querySelector("video.hls-video"));
+  await tv.waitForFunction(() => document.fullscreenElement === document.querySelector("video.hls-video")?.parentElement);
   const full = await f.snapshot(tv, "native-fullscreen");
   const fv = media(full,"VIDEO");
-  assert.equal(full.fullscreen,"VIDEO"); assert.equal(fv.fit,"contain");
+  assert.equal(full.fullscreen,"DIV"); assert.equal(fv.fit,"contain"); assert.equal(fv.controls,false);
   assert.ok(Math.abs(fv.rect.width-full.viewport.width)<2);
   assert.ok(Math.abs(fv.rect.height-full.viewport.height)<2);
   assert.equal(fv.videoWidth,640);assert.equal(fv.videoHeight,480);
@@ -58,7 +58,7 @@ try {
   assert.equal(av.id,bv.id);assert.equal(av.src,bv.src);assert.ok(av.time>bv.time);
   assert.equal(av.paused,false);assert.equal(after.channel,"tv1948");assert.equal(after.hash,before.hash);
   assert.equal(av.controls,false);
-  assert.ok(after.events.slice(before.events.length).some(e=>e.type==="fullscreenchange"&&e.element==="VIDEO"));
+  assert.ok(after.events.slice(before.events.length).some(e=>e.type==="fullscreenchange"&&e.element==="DIV"));
   assert.ok(after.events.slice(before.events.length).some(e=>e.type==="fullscreenchange"&&e.element===null));
   assert.equal(after.events.slice(before.events.length).filter(e=>["loadstart","emptied","seeking","pause"].includes(e.type)).length,0);
   f.result.checks.push({check:"native fullscreen / OS Escape preserves HLS element, source, position and channel",status:"PASS",before:bv.time,after:av.time});

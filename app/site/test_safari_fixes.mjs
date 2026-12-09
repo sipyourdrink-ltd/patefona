@@ -124,7 +124,7 @@ const { slider } = await import(path.join(HERE, "js/controls.js"));
 
 // 3. TvHls volume on macOS Safari updates <video>.volume & <video>.muted directly
 {
-  const host = { append() {} };
+  const host = { append() {}, addEventListener() {} };
   const hls = new TvHls({ m3u8: "https://tv.patefona.com/tv/live.m3u8", nowUrl: "" });
   hls.setVolume(0.19);
   await hls.play(host);

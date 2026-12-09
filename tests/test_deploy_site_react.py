@@ -7,6 +7,7 @@ import re
 import tempfile
 import unittest
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
+from fnmatch import fnmatchcase
 from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -70,6 +71,8 @@ class DeploymentPlanTests(unittest.TestCase):
             stack.enter_context(patch.object(deploy, field, value))
         self.paths = []
         self.misroute = None
+        nginx = (SCRIPT.parents[2] / "app/deploy/nginx.conf").read_text()
+        shell_routes = re.findall(r"location ~ (\S+) \{\s*try_files /index\.html =404;", nginx)
 
         def fake_http(request, timeout):
             url = request if isinstance(request, str) else request.full_url
@@ -77,9 +80,7 @@ class DeploymentPlanTests(unittest.TestCase):
             self.paths.append(route)
             if route in ("/sw.js", "/manifest.webmanifest") or (route.startswith("/assets/") and (self.site / route[1:]).is_file()):
                 file = self.site / route[1:]
-            elif route in ("/", "/air", "/shelf", "/shelf/OST1", "/find", "/studio", "/showcase",
-                           "/hanukkah", "/about", "/pricing", "/streams", "/mcp", "/terms",
-                           "/privacy", "/credits"):
+            elif route == "/" or any(re.fullmatch(pattern, route) for pattern in shell_routes):
                 file = self.site / "index.html"
             else:
                 raise HTTPError(url, 404, "fixture missing", {}, None)
@@ -176,6 +177,21 @@ class DeploymentPlanTests(unittest.TestCase):
     def test_postcheck_rejects_deep_link_redirecting_to_root(self):
         self.misroute = "/shelf/OST1"
         self.assertEqual(self.run_mode("deploy"), 4)
+
+    def test_public_postchecks_leave_caddy_backends_untouched(self):
+        caddy = (SCRIPT.parents[2] / "app/deploy/patefona.caddy").read_text()
+        origin = caddy.split("\npatefona.com {", 1)[1].split("\n}", 1)[0]
+        named = dict(re.findall(r"(?m)^  (@\S+) path (.+)$", origin))
+        backend_paths = []
+        for selector, block in re.findall(r"(?ms)^  handle(?:_path)? (\S+) \{(.*?)^  \}", origin):
+            if re.search(r"(?m)^    reverse_proxy (?!patefona-web:)\S+", block):
+                paths = named[selector] if selector.startswith("@") else selector
+                backend_paths.extend(paths.split())
+
+        self.assertIn("/mcp", backend_paths)
+        self.assertEqual(self.run_mode("deploy"), 0)
+        conflicts = [path for path in self.paths if any(fnmatchcase(path, pattern) for pattern in backend_paths)]
+        self.assertEqual(conflicts, [])
 
     def test_nginx_routes_match_only_site_routes_and_one_shelf_segment(self):
         config = (SCRIPT.parents[2] / "app/deploy/nginx.conf").read_text()

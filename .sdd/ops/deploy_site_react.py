@@ -34,8 +34,11 @@ PROTECTED_PATHS = (
 )
 EXCL = [part for pattern in PROTECTED_PATHS for part in ("--exclude", pattern)]
 ENTRY_FILES = ("index.html", "sw.js", "manifest.webmanifest")
-REACT_ROUTES = ("/air", "/shelf", "/shelf/OST1", "/find", "/studio", "/showcase", "/hanukkah",
-                "/about", "/pricing", "/streams", "/mcp", "/terms", "/privacy", "/credits")
+# Caddy serves the mixer's JSON-RPC endpoint at /mcp on the public origin.
+PUBLIC_SHELL_ROUTES = (
+    "/air", "/shelf", "/shelf/OST1", "/find", "/studio", "/showcase", "/hanukkah",
+    "/about", "/pricing", "/streams", "/terms", "/privacy", "/credits",
+)
 MISSING_ROUTES = ("/__patefona_missing__", "/assets/__patefona_missing__.js", "/api/__patefona_missing__")
 KEY_RE = re.compile(r"(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,})")
 ENTRY_RE = re.compile(r"""<script\b[^>]*\bsrc=["'](/assets/[\w.-]+\.js)["']""")
@@ -140,7 +143,7 @@ def head_check(site) -> int:
     expected = {"/": index}
     entry = react_entry(site)
     if entry:
-        expected.update(dict.fromkeys(REACT_ROUTES, index))
+        expected.update(dict.fromkeys(PUBLIC_SHELL_ROUTES, index))
         expected[entry] = (site / entry.lstrip("/")).read_bytes()
     for name in ENTRY_FILES[1:]:
         expected["/" + name] = (site / name).read_bytes()

@@ -247,6 +247,7 @@ export const I18N = {
     notFoundSub: "Возможно, пластинку переставили на другую полку.",
     notFoundCta: "Вернуться в эфир",
     // tv
+    tvFullscreen: "На весь экран", tvFullscreenFailed: "Не удалось открыть полный экран. Попробуйте ещё раз.",
     tvAria: "Режим ТВ", tvExit: "Выйти", tvScene: "Сцена", tvLook: "Эпоха", tvVariant: "Корпус", tvChannel: "Канал", tvBg: "Фон",
     tvHint: "◀ ▶ — выбор · ▲ ▼ — громкость · ОК — нажать · Назад — закрыть", tvStart: "Включить эфир",
     // rear panel flip, glossary, book/music links, CC0 dataset & Showcase
@@ -646,6 +647,7 @@ export const I18N = {
     notFoundTitle: "The page you're looking for isn't on the dial.",
     notFoundSub: "Perhaps the record was shelved under another sleeve.",
     notFoundCta: "Return to broadcast",
+    tvFullscreen: "Fullscreen", tvFullscreenFailed: "Could not enter fullscreen. Please try again.",
     tvAria: "TV mode", tvExit: "Exit", tvScene: "Scene", tvLook: "Era", tvVariant: "Cabinet", tvChannel: "Channel", tvBg: "Room EQ",
     tvHint: "◀ ▶ move · ▲ ▼ volume · OK select · Back close", tvStart: "Tune in",
     flipRearBtn: "Rear panel",

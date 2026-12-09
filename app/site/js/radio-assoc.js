@@ -1,6 +1,6 @@
 // The host scene supplies the book context for an editorial selection. It does not verify a passage claim.
 
-import { I18N } from "./i18n.js?v=2026-12-08a";
+import { I18N } from "./i18n.js?v=2026-12-09-gp05";
 
 export const RADIO_GRADE_LEVEL = { likely: 2, assoc: 1, sceneAssoc: 1 };
 

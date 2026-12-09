@@ -132,6 +132,13 @@ export class TvHls extends EventTarget {
     v.crossOrigin = "anonymous";
     v.preload = "none";
     v.hidden = true;
+    // Fullscreen changes presentation only. Keep this element and its HLS session alive.
+    const presentFullscreen = (active) => {
+      v.style.objectFit = active ? "contain" : "";
+    };
+    v.addEventListener("fullscreenchange", () => presentFullscreen(document.fullscreenElement === v));
+    v.addEventListener("webkitbeginfullscreen", () => presentFullscreen(true));
+    v.addEventListener("webkitendfullscreen", () => presentFullscreen(false));
     v.audioTracks?.addEventListener("addtrack", () => this.selectNativeAm());
     v.addEventListener("loadedmetadata", () => this.selectNativeAm());
     v.addEventListener("timeupdate", () => {
@@ -382,6 +389,21 @@ export class TvHls extends EventTarget {
     if (this.crt) this.crt.canvas.hidden = true;
     this.state = "off";
     this.emit();
+  }
+
+  get canFullscreen() {
+    const v = this.video;
+    return !!(v && !v.hidden && (v.requestFullscreen || v.webkitEnterFullscreen));
+  }
+
+  async enterFullscreen() {
+    const v = this.video;
+    if (!this.canFullscreen) return false;
+    try {
+      if (v.requestFullscreen) await v.requestFullscreen();
+      else v.webkitEnterFullscreen();
+      return true;
+    } catch { return false; }
   }
 
   setVolume(v) {

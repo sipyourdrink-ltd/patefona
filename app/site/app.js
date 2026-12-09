@@ -10,20 +10,20 @@
 
 import { rank, norm, decadeOf } from "./rank.js?v=2026-12-04d";
 import config from "./config.js?v=2026-12-04d";
-import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-08a";
+import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-09-gp05";
 import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-04d";
 import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-04d";
 import { slider, radiogroup } from "./js/controls.js?v=2026-12-04d";
 import { initSpatial } from "./js/spatial.js?v=2026-12-04d";
 import { Radio } from "./js/radio-am-continuity-1aaaf53cd6c6.js";
-import { TvHls } from "./js/tv-hls-adult-am-1756958dc79c.js";
+import { TvHls } from "./js/tv-hls-gp05-fullscreen-d8db0d2426d7.js";
 import { Instruments } from "./js/instruments.js?v=2026-12-04d";
 import { attachFilm } from "./js/film.js?v=2026-12-04d";
 import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-04d";
 import { drawStation } from "./js/screenfx.js?v=2026-12-04d";
 import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-04d";
 import * as card from "./js/cards.js?v=2026-12-04d";
-import { radioGrade, radioGradeLabel, RADIO_GRADE_LEVEL } from "./js/radio-assoc.js?v=2026-12-08a";
+import { radioGrade, radioGradeLabel, RADIO_GRADE_LEVEL } from "./js/radio-assoc.js?v=2026-12-09-gp05";
 import {
   bindSubscribeForm,
   bindStreamsActions,
@@ -51,7 +51,7 @@ import {
   renderShowcaseHtml,
   bindShowcaseActions,
 } from "./js/cabinet-extras-adult-am-06d2eebc7f5e.js";
-import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-08a";
+import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-09-gp05";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);
@@ -1955,6 +1955,9 @@ function renderCaption() {
   } else {
     el.innerHTML = m.rec ? `<b>${esc(t.radioNow)}:</b> ${esc(m.rec)}${m.licence ? ` · ${esc(m.licence)}` : ""}` : `<span class="muted">${esc(t.metersIdle)}</span>`;
   }
+  const fs = $("#hlsFullscreen");
+  fs.hidden = state.channel !== "tv1948" || !tvHls.canFullscreen;
+  fs.textContent = t.tvFullscreen;
   const ap = $("#airplay");
   ap.hidden = !(canAirPlay && (radio.airplay.available || DEMO));
   ap.innerHTML = `${icon("cast")}${esc(t.airplay)}`;
@@ -2749,6 +2752,10 @@ $("#tuneBtn").addEventListener("click", () => {
   if (phase === "queued") { tuneIn(); syncUrlState(); return; }
   if (phase === "playing" || phase === "connecting") pauseLive();
   else tuneIn();
+});
+
+$("#hlsFullscreen").addEventListener("click", async () => {
+  if (!await tvHls.enterFullscreen()) announce(T().tvFullscreenFailed);
 });
 
 $("#copyChannelLink")?.addEventListener("click", () => {

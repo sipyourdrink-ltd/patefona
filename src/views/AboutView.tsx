@@ -1,90 +1,67 @@
-import React, { useEffect, useState } from "react";
-import * as Tabs from "@radix-ui/react-tabs";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
-import { t } from "../lib/i18n";
+import { I18N } from "../lib/i18n-full.ts";
+import { UI_STATES } from "../lib/i18n";
+import { CREDIT_FIXUPS, localizeBook } from "../lib/i18nCatalog.ts";
+import { useCatalog } from "../lib/catalog";
+import { EditorialContent } from "../lib/editorial";
+import { Cc0DatasetCard } from "./ShowcaseView";
+import editorial from "../content/editorial.json";
 
 export function AboutView({ prefs, initialTab = "about" }: { prefs: Prefs; initialTab?: string }) {
-  const s = t(prefs.lang);
-
-  return (
-    <div className="page">
-      <Tabs.Root defaultValue={initialTab}>
-        <Tabs.List className="seg" aria-label="About sections">
-          <Tabs.Trigger value="about" className="seg__trigger">About</Tabs.Trigger>
-          <Tabs.Trigger value="credits" className="seg__trigger">Credits</Tabs.Trigger>
-          <Tabs.Trigger value="privacy" className="seg__trigger">Privacy</Tabs.Trigger>
-          <Tabs.Trigger value="terms" className="seg__trigger">Terms</Tabs.Trigger>
-          <Tabs.Trigger value="pricing" className="seg__trigger">Pricing</Tabs.Trigger>
-        </Tabs.List>
-
-        <Tabs.Content value="about" className="prose">
-          <h1 className="prose__h1">Patefona — literary broadcasting</h1>
-          <p className="prose__lead">
-            A 24-hour non-commercial radio station of public-domain 78 rpm records mixed with music tied to scenes in novels.
-          </p>
-          <div className="prose__sec">
-            <h2 className="prose__h2">What you hear</h2>
-            <p className="prose__p">
-              720 book scenes across 31 curated shelves, late-1940s KVN-49 television, and a Kids 0+ channel.
-              Zero ads, zero DRM, zero API keys.
-            </p>
-          </div>
-          <div className="prose__stats">
-            <div className="stat-cell"><b>720</b><span>Book scenes</span></div>
-            <div className="stat-cell"><b>31</b><span>Shelves</span></div>
-            <div className="stat-cell"><b>24/7</b><span>Broadcast</span></div>
-            <div className="stat-cell"><b>3</b><span>Channels</span></div>
-          </div>
-        </Tabs.Content>
-
-        <Tabs.Content value="credits" className="prose">
-          <h1 className="prose__h1">{s.credits}</h1>
-          <CreditsList />
-        </Tabs.Content>
-
-        <Tabs.Content value="privacy" className="prose">
-          <h1 className="prose__h1">Privacy</h1>
-          <p className="prose__p">No tracking by default. Analytics only after explicit opt-in.</p>
-        </Tabs.Content>
-
-        <Tabs.Content value="terms" className="prose">
-          <h1 className="prose__h1">Terms</h1>
-          <p className="prose__p">Non-commercial literary broadcasting. Public-domain and openly licensed recordings.</p>
-        </Tabs.Content>
-
-        <Tabs.Content value="pricing" className="prose">
-          <h1 className="prose__h1">Pricing</h1>
-          <p className="prose__p">Free for listeners. Café/venue licences available.</p>
-        </Tabs.Content>
-      </Tabs.Root>
-    </div>
-  );
+  const key = ["about", "mcp", "streams"].includes(initialTab) && prefs.channel === "kids" ? `${initialTab}Kids` : initialTab;
+  if (key === "credits") return <CreditsList prefs={prefs} />;
+  const documents = editorial[prefs.lang];
+  const html = documents[key as keyof typeof documents] || documents.about;
+  return <div className="page editorial-page"><EditorialContent key={`${key}-${prefs.lang}`} html={html} lang={prefs.lang} /></div>;
 }
 
-function CreditsList() {
-  const [credits, setCredits] = useState<any[]>([]);
-
+interface Credit {
+  id: string; file?: string; artist?: string; licence?: string; licence_url?: string;
+  page?: string; music?: string; work_year?: number; scene?: number; association?: boolean;
+  display_title?: { ru?: string; en?: string };
+}
+function safeUrl(value?: string) {
+  if (!value) return null;
+  try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; } catch { return null; }
+}
+function decode(value?: string) {
+  const textarea = document.createElement("textarea"); textarea.innerHTML = value || ""; return textarea.value;
+}
+function CreditsList({ prefs }: { prefs: Prefs }) {
+  const t = I18N[prefs.lang];
+  const { catalog } = useCatalog();
+  const [credits, setCredits] = useState<Credit[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [attempt, setAttempt] = useState(0);
+  const [query, setQuery] = useState("");
   useEffect(() => {
-    fetch("/data/radio-credits.json")
-      .then((r) => r.json())
-      .then((data) => setCredits(data.credits || data.entries || []))
-      .catch(() => {});
-  }, []);
-
-  return (
-    <div className="credits">
-      {credits.map((c, i) => (
-        <div key={i} className="credit">
-          <div>
-            <div className="credit__what">{c.title || c.name}</div>
-            <div className="credit__where">{c.artist || c.composer}</div>
-          </div>
-          <dl className="facts">
-            {c.licence && <div><dt>Licence</dt><dd>{c.licence}</dd></div>}
-            {c.source && <div><dt>Source</dt><dd>{c.source}</dd></div>}
-          </dl>
-        </div>
-      ))}
-    </div>
-  );
+    const controller = new AbortController(); setStatus("loading");
+    void fetch("/data/radio-credits.json", { signal: controller.signal }).then(async (response) => {
+      if (!response.ok) throw new Error("Credits unavailable");
+      const data = await response.json(); if (!Array.isArray(data.credits)) throw new Error("Invalid credits");
+      if (!controller.signal.aborted) { setCredits(data.credits.map((credit: Credit) => ({ ...credit, ...CREDIT_FIXUPS[credit.id] }))); setStatus("ready"); }
+    }).catch(() => { if (!controller.signal.aborted) setStatus("error"); });
+    return () => controller.abort();
+  }, [attempt]);
+  const scenes = useMemo(() => new Map(catalog?.scenes.map((scene) => [scene.id, scene])), [catalog]);
+  const visible = useMemo(() => credits.filter((credit) => !query || [credit.music, credit.file, credit.artist, credit.display_title?.en, credit.display_title?.ru].join(" ").toLocaleLowerCase().includes(query.toLocaleLowerCase())), [credits, query]);
+  return <section className="page credits-page">
+    <Link className="more" to="/air">← {t.tabAir}</Link>
+    <div className="page__head"><div><h1 className="page__title">{t.creditsTitle}</h1><p className="page__lead">{t.creditsIntro} <Link to="/showcase">{t.navShowcase}</Link></p></div></div>
+    <Cc0DatasetCard lang={prefs.lang} />
+    <div className="search"><label htmlFor="credits-query">{t.findLabel}</label><input type="search" id="credits-query" placeholder={t.findPh} value={query} onChange={(event) => setQuery(event.target.value)} /></div>
+    {status === "loading" ? <p role="status">{UI_STATES[prefs.lang].loading}</p>
+      : status === "error" ? <div className="notice notice--error" role="alert"><p>{t.netError}</p><button className="btn btn--ghost" onClick={() => setAttempt((value) => value + 1)}>{t.studioRefreshBtn}</button></div>
+        : visible.length ? <ul className="credits">{visible.map((credit, index) => {
+          const scene = typeof credit.scene === "number" ? scenes.get(credit.scene) : undefined;
+          const grade = !scene || scene.grade === "adaptation" ? null : credit.association === true || scene.grade === "named" ? "assoc" : scene.grade === "likely" ? "likely" : scene.grade === "association" ? "sceneAssoc" : null;
+          const book = grade && scene ? localizeBook(scene.book, scene.en?.book, prefs.lang) : "";
+          const licence = safeUrl(credit.licence_url); const source = safeUrl(credit.page);
+          return <li className="credit" key={`${credit.id}-${index}`}><div><p className="credit__what">{decode(credit.display_title?.[prefs.lang] || credit.music || credit.file)}{grade && <span className="muted"> · {t.radioAssocLabels[grade]}</span>}</p><p className="credit__where">{[book, credit.work_year].filter(Boolean).join(" · ")}</p></div>
+            <dl className="facts"><div><dt>{t.artistL}</dt><dd>{decode(credit.artist?.split("\n")[0]) || "—"}</dd></div><div><dt>{t.licence}</dt><dd>{licence ? <a href={licence} rel="noopener noreferrer">{credit.licence}</a> : credit.licence || "—"}</dd></div><div><dt>{t.source}</dt><dd>{source ? <a href={source} rel="noopener noreferrer">{t.source}</a> : "—"}</dd></div>{credit.file && <div><dt>{t.fileL}</dt><dd className="mono">{credit.file}</dd></div>}</dl>
+          </li>;
+        })}</ul> : <p className="empty" role="status">{t.creditsEmpty}</p>}
+  </section>;
 }

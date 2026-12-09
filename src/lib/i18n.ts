@@ -1,5 +1,11 @@
 import type { Lang } from "./usePreferences";
 
+// New asynchronous React states, separate from the unchanged legacy copy catalogue.
+export const UI_STATES = {
+  ru: { loading: "Загрузка…", copyFailed: "Не удалось скопировать." },
+  en: { loading: "Loading…", copyFailed: "Could not copy." },
+} as const;
+
 type Strings = {
   nav: { air: string; shelf: string; find: string; about: string };
   tuneIn: string;

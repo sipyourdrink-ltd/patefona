@@ -1,29 +1,65 @@
-import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import { App } from "../App";
+import type { Prefs } from "../lib/usePreferences";
+
+// Playback itself is exercised by playback.test.tsx and the browser audio test.
+// Isolating it here makes shell, route guards and OS theme events independent of
+// live stream state and detached HTMLAudioElements.
+vi.mock("../views/AirView", () => ({
+  AirView: ({ prefs }: { prefs: Prefs }) => <section data-testid="broadcast" data-channel={prefs.channel}>Broadcast</section>,
+}));
 
 function renderApp() {
-  return render(
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  );
+  return render(<BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></BrowserRouter>);
 }
+beforeEach(() => {
+  localStorage.clear(); window.history.replaceState({}, "", "/air?lang=en");
+  window.matchMedia = ((query: string) => ({
+    matches: false, media: query, onchange: null, addEventListener() {}, removeEventListener() {},
+    addListener() {}, removeListener() {}, dispatchEvent() { return true; },
+  })) as typeof window.matchMedia;
+});
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
-describe("App", () => {
-  it("renders top bar with nav links", () => {
+describe("React shell and calm-UI contracts", () => {
+  it("provides a labelled brand, main landmark, footer and seven route links", () => {
     renderApp();
-    expect(screen.getByRole("link", { name: /patefona/i })).toBeInTheDocument();
-  });
-
-  it("renders main landmark", () => {
-    renderApp();
+    expect(screen.getByRole("link", { name: "Patefona" })).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    for (const route of ["air", "shelf", "find", "about", "studio", "showcase", "hanukkah"]) {
+      expect(document.querySelector(`nav a[href="/${route}"]`)).toBeTruthy();
+    }
+    expect(screen.getByTestId("broadcast")).toHaveAttribute("data-channel", "radio");
+    expect(document.querySelector('script[src*="analytics"]')).toBeNull();
   });
 
-  it("renders footer", () => {
+  it("follows system theme changes and removes its listener on unmount", () => {
+    window.history.replaceState({}, "", "/air?lang=en&theme=system");
+    let change: (() => void) | undefined;
+    const media = {
+      matches: true, media: "(prefers-color-scheme: dark)", onchange: null,
+      addEventListener: vi.fn((_event: string, listener: () => void) => { change = listener; }),
+      removeEventListener: vi.fn(), addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn(),
+    };
+    vi.spyOn(window, "matchMedia").mockReturnValue(media as unknown as MediaQueryList);
+    const { unmount } = renderApp();
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    act(() => { media.matches = false; change?.(); });
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    unmount();
+    expect(media.removeEventListener).toHaveBeenCalledWith("change", change);
+  });
+
+  it.each(["showcase", "studio"])("keeps the Kids channel out of /%s and its adult footer links", (route) => {
+    window.history.replaceState({}, "", `/${route}?channel=kids&lang=en`);
     renderApp();
-    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/air");
+    expect(screen.getByTestId("broadcast")).toHaveAttribute("data-channel", "kids");
+    const footer = within(screen.getByRole("contentinfo"));
+    expect(footer.queryByRole("link", { name: /Showcase|Control Room/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toHaveTextContent("0+");
   });
 });

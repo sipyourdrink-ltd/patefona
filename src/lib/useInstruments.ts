@@ -1,90 +1,69 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import type { RefObject } from "react";
 
-export function useOscillograph(audioRef: React.RefObject<HTMLAudioElement | null>, canvasRef: React.RefObject<HTMLCanvasElement | null>) {
-  const ctxRef = useRef<AudioContext | null>(null);
-  const analyserRef = useRef<AnalyserNode | null>(null);
-  const rafRef = useRef<number>(0);
-
+/** Instruments read the playback graph; only that graph owns the media source. */
+export function useOscillograph(analyserRef: RefObject<AnalyserNode | null>, canvasRef: RefObject<HTMLCanvasElement | null>, active = true) {
   useEffect(() => {
-    const audio = audioRef.current;
     const canvas = canvasRef.current;
-    if (!audio || !canvas) return;
-
-    const ctx2d = canvas.getContext("2d");
-    if (!ctx2d) return;
-    const g: CanvasRenderingContext2D = ctx2d;
-    const cv: HTMLCanvasElement = canvas;
-
-    function draw() {
-      const w = cv.width;
-      const h = cv.height;
-      g.fillStyle = "#080C09";
-      g.fillRect(0, 0, w, h);
-      g.strokeStyle = "#7CF0A6";
-      g.lineWidth = 1.5;
-      g.beginPath();
-
-      if (analyserRef.current) {
+    const g = canvas?.getContext("2d");
+    if (!canvas || !g || !active) return;
+    let raf = 0, previous = 0;
+    let samples = new Uint8Array(0);
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    function draw(time = 0) {
+      if (!canvas || !g) return;
+      if (!document.hidden && time - previous >= (reduced ? 160 : 32)) {
+        previous = time;
+        const { width, height } = canvas;
+        g.fillStyle = "#080C09";
+        g.fillRect(0, 0, width, height);
+        g.strokeStyle = "#7CF0A6";
+        g.lineWidth = 1.5;
+        g.beginPath();
         const analyser = analyserRef.current;
-        const data = new Uint8Array(analyser.frequencyBinCount);
-        analyser.getByteTimeDomainData(data);
-        const step = w / data.length;
-        for (let i = 0; i < data.length; i++) {
-          const y = (data[i] / 255) * h;
-          if (i === 0) g.moveTo(0, y);
-          else g.lineTo(i * step, y);
-        }
-      } else {
-        g.moveTo(0, h / 2);
-        g.lineTo(w, h / 2);
+        if (analyser) {
+          if (samples.length !== analyser.fftSize) samples = new Uint8Array(analyser.fftSize);
+          analyser.getByteTimeDomainData(samples);
+          const step = width / (samples.length - 1);
+          samples.forEach((sample, index) => {
+            const y = (sample / 255) * height;
+            if (index === 0) g.moveTo(0, y); else g.lineTo(index * step, y);
+          });
+        } else { g.moveTo(0, height / 2); g.lineTo(width, height / 2); }
+        g.stroke();
       }
-      g.stroke();
-      rafRef.current = requestAnimationFrame(draw);
+      raf = requestAnimationFrame(draw);
     }
-
-    function attachAnalyser() {
-      if (ctxRef.current || !audio) return;
-      const AC = window.AudioContext || (window as any).webkitAudioContext;
-      if (!AC) return;
-      const ac = new AC();
-      const analyser = ac.createAnalyser();
-      analyser.fftSize = 512;
-      const src = ac.createMediaElementSource(audio);
-      src.connect(analyser);
-      analyser.connect(ac.destination);
-      ctxRef.current = ac;
-      analyserRef.current = analyser;
-    }
-
-    audio.addEventListener("play", attachAnalyser, { once: true });
-    draw();
-
-    return () => {
-      cancelAnimationFrame(rafRef.current);
-      audio.removeEventListener("play", attachAnalyser);
-      ctxRef.current?.close();
-    };
-  }, [audioRef, canvasRef]);
+    draw(160);
+    return () => cancelAnimationFrame(raf);
+  }, [analyserRef, canvasRef, active]);
 }
 
-export function useGalvoNeedle(audioRef: React.RefObject<HTMLAudioElement | null>, needleRef: React.RefObject<HTMLDivElement | null>) {
+export function useGalvoNeedle(analyserRef: RefObject<AnalyserNode | null>, needleRef: RefObject<HTMLDivElement | null>, active = true) {
   useEffect(() => {
     const needle = needleRef.current;
-    if (!needle) return;
-    const el: HTMLDivElement = needle;
-    let raf = 0;
-    let phase = 0;
-
-    function tick() {
-      const audio = audioRef.current;
-      if (audio && !audio.paused) {
-        phase += 0.04;
-        const angle = -50 + Math.sin(phase) * 30;
-        el.style.transform = `rotate(${angle}deg)`;
+    if (!needle || !active) return;
+    let raf = 0, level = 0, previous = 0;
+    let samples = new Uint8Array(0);
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    function tick(time = 0) {
+      if (!needle) return;
+      if (!document.hidden && time - previous >= (reduced ? 160 : 32)) {
+        previous = time;
+        const analyser = analyserRef.current;
+        let rms = 0;
+        if (analyser) {
+          if (samples.length !== analyser.fftSize) samples = new Uint8Array(analyser.fftSize);
+          analyser.getByteTimeDomainData(samples);
+          for (const sample of samples) rms += ((sample - 128) / 128) ** 2;
+          rms = Math.sqrt(rms / samples.length);
+        }
+        level += (Math.min(1, rms * 3.5) - level) * 0.3;
+        needle.style.transform = `rotate(${-50 + level * 100}deg)`;
       }
       raf = requestAnimationFrame(tick);
     }
-    tick();
+    tick(160);
     return () => cancelAnimationFrame(raf);
-  }, [audioRef, needleRef]);
+  }, [analyserRef, needleRef, active]);
 }

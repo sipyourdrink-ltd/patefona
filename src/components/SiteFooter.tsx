@@ -1,27 +1,21 @@
-import React from "react";
+import { Link } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
-import { t } from "../lib/i18n";
+import { I18N } from "../lib/i18n-full.ts";
 
 export function SiteFooter({ prefs }: { prefs: Prefs }) {
-  const s = t(prefs.lang);
-  return (
-    <footer className="site-footer">
-      <div className="site-footer__note">
-        Made by one person ·{" "}
-        <a href="https://alexchernysh.com" target="_blank" rel="noreferrer">
-          alexchernysh.com
-        </a>
-      </div>
-      <nav className="site-footer__nav" aria-label="Footer">
-        <a href="/about">About</a>
-        <a href="/credits">{s.credits}</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/pricing">Pricing</a>
-      </nav>
-      <div className="site-footer__disclosure">
-        Non-commercial literary broadcasting. Public-domain 78 rpm records and CC-BY/CC0 recordings.
-      </div>
-    </footer>
-  );
+  const t = I18N[prefs.lang];
+  const kids = prefs.channel === "kids";
+  const tv = prefs.channel === "tv" || prefs.channel === "tv1948";
+  return <footer className="site-footer">
+    <p className="site-footer__note">{t.footerBefore}<a href="https://alexchernysh.com" rel="noopener">{t.footerSite}</a>{" "}<span className="age-mark" title={kids ? t.ageNoteKids : t.ageNote}>{kids ? t.ageBadgeKids : t.ageBadge}</span></p>
+    <nav className="site-footer__nav" aria-label={t.footerNavAria}>
+      <Link to="/about">{t.navAbout}</Link>
+      {!kids && !tv && <Link to="/studio">{t.navStudio}</Link>}
+      {!kids && <Link to="/showcase">{t.navShowcase}</Link>}
+      <Link to="/streams">{t.navStreams}</Link><Link to="/mcp">{t.navMcp}</Link>
+      <Link to="/pricing">{t.navPricing}</Link><Link to="/credits">{t.navCredits}</Link>
+      <Link to="/terms">{t.navTerms}</Link><Link to="/privacy">{t.navPrivacy}</Link>
+    </nav>
+    {!kids && <p className="site-footer__repo"><a className="repo-plaque" href="https://github.com/sipyourdrink-ltd/patefona" target="_blank" rel="noopener noreferrer"><span>sipyourdrink-ltd/patefona</span><span aria-hidden="true"> · </span><span>Apache-2.0</span></a></p>}
+  </footer>;
 }

@@ -1,0 +1,343 @@
+import { act, renderHook, render, cleanup, fireEvent, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useRadio } from "../lib/useRadio";
+import { useNowPlaying } from "../lib/useNowPlaying";
+import { useTvHls } from "../lib/useTvHls";
+import { useOscillograph, useGalvoNeedle } from "../lib/useInstruments";
+import type { Channel } from "../lib/usePreferences";
+import { AirView } from "../views/AirView";
+import type { Prefs } from "../lib/usePreferences";
+
+type Deck = HTMLAudioElement & { progress: number; isPaused: boolean; play: ReturnType<typeof vi.fn> };
+let decks: Deck[];
+function createDeck() {
+  const audio = document.createElement("audio") as Deck;
+  audio.progress = 0;
+  audio.isPaused = true;
+  Object.defineProperties(audio, {
+    paused: { get: () => audio.isPaused },
+    currentTime: { get: () => audio.progress, set: (v: number) => { audio.progress = v; } },
+    ended: { get: () => false },
+  });
+  audio.play = vi.fn(async () => { audio.isPaused = false; audio.dispatchEvent(new Event("playing")); });
+  audio.pause = vi.fn(() => { audio.isPaused = true; });
+  audio.load = vi.fn();
+  decks.push(audio);
+  return audio;
+}
+const json = (value: unknown) => Promise.resolve({ ok: true, status: 200, json: async () => value } as Response);
+beforeEach(() => {
+  decks = [];
+  vi.stubGlobal("Audio", vi.fn(createDeck));
+  vi.stubGlobal("AudioContext", undefined);
+  vi.stubGlobal("webkitAudioContext", undefined);
+  vi.stubGlobal("matchMedia", vi.fn((query: string) => ({ matches: false, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+});
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+describe("radio lifecycle", () => {
+  it("plays only after the gesture, applies volume/mute, and releases its source", async () => {
+    const { result, unmount } = renderHook(() => useRadio("radio"));
+    expect(decks[0].play).not.toHaveBeenCalled();
+    await act(() => result.current.play());
+    expect(result.current.status).toBe("playing");
+    expect(decks[0].getAttribute("src")).toBe("/radio-warm.mp3");
+    act(() => result.current.setVolume(0.25));
+    expect(decks[0].volume).toBe(0.25);
+    act(() => result.current.toggleMute());
+    expect(decks[0].muted).toBe(true);
+    act(() => result.current.pause());
+    expect(result.current.status).toBe("paused");
+    expect(decks[0].hasAttribute("src")).toBe(false);
+    unmount();
+    expect(decks[0].isPaused).toBe(true);
+  });
+  it("reconnects EOF but does not reconnect advancing silent media", async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    for (let i = 1; i <= 4; i++) {
+      decks[0].progress = i * 2;
+      await act(() => vi.advanceTimersByTimeAsync(2000));
+    }
+    expect(decks[0].play).toHaveBeenCalledTimes(1);
+    act(() => decks[0].dispatchEvent(new Event("ended")));
+    expect(result.current.status).toBe("reconnecting");
+    await act(() => vi.advanceTimersByTimeAsync(600));
+    expect(decks[0].play).toHaveBeenCalledTimes(2);
+    expect(decks[0].getAttribute("src")).toMatch(/^\/radio-warm\.mp3\?_r=/);
+  });
+  it("restarts a genuinely frozen media clock", async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    await act(() => vi.advanceTimersByTimeAsync(8000));
+    expect(result.current.status).toBe("reconnecting");
+    await act(() => vi.advanceTimersByTimeAsync(600));
+    expect(decks[0].play).toHaveBeenCalledTimes(2);
+  });
+  it("does not retry a browser-denied play or restart after pause", async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRadio("radio"));
+    decks[0].play.mockRejectedValue(new DOMException("gesture required", "NotAllowedError"));
+    await act(() => result.current.play());
+    expect(result.current.status).toBe("off");
+    await act(() => vi.advanceTimersByTimeAsync(60000));
+    expect(decks[0].play).toHaveBeenCalledTimes(1);
+    act(() => result.current.pause());
+    act(() => window.dispatchEvent(new Event("online")));
+    await act(() => vi.advanceTimersByTimeAsync(10000));
+    expect(decks[0].play).toHaveBeenCalledTimes(1);
+  });
+  it("hands off clean/warm native decks and stops when leaving audio channels", async () => {
+    vi.useFakeTimers();
+    const { result, rerender } = renderHook(({ enabled }) => useRadio("kids", enabled), { initialProps: { enabled: true } });
+    await act(() => result.current.play());
+    expect(decks[0].getAttribute("src")).toBe("/radio-kids-warm.mp3");
+    act(() => result.current.setTone("clean"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    expect(decks[1].getAttribute("src")).toBe("/radio-kids.mp3");
+    expect(decks[0].hasAttribute("src")).toBe(false);
+    rerender({ enabled: false });
+    expect(result.current.status).toBe("paused");
+    expect(decks[1].hasAttribute("src")).toBe(false);
+  });
+});
+
+describe("broadcast metadata contracts", () => {
+  it("uses the live endpoint and real schedule items rather than radio configuration as metadata", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-09T12:00:00Z"));
+    const time = Date.now() / 1000;
+    const fetcher = vi.fn((url: string) => {
+      if (url === "/data/radio.json") return json({ stream: "/radio.mp3", status: "/status-json.xsl" });
+      if (url === "/nowplaying.json") return json({ title: "Actual live recording", t: time - 5, d: 60, p: "jazz", ref: "g1", h: "abc" });
+      if (url === "/data/radio-credits.json") return json({ credits: [{ id: "g1", artist: "Performer", licence: "Public domain" }] });
+      if (url === "/data/catalog.json") return json({ scenes: [], videos: {} });
+      if (url === "/data/schedule/index.json") return json({ days: [{ date: "2026-12-09", start: time - 10, end: time + 1000 }] });
+      if (url.includes("/data/schedule/")) return json({ items: [{ t: time - 10, d: 300, p: "jazz", k: "music", ref: "id" }, { t: time + 290, d: 300, p: "road", k: "music", ref: "id2" }] });
+      return Promise.reject(new Error(url));
+    });
+    vi.stubGlobal("fetch", fetcher);
+    const { result } = renderHook(() => useNowPlaying("radio", "en"));
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(result.current.now?.title).toBe("Actual live recording");
+    expect(result.current.now?.artist).toBe("Performer");
+    expect(result.current.now?.licence).toBe("Public domain");
+    expect(result.current.schedule).toHaveLength(2);
+    expect(result.current.schedule[0].active).toBe(true);
+    expect(result.current.loading).toBe(false);
+  });
+  it("discards stale metadata when a channel changes", async () => {
+    vi.useFakeTimers();
+    let finishOld!: (value: Response) => void;
+    vi.stubGlobal("fetch", vi.fn((url: string) => {
+      if (url === "/nowplaying.json") return new Promise<Response>((resolve) => { finishOld = resolve; });
+      if (url === "/nowplaying-kids.json") return json({ title: "Kids recording", p: "music_box" });
+      if (url === "/data/catalog.json") return json({ scenes: [], videos: {} });
+      if (url === "/data/radio-credits.json") return json({ credits: [] });
+      if (url === "/data/schedule/index.json") return json({ days: [] });
+      return json({ stream: "/radio.mp3" });
+    }));
+    const { result, rerender } = renderHook(({ channel }) => useNowPlaying(channel, "en"), { initialProps: { channel: "radio" as Channel } });
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    rerender({ channel: "kids" });
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(result.current.now?.title).toBe("Kids recording");
+    await act(async () => { finishOld(await json({ title: "Old adult recording" })); await vi.advanceTimersByTimeAsync(0); });
+    expect(result.current.now?.title).toBe("Kids recording");
+    expect(result.current.schedule).toHaveLength(3);
+  });
+  it("selects the correct Icecast mount if a live metadata endpoint is unavailable", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", vi.fn((url: string) => {
+      if (url === "/nowplaying-kids.json") return Promise.reject(new Error("offline"));
+      if (url === "/status-json.xsl") return json({ icestats: { source: [{ listenurl: "https://patefona.com/radio.mp3", title: "Adult" }, { listenurl: "https://patefona.com/radio-kids.mp3", title: "Kids" }] } });
+      if (url === "/data/catalog.json") return json({ scenes: [], videos: {} });
+      return json({ credits: [] });
+    }));
+    const { result } = renderHook(() => useNowPlaying("kids", "en"));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(result.current.now?.title).toBe("Kids");
+  });
+});
+
+describe("meters and native HLS", () => {
+  it("reads the radio analyser without creating a second media source or inventing a waveform", async () => {
+    vi.useFakeTimers();
+    const audioContext = vi.fn();
+    vi.stubGlobal("AudioContext", audioContext);
+    const analyser = { fftSize: 32, getByteTimeDomainData: vi.fn((data: Uint8Array) => { data.fill(128); data[2] = 200; }) } as unknown as AnalyserNode;
+    const canvas = document.createElement("canvas");
+    const needle = document.createElement("div");
+    const { unmount } = renderHook(() => {
+      useOscillograph({ current: analyser }, { current: canvas });
+      useGalvoNeedle({ current: analyser }, { current: needle });
+    });
+    await act(() => vi.advanceTimersByTimeAsync(40));
+    expect(analyser.getByteTimeDomainData).toHaveBeenCalled();
+    expect(audioContext).not.toHaveBeenCalled();
+    expect(needle.style.transform).toMatch(/rotate\(/);
+    unmount();
+  });
+  it("uses native Safari HLS synchronously and releases the video on pause/source changes", async () => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 iPhone Safari");
+    vi.spyOn(navigator, "platform", "get").mockReturnValue("iPhone");
+    const video = document.createElement("video");
+    video.canPlayType = vi.fn().mockReturnValue("probably");
+    video.play = vi.fn().mockResolvedValue(undefined);
+    video.pause = vi.fn(); video.load = vi.fn();
+    const { result, rerender, unmount } = renderHook(({ src }) => useTvHls(src), { initialProps: { src: "https://tv.patefona.com/tv/live.m3u8" } });
+    Object.defineProperty(result.current.videoRef, "current", { value: video, writable: true });
+    await act(() => result.current.play());
+    expect(video.src).toBe("https://tv.patefona.com/tv/live.m3u8");
+    expect(video.play).toHaveBeenCalledTimes(1);
+    act(() => video.dispatchEvent(new Event("playing")));
+    expect(result.current.status).toBe("playing");
+    act(() => result.current.setVolume(0.3));
+    expect(video.volume).toBe(0.3);
+    act(() => result.current.toggleMute());
+    expect(video.muted).toBe(true);
+    act(() => video.dispatchEvent(new Event("pause")));
+    expect(result.current.status).toBe("paused");
+    expect(result.current.hasSource).toBe(true);
+    await act(() => result.current.play());
+    expect(video.play).toHaveBeenCalledTimes(2);
+    rerender({ src: "" });
+    expect(video.hasAttribute("src")).toBe(false);
+    expect(result.current.status).toBe("idle");
+    unmount();
+  });
+});
+
+describe("selected YouTube queue", () => {
+  it("seeks a requested clip, advances the validated playlist, and unmounts when the route hides", async () => {
+    vi.useFakeTimers();
+    const players: FakePlayer[] = [];
+    class FakePlayer {
+      iframe: HTMLIFrameElement;
+      events: { onReady: (event: { target: FakePlayer }) => void; onStateChange: (event: { data: number }) => void };
+      constructor(iframe: HTMLIFrameElement, options: { events: FakePlayer["events"] }) {
+        this.iframe = iframe; this.events = options.events; players.push(this);
+        queueMicrotask(() => this.events.onReady({ target: this }));
+      }
+      destroy = vi.fn(); getIframe = () => this.iframe;
+      playVideo = vi.fn(() => this.events.onStateChange({ data: 1 }));
+      pauseVideo = vi.fn(() => this.events.onStateChange({ data: 2 }));
+      setVolume = vi.fn(); mute = vi.fn(); unMute = vi.fn(); seekTo = vi.fn();
+    }
+    vi.stubGlobal("YT", { Player: FakePlayer });
+    const catalog = { scenes: [{ id: 1, vid: "aaaaaaaaaaa", author: "", book: "First", music: "First" }, { id: 2, vid: "bbbbbbbbbbb", author: "", book: "Second", music: "Second" }], videos: { aaaaaaaaaaa: { title: "First", dur: 100 }, bbbbbbbbbbb: { title: "Second", dur: 120 }, ccccccccccc: { title: "Unavailable", playable: false } }, playlists: [{ key: "OST1", ids: ["aaaaaaaaaaa", "ccccccccccc", "bbbbbbbbbbb"] }] };
+    vi.stubGlobal("fetch", vi.fn(() => json(catalog)));
+    const prefs: Prefs = { lang: "en", theme: "light", variant: "atelier", skin: "plain", channel: "tv", setLang: vi.fn(), setTheme: vi.fn(), setVariant: vi.fn(), setSkin: vi.fn(), setChannel: vi.fn() };
+    function Test({ active = true }) {
+      return <MemoryRouter initialEntries={[{ pathname: "/air", search: "?channel=tv&video=aaaaaaaaaaa&playlist=OST1&t=17", state: { play: true } }]}><AirView prefs={prefs} active={active} /></MemoryRouter>;
+    }
+    const { rerender, unmount } = render(<Test />);
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(players).toHaveLength(1);
+    expect(players[0].seekTo).toHaveBeenCalledWith(17, true);
+    expect(players[0].playVideo).toHaveBeenCalledTimes(1);
+    act(() => players[0].events.onStateChange({ data: 0 }));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(players).toHaveLength(2);
+    expect(players[0].destroy).toHaveBeenCalledTimes(1);
+    expect(players[1].iframe.src).toContain("/embed/bbbbbbbbbbb");
+    expect(players[1].seekTo).not.toHaveBeenCalled();
+    expect(players[1].playVideo).toHaveBeenCalledTimes(1);
+    rerender(<Test active={false} />);
+    expect(players[1].destroy).toHaveBeenCalledTimes(1);
+    expect(document.querySelector(".youtube-frame iframe")).toBeNull();
+    unmount();
+  });
+});
+
+it("leaving Air stops HLS and a passive channel URL does not persist a new preference", async () => {
+  vi.useFakeTimers();
+  vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 iPhone Safari");
+  vi.spyOn(navigator, "platform", "get").mockReturnValue("iPhone");
+  vi.spyOn(HTMLMediaElement.prototype, "canPlayType").mockReturnValue("probably");
+  vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(async function (this: HTMLMediaElement) { this.dispatchEvent(new Event("playing")); });
+  vi.stubGlobal("fetch", vi.fn(() => json({ title: "Film" })));
+  const prefs: Prefs = { lang: "en", theme: "light", variant: "atelier", skin: "plain", channel: "tv1948", setLang: vi.fn(), setTheme: vi.fn(), setVariant: vi.fn(), setSkin: vi.fn(), setChannel: vi.fn() };
+  function Test({ active = true }) { return <MemoryRouter initialEntries={["/air?channel=tv1948"]}><AirView prefs={prefs} active={active} /></MemoryRouter>; }
+  const { container, rerender } = render(<Test />);
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  expect(prefs.setChannel).not.toHaveBeenCalled();
+  fireEvent.click(within(container.querySelector(".onair--card") as HTMLElement).getByRole("button", { name: "Tune in" }));
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  const video = container.querySelector("video")!;
+  expect(video.src).toContain("/tv/live.m3u8");
+  expect(video.hidden).toBe(false);
+  rerender(<Test active={false} />);
+  expect(video.hasAttribute("src")).toBe(false);
+});
+
+function tvScheduleFixture(ref: string, retired = false) {
+  const time = Date.now() / 1000;
+  const catalog = { scenes: [], videos: { aaaaaaaaaaa: { title: "Next music", dur: 100 }, "8HLUpWIW860": { title: "Retired", dur: 20 } } };
+  const items = [{ t: time, d: 8, p: "jazz", k: "jingle", ref, h: "abc123" },
+    ...(retired ? [{ t: time + 8, d: 20, p: "jazz", k: "music", ref: "8HLUpWIW860" }] : []),
+    { t: time + (retired ? 28 : 8), d: 100, p: "jazz", k: "music", ref: "aaaaaaaaaaa" }];
+  const fetcher = vi.fn((url: string) => {
+    if (url === "/data/catalog.json") return json(catalog);
+    if (url === "/data/schedule/index.json") return json({ days: [{ date: "2026-12-09", start: time, end: time + 200 }] });
+    if (url.includes("/data/schedule/")) return json({ items });
+    if (url.includes("idents-g05")) return json({});
+    if (url === "/data/idents.json") return json({ spots: [{ duration_s: 12, video: { en: "idents/generic.mp4", ru: "idents/generic.mp4" } }] });
+    if (url === "/jingles/jingles.json") return json({ jingles: [{ id: ref, file: "jingles/cue.mp3" }] });
+    return json({});
+  });
+  vi.stubGlobal("fetch", fetcher);
+  return fetcher;
+}
+
+describe("scheduled TV interstitials", () => {
+  it("uses the current audio cue, rejects retired autorotation, and polls at the cue boundary", async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-09T12:00:00Z"));
+    tvScheduleFixture("liner__en__fresh-air", true);
+    const { result } = renderHook(() => useNowPlaying("tv", "en"));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(result.current.interstitial?.audio).toBe("/jingles/cue.mp3");
+    expect(result.current.interstitial?.video).toBeUndefined();
+    expect(result.current.now?.videoId).toBe("aaaaaaaaaaa");
+    expect(result.current.now?.startsAt).toBe(Date.now() / 1000 + 28);
+    await act(() => vi.advanceTimersByTimeAsync(8250));
+    expect(result.current.interstitial).toBeUndefined();
+    expect(result.current.now?.videoId).toBe("aaaaaaaaaaa");
+  });
+  it("never looks up or plays withdrawn literary ident audio", async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-09T12:00:00Z"));
+    const fetcher = tvScheduleFixture("station_id__ru__vremya-moskovskoe");
+    const { result } = renderHook(() => useNowPlaying("tv", "en"));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(result.current.interstitial?.audio).toBeUndefined();
+    expect(result.current.interstitial?.synthetic).toBe(true);
+    expect(fetcher.mock.calls.some(([url]) => url === "/jingles/jingles.json")).toBe(false);
+  });
+  it("starts a cue only after Tune in and releases it before mounting the next YouTube frame", async () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-09T12:00:00Z"));
+    tvScheduleFixture("liner__en__fresh-air");
+    const playVideo = vi.fn();
+    vi.stubGlobal("YT", { Player: class {
+      destroy = vi.fn(); playVideo = playVideo; pauseVideo = vi.fn(); setVolume = vi.fn(); mute = vi.fn(); unMute = vi.fn(); seekTo = vi.fn();
+      constructor(_iframe: HTMLIFrameElement, options: { events: { onReady: (event: unknown) => void } }) { queueMicrotask(() => options.events.onReady({ target: this })); }
+    } });
+    const prefs: Prefs = { lang: "en", theme: "light", variant: "atelier", skin: "plain", channel: "tv", setLang: vi.fn(), setTheme: vi.fn(), setVariant: vi.fn(), setSkin: vi.fn(), setChannel: vi.fn() };
+    const { container, rerender } = render(<MemoryRouter initialEntries={["/air"]}><AirView prefs={prefs} /></MemoryRouter>);
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(decks.every((deck) => deck.play.mock.calls.length === 0)).toBe(true);
+    fireEvent.click(within(container.querySelector(".onair--card") as HTMLElement).getByRole("button", { name: "Tune in" }));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    const cue = decks.find((deck) => deck.getAttribute("src") === "/jingles/cue.mp3");
+    expect(cue?.play).toHaveBeenCalledTimes(1);
+    expect(container.querySelector("iframe")).toBeNull();
+    await act(() => vi.advanceTimersByTimeAsync(8250));
+    expect(cue?.hasAttribute("src")).toBe(false);
+    expect(container.querySelector("iframe")?.src).toContain("/embed/aaaaaaaaaaa");
+    expect(playVideo).toHaveBeenCalledTimes(1);
+    rerender(<MemoryRouter initialEntries={["/air"]}><AirView prefs={prefs} active={false} /></MemoryRouter>);
+    expect(container.querySelector("iframe")).toBeNull();
+  });
+});

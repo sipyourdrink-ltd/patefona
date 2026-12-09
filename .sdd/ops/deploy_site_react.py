@@ -7,7 +7,9 @@
   python3 -I .sdd/ops/deploy_site_react.py rollback  # put saved code back
 
 Host: ssh alias vps-deploy, /srv/patefona/site, served by the `web` container (nginx) behind Caddy.
-data/ and jingles/ are excluded so --delete never touches scheduler output.
+Runtime data, media and verification keys are excluded from both transfer and
+deletion. This script always resolves dist/ from the repository, not the caller's
+working directory. `check` is local only; every other mode contacts the host.
 """
 import os
 import pathlib
@@ -15,6 +17,7 @@ import re
 import subprocess
 import sys
 import urllib.request
+import fcntl
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
@@ -23,7 +26,11 @@ DEST = f"{HOST}:/srv/patefona/site/"
 ROLLBACK = ROOT / ".sdd/ops/rollback-react-site"
 URL = "https://patefona.com/"
 LOCK = pathlib.Path("/tmp/patefona-sync.lock")
-EXCL = ["--exclude", "data/", "--exclude", "jingles/", "--exclude", ".DS_Store"]
+PROTECTED_PATHS = (
+    "/data/", "/jingles/", "/idents/", "/media/", "/covers/",
+    "/.well-known/", "/nowplaying*.json", "/status-json.xsl", ".DS_Store",
+)
+EXCL = [part for pattern in PROTECTED_PATHS for part in ("--exclude", pattern)]
 
 KEY_RE = re.compile(r"(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,})")
 
@@ -31,6 +38,14 @@ KEY_RE = re.compile(r"(?:-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|sk-
 def check() -> int:
     if not DIST.is_dir():
         print("dist/ missing — run `pnpm build` first", file=sys.stderr)
+        return 2
+    index = DIST / "index.html"
+    if not index.is_file() or not (DIST / "assets").is_dir():
+        print("dist/ is not a Vite build — index.html and assets/ are required", file=sys.stderr)
+        return 2
+    shell = index.read_text(errors="ignore")
+    if 'id="root"' not in shell or not re.search(r'src="/assets/[^"?]+\.js', shell):
+        print("dist/index.html is not the built React entrypoint", file=sys.stderr)
         return 2
     for path in DIST.rglob("*"):
         if path.is_file() and path.suffix in {".js", ".html", ".css", ".json"}:
@@ -42,15 +57,23 @@ def check() -> int:
     return 0
 
 
-def rsync(dry: bool) -> int:
-    cmd = [
+def rsync_command(source: pathlib.Path, destination: str, *, dry: bool = False) -> list[str]:
+    # A trailing slash copies the build contents into site/, never site/dist/.
+    return [
         "rsync", "-az", "--delete", "--delay-updates",
         *EXCL,
         *(["-n"] if dry else []),
-        f"{DIST}/", DEST,
+        str(source.resolve()) + "/", destination,
     ]
+
+
+def rsync(dry: bool) -> int:
+    rc = check()
+    if rc:
+        return rc
     with LOCK.open("w") as lock:
-        return subprocess.call(cmd)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return subprocess.call(rsync_command(DIST, DEST, dry=dry))
 
 
 def save() -> int:
@@ -58,12 +81,12 @@ def save() -> int:
     return subprocess.call(["rsync", "-az", *EXCL, DEST, str(ROLLBACK) + "/"])
 
 
-def head_check() -> int:
+def head_check(*, expect_react: bool = True) -> int:
     try:
         with urllib.request.urlopen(URL, timeout=10) as r:
             body = r.read().decode("utf-8", "ignore")
-            if 'id="root"' in body or 'src="/src/main.tsx"' in body or "/assets/main-" in body:
-                print("GET / OK — React shell present")
+            if 'id="root"' in body or (not expect_react and 'id="set"' in body):
+                print("GET / OK — expected site shell present")
                 return 0
             print("GET / returned unexpected markup", file=sys.stderr)
             return 4
@@ -89,10 +112,15 @@ def main() -> int:
             return rc
         return head_check()
     if cmd == "rollback":
-        rc = subprocess.call(["rsync", "-az", "--delete", *EXCL, str(ROLLBACK) + "/", DEST])
+        if not (ROLLBACK / "index.html").is_file():
+            print("rollback snapshot missing — refusing an empty --delete sync", file=sys.stderr)
+            return 2
+        with LOCK.open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            rc = subprocess.call(rsync_command(ROLLBACK, DEST))
         if rc:
             return rc
-        return head_check()
+        return head_check(expect_react=False)
     print(__doc__)
     return 1
 

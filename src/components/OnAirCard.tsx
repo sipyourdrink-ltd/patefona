@@ -1,90 +1,64 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import * as Popover from "@radix-ui/react-popover";
 import type { Prefs } from "../lib/usePreferences";
-import { t } from "../lib/i18n";
+import { I18N } from "../lib/i18n-full.ts";
 import { cn } from "../lib/cn";
-import { useNowPlaying } from "../lib/useNowPlaying";
+import type { Playback } from "../views/AirView";
 
-export function OnAirCard({ prefs }: { prefs: Prefs }) {
-  const s = t(prefs.lang);
-  const { now } = useNowPlaying(prefs.channel);
+export function OnAirCard({ prefs, playback }: { prefs: Prefs; playback: Playback }) {
+  const s = I18N[prefs.lang];
+  const { broadcast: { now, loading, error: metadataError }, engaged, status } = playback;
   const [reportOpen, setReportOpen] = useState(false);
-
+  const channelCopy = prefs.channel === "radio" ? s.playingRadio : prefs.channel === "kids" ? s.playingKids : prefs.channel === "tv1948" ? s.playingTv1948 : s.playingTv;
+  const playbackCopy = status === "playing" ? channelCopy : status === "loading" || status === "reconnecting" ? s.tuning : status === "paused" ? s.pausedNote : s[prefs.channel];
+  const failureCopy = prefs.channel === "kids" ? s.kidsOff : prefs.channel === "tv1948" ? s.tv1948Off : s.radioOff;
+  const reportUrl = (category: string) => {
+    const url = new URL("https://github.com/sipyourdrink-ltd/patefona/issues/new");
+    const ua = navigator.userAgent;
+    const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Other";
+    const os = /iP(?:hone|ad|od)/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "Other";
+    url.searchParams.set("title", `[Broadcast] ${category}`);
+    url.searchParams.set("body", `Category: ${category}\nChannel: ${prefs.channel}\nTrack: ${now?.title || "—"}\nReference: ${now?.ref || now?.videoId || "—"}\nHash: ${now?.hash || "—"}\nTone: ${playback.radio.lamp}\nBackground: ${playback.radio.bgMode}\nBrowser: ${browser}\nOS: ${os}\nTime: ${new Date().toISOString()}\n`);
+    return url.href;
+  };
   return (
-    <motion.section
-      className="onair onair--card"
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.24 }}
-    >
-      <div className="onair__head">
-        <div className="eyebrow">
-          {s.onAirNow} {now?.time && `· ${now.time}`}
-        </div>
-        <span className={cn("stamp", now ? "stamp--live" : "stamp--paused")}>
-          {now ? s.scheduled : "—"}
-        </span>
-      </div>
-
-      <h1 className="onair__program">{now?.programme || "—"}</h1>
-
+    <section className="onair onair--card" aria-busy={loading} aria-labelledby="onair-program">
+      <div className="onair__head"><div className="eyebrow">{s.onairNow}{now?.time && ` · ${now.time}`}</div><span className={cn("stamp", status === "playing" ? "stamp--live" : "stamp--paused")}>{status === "playing" ? s.live : status === "paused" ? s.paused : s.now}</span></div>
+      <h1 className="onair__program" id="onair-program">{now?.programme || s[prefs.channel]}</h1>
       <div className="onair__actions">
-        <button type="button" className="btn btn--primary btn--xl">
-          ▶ {s.tuneIn}
+        <button type="button" className="btn btn--primary btn--xl" onClick={playback.toggle} aria-busy={status === "loading" || status === "reconnecting"} disabled={prefs.channel === "tv" && !now?.videoId && !playback.broadcast.interstitial}>
+          <svg className="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{engaged ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="M6 3.5 17 10 6 16.5z" />}</svg> {engaged ? s.pause : s.tuneIn}
         </button>
-        <div className="seg seg--lg" role="radiogroup" aria-label="Channel">
-          <button type="button" role="radio" aria-checked={prefs.channel === "tv"} onClick={() => prefs.setChannel("tv")}>Empty-V</button>
-          <button type="button" role="radio" aria-checked={prefs.channel === "tv1948"} onClick={() => prefs.setChannel("tv1948")}>1948</button>
-          <button type="button" role="radio" aria-checked={prefs.channel === "radio"} onClick={() => prefs.setChannel("radio")}>Radio</button>
-          <button type="button" role="radio" aria-checked={prefs.channel === "kids"} onClick={() => prefs.setChannel("kids")}>Kids 0+</button>
+        <div className="seg seg--lg" role="radiogroup" aria-label={s.channelAria}>
+          {(["tv", "tv1948", "radio", "kids"] as const).map((channel) => <button type="button" role="radio" key={channel} aria-checked={prefs.channel === channel} onClick={() => prefs.setChannel(channel)}>{s[channel]}</button>)}
         </div>
       </div>
-
-      <div className="onair__now">
-        <div className="meta">{s.playing} · Radio · 13+</div>
-        <div className="onair__music">{now?.title || "—"}</div>
-        <div className="performer">{now?.artist || ""}</div>
-        {now?.licence && (
-          <div className="licence">
-            <span className="licence-badge">{now.licence}</span>{" "}
-            <a href="/credits">{s.credits}</a>
-          </div>
-        )}
+      <div className="onair__now" aria-live="polite" aria-atomic="true">
+        <div className="meta">{playbackCopy}</div>
+        <div className={cn("onair__music", loading && "is-loading")}>{now?.title || (loading ? s.tuning : "—")}</div>
+        {now?.artist && <div className="performer">{now.artist}</div>}
+        {now?.book && <p className="scene__book">{now.book}</p>}
+        {now?.licence && <div className="licence">{now.licenceUrl ? <a className="licence-badge" href={now.licenceUrl} target="_blank" rel="noopener noreferrer">{now.licence}</a> : <span className="licence-badge">{now.licence}</span>} <Link to="/credits">{s.credits}</Link></div>}
+        {now?.hash && <p className="meta"><code>#{now.hash.slice(0, 12)}</code></p>}
+        {(status === "loading" || status === "reconnecting") && <p className="notice is-loading" role="status">{s.tuning}…</p>}
+        {playback.error && <p className="notice is-error" role="alert">{prefs.channel === "tv" ? playback.error : failureCopy}</p>}
+        {metadataError && <p className="notice is-error" role="status">{metadataError}</p>}
       </div>
-
       <div className="onair__tools">
         <Popover.Root open={reportOpen} onOpenChange={setReportOpen}>
-          <Popover.Trigger asChild>
-            <button type="button" className="report-trigger" aria-expanded={reportOpen}>
-              <FlagIcon /> {s.somethingWrong}
-            </button>
-          </Popover.Trigger>
-          <Popover.Portal>
-            <Popover.Content className="report-pop" sideOffset={6}>
-              <div className="report-pop__head">
-                <div className="report-pop__lead">Report a problem with this broadcast</div>
-                <Popover.Close className="icon-btn report-pop__close" aria-label="Close">×</Popover.Close>
-              </div>
-              <div className="report-pop__chips">
-                <button type="button" className="chip">Wrong track</button>
-                <button type="button" className="chip">No audio</button>
-                <button type="button" className="chip">Metadata</button>
-              </div>
-              <Popover.Arrow />
-            </Popover.Content>
-          </Popover.Portal>
+          <Popover.Trigger asChild><button type="button" className="report-trigger" aria-expanded={reportOpen}><FlagIcon /> {s.reportBtn}</button></Popover.Trigger>
+          <Popover.Portal><Popover.Content className="report-pop" sideOffset={6}>
+            <div className="report-pop__head"><div className="report-pop__lead">{s.reportWhy}</div><Popover.Close className="icon-btn report-pop__close" aria-label={s.reportCloseAria}>×</Popover.Close></div>
+            <div className="report-pop__chips" aria-label={s.reportCatAria}>
+              {(["repeat", "level", "track", "other"] as const).map((category) => <a className="chip" key={category} href={reportUrl(s[`reportCat_${category}`])} target="_blank" rel="noopener noreferrer">{s[`reportCat_${category}`]}</a>)}
+            </div><Popover.Arrow />
+          </Popover.Content></Popover.Portal>
         </Popover.Root>
       </div>
-    </motion.section>
+    </section>
   );
 }
-
 function FlagIcon() {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-      <line x1="4" y1="22" x2="4" y2="15" />
-    </svg>
-  );
+  return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></svg>;
 }

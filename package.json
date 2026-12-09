@@ -7,9 +7,13 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test app/site/test_*.mjs",
+    "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test:legacy": "node --test app/site/test_*.mjs",
+    "test:e2e": "playwright test",
+    "check": "pnpm lint && pnpm test && pnpm test:legacy && pnpm build",
+    "capture": "node scripts/capture-preview.mjs"
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-alpha.4",

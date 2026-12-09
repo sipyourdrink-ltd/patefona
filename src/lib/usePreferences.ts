@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type Lang = "ru" | "en";
 export type Theme = "light" | "dark" | "system";
@@ -6,12 +6,15 @@ export type Variant = "atelier" | "console" | "editorial";
 export type Skin = "tr1948" | "ap1926" | "plain";
 export type Channel = "radio" | "kids" | "tv" | "tv1948";
 
-export interface Prefs {
+interface Values {
   lang: Lang;
   theme: Theme;
   variant: Variant;
   skin: Skin;
   channel: Channel;
+}
+
+export interface Prefs extends Values {
   setLang: (v: Lang) => void;
   setTheme: (v: Theme) => void;
   setVariant: (v: Variant) => void;
@@ -20,49 +23,65 @@ export interface Prefs {
 }
 
 const KEY = "patefona:prefs";
+const allowed = {
+  lang: ["ru", "en"],
+  theme: ["light", "dark", "system"],
+  variant: ["atelier", "console", "editorial"],
+  skin: ["tr1948", "ap1926", "plain"],
+  channel: ["radio", "kids", "tv", "tv1948"],
+} as const;
+const defaults: Values = { lang: "ru", theme: "light", variant: "atelier", skin: "tr1948", channel: "radio" };
 
-interface Stored {
-  lang?: Lang;
-  theme?: Theme;
-  variant?: Variant;
-  skin?: Skin;
-  channel?: Channel;
-}
-
-function readStored(): Stored {
+function read(key: string): unknown {
   try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Stored) : {};
+    const raw = localStorage.getItem(key);
+    return raw === null ? undefined : JSON.parse(raw);
   } catch {
-    return {};
+    return undefined;
   }
 }
 
-export function usePreferences(): Prefs {
+export function initialPreferences(): Values {
+  const candidate = read(KEY);
+  const stored = candidate && typeof candidate === "object" && !Array.isArray(candidate)
+    ? candidate as Record<string, unknown> : {};
   const params = new URLSearchParams(window.location.search);
-  const initial = readStored();
+  // Read published channel links before App normalizes the legacy hash router.
+  // Otherwise that passive redirect looks like a new, persistable selection.
+  const legacyRoute = window.location.hash.slice(1).split(/[/?]/, 1)[0];
+  const legacyChannel = (allowed.channel as readonly string[]).includes(legacyRoute) ? legacyRoute : undefined;
+  const values = { ...defaults };
+  for (const key of Object.keys(defaults) as (keyof Values)[]) {
+    // Query links take precedence; invalid input falls through to a valid saved choice.
+    const choices = [params.get(key), key === "channel" ? legacyChannel : undefined, stored[key], read(`patefona:${key}`), defaults[key]];
+    const value = choices.find((item) => typeof item === "string" && (allowed[key] as readonly string[]).includes(item));
+    (values as unknown as Record<string, unknown>)[key] = value;
+  }
+  return values;
+}
 
-  const [lang, setLangState] = useState<Lang>((params.get("lang") as Lang) || initial.lang || "ru");
-  const [theme, setThemeState] = useState<Theme>(initial.theme || "light");
-  const [variant, setVariantState] = useState<Variant>(initial.variant || "atelier");
-  const [skin, setSkinState] = useState<Skin>(initial.skin || "tr1948");
-  const [channel, setChannelState] = useState<Channel>(
-    (params.get("channel") as Channel) || initial.channel || "radio"
-  );
+export function usePreferences(): Prefs {
+  const [values, setValues] = useState(initialPreferences);
+  const [chosen, setChosen] = useState(false);
+  const current = useRef(values);
+  current.current = values;
 
   useEffect(() => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify({ lang, theme, variant, skin, channel }));
-    } catch {
-      /* ignore */
-    }
-  }, [lang, theme, variant, skin, channel]);
+    // Match the legacy privacy contract: a passive visit does not write storage.
+    if (!chosen) return;
+    try { localStorage.setItem(KEY, JSON.stringify(values)); } catch { /* Private-mode storage is optional. */ }
+  }, [values, chosen]);
 
-  const setLang = useCallback((v: Lang) => setLangState(v), []);
-  const setTheme = useCallback((v: Theme) => setThemeState(v), []);
-  const setVariant = useCallback((v: Variant) => setVariantState(v), []);
-  const setSkin = useCallback((v: Skin) => setSkinState(v), []);
-  const setChannel = useCallback((v: Channel) => setChannelState(v), []);
+  const update = useCallback(<K extends keyof Values>(key: K, value: Values[K]) => {
+    if (!(allowed[key] as readonly string[]).includes(value) || current.current[key] === value) return;
+    setChosen(true);
+    setValues((previous) => ({ ...previous, [key]: value }));
+  }, []);
+  const setLang = useCallback((v: Lang) => update("lang", v), [update]);
+  const setTheme = useCallback((v: Theme) => update("theme", v), [update]);
+  const setVariant = useCallback((v: Variant) => update("variant", v), [update]);
+  const setSkin = useCallback((v: Skin) => update("skin", v), [update]);
+  const setChannel = useCallback((v: Channel) => update("channel", v), [update]);
 
-  return { lang, theme, variant, skin, channel, setLang, setTheme, setVariant, setSkin, setChannel };
+  return { ...values, setLang, setTheme, setVariant, setSkin, setChannel };
 }

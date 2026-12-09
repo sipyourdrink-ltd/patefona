@@ -1,50 +1,30 @@
-import React from "react";
 import type { Prefs, Variant, Skin } from "../lib/usePreferences";
-import { t } from "../lib/i18n";
-import { cn } from "../lib/cn";
+import { I18N } from "../lib/i18n-full.ts";
 
-const VARIANTS: { id: Variant; label: string }[] = [
-  { id: "atelier", label: "Atelier" },
-  { id: "console", label: "Console" },
-  { id: "editorial", label: "Folio" },
-];
-
-const SKINS: { id: Skin; label: string }[] = [
-  { id: "tr1948", label: "1948 radiogram" },
-  { id: "ap1926", label: "1926 control room" },
-  { id: "plain", label: "Plain" },
-];
+const VARIANTS: Variant[] = ["atelier", "console", "editorial"];
+const SKINS: Skin[] = ["tr1948", "ap1926", "plain"];
 
 export function VariantSwitch({ prefs }: { prefs: Prefs }) {
-  const s = t(prefs.lang);
-  return (
-    <>
-      <div className="variants" role="radiogroup" aria-label={s.variant}>
-        {VARIANTS.map((v) => (
-          <button
-            key={v.id}
-            type="button"
-            role="radio"
-            aria-checked={prefs.variant === v.id}
-            onClick={() => prefs.setVariant(v.id)}
-          >
-            {v.label}
-          </button>
-        ))}
-      </div>
-      <div className="skins" role="radiogroup" aria-label={s.era}>
-        {SKINS.map((sk) => (
-          <button
-            key={sk.id}
-            type="button"
-            role="radio"
-            aria-checked={prefs.skin === sk.id}
-            onClick={() => prefs.setSkin(sk.id)}
-          >
-            {sk.label}
-          </button>
-        ))}
-      </div>
-    </>
-  );
+  const t = I18N[prefs.lang];
+  function move<T>(event: React.KeyboardEvent, values: T[], index: number, change: (value: T) => void) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0 : event.key === "End" ? values.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + values.length) % values.length;
+    change(values[next]);
+    (event.currentTarget.parentElement?.children[next] as HTMLButtonElement)?.focus();
+  }
+  return <>
+    <div className="variants" role="radiogroup" aria-label={t.variantAria}>
+      {VARIANTS.map((variant, index) => <button key={variant} type="button" role="radio"
+        aria-checked={prefs.variant === variant} tabIndex={prefs.variant === variant ? 0 : -1}
+        title={t[`variantNote_${variant}`]} onClick={() => prefs.setVariant(variant)}
+        onKeyDown={(event) => move(event, VARIANTS, index, prefs.setVariant)}>{t[`variant_${variant}`]}</button>)}
+    </div>
+    <div className="skins" role="radiogroup" aria-label={t.skinsAria}>
+      {SKINS.map((skin, index) => <button key={skin} type="button" role="radio"
+        aria-checked={prefs.skin === skin} tabIndex={prefs.skin === skin ? 0 : -1}
+        title={t[`skinNote_${skin}`]} aria-label={t[`skin_${skin}`]} onClick={() => prefs.setSkin(skin)}
+        onKeyDown={(event) => move(event, SKINS, index, prefs.setSkin)}>{t[`skinShort_${skin}`]}<small>{t[`skinSub_${skin}`]}</small></button>)}
+    </div>
+  </>;
 }

@@ -2,7 +2,8 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { SyntheticEvent } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "../lib/cn";
-import { I18N } from "../lib/i18n-full.js";
+import { I18N } from "../lib/i18n-full.ts";
+import { UI_STATES } from "../lib/i18n";
 import type { Lang, Prefs } from "../lib/usePreferences";
 
 type Copy = (typeof I18N)[Lang];
@@ -294,26 +295,30 @@ export function ShowcaseView({
   const { lang } = prefs;
   const t = I18N[lang];
   const [manifest, setManifest] = useState<ShowcaseManifest>();
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [attempt, setAttempt] = useState(0);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const controller = new AbortController();
     const root = rootRef.current;
+    setStatus("loading");
     void fetch("/data/showcase.json", { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Showcase failed to load");
         return response.json();
       })
       .then((data: ShowcaseManifest) => {
-        if (!controller.signal.aborted) setManifest(data);
+        if (!Array.isArray(data?.items)) throw new Error("Invalid showcase manifest");
+        if (!controller.signal.aborted) { setManifest(data); setStatus("ready"); }
       })
-      .catch(() => {});
+      .catch(() => { if (!controller.signal.aborted) setStatus("error"); });
     return () => {
       controller.abort();
       pausePlayers(root);
     };
-  }, []);
+  }, [attempt]);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -381,12 +386,14 @@ export function ShowcaseView({
         ))}
       </div>
 
-      {visible.length ? (
+      {status === "loading" ? <div role="status"><p className="meta">{UI_STATES[lang].loading}</p><div className="sc-list" aria-hidden="true"><div className="skeleton sc-skeleton" /><div className="skeleton sc-skeleton" /></div></div>
+        : status === "error" ? <div className="notice notice--error" role="alert"><p>{t.netError}</p><button className="btn btn--ghost" type="button" onClick={() => setAttempt((value) => value + 1)}>{t.studioRefreshBtn}</button></div>
+        : visible.length ? (
         <ul className="stream-list sc-list" key={`${lang}:${filter}`}>
           {visible.map((item) => <ShowcaseCard key={item.id} item={item} lang={lang} base={base} t={t} />)}
         </ul>
       ) : (
-        <p className="notice is-empty">{t.showcaseEmpty}</p>
+        <p className="notice is-empty" role="status">{t.showcaseEmpty}</p>
       )}
       {copyNote && <p className="meta sc-legal-note">{copyNote}</p>}
       <Cc0DatasetCard lang={lang} />

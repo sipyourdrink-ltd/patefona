@@ -12,6 +12,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  frontend:
+    if: github.repository == 'sipyourdrink-ltd/patefona'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the pushed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Install pinned pnpm and frontend dependencies
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+      - name: Check types, React contracts and legacy compatibility
+        run: |
+          pnpm lint
+          pnpm test
+          pnpm test:legacy
+      - name: Install Chromium for browser tests
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Build and test the production preview
+        run: pnpm test:e2e
+
   ci-ok:
     if: github.repository == 'sipyourdrink-ltd/patefona'
     runs-on: ubuntu-24.04

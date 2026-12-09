@@ -627,7 +627,7 @@ class RadioController {
   }
 }
 
-export function useRadio(channel: Channel) {
+export function useRadio(channel: Channel, enabled = true) {
   const [state, setState] = useState<RadioState>(INITIAL_STATE);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
@@ -647,8 +647,9 @@ export function useRadio(channel: Channel) {
   }, []);
 
   useEffect(() => {
-    controller.current?.setChannel(channel);
-  }, [channel]);
+    if (enabled) controller.current?.setChannel(channel);
+    else controller.current?.pause();
+  }, [channel, enabled]);
 
   const play = useCallback(async () => { await controller.current?.play(); }, []);
   const pause = useCallback(() => controller.current?.pause(), []);
@@ -657,5 +658,6 @@ export function useRadio(channel: Channel) {
   const setTone = useCallback((lamp: ToneLamp) => controller.current?.setTone(lamp), []);
   const setBackgroundMode = useCallback((mode: BgMode) => controller.current?.setBackgroundMode(mode), []);
 
-  return { ...state, play, pause, setVolume, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef };
+  const dspAvailable = !usesNativeAudio() && Boolean(window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
+  return { ...state, play, pause, setVolume, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef, dspAvailable };
 }

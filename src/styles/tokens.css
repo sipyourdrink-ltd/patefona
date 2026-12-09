@@ -56,8 +56,8 @@
   --color-ink-3: #A39E93;
   --color-line: rgba(230, 226, 216, 0.09);
   --color-line-2: rgba(230, 226, 216, 0.20);
-  --color-link: #D49A5A;
-  --color-mustard: #D49A5A;
+  --color-link: #A8CCC3;
+  --color-mustard: #C9932E;
   --color-room: #141413;
   --color-room-2: #22211F;
   --color-room-3: #262624;
@@ -65,8 +65,7 @@
   --color-room-ink-2: #A39E93;
 }
 
-/* Legacy islands bridge — keeps app/site/style.css available for un-migrated DOM.
-   Loaded via @import at the top of this file. */
+/* Shared component rules are imported from legacy.css by main.tsx after these tokens. */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

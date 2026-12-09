@@ -1,0 +1,97 @@
+[
+  {
+    "id": "radio-warm",
+    "url": "https://patefona.com/radio-warm.mp3",
+    "spec": "128 kbps MP3 · Icecast",
+    "en": {
+      "title": "Radio · Valve / Warm",
+      "note": "Tuned for room & ceiling speakers — gentle harmonic warmth and tamed upper presence."
+    },
+    "ru": {
+      "title": "Radio · Ламповый / Тёплый",
+      "note": "Готовый баланс для колонок в зале и кофейне — мягкая середина без резких верхов."
+    }
+  },
+  {
+    "id": "radio-clean",
+    "url": "https://patefona.com/radio.mp3",
+    "spec": "128 kbps MP3 · Icecast",
+    "en": {
+      "title": "Radio · Clean",
+      "note": "Uncoloured archival transfer for hi-fi systems, headphones, or your own room EQ."
+    },
+    "ru": {
+      "title": "Radio · Чистый",
+      "note": "Прямой реставрированный поток без лампового окраса — для собственной акустики и эквалайзера."
+    }
+  },
+  {
+    "id": "radio-world-warm",
+    "url": "https://patefona.com/radio-world-warm.mp3",
+    "spec": "128 kbps MP3 · Icecast",
+    "en": {
+      "title": "Radio (World) · Pre-1926 recordings",
+      "note": "Pre-1926 archival recordings and open-licensed works with warm room voicing — writers are checked against the applicable copyright term; report any error to concerns@patefona.com."
+    },
+    "ru": {
+      "title": "Radio (Мир) · Записи до 1926 г.",
+      "note": "Архивные записи до 1926 г. и открытые лицензии с тёплым окрасом — авторы проверяются по сроку охраны; о любой неточности пишите на concerns@patefona.com."
+    }
+  },
+  {
+    "id": "tv-audio",
+    "url": "https://tv.patefona.com/tv/audio.m3u8",
+    "m3uHref": "https://tv.patefona.com/tv/patefona-tv-audio.m3u",
+    "spec": "128 kbps AAC · HLS",
+    "en": {
+      "title": "EMPTY-V: 1948 · Audio",
+      "note": "Audio-only accompaniment from the 24/7 early-cinema reel (frame-synced with EMPTY-V: 1948)."
+    },
+    "ru": {
+      "title": "EMPTY-V: 1948 · Аудио",
+      "note": "Звуковая дорожка круглосуточного киносеанса без видеопотока (синхронна с «EMPTY-V: 1948»)."
+    }
+  },
+  {
+    "id": "tv-live",
+    "url": "https://tv.patefona.com/tv/live.m3u8",
+    "m3uHref": "https://tv.patefona.com/tv/patefona-tv.m3u",
+    "spec": "4:3 Video · HLS",
+    "en": {
+      "title": "EMPTY-V: 1948 · KVN-49 Kinescope",
+      "note": "Silent cinema & early actualities framed in 1948 phosphor raster — built for wall projectors and mute screens."
+    },
+    "ru": {
+      "title": "EMPTY-V: 1948 · Кинескоп КВН-49",
+      "note": "Раннее немое кино и хроника 4:3 в кинескопной развёртке — для проектора на стену или экрана в зале."
+    }
+  },
+  {
+    "id": "radio-kids-warm",
+    "url": "https://patefona.com/radio-kids-warm.mp3",
+    "m3uHref": "https://patefona.com/patefona-kids.m3u",
+    "spec": "0+ · 128 kbps MP3 · Warm",
+    "en": {
+      "title": "Music Box 0+ · Warm",
+      "note": "Gentle instrumental classical, celesta & bedtime lullabies (-18 LUFS music-box bus)."
+    },
+    "ru": {
+      "title": "Music Box 0+ · Тёплый",
+      "note": "Инструментальная классика, челеста и колыбельные (бережный тракт шкатулки -18 LUFS)."
+    }
+  },
+  {
+    "id": "radio-kids-clean",
+    "url": "https://patefona.com/radio-kids.mp3",
+    "m3uHref": "https://patefona.com/patefona-kids.m3u",
+    "spec": "0+ · 128 kbps MP3 · Clean",
+    "en": {
+      "title": "Music Box 0+ · Clean",
+      "note": "Uncoloured -18 LUFS clean feed of gentle instrumental classical, celesta & bedtime lullabies."
+    },
+    "ru": {
+      "title": "Music Box 0+ · Чистый",
+      "note": "Прямой чистый поток (-18 LUFS) инструментальной классики, челесты и колыбельных без окраса."
+    }
+  }
+]

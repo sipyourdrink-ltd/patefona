@@ -34,7 +34,12 @@ export function useTvHls(src: string) {
 
   const play = useCallback(async () => {
     const element = videoRef.current;
-    if (!element || !src || stopRef.current) return;
+    if (!element || !src) return;
+    if (stopRef.current) {
+      try { await element.play(); }
+      catch (cause) { setError(cause instanceof Error ? cause.message : String(cause)); setStatus("error"); }
+      return;
+    }
     const video = element;
 
     let hls: Hls | undefined;
@@ -53,6 +58,7 @@ export function useTvHls(src: string) {
       stopRef.current = null;
       video.removeEventListener("playing", onPlaying);
       video.removeEventListener("waiting", onWaiting);
+      video.removeEventListener("pause", onPause);
       video.removeEventListener("canplay", onCanPlay);
       video.removeEventListener("error", onNativeError);
       hls?.destroy();
@@ -75,6 +81,8 @@ export function useTvHls(src: string) {
     function onWaiting() {
       if (!video.paused) setStatus("loading");
     }
+
+    function onPause() { if (!stopped) setStatus("paused"); }
 
     function onCanPlay() {
       if (resumeOnCanPlay) {
@@ -183,6 +191,7 @@ export function useTvHls(src: string) {
     video.crossOrigin = "anonymous";
     video.addEventListener("playing", onPlaying);
     video.addEventListener("waiting", onWaiting);
+    video.addEventListener("pause", onPause);
     video.addEventListener("canplay", onCanPlay);
     video.addEventListener("error", onNativeError);
 
@@ -202,5 +211,5 @@ export function useTvHls(src: string) {
 
   const toggleMute = useCallback(() => setMuted((value) => !value), []);
 
-  return { videoRef, status, error, play, pause, setVolume, toggleMute, volume, muted: muted || volume === 0 };
+  return { videoRef, status, error, play, pause, setVolume, toggleMute, volume, muted: muted || volume === 0, hasSource: Boolean(stopRef.current) };
 }

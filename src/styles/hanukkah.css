@@ -93,7 +93,7 @@
   margin: 0;
   color: #ead9b7;
   background: repeating-linear-gradient(0deg, #1d1915 0 2px, #201b17 2px 4px);
-  font-family: Georgia, serif;
+  font-family: var(--serif);
 }
 .hn-demo {
   max-width: 62rem;
@@ -187,7 +187,7 @@
   border: 2px solid #b89664;
   border-radius: 50%;
   background: conic-gradient(from 50deg, #604835, #36291f, #9b7a50, #604835);
-  transition: transform 0.4s, filter 0.4s;
+  transition: transform var(--t-slow) var(--ease), filter var(--t-slow) var(--ease);
 }
 .hn-scene:not([data-step="0"]) .hn-signal { transform: rotate(42deg); filter: brightness(1.45); }
 .hn-scene[data-step="2"] .hn-signal { transform: rotate(106deg); }
@@ -279,3 +279,34 @@
 .hn-demo-page .hn-spin { font-size: 24px; }
 .hn-demo-page .hn-footer { margin-top: 0.75rem; }
 .hn-demo-page #exhibit-result { white-space: pre-wrap; }
+
+/* The gallery shares the station's paper, ink and accessible theme tokens.
+   Brass shading is confined to the drawn instruments, never UI chrome. */
+.hn-demo-page { min-height: auto; color: var(--ink); background: var(--paper); font-family: var(--serif); }
+.hn-demo { max-width: 1120px; padding: var(--s-6) var(--gutter) var(--s-7); }
+.hn-demo a, .hn-demo-page .hn-toggle button, .hn-demo-page .hn-memo small { color: var(--link); }
+.hn-demo a:hover, .hn-demo a:focus-visible { color: var(--ink); }
+.hn-exhibit-header, .hn-exhibit-footer { border-color: var(--line); }
+.hn-kicker { color: var(--accent); font-family: var(--sans); }
+.hn-intro h1, .hn-scene h2 { color: var(--ink); font-family: var(--serif); }
+.hn-intro h1 { font-size: clamp(2.25rem, 5vw, 4.5rem); letter-spacing: -.035em; }
+.hn-intro > p:last-child { color: var(--ink-2); font-size: var(--fs-l); }
+.hn-exhibit-lamp, .hn-scene, .hn-tuner { background: var(--surface); border-color: var(--line-2); }
+.hn-exhibit-lamp { border-radius: var(--r-m) var(--r-m) 0 0; }
+.hn-scene { border-radius: 0 0 var(--r-m) var(--r-m); }
+.hn-exhibit-lamp label, .hn-night-label { color: var(--ink-2); }
+.hn-exhibit-lamp input { accent-color: var(--accent); }
+.hn-demo button { color: var(--ink); background: var(--paper); border-color: var(--line-2); border-radius: var(--r-xs); font-family: var(--sans); transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.hn-demo button:hover { background: var(--paper-2); border-color: var(--ink); }
+.hn-tuner button[aria-selected="true"], #exhibit-action { color: #F7F0DF; background: #9A2E24; border-color: #9A2E24; }
+#exhibit-action:hover, #exhibit-action:focus-visible { color: #F7F0DF; background: #7A221A; border-color: #7A221A; }
+.hn-bank:focus-visible, .hn-demo :focus-visible { outline-color: var(--focus); }
+#exhibit-result { color: var(--link); font-family: var(--sans); }
+.hn-art { background: var(--room); }
+.hn-machine { background: #2C2822; border-color: #C8BDA8; box-shadow: var(--sh-inset); border-radius: var(--r-m); }
+.hn-signal { transition: transform var(--t-slow) var(--ease), filter var(--t-slow) var(--ease); }
+.hn-memo { margin-top: var(--s-5); background: var(--surface); }
+.hn-exhibit-lamp .hn-tube { color: var(--ink-2); }
+.hn-exhibit-footer { font: 400 var(--fs-s)/1.5 var(--sans); }
+@media (prefers-reduced-motion: reduce) { .hn-demo *, .hn-demo *::before, .hn-demo *::after { transition: none !important; animation: none !important; } }
+.hn-demo-page .hn-oil { color: var(--ink-2); font-size: var(--fs-xs); }

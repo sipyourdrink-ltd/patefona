@@ -8,6 +8,7 @@ export interface YouTubePlayer {
   setVolume(volume: number): void;
   mute(): void;
   unMute(): void;
+  seekTo?(seconds: number, allowSeekAhead?: boolean): void;
 }
 
 interface YouTubeApi {
@@ -17,6 +18,7 @@ interface YouTubeApi {
       events: {
         onReady: (event: { target: YouTubePlayer }) => void;
         onError: (event: { data: number }) => void;
+        onStateChange?: (event: { data: number }) => void;
       };
     },
   ) => YouTubePlayer;
@@ -81,22 +83,30 @@ function loadYouTubeApi() {
 export function YouTubeFrame({
   videoId,
   onReady,
+  onStateChange,
+  onError,
 }: {
   videoId: string;
   onReady?: (player: YouTubePlayer) => void;
+  onStateChange?: (state: number) => void;
+  onError?: (message: string) => void;
 }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const onReadyRef = useRef(onReady);
+  const stateRef = useRef(onStateChange);
+  const errorRef = useRef(onError);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     onReadyRef.current = onReady;
-  }, [onReady]);
+    stateRef.current = onStateChange;
+    errorRef.current = onError;
+  }, [onReady, onStateChange, onError]);
 
   useEffect(() => {
     const mount = mountRef.current;
     setError(null);
-    if (!mount || !videoId) return;
+    if (!mount || !/^[\w-]{11}$/.test(videoId)) return;
 
     let active = true;
     let player: YouTubePlayer | undefined;
@@ -129,14 +139,19 @@ export function YouTubeFrame({
             if (active) onReadyRef.current?.(target);
           },
           onError: ({ data }) => {
-            if (active) setError(`YouTube error ${data}`);
+            if (active) {
+              setError(`YouTube error ${data}`);
+              errorRef.current?.(`YouTube error ${data}`);
+            }
           },
+          onStateChange: ({ data }) => { if (active) stateRef.current?.(data); },
         },
       });
     }).catch((cause: unknown) => {
       if (active) {
         iframe?.remove();
         setError(cause instanceof Error ? cause.message : String(cause));
+        errorRef.current?.(cause instanceof Error ? cause.message : String(cause));
       }
     });
 

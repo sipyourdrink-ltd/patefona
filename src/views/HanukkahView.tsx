@@ -157,6 +157,8 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
   const galleryHref = "#gallery";
   const nextLang = lang === "ru" ? "en" : "ru";
 
+  useEffect(() => setLang(prefs.lang), [prefs.lang]);
+
   useEffect(() => {
     const previous = document.title;
     document.title = lang === "ru" ? "Последний эфир · Патефона" : "The Last Broadcast · Patefona";
@@ -204,6 +206,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
     url.searchParams.set("lang", nextLang);
     window.history.replaceState(window.history.state, "", url);
     setLang(nextLang);
+    prefs.setLang(nextLang);
   }
 
   function toggleDecorations() {
@@ -219,7 +222,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
   function runExhibit() {
     setStep((previous) => previous === 1 ? 2 : 1);
     if (!reducedMotion) {
-      void signalMotion.start({ opacity: [0.3, 1], transition: { duration: 0.35 } });
+      void signalMotion.start({ opacity: [0.3, 1], transition: { duration: 0.24, ease: "easeOut" } });
     }
     void play(exhibit);
   }
@@ -230,7 +233,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
       void dreidelMotion.start({
         rotateY: [0, 360, 720],
         y: [0, -8, 0],
-        transition: { duration: 0.46, ease: "easeOut" },
+        transition: { duration: 0.42, ease: "easeOut" },
       });
     }
   }

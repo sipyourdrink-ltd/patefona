@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Channel, Lang } from "./usePreferences";
 import { I18N, PROGRAMS } from "./i18n-full.ts";
 import { localizeAuthor, localizeBook, localizeChapter } from "./i18nCatalog.ts";
@@ -39,8 +39,32 @@ function sceneMetadata(scene: Scene | undefined, lang: Lang) {
     scene: lang === "en" && scene.en?.scene ? scene.en.scene : scene.scene, grade: scene.grade };
 }
 
+interface IcecastSource { listenurl?: string; title?: string }
+type Region = "eu" | "world";
+
+function streamPath(value: unknown) {
+  if (typeof value !== "string" || !value) return "";
+  try {
+    const url = new URL(value, window.location.origin);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.pathname : "";
+  } catch { return ""; }
+}
+
+function icecastMetadata(sources: IcecastSource | IcecastSource[] | undefined, stream: string, channel: "radio" | "kids", region?: Region) {
+  const mount = /^\/radio(?:-(eu|world|kids))?(-warm)?\.mp3$/.exec(streamPath(stream));
+  if (!mount) return null;
+  // Public Radio aliases resolve at the edge. Use the region reported by primary metadata.
+  const scope = mount[1] || region;
+  if (!scope || (channel === "kids") !== (scope === "kids")) return null;
+  const path = "/radio-" + scope + (mount[2] || "") + ".mp3";
+  const list = Array.isArray(sources) ? sources : sources ? [sources] : [];
+  const matches = list.filter((source) => streamPath(source?.listenurl) === path);
+  const title = matches.length === 1 ? matches[0].title : undefined;
+  return typeof title === "string" && title.trim() ? { title, scope } : null;
+}
+
 /** radio.json is configuration; live titles come from nowplaying[-kids].json. */
-export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo?: string, playlistKey?: string) {
+export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo?: string, playlistKey?: string, activeAudio?: RefObject<HTMLAudioElement>) {
   const [state, setState] = useState({ ...pendingBroadcast, channel });
   const cache = useRef(new Map<string, unknown>());
   useEffect(() => {
@@ -48,6 +72,7 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
     const { signal } = controller;
     let timer: ReturnType<typeof setTimeout>;
     let expired = false;
+    let region: Region | undefined;
     setState({ ...pendingBroadcast, channel });
     async function json<T>(url: string, immutable = false): Promise<T> {
       if (immutable && cache.current.has(url)) return cache.current.get(url) as T;
@@ -154,14 +179,19 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         try {
           data = await json<Record<string, unknown>>(channel === "kids" ? "/nowplaying-kids.json" : "/nowplaying.json");
           if (typeof data.title !== "string" || !data.title.trim()) throw new Error("Missing live title");
+          region = data.scope === "eu" || data.scope === "world" ? data.scope : undefined;
         } catch {
           const statusPath = typeof config.status === "string" && /^\/(?!\/)/.test(config.status) ? config.status : "/status-json.xsl";
-          const status = await json<{ icestats?: { source?: Record<string, unknown> | Record<string, unknown>[] } }>(statusPath);
-          const sources = status.icestats?.source;
-          const list = Array.isArray(sources) ? sources : sources ? [sources] : [];
-          const match = list.find((source) => { const mount = new URL(String(source.listenurl || "/"), window.location.origin).pathname; return channel === "kids" ? /^\/radio-kids(?:-warm)?\.mp3$/.test(mount) : /^\/radio(?:-(?:eu|world))?(?:-warm)?\.mp3$/.test(mount); });
-          if (!match || typeof match.title !== "string" || !match.title.trim()) throw new Error(t.netError);
-          data = { title: match.title };
+          const status = await json<{ icestats?: { source?: IcecastSource | IcecastSource[] } }>(statusPath);
+          const configured = channel === "kids" ? "/radio-kids.mp3" : config.stream || "/radio.mp3";
+          const audio = activeAudio?.current;
+          const stream = audio?.currentSrc || audio?.getAttribute("src") || configured;
+          const match = icecastMetadata(status?.icestats?.source, stream, channel, region);
+          if (!match) {
+            if (!expired) setState((previous) => ({ ...previous, now: null, loading: false, error: t.netError }));
+            return;
+          }
+          data = match;
         }
         const [catalog, credits] = await Promise.all([catalogPromise, creditsPromise]);
         const ref = typeof data.ref === "string" ? data.ref : undefined;
@@ -179,6 +209,6 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
     }
     void poll();
     return () => { expired = true; controller.abort(); clearTimeout(timer); };
-  }, [channel, lang, selectedVideo, playlistKey]);
+  }, [channel, lang, selectedVideo, playlistKey, activeAudio]);
   return state.channel === channel ? state : pendingBroadcast;
 }

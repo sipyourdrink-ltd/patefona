@@ -29,11 +29,12 @@
     "hls.js": "^1.7.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0",
+    "react-router-dom": "^7.18.5",
     "tailwind-merge": "^2.5.5"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1",
+    "@serwist/vite": "9.6.0",
     "@tailwindcss/vite": "^4.0.0-alpha.25",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.1.0",
@@ -41,12 +42,12 @@
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "@vitejs/plugin-react": "^4.3.4",
-    "@vitest/ui": "^2.1.8",
+    "@vitest/ui": "4.1.12",
     "jsdom": "^25.0.1",
+    "serwist": "9.6.0",
     "tailwindcss": "^4.0.0-alpha.25",
     "typescript": "^5.7.2",
-    "vite": "^6.0.5",
-    "vite-plugin-pwa": "^0.21.1",
-    "vitest": "^2.1.8"
+    "vite": "^7.3.7",
+    "vitest": "4.1.12"
   }
 }

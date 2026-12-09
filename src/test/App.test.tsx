@@ -12,7 +12,7 @@ vi.mock("../views/AirView", () => ({
 }));
 
 function renderApp() {
-  return render(<BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><App /></BrowserRouter>);
+  return render(<BrowserRouter><App /></BrowserRouter>);
 }
 beforeEach(() => {
   localStorage.clear(); window.history.replaceState({}, "", "/air?lang=en");

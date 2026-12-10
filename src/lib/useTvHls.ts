@@ -5,6 +5,7 @@ import type { BgMode, ToneLamp } from "./useRadio";
 
 type TvTone = "clean" | "am";
 const AM_TRACK = "AM 1926";
+const trackName = (tone: TvTone) => tone === "am" ? AM_TRACK : "Clean";
 const backgroundModes = { off: "off", my_room: "room", living_room: "living", cafe: "cafe" } as const;
 type NativeTrack = { label: string; enabled: boolean };
 type NativeTracks = EventTarget & ArrayLike<NativeTrack>;
@@ -22,6 +23,7 @@ function prefersNativeHls() {
 export function useTvHls(src: string, amSrc = "") {
   const videoRef = useRef<HTMLVideoElement>(null);
   const stopRef = useRef<(() => void) | null>(null);
+  const switchTrackRef = useRef<((next: TvTone) => boolean) | null>(null);
   const [status, setStatus] = useState<TvStatus>("idle");
   const [error, setError] = useState<string | null>(null);
   const [volume, setVolumeState] = useState(0.8);
@@ -102,7 +104,7 @@ export function useTvHls(src: string, amSrc = "") {
     }
   });
 
-  const startTransport = useCallback(async function startTransport(tone: TvTone) {
+  const startTransport = useCallback(async function startTransport(initialTone: TvTone) {
     const element = videoRef.current;
     if (!element || !src) return;
     intendsPlayback.current = true;
@@ -112,11 +114,14 @@ export function useTvHls(src: string, amSrc = "") {
       return;
     }
     const video = element;
+    let tone = initialTone;
     const url = tone === "am" ? amSrc : src;
     const nativeTracks = (video as HTMLVideoElement & { audioTracks?: NativeTracks }).audioTracks;
-    let selectedAm = false;
+    let verifyTrack = tone === "am";
+    let selectedTrack = false;
+    let switchedInPlace = false;
     let lastProgress: number | undefined;
-    let amTimer: ReturnType<typeof setTimeout> | undefined;
+    let trackTimer: ReturnType<typeof setTimeout> | undefined;
     applyBackground(video, bgModeRef.current);
 
     let hls: Hls | undefined;
@@ -133,10 +138,11 @@ export function useTvHls(src: string, amSrc = "") {
     function stop() {
       stopped = true;
       intendsPlayback.current = false;
-      clearTimeout(amTimer);
+      clearTimeout(trackTimer);
       stopRef.current = null;
-      nativeTracks?.removeEventListener?.("addtrack", selectNativeAm);
-      video.removeEventListener("loadedmetadata", selectNativeAm);
+      switchTrackRef.current = null;
+      nativeTracks?.removeEventListener?.("addtrack", selectNativeTone);
+      video.removeEventListener("loadedmetadata", selectNativeTone);
       video.removeEventListener("timeupdate", onProgress);
       video.removeEventListener("playing", onPlaying);
       video.removeEventListener("waiting", onWaiting);
@@ -153,10 +159,10 @@ export function useTvHls(src: string, amSrc = "") {
       if (stopped) return;
       const wasPlaying = intendsPlayback.current;
       stop();
-      if (tone === "am" && wasPlaying) {
+      if ((tone === "am" || switchedInPlace) && wasPlaying) {
         toneRef.current = "clean";
         setLamp("clean");
-        setAmFallback(true);
+        setAmFallback(tone === "am");
         void startTransport("clean");
         return;
       }
@@ -164,29 +170,54 @@ export function useTvHls(src: string, amSrc = "") {
       setStatus("error");
     }
 
-    function watchAm() {
-      clearTimeout(amTimer);
-      if (tone === "am") amTimer = setTimeout(() => fail("AM audio did not advance"), 15_000);
+    function watchTrack() {
+      clearTimeout(trackTimer);
+      if (verifyTrack && intendsPlayback.current) trackTimer = setTimeout(() => fail("Selected audio did not advance"), 15_000);
     }
-    function selectNativeAm() {
-      if (!usingNative || tone !== "am" || !nativeTracks) return;
+    function selectNativeTone() {
+      if (!usingNative || !verifyTrack || !nativeTracks) return;
       const tracks = Array.from(nativeTracks);
-      const candidates = tracks.filter((track) => track.label === AM_TRACK);
+      const candidates = tracks.filter((track) => track.label === trackName(tone));
       if (candidates.length !== 1) return;
       for (const track of tracks) track.enabled = track === candidates[0];
-      selectedAm = candidates[0].enabled;
+      selectedTrack = candidates[0].enabled;
+    }
+    function switchTrack(next: TvTone) {
+      const tracks = usingNative
+        ? Array.from(nativeTracks ?? [], (track) => ({ name: track.label, groupId: undefined }))
+        : hls?.audioTracks;
+      if (!tracks || (usingNative && tracks.length !== 2)) return false;
+      const clean = tracks.filter((track) => track.name === "Clean");
+      const am = tracks.filter((track) => track.name === AM_TRACK);
+      if (clean.length !== 1 || am.length !== 1) return false;
+      if (!usingNative && (!clean[0].groupId || clean[0].groupId !== am[0].groupId)) return false;
+      // Both renditions belong to the attached presentation. Keep its media
+      // clock, video buffer, output level and MediaElementAudioSourceNode.
+      tone = next;
+      verifyTrack = true;
+      selectedTrack = false;
+      switchedInPlace = true;
+      lastProgress = video.currentTime;
+      setStatus("loading");
+      try {
+        if (usingNative) selectNativeTone();
+        else if (hls) hls.audioTrack = tracks.findIndex((track) => track.name === trackName(next));
+      } catch { return false; }
+      watchTrack();
+      return true;
     }
     function onProgress() {
-      if (!selectedAm || stopped || video.paused || video.seeking || video.readyState < 2) return;
+      if (!verifyTrack || !selectedTrack || stopped || video.paused || video.seeking || video.readyState < 2) return;
       if (lastProgress === undefined || video.currentTime < lastProgress) lastProgress = video.currentTime;
       if (video.currentTime - lastProgress < 1) return;
       lastProgress = video.currentTime;
       setStatus("playing");
-      watchAm();
+      if (tone === "clean") verifyTrack = false;
+      watchTrack();
     }
     function onPlaying() {
       intendsPlayback.current = true;
-      if (tone === "am") { selectNativeAm(); watchAm(); }
+      if (verifyTrack) { selectNativeTone(); watchTrack(); }
       else setStatus("playing");
     }
 
@@ -197,7 +228,7 @@ export function useTvHls(src: string, amSrc = "") {
     function onPause() {
       if (stopped) return;
       intendsPlayback.current = false;
-      clearTimeout(amTimer);
+      clearTimeout(trackTimer);
       setStatus("paused");
     }
 
@@ -260,18 +291,16 @@ export function useTvHls(src: string, amSrc = "") {
             lowLatencyMode: false,
           });
           hls = player;
-          if (tone === "am") {
-            player.on(HlsPlayer.Events.AUDIO_TRACKS_UPDATED, () => {
-              if (stopped) return;
-              const matches = player.audioTracks.filter((track) => track.name === AM_TRACK);
-              if (matches.length !== 1) { fail("Missing or ambiguous AM audio track"); return; }
-              const index = player.audioTracks.indexOf(matches[0]);
-              if (player.audioTrack !== index) player.audioTrack = index;
-            });
-            player.on(HlsPlayer.Events.FRAG_BUFFERED, (_event, { frag }) => {
-              if (!stopped && frag.type === "audio" && frag.level === player.audioTrack && player.audioTracks[frag.level]?.name === AM_TRACK) selectedAm = true;
-            });
-          }
+          player.on(HlsPlayer.Events.AUDIO_TRACKS_UPDATED, () => {
+            if (stopped || !verifyTrack) return;
+            const matches = player.audioTracks.filter((track) => track.name === trackName(tone));
+            if (matches.length !== 1) { fail("Missing or ambiguous audio track"); return; }
+            const index = player.audioTracks.indexOf(matches[0]);
+            if (player.audioTrack !== index) player.audioTrack = index;
+          });
+          player.on(HlsPlayer.Events.FRAG_BUFFERED, (_event, { frag }) => {
+            if (!stopped && verifyTrack && frag.type === "audio" && frag.level === player.audioTrack && player.audioTracks[frag.level]?.name === trackName(tone)) selectedTrack = true;
+          });
 
           player.on(HlsPlayer.Events.MANIFEST_PARSED, () => {
             if (stopped || manifestParsed) return;
@@ -323,12 +352,11 @@ export function useTvHls(src: string, amSrc = "") {
     setStatus("loading");
     video.playsInline = true;
     video.crossOrigin = "anonymous";
-    if (tone === "am") {
-      nativeTracks?.addEventListener?.("addtrack", selectNativeAm);
-      video.addEventListener("loadedmetadata", selectNativeAm);
-      video.addEventListener("timeupdate", onProgress);
-      watchAm();
-    }
+    switchTrackRef.current = switchTrack;
+    nativeTracks?.addEventListener?.("addtrack", selectNativeTone);
+    video.addEventListener("loadedmetadata", selectNativeTone);
+    video.addEventListener("timeupdate", onProgress);
+    watchTrack();
     video.addEventListener("playing", onPlaying);
     video.addEventListener("waiting", onWaiting);
     video.addEventListener("pause", onPause);
@@ -347,6 +375,7 @@ export function useTvHls(src: string, amSrc = "") {
     setAmFallback(false);
     if (stopRef.current) {
       const resume = intendsPlayback.current;
+      if (resume && switchTrackRef.current?.(tone)) return;
       stopRef.current();
       if (resume) void startTransport(tone);
     }

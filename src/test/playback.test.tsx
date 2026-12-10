@@ -415,6 +415,47 @@ describe("TV1948 native audio renditions", () => {
     expect(video.play).toHaveBeenCalledTimes(1);
     expect(video.hasAttribute("src")).toBe(false);
   });
+  it("switches a verified native track pair in place through rapid choices, mute and pause", async () => {
+    const { result, video, tracks } = receiver();
+    await act(() => result.current.play());
+    video.currentTime = 6.224;
+    act(() => video.dispatchEvent(new Event("playing")));
+    act(() => { result.current.setVolume(0.4); result.current.toggleMute(); });
+    act(() => result.current.setTone("am"));
+    expect(tracks.map((track) => track.enabled)).toEqual([false, true]);
+    act(() => result.current.setTone("clean"));
+    expect(tracks.map((track) => track.enabled)).toEqual([true, false]);
+    act(() => result.current.setTone("am"));
+    expect(result.current.status).toBe("loading");
+    expect(video.currentTime).toBe(6.224);
+    expect(video.play).toHaveBeenCalledOnce();
+    expect(video.load).not.toHaveBeenCalled();
+    expect(video.muted).toBe(true);
+    expect(video.volume).toBe(0.4);
+    act(() => { video.currentTime = 7.4; video.dispatchEvent(new Event("timeupdate")); });
+    expect(result.current.status).toBe("playing");
+    act(() => result.current.pause());
+    act(() => result.current.setTone("clean"));
+    await act(() => vi.advanceTimersByTimeAsync(16_000));
+    expect(video.hasAttribute("src")).toBe(false);
+    expect(result.current.status).toBe("paused");
+    expect(result.current.amFallback).toBe(false);
+    expect(video.play).toHaveBeenCalledOnce();
+  });
+  it("recovers once to the dedicated Clean source if an in-place AM track stalls", async () => {
+    const { result, video } = receiver();
+    await act(() => result.current.play());
+    act(() => video.dispatchEvent(new Event("playing")));
+    act(() => result.current.setTone("am"));
+    expect(video.play).toHaveBeenCalledOnce();
+    await act(() => vi.advanceTimersByTimeAsync(16_000));
+    expect(result.current.amFallback).toBe(true);
+    expect(result.current.lamp).toBe("clean");
+    expect(video.getAttribute("src")).toBe("/clean.m3u8");
+    expect(video.play).toHaveBeenCalledTimes(2);
+    await act(() => vi.advanceTimersByTimeAsync(16_000));
+    expect(video.play).toHaveBeenCalledTimes(2);
+  });
   it("falls back once when AM is ambiguous or stalls, and cancels the watchdog on pause", async () => {
     const { result, video, tracks } = receiver(["Clean", "AM 1926", "AM 1926"]);
     act(() => result.current.setTone("am"));

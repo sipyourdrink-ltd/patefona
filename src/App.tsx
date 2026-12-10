@@ -65,9 +65,7 @@ export function App() {
       <TopBar prefs={prefs} />
       <HanukkahDecor part="header" />
       <main id="main" className="pf-main" tabIndex={-1}>
-        <div hidden={!airActive} style={airActive ? undefined : { display: "none" }}>
-          <AirView prefs={prefs} active={airActive} />
-        </div>
+        <AirView prefs={prefs} active={airActive} />
         <Suspense fallback={<div className="page skeleton" role="status" aria-busy="true">{UI_STATES[prefs.lang].loading}</div>}>
         <Routes>
           <Route path="/" element={<Navigate to={`/air${location.search}${location.hash}`} replace />} />

@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
 import { ListeningBar } from "../components/ListeningBar";
+import { SystemAudioControls } from "../components/VolumeControl";
+import { applyMediaLevel, usesSystemVolume } from "../lib/audioCapabilities";
 import { PlayerSet } from "../components/PlayerSet";
 import { OnAirCard } from "../components/OnAirCard";
 import { ProgrammeGrid } from "../components/ProgrammeGrid";
@@ -24,7 +26,7 @@ function useTvInterstitial(cue: TvInterstitial | undefined, enabled: boolean, vo
   const [videoShowing, setVideoShowing] = useState(false);
   useEffect(() => {
     const media = mediaRef.current;
-    if (media) { media.volume = Math.max(0, Math.min(1, volume * (media instanceof HTMLAudioElement ? 0.85 : 1))); media.muted = muted || volume === 0; }
+    if (media) applyMediaLevel(media, volume * (media instanceof HTMLAudioElement ? 0.85 : 1), muted);
     if (gainRef.current) gainRef.current.gain.value = muted ? 0 : 0.16 * volume;
   }, [volume, muted]);
   useEffect(() => {
@@ -68,8 +70,7 @@ function useTvInterstitial(cue: TvInterstitial | undefined, enabled: boolean, vo
       release();
       source = media; mediaRef.current = media;
       media.preload = "auto";
-      media.volume = Math.max(0, Math.min(1, levels.current.volume * (video ? 1 : 0.85)));
-      media.muted = levels.current.muted || levels.current.volume === 0;
+      applyMediaLevel(media, levels.current.volume * (video ? 1 : 0.85), levels.current.muted);
       const offset = video ? cue!.videoOffset || 0 : Math.max(0, Date.now() / 1000 - cue!.startsAt);
       const seek = () => { if (!disposed && offset > 0.35) { try { media.currentTime = Math.min(offset, Math.max(0, (video ? cue!.videoDuration || Infinity : media.duration) - 1)); } catch { /* Metadata may not yet contain a seek range. */ } } };
       const playing = () => { if (!disposed) { setStatus("playing"); setVideoShowing(video); } };
@@ -99,7 +100,12 @@ function useTvInterstitial(cue: TvInterstitial | undefined, enabled: boolean, vo
       if (context && context.state !== "closed") void context.close().catch(() => {});
     };
   }, [cue?.key, cue?.video, cue?.audio, enabled]);
-  return { videoRef, videoShowing, status, active: enabled && Boolean(cue) };
+  return { videoRef, mediaRef, videoShowing, status, active: enabled && Boolean(cue) };
+}
+
+function readMute(player: YouTubePlayer) {
+  try { return player.isMuted?.() ?? null; }
+  catch { return null; }
 }
 
 function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: string | undefined, playlistKey: string | undefined, selectedOffset: number, playRequest: string | null, onNextVideo: (video: string) => void) {
@@ -110,6 +116,9 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   const tv = useTvHls(prefs.channel === "tv1948" ? TV_HLS_URL : "", prefs.channel === "tv1948" ? TV_AM_HLS_URL : "");
   const youtube = useRef<YouTubePlayer | null>(null);
   const youtubeIntent = useRef(false);
+  const [iframeMuted, setIframeMuted] = useState<boolean | null>(null);
+  const muteCheck = useRef<ReturnType<typeof setTimeout>>();
+  const hardware = usesSystemVolume();
   const continueQueue = useRef<string>();
   const consumedRequest = useRef<string | null>(null);
   const youtubeStartTimer = useRef<ReturnType<typeof setTimeout>>();
@@ -126,6 +135,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   useEffect(() => () => {
     clearTimeout(youtubeStartTimer.current);
     youtubeIntent.current = false;
+    clearTimeout(muteCheck.current);
     youtube.current = null;
   }, []);
 
@@ -133,7 +143,9 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
     clearTimeout(youtubeStartTimer.current);
     youtubeIntent.current = false;
     youtube.current?.pauseVideo();
+    clearTimeout(muteCheck.current);
     youtube.current = null;
+    setIframeMuted(null);
     setYoutubeRequested(false);
     setYoutubeStatus("paused");
   }, []);
@@ -148,10 +160,28 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   }, [active, stopYoutube, tv.pause]);
   useEffect(() => {
     clearTimeout(youtubeStartTimer.current);
+    clearTimeout(muteCheck.current);
     youtube.current = null;
+    setIframeMuted(null);
     setYoutubeError(null);
     if (youtubeRequested) setYoutubeStatus(youtubeIntent.current ? "loading" : "paused");
   }, [broadcast.now?.videoId]);
+  // A timer, a second tap and a queue request must obey the same mute
+  // preference. Verify before seeking too, since seeking can start playback.
+  const savedMute = useRef(radio.muted);
+  savedMute.current = radio.muted;
+  const canStartYoutube = useCallback((player: YouTubePlayer) => {
+    if (!hardware || !savedMute.current || readMute(player) === true) return true;
+    try { player.mute(); } catch { /* The iframe may require a direct tap. */ }
+    if (readMute(player) === true) {
+      setIframeMuted(true);
+      return true;
+    }
+    youtubeIntent.current = false;
+    setYoutubeStatus("paused");
+    setIframeMuted(null);
+    return false;
+  }, [hardware]);
   useEffect(() => {
     if (!active || prefs.channel !== "tv" || !playRequest || consumedRequest.current === playRequest || !broadcast.now?.selected || broadcast.now.videoId !== selectedVideo) return;
     consumedRequest.current = playRequest;
@@ -159,23 +189,51 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
     setYoutubeError(null);
     setYoutubeStatus("loading");
     setYoutubeRequested(true);
-    youtube.current?.playVideo();
-  }, [active, prefs.channel, playRequest, broadcast.now?.videoId, broadcast.now?.selected, selectedVideo]);
+    if (youtube.current && canStartYoutube(youtube.current)) youtube.current.playVideo();
+  }, [active, prefs.channel, playRequest, broadcast.now?.videoId, broadcast.now?.selected, selectedVideo, canStartYoutube]);
   useEffect(() => {
     tv.setVolume(radio.muted ? 0 : radio.volume);
     const player = youtube.current;
-    if (!player) return;
+    if (!player || hardware) return;
     player.setVolume(radio.volume * 100);
     if (radio.muted) player.mute(); else player.unMute();
-  }, [radio.volume, radio.muted, tv.setVolume, youtubeStatus]);
+  }, [radio.volume, radio.muted, tv.setVolume, hardware]);
+
+  // Apply unmute in the original tap. On iOS the iframe owns its gain and
+  // may decline commands. Only display a mute state it has acknowledged.
+  function toggleSound() {
+    if (prefs.channel === "tv" && !interstitial.active) {
+      const player = youtube.current;
+      if (!player || iframeMuted === null) return;
+      const target = !iframeMuted;
+      clearTimeout(muteCheck.current);
+      try {
+        if (target) player.mute(); else player.unMute();
+        muteCheck.current = setTimeout(() => {
+          if (youtube.current !== player) return;
+          const actual = readMute(player);
+          setIframeMuted(actual === target ? actual : null);
+          if (actual === target && actual !== radio.muted) radio.toggleMute();
+        }, 400);
+      } catch { setIframeMuted(null); }
+      return;
+    }
+    const media = prefs.channel === "tv1948" ? tv.videoRef.current : interstitial.mediaRef.current;
+    if (media) media.muted = !radio.muted;
+    radio.toggleMute();
+  }
 
   const onYoutubeReady = useCallback((player: YouTubePlayer) => {
     youtube.current = player;
-    player.setVolume(radio.volume * 100);
-    if (radio.muted) player.mute(); else player.unMute();
+    if (!hardware) {
+      player.setVolume(radio.volume * 100);
+      if (radio.muted) player.mute(); else player.unMute();
+    } else {
+      setIframeMuted(readMute(player));
+    }
     const startsAt = nowRef.current?.startsAt;
     const start = () => {
-      if (youtube.current !== player || !youtubeIntent.current) return;
+      if (youtube.current !== player || !youtubeIntent.current || !canStartYoutube(player)) return;
       if (startsAt) player.seekTo?.(Math.max(0, Date.now() / 1000 - startsAt), true);
       else if (nowRef.current?.selected && offsetRef.current > 0) player.seekTo?.(Math.min(offsetRef.current, Math.max(0, (nowRef.current.duration || 86_400) - 1)), true);
       player.playVideo();
@@ -184,8 +242,9 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
     // A jingle may advertise the next scheduled video. Never start that music early.
     if (startsAt && startsAt * 1000 > Date.now()) youtubeStartTimer.current = setTimeout(start, startsAt * 1000 - Date.now());
     else start();
-  }, [radio.volume, radio.muted]);
+  }, [hardware, radio.volume, radio.muted, canStartYoutube]);
   const onYoutubeState = useCallback((state: number) => {
+    if (hardware && youtube.current) setIframeMuted(readMute(youtube.current));
     if (state === 1) youtubeIntent.current = true;
     if (state === 2) youtubeIntent.current = false;
     if (state === 0 && youtubeIntent.current) {
@@ -199,7 +258,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
       }
     }
     setYoutubeStatus(state === 1 ? "playing" : state === 3 ? "loading" : state === 2 || state === 0 ? "paused" : "loading");
-  }, [onNextVideo]);
+  }, [onNextVideo, hardware]);
   const onYoutubeError = useCallback((error: string) => { setYoutubeError(error); setYoutubeStatus("error"); }, []);
 
   const status = audioChannel ? radio.status : prefs.channel === "tv1948" ? tv.status : interstitial.active ? interstitial.status : youtubeStatus;
@@ -214,8 +273,9 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
       setYoutubeStatus("loading");
       setYoutubeRequested(true);
       if (youtube.current) {
-        if (broadcast.now?.selected) youtube.current.playVideo();
-        else onYoutubeReady(youtube.current);
+        if (broadcast.now?.selected) {
+          if (canStartYoutube(youtube.current)) youtube.current.playVideo();
+        } else onYoutubeReady(youtube.current);
       }
     }
   };
@@ -225,7 +285,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
     else if (broadcast.interstitial) stopYoutube();
     else { clearTimeout(youtubeStartTimer.current); youtubeIntent.current = false; youtube.current?.pauseVideo(); setYoutubeStatus("paused"); }
   };
-  return { broadcast, radio, tv, interstitial, status, error, engaged, play, pause, toggle: engaged ? pause : play, youtubeRequested, onYoutubeReady, onYoutubeState, onYoutubeError, stopYoutube };
+  return { broadcast, radio, tv, interstitial, hardware, iframeMuted, toggleSound, status, error, engaged, play, pause, toggle: engaged ? pause : play, youtubeRequested, onYoutubeReady, onYoutubeState, onYoutubeError, stopYoutube };
 }
 export type Playback = ReturnType<typeof useBroadcastPlayback>;
 
@@ -302,7 +362,8 @@ export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boole
           <select className="tv-btn tv-era" value={prefs.skin} aria-label={s.skinsAria} onChange={(event) => prefs.setSkin(event.target.value as Prefs["skin"])}>
             {(["tr1948", "ap1926", "plain"] as const).map((skin) => <option value={skin} key={skin}>{s[`skin_${skin}`]}</option>)}
           </select>
-          <input type="range" min="0" max="100" value={Math.round(playback.radio.volume * 100)} aria-label={s.volume} onChange={(event) => playback.radio.setVolume(event.target.valueAsNumber / 100)} />
+          {playback.hardware ? <SystemAudioControls prefs={prefs} playback={playback} compact /> :
+            <input type="range" min="0" max="100" value={Math.round(playback.radio.volume * 100)} aria-label={s.volume} onChange={(event) => playback.radio.setVolume(event.target.valueAsNumber / 100)} />}
         </div>
       </>}
     </div>

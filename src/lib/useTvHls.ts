@@ -1,3 +1,4 @@
+import { prefersNativeAudio, applyMediaLevel } from "./audioCapabilities";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type Hls from "hls.js";
 import { BackgroundModeGraph } from "../../app/site/js/background-eq.js";
@@ -13,12 +14,6 @@ type TvGraph = { ctx: AudioContext; background: BackgroundModeGraph; source: Med
 const audioContextType = () => window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 
 type TvStatus = "idle" | "loading" | "playing" | "paused" | "error";
-
-function prefersNativeHls() {
-  const { platform, maxTouchPoints, userAgent } = navigator;
-  const isIOS = /iP(hone|ad|od)/.test(platform) || (platform === "MacIntel" && maxTouchPoints > 1);
-  return isIOS || /^((?!chrome|chromium|crios|fxios|fxa|edg|opr|opios|vivaldi|brave|duckduckgo|yandex|samsungbrowser|ucbrowser|android).)*safari/i.test(userAgent);
-}
 
 export function useTvHls(src: string, amSrc = "") {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -38,9 +33,9 @@ export function useTvHls(src: string, amSrc = "") {
   const graph = useRef<TvGraph | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const [graphFailed, setGraphFailed] = useState(false);
-  const dspAvailable = !prefersNativeHls() && Boolean(audioContextType()) && !graphFailed;
+  const dspAvailable = !prefersNativeAudio() && Boolean(audioContextType()) && !graphFailed;
   const applyBackground = useCallback((video: HTMLVideoElement, mode: BgMode) => {
-    if (prefersNativeHls()) return;
+    if (prefersNativeAudio()) return;
     const Context = audioContextType();
     if (!Context) return;
     let ctx: AudioContext | undefined;
@@ -98,11 +93,8 @@ export function useTvHls(src: string, amSrc = "") {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (video) {
-      video.volume = volume;
-      video.muted = muted || volume === 0;
-    }
-  });
+    if (video) applyMediaLevel(video, volume, muted);
+  }, [volume, muted, src]);
 
   const startTransport = useCallback(async function startTransport(initialTone: TvTone) {
     const element = videoRef.current;
@@ -116,7 +108,8 @@ export function useTvHls(src: string, amSrc = "") {
     const video = element;
     let tone = initialTone;
     const url = tone === "am" ? amSrc : src;
-    const nativeTracks = (video as HTMLVideoElement & { audioTracks?: NativeTracks }).audioTracks;
+    const nativeVideo = video as HTMLVideoElement & { audioTracks?: NativeTracks };
+    const nativeTracks = nativeVideo.audioTracks;
     let verifyTrack = tone === "am";
     let selectedTrack = false;
     let switchedInPlace = false;
@@ -174,17 +167,31 @@ export function useTvHls(src: string, amSrc = "") {
       clearTimeout(trackTimer);
       if (verifyTrack && intendsPlayback.current) trackTimer = setTimeout(() => fail("Selected audio did not advance"), 15_000);
     }
+    function hasSelectedNativeTone() {
+      const tracks = Array.from(nativeVideo.audioTracks ?? []);
+      const matches = tracks.filter(track => track.label === trackName(tone));
+      return matches.length === 1 && matches[0].enabled && tracks.every(track => track === matches[0] || !track.enabled);
+    }
     function selectNativeTone() {
-      if (!usingNative || !verifyTrack || !nativeTracks) return;
-      const tracks = Array.from(nativeTracks);
+      if (!usingNative || !verifyTrack) return;
+      selectedTrack = false;
+      const tracks = Array.from(nativeVideo.audioTracks ?? []);
       const candidates = tracks.filter((track) => track.label === trackName(tone));
       if (candidates.length !== 1) return;
-      for (const track of tracks) track.enabled = track === candidates[0];
-      selectedTrack = candidates[0].enabled;
+      try {
+        // Keep the existing output if WebKit refuses the new rendition.
+        const target = candidates[0];
+        if (!target.enabled) target.enabled = true;
+        if (!target.enabled) return;
+        for (const track of tracks) if (track !== target && track.enabled) track.enabled = false;
+        selectedTrack = hasSelectedNativeTone();
+      } catch {
+        // The bounded track watchdog will recover the dedicated Clean feed.
+      }
     }
     function switchTrack(next: TvTone) {
       const tracks = usingNative
-        ? Array.from(nativeTracks ?? [], (track) => ({ name: track.label, groupId: undefined }))
+        ? Array.from(nativeVideo.audioTracks ?? [], (track) => ({ name: track.label, groupId: undefined }))
         : hls?.audioTracks;
       if (!tracks || (usingNative && tracks.length !== 2)) return false;
       const clean = tracks.filter((track) => track.name === "Clean");
@@ -207,7 +214,14 @@ export function useTvHls(src: string, amSrc = "") {
       return true;
     }
     function onProgress() {
-      if (!verifyTrack || !selectedTrack || stopped || video.paused || video.seeking || video.readyState < 2) return;
+      if (!verifyTrack || stopped || video.paused || video.seeking || video.readyState < 2) return;
+      // Advancing pictures do not confirm a rendition. WebKit can revert
+      // to the default Clean track after the initial selection.
+      if (usingNative) selectedTrack = hasSelectedNativeTone();
+      if (!selectedTrack) {
+        setStatus("loading");
+        return;
+      }
       if (lastProgress === undefined || video.currentTime < lastProgress) lastProgress = video.currentTime;
       if (video.currentTime - lastProgress < 1) return;
       lastProgress = video.currentTime;
@@ -217,7 +231,10 @@ export function useTvHls(src: string, amSrc = "") {
     }
     function onPlaying() {
       intendsPlayback.current = true;
-      if (verifyTrack) { selectNativeTone(); watchTrack(); }
+      if (verifyTrack) {
+        selectNativeTone();
+        if (trackTimer === undefined) watchTrack();
+      }
       else setStatus("playing");
     }
 
@@ -229,6 +246,7 @@ export function useTvHls(src: string, amSrc = "") {
       if (stopped) return;
       intendsPlayback.current = false;
       clearTimeout(trackTimer);
+      trackTimer = undefined;
       setStatus("paused");
     }
 
@@ -363,7 +381,7 @@ export function useTvHls(src: string, amSrc = "") {
     video.addEventListener("canplay", onCanPlay);
     video.addEventListener("error", onNativeError);
 
-    if (canPlayNative && prefersNativeHls()) await attachNative();
+    if (canPlayNative && prefersNativeAudio()) await attachNative();
     else await attachHls();
   }, [src, amSrc, applyBackground]);
 

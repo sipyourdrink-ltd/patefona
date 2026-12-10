@@ -86,6 +86,41 @@ test("mute, retrigger and navigation release every test audio context", async ({
     .toEqual(["closed", "closed", "closed"]);
 });
 
+test("leaving Studio silences the bench before a suspended Shelf loads, without pausing Radio", async ({ page }) => {
+  await observeAudio(page);
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "maxTouchPoints", { value: 1 });
+    Object.defineProperty(navigator, "vibrate", { value: (pattern: number | number[]) => {
+      window.studioProbe.vibration.push(pattern); return true;
+    } });
+  });
+  const chunk = /\/ShelfView-[^/]+\.js$/;
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route(chunk, async (route) => { await held; await route.continue(); });
+  await page.goto("/air");
+  await page.locator(".onair--card").getByRole("button", { name: "Tune in", exact: true }).click();
+  await expect(page.locator(".set")).toHaveAttribute("data-status", "playing");
+  const radio = await page.evaluateHandle(() => window.studioProbe.media.find((node) => !node.paused)!);
+  await page.locator('nav a[href="/studio"]').first().click();
+  await page.getByRole("button", { name: /Studio test bench/ }).click();
+  await page.getByRole("button", { name: "Key vibration" }).click();
+  await page.getByRole("button", { name: "Test sound" }).click();
+  await page.getByRole("button", { name: /Call sign PF/ }).click();
+  await expect(page.getByTestId("bench-peak")).toHaveText(/dBFS/);
+  expect(await page.evaluate(() => Array.isArray(window.studioProbe.vibration.at(-1)))).toBe(true);
+  try {
+    const pending = page.waitForRequest(chunk);
+    await page.locator('nav a[href="/shelf"]').first().click();
+    await pending;
+    await expect(page).toHaveURL(/\/shelf$/);
+    await expect.poll(() => page.evaluate(() => [
+      window.studioProbe.contexts.at(-1)?.state, window.studioProbe.vibration.at(-1),
+    ]), { timeout: 500, intervals: [30] }).toEqual(["closed", 0]);
+    expect(await radio.evaluate((node) => node.paused)).toBe(false);
+  } finally { release(); }
+});
+
 test.describe("touch controls in Russian", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: "reduce" });
 

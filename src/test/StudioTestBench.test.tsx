@@ -35,7 +35,7 @@ it("runs a silent visual sequence, supports replay and resets the local controls
   expect(screen.getByRole("status", { name: "" })).toHaveTextContent("Ready");
 });
 
-it("cancels a pending audio start when the drawer closes", async () => {
+it.each(["drawer close", "navigation"])("cancels a pending audio start on %s", async (action) => {
   let resume!: () => void;
   const ready = new Promise<void>((resolve) => { resume = resolve; });
   const stop = vi.fn();
@@ -48,9 +48,19 @@ it("cancels a pending audio start when the drawer closes", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Test sound" }));
   fireEvent.click(screen.getByRole("button", { name: /Line tone/ }));
   expect(screen.getByRole("status", { name: "" })).toHaveTextContent("Starting");
-  fireEvent.click(drawer);
-  await act(async () => { resume(); await ready; });
+  const originalUrl = location.href;
+  try {
+    if (action === "navigation") history.replaceState(null, "", "/shelf");
+    else fireEvent.click(drawer);
+    await act(async () => { resume(); await ready; });
+  } finally {
+    history.replaceState(null, "", originalUrl);
+  }
   expect(stop).toHaveBeenCalledOnce();
+  if (action === "navigation") {
+    expect(screen.getByRole("status", { name: "" })).toHaveTextContent("Stopped");
+    return;
+  }
   fireEvent.click(drawer);
   expect(screen.getByRole("status", { name: "" })).toHaveTextContent("Ready");
   expect(screen.getByRole("button", { name: "Test sound" })).toHaveAttribute("aria-pressed", "false");

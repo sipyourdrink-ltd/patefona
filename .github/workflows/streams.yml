@@ -2,6 +2,11 @@ name: Public receiver checks
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/streams.yml'
+      - 'ops/streams/check.py'
 
 permissions:
   contents: read

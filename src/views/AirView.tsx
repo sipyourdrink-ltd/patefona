@@ -118,6 +118,13 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   const youtubeIntent = useRef(false);
   const [iframeMuted, setIframeMuted] = useState<boolean | null>(null);
   const muteCheck = useRef<ReturnType<typeof setTimeout>>();
+  const pendingMute = useRef<() => boolean>();
+  const observedMute = useRef<boolean | null>(null);
+  const finishMuteCheck = useCallback(() => {
+    clearTimeout(muteCheck.current);
+    pendingMute.current?.();
+    pendingMute.current = undefined;
+  }, []);
   const hardware = usesSystemVolume();
   const continueQueue = useRef<string>();
   const consumedRequest = useRef<string | null>(null);
@@ -135,7 +142,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   useEffect(() => () => {
     clearTimeout(youtubeStartTimer.current);
     youtubeIntent.current = false;
-    clearTimeout(muteCheck.current);
+    finishMuteCheck();
     youtube.current = null;
   }, []);
 
@@ -143,7 +150,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
     clearTimeout(youtubeStartTimer.current);
     youtubeIntent.current = false;
     youtube.current?.pauseVideo();
-    clearTimeout(muteCheck.current);
+    finishMuteCheck();
     youtube.current = null;
     setIframeMuted(null);
     setYoutubeRequested(false);
@@ -160,7 +167,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   }, [active, stopYoutube, tv.pause]);
   useEffect(() => {
     clearTimeout(youtubeStartTimer.current);
-    clearTimeout(muteCheck.current);
+    finishMuteCheck();
     youtube.current = null;
     setIframeMuted(null);
     setYoutubeError(null);
@@ -199,22 +206,47 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
     if (radio.muted) player.mute(); else player.unMute();
   }, [radio.volume, radio.muted, tv.setVolume, hardware]);
 
+  // YouTube has no mute-change event when listeners use the iframe controls.
+  useEffect(() => {
+    if (!hardware || !youtubeRequested || prefs.channel !== "tv") return;
+    const timer = window.setInterval(() => {
+      const player = youtube.current;
+      if (!player) return;
+      const actual = readMute(player);
+      if (actual === observedMute.current) return;
+      observedMute.current = actual;
+      setIframeMuted(actual);
+      if (actual !== null) radio.setMuted(actual);
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [hardware, youtubeRequested, prefs.channel, radio.setMuted]);
+
   // Apply unmute in the original tap. On iOS the iframe owns its gain and
   // may decline commands. Only display a mute state it has acknowledged.
   function toggleSound() {
     if (prefs.channel === "tv" && !interstitial.active) {
       const player = youtube.current;
       if (!player || iframeMuted === null) return;
-      const target = !iframeMuted;
-      clearTimeout(muteCheck.current);
+      finishMuteCheck();
+      const before = readMute(player);
+      if (before === null) { setIframeMuted(null); return; }
+      const target = !before;
+      const confirm = () => {
+        if (readMute(player) !== target) return false;
+        observedMute.current = target;
+        setIframeMuted(target);
+        radio.setMuted(target);
+        return true;
+      };
       try {
         if (target) player.mute(); else player.unMute();
-        muteCheck.current = setTimeout(() => {
-          if (youtube.current !== player) return;
-          const actual = readMute(player);
-          setIframeMuted(actual === target ? actual : null);
-          if (actual === target && actual !== radio.muted) radio.toggleMute();
-        }, 400);
+        if (!confirm()) {
+          pendingMute.current = confirm;
+          muteCheck.current = setTimeout(() => {
+            pendingMute.current = undefined;
+            if (youtube.current === player && !confirm()) setIframeMuted(null);
+          }, 400);
+        }
       } catch { setIframeMuted(null); }
       return;
     }
@@ -229,7 +261,8 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
       player.setVolume(radio.volume * 100);
       if (radio.muted) player.mute(); else player.unMute();
     } else {
-      setIframeMuted(readMute(player));
+      observedMute.current = readMute(player);
+      setIframeMuted(observedMute.current);
     }
     const startsAt = nowRef.current?.startsAt;
     const start = () => {

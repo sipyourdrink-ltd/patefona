@@ -6,7 +6,48 @@
     <meta name="theme-color" content="#EFE5CF" />
     <title>Патефона — музыка, которая звучит в книгах</title>
     <meta name="description" content="Музыка, которую слышат герои книг: сцена, глава и запись. Эфир по расписанию: ТВ и радио." />
+    <!-- Link-preview and structured data for scrapers that do not run JavaScript. Site-level on purpose: this one
+         shell serves every route, so there is no static rel=canonical (it would name the home page for all of them). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Patefona" />
+    <meta property="og:title" content="Патефона — музыка, которая звучит в книгах" />
+    <meta property="og:description" content="Музыка, которую слышат герои книг: сцена, глава и запись. Эфир по расписанию: ТВ и радио." />
+    <meta property="og:url" content="https://patefona.com/" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="https://patefona.com/img/icon-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Значок Патефоны" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://patefona.com/#website",
+            "url": "https://patefona.com/",
+            "name": "Патефона",
+            "alternateName": "Patefona",
+            "description": "Музыка, которую слышат герои книг: сцена, глава и запись. Эфир по расписанию: ТВ и радио.",
+            "inLanguage": ["ru", "en"],
+            "about": { "@id": "https://patefona.com/#station" }
+          },
+          {
+            "@type": "RadioStation",
+            "@id": "https://patefona.com/#station",
+            "url": "https://patefona.com/",
+            "name": "Patefona",
+            "alternateName": "Патефона"
+          }
+        ]
+      }
+    </script>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Patefona" />
     <link rel="icon" type="image/svg+xml" href="/img/icon.svg" />
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/PT_Serif-Web-Regular.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/PT_Sans-Narrow-Web-Bold.woff2" crossorigin />

@@ -1,5 +1,6 @@
 /// <reference lib="webworker" />
 import { NetworkFirst, NetworkOnly, Serwist, setCacheNameDetails, type PrecacheEntry } from "serwist";
+import { SPA_ROUTES } from "./lib/spaRoutes";
 
 declare const self: ServiceWorkerGlobalScope & { __SW_MANIFEST: (PrecacheEntry | string)[] };
 
@@ -16,6 +17,10 @@ const worker = new Serwist({
   precacheOptions: {
     cleanupOutdatedCaches: true,
     navigateFallback: "/index.html",
+    // Only the routes nginx answers with the shell get the precached shell. Host-owned pages
+    // (/press/, /tavrem/, /SKILL.md, /llms.txt, /sitemap.xml, /hanukkah/index.html) and unknown
+    // paths go to the network, as they did under the previous worker.
+    navigateFallbackAllowlist: [SPA_ROUTES],
     navigateFallbackDenylist: [livePath, mediaFile, /^\/data\//],
   },
   runtimeCaching: [
@@ -28,6 +33,14 @@ const worker = new Serwist({
       handler: new NetworkFirst({ cacheName: "patefona-data" }),
     },
   ],
+});
+
+// The previous worker kept its shell in `patefona-shell-v*`. Nothing reads it any more and
+// `cleanupOutdatedCaches` only prunes precache caches, so drop it once this worker is active.
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((names) => Promise.all(names.filter((name) => name.startsWith("patefona-shell-")).map((name) => caches.delete(name)))),
+  );
 });
 
 worker.addEventListeners();

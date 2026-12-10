@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { test, expect } from "./fixtures";
+import type { Page, TestInfo } from "@playwright/test";
 
 test("radio schedule crosses the station day, with recording and programme in separate fields", async ({ page }, info) => {
   await page.clock.install({ time: new Date("2026-12-10T23:59:40Z") });
@@ -83,7 +84,12 @@ test("homepage decorations respect Jerusalem lighting, preferences, language, an
   await expect(page.locator(".hn-tubes").first()).toHaveAccessibleName("8 of 8 lights");
 });
 
-test("TV switches a playing picture from 440 Hz clean to the published AM audio track on the same element", async ({ page }, info) => {
+for (const sharedMaster of [true, false]) {
+  const label = sharedMaster ? "a shared master" : "separate source manifests";
+  test(`TV decodes Clean and AM on the same video with ${label}`, ({ page }, info) => checkTvTrackSwitch(page, info, sharedMaster));
+}
+
+async function checkTvTrackSwitch(page: Page, info: TestInfo, sharedMaster: boolean) {
   const clean = readFileSync(new URL("./media/fullscreen.mpegts", import.meta.url));
   // MPEG-TS/AAC mono, 16 kHz: ffmpeg -f lavfi -i sine=frequency=1320:sample_rate=16000:duration=16 -c:a aac -b:a 12k -f mpegts
   const alternate = readFileSync(new URL("./media/tv-am-tone.mpegts", import.meta.url));
@@ -102,7 +108,7 @@ test("TV switches a playing picture from 440 Hz clean to the published AM audio 
     if (name.endsWith(".ts")) {
       await route.fulfill({ contentType: "video/mp2t", headers, body: name === "alternate.ts" ? alternate : clean });
     } else {
-      await route.fulfill({ contentType: "application/vnd.apple.mpegurl", headers, body: name === "master.m3u8" ? master : media(name === "alternate.m3u8" ? "alternate.ts" : "clean.ts") });
+      await route.fulfill({ contentType: "application/vnd.apple.mpegurl", headers, body: name === "master.m3u8" || sharedMaster && name === "live.m3u8" ? master : media(name === "alternate.m3u8" ? "alternate.ts" : "clean.ts") });
     }
   });
   // Read the receiver's actual Web Audio analyser, without introducing a second
@@ -145,11 +151,31 @@ test("TV switches a playing picture from 440 Hz clean to the published AM audio 
   await expect(set).toHaveAttribute("data-status", "playing");
   await expect.poll(frequency).toBeCloseTo(440, -2);
   const cleanHz = await frequency();
+  const events = await video.evaluateHandle((node: HTMLVideoElement) => {
+    const counts = { loadstart: 0, emptied: 0 };
+    node.addEventListener("loadstart", () => { counts.loadstart++; });
+    node.addEventListener("emptied", () => { counts.emptied++; });
+    return counts;
+  });
+  if (sharedMaster) {
+    await video.evaluate((node: HTMLVideoElement) => { node.currentTime = 6; });
+    await expect.poll(() => video.evaluate((node: HTMLVideoElement) => node.currentTime)).toBeGreaterThan(6);
+  }
+  const beforeSwitch = await video.evaluate((node: HTMLVideoElement) => node.currentTime);
   await set.locator(".bg__opts").getByRole("radio").nth(1).click();
   await expect(set).toHaveAttribute("data-bg", "my_room");
+  if (sharedMaster) {
+    await am.click();
+    await cleanPath.click();
+  }
   await am.click();
   await expect.poll(frequency).toBeCloseTo(1320, -2);
   const alternateHz = await frequency();
+  const afterAm = await video.evaluate((node: HTMLVideoElement) => node.currentTime);
+  if (sharedMaster) {
+    expect(afterAm).toBeGreaterThanOrEqual(beforeSwitch - 0.25);
+    expect(await events.jsonValue()).toEqual({ loadstart: 0, emptied: 0 });
+  }
   await expect(set).toHaveAttribute("data-status", "playing");
   expect(requests).toContain("alternate.ts");
   expect(await video.evaluate((node, before) => node === before, original)).toBe(true);
@@ -161,7 +187,12 @@ test("TV switches a playing picture from 440 Hz clean to the published AM audio 
   expect(await video.evaluate((node: HTMLVideoElement) => node.volume)).toBe(level);
   const sources = await page.evaluate(() => (window as Window & { receiverSourceCount: number }).receiverSourceCount);
   expect(sources).toBe(1);
+  const afterClean = await video.evaluate((node: HTMLVideoElement) => node.currentTime);
+  if (sharedMaster) {
+    expect(afterClean).toBeGreaterThanOrEqual(afterAm - 0.25);
+    expect(await events.jsonValue()).toEqual({ loadstart: 0, emptied: 0 });
+  }
   const signalEvidence = info.outputPath("decoded-tv-signal.json");
-  writeFileSync(signalEvidence, JSON.stringify({ cleanHz, alternateHz, restoredHz: await frequency(), sources, requests, level }, null, 2));
+  writeFileSync(signalEvidence, JSON.stringify({ cleanHz, alternateHz, restoredHz: await frequency(), sources, requests, level, beforeSwitch, afterAm, afterClean, events: await events.jsonValue() }, null, 2));
   await info.attach("decoded-tv-signal", { path: signalEvidence, contentType: "application/json" });
-});
+}

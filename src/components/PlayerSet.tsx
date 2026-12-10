@@ -1,3 +1,4 @@
+import { SystemAudioControls } from "./VolumeControl";
 import { HanukkahDecor } from "../components/HanukkahDecor";
 import { useCallback, useRef, useState } from "react";
 import * as Slider from "@radix-ui/react-slider";
@@ -25,7 +26,6 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
   const hlsChannel = prefs.channel === "tv1948";
   const signal = hlsChannel ? tv : radio;
   const availableLamps = hlsChannel ? (["clean", "am"] as const) : audioChannel ? undefined : ([] as const);
-  const hardwareVolume = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   const identShowing = active && !isRearFlipped && playback.interstitial.active && playback.interstitial.videoShowing;
   const videoVisible = active && !isRearFlipped && (prefs.channel === "tv1948" || prefs.channel === "tv" && playback.youtubeRequested && !!now?.videoId && !cue);
   const videoShown = identShowing || videoVisible && (prefs.channel === "tv" || tv.hasSource);
@@ -81,6 +81,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           <HanukkahDecor part="oil" />
         </div>
         <div className="set__deck">
+          {playback.hardware ? <SystemAudioControls prefs={prefs} playback={playback} /> : <>
           <div className="ctl"><div className="ctl__label">{s.lamp}</div><div className="lamp__opts" role="radiogroup" aria-label={s.lamp}>
             {(hlsChannel ? ["clean", "am"] as const : ["clean", "warm", "am"] as const).map((mode) =>
               <button key={mode} type="button" role="radio" aria-checked={(audioChannel || hlsChannel) && signal.lamp === mode}
@@ -92,12 +93,12 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
             {([["off", "off"], ["my_room", "room"], ["living_room", "living"], ["cafe", "cafe"]] as const).map(([mode, key]) => <button key={mode} type="button" role="radio" aria-checked={(audioChannel || hlsChannel) && signal.bgMode === mode} disabled={(!audioChannel && !hlsChannel) || mode !== "off" && !signal.dspAvailable} onClick={() => signal.setBackgroundMode(mode)}>{s[`bg_${key}`]}</button>)}
           </div></div>
           <div className="ctl ctl--volume"><div className="ctl__label">{s.volume}</div>
-            <Slider.Root className="slider" value={[Math.round(radio.volume * 100)]} onValueChange={([value]) => radio.setVolume(value / 100)} max={100} step={1} disabled={hardwareVolume} title={hardwareVolume ? s.volumeIos : s.volume}>
+            <Slider.Root className="slider" value={[Math.round(radio.volume * 100)]} onValueChange={([value]) => radio.setVolume(value / 100)} max={100} step={1} title={s.volume}>
               <Slider.Track className="slider__track"><Slider.Range className="slider__fill" /></Slider.Track><Slider.Thumb className="slider__thumb" aria-label={s.volume} />
             </Slider.Root>
             <button type="button" className="vol-readout" onClick={radio.toggleMute} aria-pressed={radio.muted} aria-label={s.volume} title={s.volume}>{radio.muted ? "M" : `${Math.round(radio.volume * 100)}%`}</button>
-            {hardwareVolume && <small className="meta">{s.volumeIos}</small>}
           </div>
+          </>}
         </div>
         <div className="dialrow"><div className="nameplate"><span className="pilot" data-live={status === "playing"} aria-hidden="true" />Patefona</div><div className="dial" aria-hidden="true">
           {dial.map((slot, i) => <div key={`${slot.time}-${slot.program}`} className={cn("dial__mark", slot.active && "dial__mark--now")} style={{ left: `${i * 20 + 10}%`, maxWidth: "calc(20% - 4px)" }}><i>{slot.title || slot.program}</i><b>{slot.time}</b></div>)}<div className="dial__ptr" style={{ left: "10%" }} />

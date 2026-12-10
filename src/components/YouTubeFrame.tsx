@@ -7,6 +7,7 @@ export interface YouTubePlayer {
   pauseVideo(): void;
   setVolume(volume: number): void;
   mute(): void;
+  isMuted?(): boolean;
   unMute(): void;
   seekTo?(seconds: number, allowSeekAhead?: boolean): void;
 }
@@ -18,6 +19,7 @@ interface YouTubeApi {
       events: {
         onReady: (event: { target: YouTubePlayer }) => void;
         onError: (event: { data: number }) => void;
+        onAutoplayBlocked?: () => void;
         onStateChange?: (event: { data: number }) => void;
       };
     },
@@ -144,6 +146,8 @@ export function YouTubeFrame({
               errorRef.current?.(`YouTube error ${data}`);
             }
           },
+          // Keep the inline player available and let the next tap retry.
+          onAutoplayBlocked: () => { if (active) stateRef.current?.(2); },
           onStateChange: ({ data }) => { if (active) stateRef.current?.(data); },
         },
       });

@@ -60,3 +60,17 @@
   .tv .tv-ctl { gap: 8px; }
   .tv .tv-btn { padding-inline: 10px; }
 }
+
+/* System-volume devices use a real mute switch and the available feeds. */
+.system-audio {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; flex: 1 1 300px;
+  min-width: 0; font: 700 var(--fs-s)/1.35 var(--sans); color: var(--room-ink);
+}
+.system-audio .lamp__opts button, .system-mute { min-height: 44px; padding-inline: 12px; }
+.system-mute {
+  border: 1px solid var(--room-ink-2); border-radius: var(--r-s); background: var(--room);
+  color: var(--room-ink); cursor: pointer;
+}
+.system-mute:active { background: var(--room-ink); color: var(--room); }
+.system-audio small, .system-audio strong { flex-basis: 100%; font-size: var(--fs-s); }
+.system-audio small { font-weight: 400; }

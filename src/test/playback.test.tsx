@@ -38,6 +38,69 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe("radio lifecycle", () => {
+  it.each([
+    ["iPhone", "Mobile Brave", 1],
+    ["Linux", "iPhone Safari", 1],
+    ["MacIntel", "Desktop Safari", 5],
+  ] as const)("retunes a single hardware-controlled deck on %s / %s", async (platform, ua, touches) => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
+    vi.spyOn(navigator, "platform", "get").mockReturnValue(platform);
+    vi.stubGlobal("navigator", Object.assign(Object.create(navigator), { maxTouchPoints: touches }));
+    const writes = vi.spyOn(HTMLMediaElement.prototype, "volume", "set").mockImplementation(() => {
+      throw new DOMException("Read only");
+    });
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    expect(result.current.status).toBe("playing");
+    act(() => result.current.toggleMute());
+    act(() => result.current.setTone("clean"));
+    expect(decks).toHaveLength(1);
+    expect(decks[0].getAttribute("src")).toBe("/radio.mp3");
+    expect(decks[0].muted).toBe(true);
+    act(() => result.current.toggleMute());
+    expect(decks[0].muted).toBe(false);
+    expect(writes).not.toHaveBeenCalled();
+  });
+  it.each(["iPhone", "MacIntel"])("never unmutes the Radio source while Kids is pending or fails on %s", async platform => {
+    vi.useFakeTimers();
+    vi.spyOn(navigator, "platform", "get").mockReturnValue(platform);
+    localStorage.setItem("patefona:volume:kids", "80");
+    const { result, rerender } = renderHook(({ channel }) => useRadio(channel), { initialProps: { channel: "radio" as Channel } });
+    await act(() => result.current.play());
+    act(() => result.current.toggleMute());
+    const outgoing = decks[0];
+    const leaks: string[] = [];
+    let muted = outgoing.muted;
+    Object.defineProperty(outgoing, "muted", {
+      get: () => muted,
+      set(value) {
+        if (!value && outgoing.src.endsWith("/radio-warm.mp3")) leaks.push(outgoing.src);
+        muted = value;
+      },
+    });
+    // No playing event on the incoming deck until the delayed stream resolves.
+    outgoing.play.mockImplementation(async () => {});
+    vi.stubGlobal("Audio", vi.fn(function () {
+      const deck = createDeck();
+      deck.play.mockImplementation(async () => {});
+      return deck;
+    }));
+    rerender({ channel: "kids" });
+    expect(result.current.volume).toBe(0.8);
+    expect(leaks).toEqual([]);
+    act(() => result.current.setVolume(0.5));
+    act(() => { decks.at(-1)!.dispatchEvent(new Event("error")); });
+    expect(leaks).toEqual([]);
+    if (platform === "MacIntel") {
+      // An event on the failed handoff's old deck must not cancel Kids retry.
+      act(() => { outgoing.dispatchEvent(new Event("playing")); });
+      expect(result.current.status).toBe("reconnecting");
+      await act(async () => { await vi.advanceTimersByTimeAsync(600); });
+      expect(outgoing.src).toContain("/radio-kids-warm.mp3");
+    }
+    expect(localStorage.getItem("patefona:volume:radio")).toBe("0");
+  });
+
   it("plays only after the gesture, applies volume/mute, and releases its source", async () => {
     const { result, unmount } = renderHook(() => useRadio("radio"));
     expect(decks[0].play).not.toHaveBeenCalled();
@@ -224,7 +287,7 @@ describe("meters and native HLS", () => {
     act(() => video.dispatchEvent(new Event("playing")));
     expect(result.current.status).toBe("playing");
     act(() => result.current.setVolume(0.3));
-    expect(video.volume).toBe(0.3);
+    expect(video.volume).toBe(1); // System volume remains untouched on iOS.
     act(() => result.current.toggleMute());
     expect(video.muted).toBe(true);
     act(() => video.dispatchEvent(new Event("pause")));
@@ -431,7 +494,7 @@ describe("TV1948 native audio renditions", () => {
     expect(video.play).toHaveBeenCalledOnce();
     expect(video.load).not.toHaveBeenCalled();
     expect(video.muted).toBe(true);
-    expect(video.volume).toBe(0.4);
+    expect(video.volume).toBe(1); // No software gain on the iPhone route.
     act(() => { video.currentTime = 7.4; video.dispatchEvent(new Event("timeupdate")); });
     expect(result.current.status).toBe("playing");
     act(() => result.current.pause());
@@ -441,6 +504,36 @@ describe("TV1948 native audio renditions", () => {
     expect(result.current.status).toBe("paused");
     expect(result.current.amFallback).toBe(false);
     expect(video.play).toHaveBeenCalledOnce();
+  });
+  it("does not count advancing video as AM after native audio reverts to Clean", async () => {
+    const { result, video, tracks } = receiver();
+    await act(() => result.current.play());
+    act(() => video.dispatchEvent(new Event("playing")));
+    act(() => result.current.setTone("am"));
+    act(() => { video.currentTime = 2; video.dispatchEvent(new Event("timeupdate")); });
+    expect(result.current.status).toBe("playing");
+    tracks[0].enabled = true;
+    tracks[1].enabled = false;
+    await act(async () => {
+      for (let i = 0; i < 16; i++) {
+        video.currentTime += 1;
+        video.dispatchEvent(new Event("timeupdate"));
+        await vi.advanceTimersByTimeAsync(1000);
+      }
+    });
+    expect(result.current.amFallback).toBe(true);
+    expect(video.getAttribute("src")).toBe("/clean.m3u8");
+  });
+  it("leaves Clean enabled if the platform denies native AM selection", async () => {
+    const { result, video, tracks } = receiver();
+    Object.defineProperty(tracks[1], "enabled", { get: () => false, set: () => { throw new Error("locked"); } });
+    await act(() => result.current.play());
+    act(() => video.dispatchEvent(new Event("playing")));
+    act(() => result.current.setTone("am"));
+    expect(tracks[0].enabled).toBe(true);
+    await act(() => vi.advanceTimersByTimeAsync(16_000));
+    expect(result.current.lamp).toBe("clean");
+    expect(result.current.amFallback).toBe(true);
   });
   it("recovers once to the dedicated Clean source if an in-place AM track stalls", async () => {
     const { result, video } = receiver();

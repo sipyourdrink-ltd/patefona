@@ -1,3 +1,4 @@
+import { prefersNativeAudio, usesSystemVolume, applyMediaLevel } from "./audioCapabilities";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BackgroundModeGraph } from "../../app/site/js/background-eq.js";
 import type { Channel } from "./usePreferences";
@@ -49,17 +50,6 @@ const dbToLin = (db: number) => 10 ** (db / 20);
 type RadioAudio = HTMLAudioElement & { webkitCurrentPlaybackTargetIsWireless?: boolean };
 type AudioRef = { current: HTMLAudioElement | null };
 type AnalyserRef = { current: AnalyserNode | null };
-
-function isIOS() {
-  return /iP(hone|ad|od)/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-}
-
-function usesNativeAudio() {
-  const ua = navigator.userAgent;
-  return isIOS() || (/Safari/i.test(ua) &&
-    !/chrome|chromium|crios|fxios|fxa|edg|opr|opios|vivaldi|brave|duckduckgo|yandex|samsungbrowser|ucbrowser|android/i.test(ua));
-}
 
 function lowPerformance() {
   const perf = new URLSearchParams(window.location.search).get("perf");
@@ -228,8 +218,7 @@ class RadioController {
     const audio = new Audio();
     audio.preload = "none";
     audio.crossOrigin = "anonymous";
-    audio.volume = this.state.volume;
-    audio.muted = this.state.muted || this.state.volume === 0;
+    applyMediaLevel(audio, this.state.volume, this.state.muted);
     audio.setAttribute("x-webkit-airplay", "allow");
     return audio;
   }
@@ -284,7 +273,7 @@ class RadioController {
   }
 
   private canUseGraph() {
-    return !this.graphUnavailable && !usesNativeAudio() &&
+    return !this.graphUnavailable && !prefersNativeAudio() &&
       !this.audio.webkitCurrentPlaybackTargetIsWireless && Boolean(this.audioContext());
   }
 
@@ -328,7 +317,10 @@ class RadioController {
 
   private applyVolume() {
     const { volume, muted } = this.state;
-    const quiet = muted || volume === 0;
+    // A pending channel may have a different saved level. Never apply
+    // its audible output to the old programme, including on retry.
+    const outgoing = this.activeUrl && this.activeUrl !== this.urls.clean && this.activeUrl !== this.urls.warm;
+    const quiet = muted || volume === 0 || Boolean(outgoing);
     this.audio.muted = quiet;
     if (this.graph) {
       this.audio.volume = 1;
@@ -337,7 +329,7 @@ class RadioController {
       output.gain.cancelScheduledValues(ctx.currentTime);
       if (ctx.state === "running") output.gain.setTargetAtTime(target, ctx.currentTime, 0.02);
       else output.gain.value = target;
-    } else {
+    } else if (!usesSystemVolume()) {
       this.audio.volume = volume * (this.fade?.fraction ?? 1);
     }
     if (this.fade) {
@@ -361,12 +353,12 @@ class RadioController {
   }
 
   private markPlaying() {
+    // A late event from a retired channel cannot cancel the new one's retry.
+    if (this.activeUrl !== this.urls.clean && this.activeUrl !== this.urls.warm) return;
     this.clearRetry();
     this.attempts = 0;
     this.hasPlayed = true;
     this.resetProgress();
-    // Native handoffs leave the old deck audible until the standby plays.
-    // The selected channel may already have changed before this event.
     const confirmedChannel = (["radio", "kids"] as const).find((channel) =>
       this.activeUrl === STREAMS[channel].clean || this.activeUrl === STREAMS[channel].warm) ?? null;
     this.update({ status: "playing", confirmedChannel, error: null });
@@ -426,11 +418,11 @@ class RadioController {
     this.activeUrl = target;
     this.hasPlayed = false;
     this.resumeGraph();
-    this.applyVolume();
 
     try {
       audio.pause();
       audio.src = reconnect ? target + (target.includes("?") ? "&" : "?") + "_r=" + Date.now() : target;
+      this.applyVolume();
       if (reconnect) audio.load();
       this.resetProgress();
       this.watchdog ??= window.setInterval(this.checkWatchdog, 2000);
@@ -478,8 +470,7 @@ class RadioController {
       this.activeUrl = url;
       this.bindPrimary(audio);
 
-      // iOS manages media volume itself. Hand off as soon as the new deck plays.
-      if (!isIOS() && !outgoing.paused && !outgoing.ended &&
+      if (!outgoing.muted && !outgoing.paused && !outgoing.ended &&
           !outgoing.webkitCurrentPlaybackTargetIsWireless && this.state.volume > 0 && !this.state.muted) {
         const started = Date.now();
         const timer = window.setInterval(() => {
@@ -523,7 +514,9 @@ class RadioController {
 
   private tune() {
     if (!this.intended) return;
-    if (!this.graph && this.state.status === "playing") {
+    // Keep the user-activated element on iOS. A standby deck would
+    // unmute from an asynchronous playing event outside the tap.
+    if (!usesSystemVolume() && !this.graph && this.state.status === "playing") {
       this.swapDeck(this.targetUrl());
     } else if (this.activeUrl !== this.targetUrl()) {
       this.update({ status: "loading", error: null });
@@ -532,12 +525,15 @@ class RadioController {
     }
   }
 
-  setChannel(channel: Channel) {
+  setChannel(channel: Channel, volume: number) {
     const urls = STREAMS[channel];
-    if (this.urls === urls) return;
+    const changed = this.urls !== urls;
     this.urls = urls;
-    this.attempts = 0;
-    this.tune();
+    this.setVolume(volume);
+    if (changed) {
+      this.attempts = 0;
+      this.tune();
+    }
   }
 
   async play() {
@@ -667,9 +663,11 @@ export function useRadio(channel: Channel, enabled = true) {
 
   useEffect(() => {
     const level = levels.current[channel] ??= readChannelLevel(channel);
-    controller.current?.setVolume(level.volume);
-    if (enabled) controller.current?.setChannel(channel);
-    else controller.current?.pause();
+    if (enabled) controller.current?.setChannel(channel, level.volume);
+    else {
+      controller.current?.pause();
+      controller.current?.setVolume(level.volume);
+    }
   }, [channel, enabled]);
 
   const play = useCallback(async () => { await controller.current?.play(); }, []);
@@ -694,6 +692,6 @@ export function useRadio(channel: Channel, enabled = true) {
   const setTone = useCallback((lamp: ToneLamp) => controller.current?.setTone(lamp), []);
   const setBackgroundMode = useCallback((mode: BgMode) => controller.current?.setBackgroundMode(mode), []);
 
-  const dspAvailable = !usesNativeAudio() && Boolean(window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
+  const dspAvailable = !prefersNativeAudio() && Boolean(window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
   return { ...state, play, pause, setVolume, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef, dspAvailable };
 }

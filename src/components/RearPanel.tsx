@@ -36,16 +36,17 @@ function Tube({ x, glow, label }: { x: number; glow: number; label: string }) {
   );
 }
 
-function RearDiagram({ t, lamp, pulse }: { t: Copy; lamp: Lamp; pulse: number }) {
-  const target = PATCH_JACK_X[lamp];
-  const cord = patchCordPath(target);
+function RearDiagram({ t, lamp, pulse }: { t: Copy; lamp?: Lamp; pulse: number }) {
+  const target = lamp && PATCH_JACK_X[lamp];
+  const cord = target === undefined ? undefined : patchCordPath(target);
   const detectorGlow = lamp === "am" ? 0.95 : lamp === "warm" ? 0.78 : 0.26;
   const triodeGlow = lamp === "warm" ? 0.94 : lamp === "am" ? 0.52 : 0.24;
   const rectifierGlow = lamp === "clean" ? 0.34 : 0.72;
 
   return (
     <div className="rear-chassis__svg-wrap">
-      <svg className="rear-svg" viewBox="0 0 720 198" aria-hidden="true" focusable="false">
+      {/* The longest cord and its shadow extend below the 194-unit cover to y=216.5. */}
+      <svg className="rear-svg" viewBox="0 0 720 220" aria-hidden="true" focusable="false">
         <rect x="4" y="4" width="712" height="190" rx="8" fill="#1B1714" stroke="#473C32" strokeWidth="1.5" />
         {Array.from({ length: 16 }, (_, index) => {
           const x = 36 + index * 16;
@@ -74,12 +75,6 @@ function RearDiagram({ t, lamp, pulse }: { t: Copy; lamp: Lamp; pulse: number })
           );
         })}
 
-        <path d={cord} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth="8.5" strokeLinecap="round" transform="translate(0, 4)" />
-        <path className="rear-cord-body" d={cord} fill="none" stroke="#8C3B2B" strokeWidth="6.5" strokeLinecap="round" />
-        <path className="rear-cord-weave" d={cord} fill="none" stroke="#D7B377" strokeWidth="2" strokeDasharray="3 5" strokeLinecap="round" />
-        <circle cx="108" cy="152" r="5.5" fill="#C9A25B" />
-        <circle className="rear-cord-plug" cx={target} cy="152" r="5.5" fill="#E2B665" />
-
         <g transform="translate(636, 62)">
           <rect x="-56" y="-36" width="116" height="154" rx="5" fill="#151210" stroke="#3D332A" strokeWidth="1" />
           <circle cx="-18" cy="-4" r="11" fill="#231E1A" stroke="#9E8B74" strokeWidth="1.6" />
@@ -96,6 +91,13 @@ function RearDiagram({ t, lamp, pulse }: { t: Copy; lamp: Lamp; pulse: number })
           <circle cx="6" cy="68" r="3" fill="#8C9A8E" />
           <text x="6" y="90" textAnchor="middle" fill="#B9AE9C" fontSize="8.5" fontFamily={FONT}>{t.rearEarth}</text>
         </g>
+        {cord && <g>
+          <path d={cord} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth="8.5" strokeLinecap="round" transform="translate(0, 4)" />
+          <path className="rear-cord-body" d={cord} fill="none" stroke="#8C3B2B" strokeWidth="6.5" strokeLinecap="round" />
+          <path className="rear-cord-weave" d={cord} fill="none" stroke="#D7B377" strokeWidth="2" strokeDasharray="3 5" strokeLinecap="round" />
+          <circle cx="108" cy="152" r="5.5" fill="#C9A25B" />
+          <circle className="rear-cord-plug" cx={target} cy="152" r="5.5" fill="#E2B665" />
+        </g>}
       </svg>
     </div>
   );
@@ -176,6 +178,7 @@ interface RearPanelProps {
   onFlip: () => void;
   lang?: Lang;
   lamp?: Lamp;
+  availableLamps?: readonly Lamp[];
   onSelectLamp?: (lamp: Lamp) => void;
   airplayActive?: boolean;
   dspDisabled?: boolean;
@@ -191,6 +194,7 @@ export function RearPanel({
   onFlip,
   lang = "ru",
   lamp,
+  availableLamps,
   onSelectLamp,
   airplayActive = false,
   dspDisabled = false,
@@ -211,11 +215,15 @@ export function RearPanel({
   const pointerEngaged = useRef(false);
   const previousSide = useRef(isFlipped);
   const panelRef = useRef<HTMLDivElement>(null);
+  const serviceButtonRef = useRef<HTMLButtonElement>(null);
   const jackRefs = useRef<Partial<Record<Lamp, HTMLButtonElement | null>>>({});
-  const activeLamp = lamp ?? selectedLamp;
   const amDisabled = airplayActive || dspDisabled;
-  const selectable: Lamp[] = amDisabled ? LAMPS.filter((mode): mode is Lamp => mode !== "am") : [...LAMPS];
-  const tabbableLamp = selectable.includes(activeLamp) ? activeLamp : selectable[0];
+  const supported = availableLamps ?? LAMPS;
+  const selectable = LAMPS.filter((mode) => supported.includes(mode) && (mode !== "am" || !amDisabled));
+  const previousSelectable = useRef(selectable);
+  const selected = lamp ?? selectedLamp;
+  const activeLamp = !availableLamps || selectable.includes(selected) ? selected : undefined;
+  const tabbableLamp = activeLamp && selectable.includes(activeLamp) ? activeLamp : selectable[0];
 
   useEffect(() => {
     if (previousSide.current === isFlipped) return;
@@ -224,11 +232,16 @@ export function RearPanel({
   }, [audioCtx, isFlipped]);
 
   useLayoutEffect(() => {
-    if (!chordFocused.current) return;
+    const focused = document.activeElement;
+    const lostFocusedJack = isFlipped && focused && previousSelectable.current.some(
+      (mode) => jackRefs.current[mode] === focused && !selectable.includes(mode),
+    );
+    previousSelectable.current = selectable;
+    if (!chordFocused.current && !lostFocusedJack) return;
     chordFocused.current = false;
-    if (isFlipped) jackRefs.current[tabbableLamp]?.focus({ preventScroll: true });
-    else flipButtonRef?.current?.focus({ preventScroll: true });
-  }, [isFlipped, flipButtonRef, tabbableLamp]);
+    const rearControl = tabbableLamp ? jackRefs.current[tabbableLamp] : serviceButtonRef.current;
+    (isFlipped ? rearControl : flipButtonRef?.current)?.focus({ preventScroll: true });
+  }, [isFlipped, flipButtonRef, selectable, tabbableLamp]);
 
   useEffect(() => () => window.clearTimeout(pulseTimer.current), []);
 
@@ -312,7 +325,7 @@ export function RearPanel({
           <span className="rear-patch__label">{t.lamp}</span>
           <div className="rear-patch__btns">
             {LAMPS.map((mode) => {
-              const disabled = mode === "am" && amDisabled;
+              const disabled = !selectable.includes(mode);
               return (
                 <button
                   key={mode}
@@ -324,9 +337,9 @@ export function RearPanel({
                   aria-checked={activeLamp === mode}
                   aria-disabled={disabled || undefined}
                   tabIndex={mode === tabbableLamp ? 0 : -1}
-                  title={disabled ? amReason : undefined}
-                  onClick={() => selectLamp(mode)}
-                  onKeyDown={(event) => moveJack(event, mode)}
+                  title={mode === "am" && supported.includes(mode) && amDisabled ? amReason : undefined}
+                  onClick={disabled ? undefined : () => selectLamp(mode)}
+                  onKeyDown={disabled ? undefined : (event) => moveJack(event, mode)}
                 >
                   <span className="rear-jack-btn__dot" aria-hidden="true" />
                   <span>{t[`lamp_${mode}`]}</span>
@@ -336,7 +349,7 @@ export function RearPanel({
           </div>
         </div>
         <div className="rear-service">
-          <button type="button" className="rear-cal-btn" id="rearCalBtn" aria-label={t.rearCalAria} onClick={calibrate}>
+          <button ref={serviceButtonRef} type="button" className="rear-cal-btn" id="rearCalBtn" aria-label={t.rearCalAria} onClick={calibrate}>
             <span className="rear-cal-btn__stud" aria-hidden="true" />
             <span>{t.rearCalBtn}</span>
           </button>

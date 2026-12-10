@@ -664,6 +664,16 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.lamp).toBe("clean");
     expect(result.current.amFallback).toBe(true);
   });
+  it("falls back from an iPhone /radio-am that ends before its first frame", async () => {
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    act(() => { decks[0].dispatchEvent(new Event("ended")); });
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+  });
   it("falls back from an iPhone /radio-am that connects but never advances", async () => {
     vi.useFakeTimers();
     native("iPhone", "iPhone Safari", 1);

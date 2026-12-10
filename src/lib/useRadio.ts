@@ -249,13 +249,13 @@ class RadioController {
       if (!this.intended || this.standby || this.retry !== undefined) return;
       if (this.recordProgress()) return;
       if (audio.paused || Date.now() - this.lastProgress >= 4000) {
-        this.scheduleReconnect("The audio stream stalled.");
+        this.scheduleReconnect("The audio stream stalled.", undefined, !this.hasPlayed);
       }
     };
     const onError = () => {
       if (this.activeUrl) this.scheduleReconnect(audio.error?.message || "The audio stream failed.", undefined, true);
     };
-    const onEnded = () => this.scheduleReconnect("The live stream ended.");
+    const onEnded = () => this.scheduleReconnect("The live stream ended.", undefined, !this.hasPlayed);
     const onWireless = () => {
       if (!audio.webkitCurrentPlaybackTargetIsWireless) return;
       const keepAm = this.state.lamp === "am" && this.urls.am && !this.graph;

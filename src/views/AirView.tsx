@@ -10,6 +10,7 @@ import type { YouTubePlayer } from "../components/YouTubeFrame";
 import { useNowPlaying, TV_HLS_URL, TV_AM_HLS_URL, type TvInterstitial } from "../lib/useNowPlaying";
 import { useRadio, type AudioStatus } from "../lib/useRadio";
 import { useTvHls } from "../lib/useTvHls";
+import { useRadioMediaSession } from "../lib/useRadioMediaSession";
 import { I18N } from "../lib/i18n-full";
 
 function useTvInterstitial(cue: TvInterstitial | undefined, enabled: boolean, volume: number, muted: boolean) {
@@ -104,6 +105,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
   const radio = useRadio(prefs.channel, audioChannel);
   const broadcast = useNowPlaying(prefs.channel, prefs.lang, selectedVideo, playlistKey, radio.audioRef);
+  useRadioMediaSession(prefs.channel, prefs.lang, broadcast.now, radio);
   const tv = useTvHls(prefs.channel === "tv1948" ? TV_HLS_URL : "", prefs.channel === "tv1948" ? TV_AM_HLS_URL : "");
   const youtube = useRef<YouTubePlayer | null>(null);
   const youtubeIntent = useRef(false);

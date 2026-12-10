@@ -10,6 +10,7 @@ async function installYoutubeFixture(page: Page, initiallyMuted = true) {
     const refuse = initiallyMuted && localStorage.getItem("patefona:volume:tv") === "0";
     const trace = { muted: initiallyMuted && !refuse, attempts: 0, writes: 0, commands: 0, refuse, deferMute: false };
     Object.assign(window, { trace, YT: { Player: class {
+      private destroyed = false;
       constructor(private frame: HTMLIFrameElement, private options: { events: {
         onReady(event: unknown): void; onStateChange(event: unknown): void; onAutoplayBlocked(): void;
       } }) { queueMicrotask(() => options.events.onReady({ target: this })); }
@@ -20,10 +21,13 @@ async function installYoutubeFixture(page: Page, initiallyMuted = true) {
       }
       pauseVideo() { this.options.events.onStateChange({ data: 2 }); }
       setVolume() { trace.writes++; }
-      isMuted() { return trace.muted; }
+      isMuted() {
+        if (this.destroyed) throw new Error("Player destroyed");
+        return trace.muted;
+      }
       mute() { trace.commands++; if (!trace.refuse && !trace.deferMute) trace.muted = true; }
       unMute() { trace.commands++; if (!trace.refuse) trace.muted = false; }
-      destroy() { this.frame.remove(); }
+      destroy() { this.destroyed = true; this.frame.remove(); }
     } } });
   }, initiallyMuted);
   await page.route("https://www.youtube-nocookie.com/**", route =>

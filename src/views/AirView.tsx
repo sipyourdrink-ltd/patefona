@@ -1,5 +1,5 @@
 import { HanukkahDecor } from "../components/HanukkahDecor";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
 import { ListeningBar } from "../components/ListeningBar";
@@ -139,6 +139,8 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   queueRef.current = broadcast.queue;
   const offsetRef = useRef(selectedOffset);
   offsetRef.current = selectedOffset;
+  // Read any acknowledged command before the iframe's cleanup destroys its player.
+  useLayoutEffect(() => finishMuteCheck, [finishMuteCheck, active, prefs.channel, broadcast.now?.videoId, youtubeRequested]);
   useEffect(() => () => {
     clearTimeout(youtubeStartTimer.current);
     youtubeIntent.current = false;

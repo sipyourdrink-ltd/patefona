@@ -30,6 +30,28 @@ for (const mobile of [false, true]) {
       reducedMotion: mobile ? "reduce" : "no-preference",
     });
 
+    test("the 5% volume thumb clears the label in dark English", async ({ page }) => {
+      await page.goto("/air?lang=en&theme=dark");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      const label = page.locator(".ctl--volume .ctl__label");
+      await expect(label).toHaveText("Volume");
+      await expect(label).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+
+      const track = await trackBox(page);
+      const x = Math.round(track.x + track.width * 0.05);
+      const y = track.y + track.height / 2;
+      if (mobile) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+
+      const thumb = page.getByRole("slider", { name: "Volume", exact: true });
+      await expect(thumb).toHaveAttribute("aria-valuenow", "5");
+      const knob = (await thumb.boundingBox())!;
+      const caption = (await label.boundingBox())!;
+      expect(knob.x - (caption.x + caption.width), "thumb clearance from Volume label in CSS pixels").toBeGreaterThan(0);
+      await expectLevel(page, 5);
+    });
+
     test("the volume rail responds at both ends and each quarter", async ({ page }) => {
       await page.goto("/air");
       const box = await trackBox(page);

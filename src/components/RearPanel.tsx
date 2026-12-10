@@ -220,6 +220,7 @@ export function RearPanel({
   const amDisabled = airplayActive || dspDisabled;
   const supported = availableLamps ?? LAMPS;
   const selectable = LAMPS.filter((mode) => supported.includes(mode) && (mode !== "am" || !amDisabled));
+  const previousSelectable = useRef(selectable);
   const selected = lamp ?? selectedLamp;
   const activeLamp = !availableLamps || selectable.includes(selected) ? selected : undefined;
   const tabbableLamp = activeLamp && selectable.includes(activeLamp) ? activeLamp : selectable[0];
@@ -231,11 +232,16 @@ export function RearPanel({
   }, [audioCtx, isFlipped]);
 
   useLayoutEffect(() => {
-    if (!chordFocused.current) return;
+    const focused = document.activeElement;
+    const lostFocusedJack = isFlipped && focused && previousSelectable.current.some(
+      (mode) => jackRefs.current[mode] === focused && !selectable.includes(mode),
+    );
+    previousSelectable.current = selectable;
+    if (!chordFocused.current && !lostFocusedJack) return;
     chordFocused.current = false;
     const rearControl = tabbableLamp ? jackRefs.current[tabbableLamp] : serviceButtonRef.current;
     (isFlipped ? rearControl : flipButtonRef?.current)?.focus({ preventScroll: true });
-  }, [isFlipped, flipButtonRef, tabbableLamp]);
+  }, [isFlipped, flipButtonRef, selectable, tabbableLamp]);
 
   useEffect(() => () => window.clearTimeout(pulseTimer.current), []);
 

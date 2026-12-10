@@ -20,22 +20,22 @@ LIMIT = 1024 * 1024
 
 def endpoints(edge, origin, staging):
     pair = [urlsplit(value) for value in (edge, origin)]
+    addresses = []
     for url in pair:
         require(url.hostname and url.scheme in ("http", "https") and url.path in ("", "/")
                 and not (url.username is not None or url.password is not None or url.query or url.fragment),
                 "supply base URLs without paths, credentials or queries")
         host = url.hostname.rstrip(".")
+        addresses.append((url.scheme, host, url.port or (443 if url.scheme == "https" else 80)))
         if staging:
             require(url.scheme == "https" and host != "patefona.com" and not host.endswith(".patefona.com")
                     and host not in ("localhost", "127.0.0.1", "::1"), "expected isolated HTTPS staging hosts")
         else:
             require(host in ("127.0.0.1", "::1"), "simulation requires loopback IPs")
     if staging:
-        require(pair[0].hostname.endswith(".b-cdn.net") and pair[0].hostname != pair[1].hostname,
+        require(addresses[0][1].endswith(".b-cdn.net") and not addresses[1][1].endswith(".b-cdn.net"),
                 "supply the staging Bunny zone hostname and a distinct direct origin")
-    require((pair[0].scheme, pair[0].hostname, pair[0].port or (443 if pair[0].scheme == "https" else 80))
-            != (pair[1].scheme, pair[1].hostname, pair[1].port or (443 if pair[1].scheme == "https" else 80)),
-            "edge and origin must be distinct endpoints")
+    require(addresses[0] != addresses[1], "edge and origin must be distinct endpoints")
     return pair
 
 
@@ -96,7 +96,7 @@ def capture(edge, origin, browser_origin, staging):
             if seq is not None:
                 row["seq"] = seq
             if fault:
-                require(500 <= response.status <= 599, "staging fault query did not yield HTTP 5xx")
+                require(response.status == 503, "staging fault query did not yield HTTP 503")
             else:
                 require(response.status == (206 if kind == "range" else 200), f"unexpected HTTP {response.status}")
                 row["cors"] = response.getheader("Access-Control-Allow-Origin") in ("*", browser_origin)
@@ -114,13 +114,16 @@ def capture(edge, origin, browser_origin, staging):
         lines = body.decode("utf-8-sig").splitlines()
         names = [s for s in lines if s and not s.startswith("#")]
         require(lines[:1] == ["#EXTM3U"] and "#EXT-X-ENDLIST" not in lines
+                and not any(s.startswith(("#EXT-X-KEY:", "#EXT-X-BYTERANGE:", "#EXT-X-MAP:")) for s in lines)
                 and len(names) == sum(s.startswith("#EXTINF:") for s in lines)
                 and names and all(re.fullmatch(r"[a-zA-Z0-9_-]+\.ts", name) for name in names),
                 "expected live media playlist with relative MPEG-TS filenames")
+
         def tag(name):
             values = [s.removeprefix(name) for s in lines if s.startswith(name)]
             require(len(values) == 1 and values[0].isascii() and values[0].isdigit(), "invalid playlist tag")
             return int(values[0])
+
         first, target = tag("#EXT-X-MEDIA-SEQUENCE:"), tag("#EXT-X-TARGETDURATION:")
         require(1 <= target <= 10, "target duration outside 1..10 seconds")
         row.update(first=first, last=first + len(names) - 1)
@@ -129,16 +132,20 @@ def capture(edge, origin, browser_origin, staging):
     first, names, target = playlist()
     require(len(names) >= 2, "wait for two segments before starting")
     last = first + len(names) - 1
-    partial, sample = request("edge", "range", names[-2], last - 1)
+    # Measure first audio before a diagnostic range read can warm the cache.
     _, full = request("edge", "segment", names[-2], last - 1)
+    partial, sample = request("edge", "range", names[-2], last - 1)
     require(len(sample) == 32 and sample == full[:32] and len(full) > len(sample)
             and partial["content_range"] == f"bytes 0-31/{len(full)}", "range does not match full segment")
     request("edge", "segment", names[-1], last, fault=True)
     request("edge", "segment", names[-1], last)
+    previous_first = first
     for _ in range(8):
         time.sleep(min(target, 2))
         first, names, target = playlist()
-        require(first <= last + 1, "fresh sequence fell outside the playlist window")
+        require(previous_first <= first <= last + 1 and first + len(names) - 1 >= last,
+                "playlist window skipped or regressed")
+        previous_first = first
         if first + len(names) > last + 1:
             name = names[last + 1 - first]
             request("edge", "segment", name, last + 1, fault=True)

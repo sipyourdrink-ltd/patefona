@@ -647,6 +647,8 @@ export function useRadio(channel: Channel, enabled = true) {
   const analyserRef = useRef<AnalyserNode | null>(null);
   const controller = useRef<RadioController | null>(null);
   const levels = useRef<Partial<Record<Channel, ChannelLevel>>>({});
+  const activeChannel = useRef(channel);
+  activeChannel.current = channel;
 
   useEffect(() => {
     try {
@@ -678,13 +680,17 @@ export function useRadio(channel: Channel, enabled = true) {
     const previous = levels.current[channel] ?? readChannelLevel(channel);
     const lastAudible = volume || previous.lastAudible;
     levels.current[channel] = { volume, lastAudible };
-    controller.current?.setVolume(volume);
+    if (activeChannel.current === channel) controller.current?.setVolume(volume);
     try {
       const key = `patefona:volume:${channel}`;
       localStorage.setItem(key, JSON.stringify(Math.round(volume * 100)));
       if (volume === 0) localStorage.setItem(`${key}:unmuted`, JSON.stringify(Math.round(lastAudible * 100)));
     } catch { /* Controls also work when browser storage is unavailable. */ }
   }, [channel]);
+  const setMuted = useCallback((muted: boolean) => {
+    const level = levels.current[channel] ?? readChannelLevel(channel);
+    if (muted !== (level.volume === 0)) setVolume(muted ? 0 : level.lastAudible);
+  }, [channel, setVolume]);
   const toggleMute = useCallback(() => {
     const level = levels.current[channel] ?? readChannelLevel(channel);
     setVolume(level.volume === 0 ? level.lastAudible : 0);
@@ -693,5 +699,5 @@ export function useRadio(channel: Channel, enabled = true) {
   const setBackgroundMode = useCallback((mode: BgMode) => controller.current?.setBackgroundMode(mode), []);
 
   const dspAvailable = !prefersNativeAudio() && Boolean(window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
-  return { ...state, play, pause, setVolume, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef, dspAvailable };
+  return { ...state, play, pause, setVolume, setMuted, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef, dspAvailable };
 }

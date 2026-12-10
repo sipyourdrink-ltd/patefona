@@ -1,8 +1,38 @@
+import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
 
 // Chromium capability simulation. Safari and Brave on physical iPhones still
 // need a listening check. An advancing clock cannot establish audibility.
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+async function installYoutubeFixture(page: Page, initiallyMuted = true) {
+  await page.addInitScript((initiallyMuted) => {
+    const refuse = initiallyMuted && localStorage.getItem("patefona:volume:tv") === "0";
+    const trace = { muted: initiallyMuted && !refuse, attempts: 0, writes: 0, commands: 0, refuse, deferMute: false };
+    Object.assign(window, { trace, YT: { Player: class {
+      private destroyed = false;
+      constructor(private frame: HTMLIFrameElement, private options: { events: {
+        onReady(event: unknown): void; onStateChange(event: unknown): void; onAutoplayBlocked(): void;
+      } }) { queueMicrotask(() => options.events.onReady({ target: this })); }
+      getIframe() { return this.frame; }
+      playVideo() {
+        if (++trace.attempts === 1) this.options.events.onAutoplayBlocked();
+        else this.options.events.onStateChange({ data: 1 });
+      }
+      pauseVideo() { this.options.events.onStateChange({ data: 2 }); }
+      setVolume() { trace.writes++; }
+      isMuted() {
+        if (this.destroyed) throw new Error("Player destroyed");
+        return trace.muted;
+      }
+      mute() { trace.commands++; if (!trace.refuse && !trace.deferMute) trace.muted = true; }
+      unMute() { trace.commands++; if (!trace.refuse) trace.muted = false; }
+      destroy() { this.destroyed = true; this.frame.remove(); }
+    } } });
+  }, initiallyMuted);
+  await page.route("https://www.youtube-nocookie.com/**", route =>
+    route.fulfill({ contentType: "text/html", body: "<!doctype html><body>Fixture</body>" }));
+}
 
 for (const wide of [false, true]) {
   const label = wide ? "TV layout" : "cabinet";
@@ -105,29 +135,81 @@ for (const wide of [false, true]) {
       await info.attach("hls-controls", { body: await controls.screenshot(), contentType: "image/png" });
     });
 
-    test("YouTube respects iframe mute, blocked playback and refused commands", async ({ page }, info) => {
-      await page.addInitScript(() => {
-        const refuse = localStorage.getItem("patefona:volume:tv") === "0";
-        const trace = { muted: !refuse, attempts: 0, writes: 0, commands: 0, refuse };
-        Object.assign(window, { trace, YT: { Player: class {
-          constructor(private frame: HTMLIFrameElement, private options: { events: {
-            onReady(event: unknown): void; onStateChange(event: unknown): void; onAutoplayBlocked(): void;
-          } }) { queueMicrotask(() => options.events.onReady({ target: this })); }
-          getIframe() { return this.frame; }
-          playVideo() {
-            if (++trace.attempts === 1) this.options.events.onAutoplayBlocked();
-            else this.options.events.onStateChange({ data: 1 });
-          }
-          pauseVideo() { this.options.events.onStateChange({ data: 2 }); }
-          setVolume() { trace.writes++; }
-          isMuted() { return trace.muted; }
-          mute() { trace.commands++; if (!trace.refuse) trace.muted = true; }
-          unMute() { trace.commands++; if (!trace.refuse) trace.muted = false; }
-          destroy() { this.frame.remove(); }
-        } } });
+    test("tracks mute changes made inside the playing YouTube frame", async ({ page }) => {
+      await installYoutubeFixture(page, false);
+      await page.goto("/air?channel=tv&lang=en&video=cKfDDdFM7s0" + query);
+      const controls = page.locator(root);
+      const play = page.locator(wide ? root : ".set__caption").getByRole("button", { name: "Tune in" });
+      await play.tap();
+      await expect(play).toBeVisible();
+      await play.tap();
+      await expect(page.locator(".set")).toHaveAttribute("data-status", "playing");
+      await expect(controls.getByRole("button", { name: "Mute", exact: true })).toBeVisible();
+      // The native control does not emit a YouTube playback-state change.
+      await page.evaluate(() => { (window as any).trace.muted = true; });
+      const unmute = controls.getByRole("button", { name: "Unmute", exact: true });
+      await expect(unmute).toBeVisible();
+      await unmute.tap();
+      expect(await page.evaluate(() => (window as any).trace)).toMatchObject({
+        muted: false, commands: 1, attempts: 2, writes: 0,
       });
-      await page.route("https://www.youtube-nocookie.com/**", route =>
-        route.fulfill({ contentType: "text/html", body: "<!doctype html><body>Fixture</body>" }));
+      // If the iframe changes between reads, a button still labelled Mute must not unmute it.
+      const mute = controls.getByRole("button", { name: "Mute", exact: true });
+      await expect(mute).toBeVisible();
+      expect(await mute.evaluate(button => {
+        const trace = (window as any).trace;
+        trace.muted = true;
+        (button as HTMLButtonElement).click();
+        return [trace.muted, trace.commands];
+      })).toEqual([true, 1]);
+    });
+
+    for (const source of ["synchronous", "delayed", "iframe", "refused"] as const) {
+      test(`preserves the confirmed TV mute on channel change (${source})`, async ({ page }) => {
+        await installYoutubeFixture(page, false);
+        const url = "/air?channel=tv&lang=en&video=cKfDDdFM7s0" + query;
+        await page.goto(url);
+        const controls = page.locator(root);
+        const play = page.locator(wide ? root : ".set__caption").getByRole("button", { name: "Tune in" });
+        await play.tap();
+        await expect(play).toBeVisible();
+        await play.tap();
+        await expect(page.locator(".set")).toHaveAttribute("data-status", "playing");
+        const channel = wide ? controls.getByRole("combobox", { name: "Broadcast channel" })
+          : page.locator(".onair--card").getByRole("radio", { name: "Radio", exact: true });
+        if (source === "iframe") {
+          // Change the native control just before React handles the real channel switch.
+          // Both run within one browser event, so the polling timer cannot observe it.
+          await channel.evaluate(control => control.addEventListener(
+            control.tagName === "SELECT" ? "change" : "click",
+            () => { (window as any).trace.muted = true; }, { capture: true, once: true },
+          ));
+        } else {
+          await page.evaluate(mode => {
+            (window as any).trace.deferMute = mode === "delayed";
+            (window as any).trace.refuse = mode === "refused";
+          }, source);
+          await controls.getByRole("button", { name: "Mute", exact: true }).tap();
+          if (source === "delayed") {
+            expect(await page.evaluate(() => localStorage.getItem("patefona:volume:tv"))).toBeNull();
+            await page.evaluate(() => { (window as any).trace.muted = true; });
+          }
+        }
+        if (wide) await channel.selectOption("radio"); else await channel.tap();
+        await expect(controls.getByRole("button", { name: "Mute", exact: true })).toBeVisible();
+        const saved = source !== "refused";
+        expect(await page.evaluate(() => [localStorage.getItem("patefona:volume:tv"), localStorage.getItem("patefona:volume:radio")])).toEqual([saved ? "0" : null, null]);
+        await page.goto(url);
+        expect(await page.evaluate(() => (window as any).trace.attempts)).toBe(0);
+        await play.tap();
+        await expect.poll(() => page.evaluate(() => (window as any).trace)).toMatchObject({
+          muted: saved, commands: saved ? 1 : 0, attempts: 1, writes: 0,
+        });
+      });
+    }
+
+    test("YouTube respects iframe mute, blocked playback and refused commands", async ({ page }, info) => {
+      await installYoutubeFixture(page);
       await page.goto("/air?channel=tv&lang=en&video=cKfDDdFM7s0" + query);
       const controls = page.locator(root);
       const play = page.locator(wide ? root : ".set__caption").getByRole("button", { name: "Tune in" });
@@ -152,7 +234,7 @@ for (const wide of [false, true]) {
 
       // A saved mute must survive a provider refusing the first command,
       // a second tap, and retries without playing a loud frame.
-      await page.evaluate(() => localStorage.setItem("patefona:volume:tv", "0"));
+      expect(await page.evaluate(() => localStorage.getItem("patefona:volume:tv"))).toBe("0");
       await page.reload();
       await play.tap();
       await expect.poll(trace).toMatchObject({ commands: 1, attempts: 0, muted: false });

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { StudioSignalPath } from "../components/StudioSignalPath";
 import { StudioTestBench } from "../components/StudioTestBench";
 import { CLOCKWHEEL_24H, REPO_URL, verifyRunReceiptPayload } from "../../app/site/js/studio.js";
 import { stationDayparts, utcClock } from "../lib/stationClock";
@@ -20,12 +21,6 @@ const CLOCK_SLOTS = {
   talky: ["station_id", "music", "liner", "music", "music", "sweeper", "music"],
   night: ["station_id", "music", "music", "music", "sweeper", "music", "music"],
 };
-
-const FEEDS = [
-  { key: "eu", label: "studioFeedEu" },
-  { key: "world", label: "studioFeedWorld" },
-  { key: "kids", label: "studioFeedKids" },
-] as const;
 
 function issueUrl(template: string) {
   return `${REPO_URL}/issues/new?template=${template}`;
@@ -151,82 +146,6 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
             ))}
           </div>
         </div>
-      </div>
-    </section>
-  );
-}
-
-type FeedRow = {
-  feed: (typeof FEEDS)[number];
-  metadata: { title: string; hash: string } | null;
-};
-
-function LiveFeeds({ t }: { t: Copy }) {
-  const [refresh, setRefresh] = useState(0);
-  const [rows, setRows] = useState<FeedRow[] | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
-    void Promise.all(FEEDS.map(async (feed): Promise<FeedRow> => {
-      try {
-        const response = await fetch(`/nowplaying-${feed.key}.json`, {
-          cache: "no-store",
-          credentials: "omit",
-          redirect: "error",
-          signal,
-        });
-        if (!response.ok) return { feed, metadata: null };
-        const data = await response.json();
-        return { feed, metadata: { title: String(data.title || data.ref || "—"), hash: String(data.h || "").slice(0, 10) } };
-      } catch {
-        return { feed, metadata: null };
-      }
-    })).then((results) => {
-      if (!signal.aborted) setRows(results);
-    });
-    return () => controller.abort();
-  }, [refresh]);
-
-  return (
-    <section className="prose__sec" aria-labelledby="h-studio-live">
-      <div className="studio-sec-head">
-        <h2 className="prose__h2" id="h-studio-live">{t.studioLiveTitle}</h2>
-        <button
-          type="button"
-          className="btn btn--ghost"
-          disabled={rows === null}
-          onClick={() => {
-            setRows(null);
-            setRefresh((previous) => previous + 1);
-          }}
-        >
-          {t.studioRefreshBtn}
-        </button>
-      </div>
-      <p className="prose__p">{t.studioLiveDesc}</p>
-      <div className="studio-feeds" aria-live="polite">
-        {rows === null ? <p className="meta">{t.studioProbingFeeds}</p> : (
-          <dl className="cost-ledger studio-feed-list">
-            {rows.map(({ feed, metadata }) => (
-              <div key={feed.key}>
-                <dt>
-                  <strong>{t[feed.label]}</strong> · <code>/radio-{feed.key}.mp3 · /radio-{feed.key}-warm.mp3</code>
-                  <br /><span className="meta">{metadata?.title ?? t.studioFeedPreviewNote}</span>
-                </dt>
-                <dd>
-                  {metadata ? (
-                    <><span className="studio-ok">{t.studioFeedOnline}</span>{metadata.hash && <> · <code>#{metadata.hash}</code></>}</>
-                  ) : <span className="meta">{t.studioFeedStandby}</span>}
-                </dd>
-              </div>
-            ))}
-            <div>
-              <dt><strong>{t.studioFeedTv}</strong> · <code>tv.patefona.com/tv/live.m3u8</code></dt>
-              <dd><code>640×480 · KVN-49</code></dd>
-            </div>
-          </dl>
-        )}
       </div>
     </section>
   );
@@ -361,7 +280,7 @@ export function StudioView({ prefs }: { prefs: Prefs }) {
         <div className="stat-cell" role="listitem"><b>{formatNumber.format(720)}</b><span>{t.studioStatScenes}</span></div>
       </div>
 
-      <LiveFeeds t={t} />
+      <StudioSignalPath lang={lang} />
       <StudioTestBench lang={lang} />
       <Clockwheel lang={lang} t={t} />
       <ReceiptVerifier t={t} />

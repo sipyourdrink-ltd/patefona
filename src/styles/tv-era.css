@@ -1,0 +1,62 @@
+/* Keep the whole film in frame, including the 4:3 material on wide screens.
+   Only station video gets a transfer curve. YouTube uses an external bezel. */
+.set__tube > .hls-video,
+.set__tube > .ident-video {
+  object-fit: contain;
+  filter: none;
+}
+
+[data-skin="tr1948"] .set__tube > :is(.hls-video, .ident-video) {
+  filter: grayscale(1) sepia(.29) hue-rotate(155deg) saturate(1.4) contrast(1.08);
+}
+[data-skin="ap1926"] .set__tube > :is(.hls-video, .ident-video) {
+  filter: grayscale(1) sepia(.93) saturate(1.53) contrast(1.07) brightness(.96);
+}
+
+/* Very fine static raster on the silver tube, soft edge falloff on the
+   nitrate print. These layers exist only for the station's own picture. */
+[data-skin="tr1948"] .set:is([data-hls="on"], [data-ident="on"]) .set__tube::after,
+[data-skin="ap1926"] .set:is([data-hls="on"], [data-ident="on"]) .set__tube::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+[data-skin="tr1948"] .set:is([data-hls="on"], [data-ident="on"]) .set__tube::after {
+  background:
+    repeating-linear-gradient(transparent 0 2px, rgb(8 25 30 / .12) 2px 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgb(7 19 22 / .29));
+}
+[data-skin="ap1926"] .set:is([data-hls="on"], [data-ident="on"]) .set__tube::after {
+  background: radial-gradient(ellipse at center, transparent 48%, rgb(41 18 5 / .36));
+}
+[data-skin="tr1948"] .set:is([data-channel="tv"], [data-channel="tv1948"]) .set__tube:not(:fullscreen) {
+  box-shadow: 0 0 0 2px #485957, 0 0 0 4px #1b2424, 0 0 0 5px #788780;
+}
+[data-skin="ap1926"] .set:is([data-channel="tv"], [data-channel="tv1948"]) .set__tube:not(:fullscreen) {
+  box-shadow: 0 0 0 2px #35251c, 0 0 0 3px #bc8451, 0 0 0 6px #4b3021;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .set__tube > :is(.hls-video, .ident-video) { transition: filter 240ms ease-out; }
+}
+
+/* The TV layout hides the main toolbar. Keep its local controls reachable
+   and outside the video, even with longer localized option labels. */
+.air.tv { height: auto; min-height: 100dvh; overflow: visible; }
+.tv .set { grid-area: stage; min-width: 0; align-self: center; }
+.tv .tv-ctl { flex-wrap: wrap; }
+.tv .tv-ctl > * { min-width: 0; max-width: 100%; }
+.tv .tv-ctl > input { flex: 1 1 140px; min-height: 44px; }
+.tv .tv-btn { color: var(--room-ink); }
+.set .hls-fullscreen { color: var(--room-ink); background: var(--room-2); border-color: var(--room-line); }
+.set .hls-fullscreen:hover { color: var(--room-ink); background: var(--room-3); }
+.set__tube, .set__tube > .player { width: 100%; min-width: 0; }
+@media (max-width: 1060px) {
+  .air.tv { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto;
+    grid-template-areas: "stage" "ctl" "rail"; gap: 20px; padding: 16px; align-content: start; }
+  .tv .set .set__body { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: "screen" !important; }
+  .tv .set__meters { display: none; }
+  .tv .tv-ctl { gap: 8px; }
+  .tv .tv-btn { padding-inline: 10px; }
+}

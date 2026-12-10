@@ -12,6 +12,8 @@ authors = [
 [tool.pytest.ini_options]
 testpaths = [
   "tests",
+  "ops/streams",
+  "ops/bluegreen",
   "app/rotator",
   "app/radio",
   "app/mixer",

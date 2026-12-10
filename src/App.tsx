@@ -15,11 +15,26 @@ const StudioView = lazy(() => import("./views/StudioView").then((module) => ({ d
 const ShowcaseView = lazy(() => import("./views/ShowcaseView").then((module) => ({ default: module.ShowcaseView })));
 const HanukkahView = lazy(() => import("./views/HanukkahView").then((module) => ({ default: module.HanukkahView })));
 
+// AirView toggles the device marker when entering or leaving TV layout.
+// A saved TV channel on a phone or computer is still a regular browser.
+function subscribeToDevice(notify: () => void) {
+  const observer = new MutationObserver(notify);
+  observer.observe(document.documentElement, { attributeFilter: ["data-device"] });
+  return () => observer.disconnect();
+}
+
+function isTvDevice() {
+  return document.documentElement.dataset.device === "tv";
+}
+
 export function App() {
   const prefs = usePreferences();
   const location = useLocation();
   const navigate = useNavigate();
   const airActive = location.pathname === "/air" || location.pathname === "/";
+  const tvDevice = React.useSyncExternalStore(subscribeToDevice, isTvDevice);
+  const tvLayout = airActive && new URLSearchParams(location.search).get("layout") === "tv";
+  const studioAvailable = prefs.channel !== "kids" && !tvDevice && !tvLayout;
   const copy = I18N[prefs.lang];
 
   useEffect(() => {
@@ -60,9 +75,9 @@ export function App() {
   }, [location.hash, location.search, navigate]);
 
   return (
-    <HanukkahProvider active={airActive && new URLSearchParams(location.search).get("layout") !== "tv"} search={location.search} lang={prefs.lang}>
+    <HanukkahProvider active={airActive && !tvLayout} search={location.search} lang={prefs.lang}>
       <a className="skip" href="#main">{copy.skip}</a>
-      <TopBar prefs={prefs} />
+      <TopBar prefs={prefs} studioAvailable={studioAvailable} />
       <HanukkahDecor part="header" />
       <main id="main" className="pf-main" tabIndex={-1}>
         <AirView prefs={prefs} active={airActive} />
@@ -76,14 +91,14 @@ export function App() {
           {["about", "credits", "privacy", "terms", "pricing", "streams", "mcp"].map((tab) => (
             <Route key={tab} path={`/${tab}`} element={<AboutView key={tab} prefs={prefs} initialTab={tab} />} />
           ))}
-          <Route path="/studio" element={prefs.channel === "kids" || document.documentElement.dataset.device === "tv" ? <Navigate to="/air" replace /> : <StudioView prefs={prefs} />} />
+          <Route path="/studio" element={studioAvailable ? <StudioView prefs={prefs} /> : <Navigate to="/air" replace />} />
           <Route path="/showcase" element={prefs.channel === "kids" ? <Navigate to="/air" replace /> : <ShowcaseView prefs={prefs} />} />
           <Route path="/hanukkah" element={<HanukkahView prefs={prefs} />} />
           <Route path="*" element={<Navigate to="/air" replace />} />
         </Routes>
         </Suspense>
       </main>
-      <SiteFooter prefs={prefs} />
+      <SiteFooter prefs={prefs} studioAvailable={studioAvailable} />
     </HanukkahProvider>
   );
 }

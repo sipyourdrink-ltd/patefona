@@ -582,7 +582,7 @@ describe("radio AM without Web Audio", () => {
   const native = (platform: string, ua: string, touches: number) => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
     vi.spyOn(navigator, "platform", "get").mockReturnValue(platform);
-    vi.stubGlobal("navigator", Object.assign(Object.create(navigator), { maxTouchPoints: touches }));
+    vi.stubGlobal("navigator", Object.create(navigator, { maxTouchPoints: { value: touches }, onLine: { value: true } }));
   };
   it.each([
     ["MacIntel", "Desktop Safari", 0],
@@ -625,7 +625,7 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.status).toBe("playing");
     expect(result.current.error).toMatch(/AM 1926 is unavailable/);
   });
-  it("retunes the single iPhone element to /radio-am, retries a stall once, then returns to the last plain tone", async () => {
+  it("retunes the single iPhone element to /radio-am and keeps AM through network drops after it has played", async () => {
     vi.useFakeTimers();
     native("iPhone", "iPhone Safari", 1);
     const { result } = renderHook(() => useRadio("radio"));
@@ -634,17 +634,20 @@ describe("radio AM without Web Audio", () => {
     act(() => result.current.setTone("am"));
     expect(decks).toHaveLength(1);
     expect(decks[0].getAttribute("src")).toBe("/radio-am");
-    // AM played, then a transient drop: keep AM and retry the same stream.
+    // AM played, then the network drops: keep AM and retry the same stream.
     act(() => { decks[0].dispatchEvent(new Event("error")); });
     expect(result.current.lamp).toBe("am");
     expect(result.current.status).toBe("reconnecting");
     decks[0].play.mockImplementation(async () => {});
     await act(() => vi.advanceTimersByTimeAsync(700));
     expect(decks[0].getAttribute("src")).toMatch(/^\/radio-am/);
-    // The retry fails too: give up on AM and return to Valve, the tone before AM.
+    // The retry fails while still offline, then the network returns: still AM.
     act(() => { decks[0].dispatchEvent(new Event("error")); });
-    expect(result.current.lamp).toBe("warm");
-    expect(result.current.error).toMatch(/AM 1926 is unavailable/);
+    act(() => { window.dispatchEvent(new Event("online")); });
+    await act(() => vi.advanceTimersByTimeAsync(200));
+    expect(result.current.lamp).toBe("am");
+    expect(decks[0].getAttribute("src")).toMatch(/^\/radio-am/);
+    expect(result.current.error ?? "").not.toMatch(/AM 1926 is unavailable/);
   });
   it("keeps the listener's plain tone when /radio-am never starts on iPhone", async () => {
     native("iPhone", "iPhone Safari", 1);

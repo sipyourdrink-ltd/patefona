@@ -251,7 +251,7 @@ class RadioController {
       }
     };
     const onError = () => {
-      if (this.activeUrl) this.scheduleReconnect(audio.error?.message || "The audio stream failed.");
+      if (this.activeUrl) this.scheduleReconnect(audio.error?.message || "The audio stream failed.", undefined, true);
     };
     const onEnded = () => this.scheduleReconnect("The live stream ended.");
     const onWireless = () => {
@@ -363,10 +363,7 @@ class RadioController {
   private markPlaying() {
     // A late event from a retired channel cannot cancel the new one's retry.
     if (!ownsUrl(this.urls, this.activeUrl)) return;
-    if (this.urls.am && this.activeUrl === this.urls.am) {
-      this.amPlayed = true;
-      this.amRetries = 0;
-    }
+    if (this.urls.am && this.activeUrl === this.urls.am) this.amPlayed = true;
     this.clearRetry();
     this.attempts = 0;
     this.hasPlayed = true;
@@ -399,18 +396,17 @@ class RadioController {
   // Server-rendered AM bookkeeping for devices without Web Audio.
   private lastPlainTone: "clean" | "warm" = "warm";
   private amPlayed = false;
-  private amRetries = 0;
 
-  private scheduleReconnect(error: string, delay?: number) {
+  // `mediaFailure` marks an element error or a refused start, as opposed to a
+  // stall, an ended live stream, a watchdog or the network coming back.
+  private scheduleReconnect(error: string, delay?: number, mediaFailure = false) {
     if (!this.intended || this.standby || (this.retry !== undefined && delay === undefined)) return;
     this.clearRetry();
     this.finishFade();
     if (!this.graph && this.urls.am && this.activeUrl === this.urls.am && this.state.lamp === "am") {
-      // A stall after AM has played retries AM once; a stream that never
-      // started, or fails again, returns to the listener's last plain tone.
-      if (this.amPlayed && this.amRetries < 1) {
-        this.amRetries++;
-      } else {
+      // Once AM has played it reconnects like any other tone. Only an AM
+      // stream that fails to start while online returns to the last plain tone.
+      if (mediaFailure && !this.amPlayed && navigator.onLine !== false) {
         this.update({ lamp: this.lastPlainTone });
         error = AM_FALLBACK;
       }
@@ -458,7 +454,7 @@ class RadioController {
       if (!this.intended || id !== this.loadId) return;
       const name = playErrorName(error);
       if (name === "NotAllowedError") this.stop("off", message(error));
-      else if (name !== "AbortError") this.scheduleReconnect(message(error));
+      else if (name !== "AbortError") this.scheduleReconnect(message(error), undefined, true);
     }
   }
 
@@ -627,10 +623,7 @@ class RadioController {
       return;
     }
     if (lamp !== "am") this.lastPlainTone = lamp;
-    if (lamp !== this.state.lamp) {
-      this.amPlayed = false;
-      this.amRetries = 0;
-    }
+    if (lamp !== this.state.lamp) this.amPlayed = false;
     this.update({ lamp, error: null });
     this.route();
     this.tune();

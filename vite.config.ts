@@ -10,7 +10,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // These are public, generated resources, not files to copy into or overwrite in git.
 // The proxy exists only in Vite dev/preview; a production build keeps same-origin URLs.
-const publicResources = /^\/(?:radio(?:-[a-z]+)*\.mp3(?:\?|$)|nowplaying[^/]*\.json(?:\?|$)|status-json\.xsl(?:\?|$)|media\/|idents\/|jingles\/|covers\/|\.well-known\/|data\/schedule\/receipts\/)/;
+const publicResources = /^\/(?:radio(?:-[a-z]+)*\.mp3(?:\?|$)|radio-am(?:\?|$)|nowplaying[^/]*\.json(?:\?|$)|status-json\.xsl(?:\?|$)|media\/|idents\/|jingles\/|covers\/|\.well-known\/|data\/schedule\/receipts\/)/;
 const proxy: Record<string, ProxyOptions> = {
   ["^" + publicResources.source.slice(1)]: {
     target: process.env.PATEFONA_PREVIEW_ORIGIN || "https://patefona.com",

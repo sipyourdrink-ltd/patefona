@@ -53,6 +53,7 @@ export function StudioTestBench({ lang }: { lang: Lang }) {
   const [unavailable, setUnavailable] = useState(false);
   const [reduced, setReduced] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ?? false);
   const current = useRef<Run | null>(null);
+  const studioPath = useRef(window.location.pathname);
 
   const release = useCallback(() => {
     const run = current.current;
@@ -90,25 +91,31 @@ export function StudioTestBench({ lang }: { lang: Lang }) {
   }
 
   function runTest(next: TestKey) {
+    if (window.location.pathname !== studioPath.current) return;
     release();
     const run: Run = { timers: [], allowVibration: haptics, vibrating: false };
     current.current = run;
+    // Suspense can retain Studio after pushState or Back. Watch only during a
+    // short test, including a pending AudioContext.resume(), never while idle.
+    let measuring = false;
+    run.meterTimer = window.setInterval(() => {
+      if (current.current !== run) return;
+      if (window.location.pathname !== studioPath.current) { stop(); return; }
+      if (!measuring || !run.audio) return;
+      const reading = Math.round(run.audio.rmsDbfs());
+      if (reading > -60) setPeak((old) => old === null ? reading : Math.max(old, reading));
+    }, 40);
     setKey(next); setStep(-1); setPeak(null); setLiveAudio(null); setUnavailable(false);
     function begin(audio?: TestAudio) {
       if (current.current !== run) return;
+      if (window.location.pathname !== studioPath.current) { stop(); return; }
       setStage("running");
       setStep(0);
       if (run.allowVibration) run.vibrating = vibrate(vibrationPattern(next));
       TEST_SIGNALS[next].pulses.forEach((pulse, index) => {
         if (index) run.timers.push(window.setTimeout(() => setStep(index), pulse.at * 1000));
       });
-      if (audio) {
-        setLiveAudio(audio);
-        run.meterTimer = window.setInterval(() => {
-          const reading = Math.round(audio.rmsDbfs());
-          if (reading > -60) setPeak((old) => old === null ? reading : Math.max(old, reading));
-        }, 40);
-      }
+      if (audio) { measuring = true; setLiveAudio(audio); }
       run.timers.push(window.setTimeout(() => {
         release(); setLiveAudio(null); setStage("done");
       }, signalLength(next) * 1000 + 40));

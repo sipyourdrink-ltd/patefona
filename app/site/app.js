@@ -40,7 +40,7 @@ import {
   renderPrivacyHtml,
   renderNotFoundHtml,
   renderSharedFooter,
-} from "./js/pages.js?v=2026-12-04d";
+} from "./js/pages.js?v=2026-12-10b";
 import {
   renderSceneLinksHtml,
   sceneGlossaryKeys,

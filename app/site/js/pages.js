@@ -521,7 +521,7 @@ export const DIRECT_STREAMS = [
   },
 ];
 
-export const COMBINED_M3U_URL = "https://tv.patefona.com/tv/patefona-streams.m3u";
+export const COMBINED_M3U_URL = "https://patefona.com/patefona-streams.m3u";
 
 export function refreshListenDirectory(root, lang, kidsOnly) {
   const list = root.querySelector("[data-listen-directory]");

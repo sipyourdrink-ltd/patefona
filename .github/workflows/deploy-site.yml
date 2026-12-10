@@ -1,0 +1,111 @@
+name: Deploy React site (maintainers)
+run-name: "Site ${{ inputs.mode }} from ${{ github.ref_name }} by ${{ github.actor }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Plan only or activate the tested main commit
+        type: choice
+        options: [plan, deploy]
+        default: plan
+        required: true
+      previous:
+        description: Currently deployed full Git SHA (40 lowercase hex characters)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: patefona-site-production
+  cancel-in-progress: false
+
+env:
+  MODE: ${{ inputs.mode }}
+  PREVIOUS: ${{ inputs.previous }}
+  READY: ${{ vars.PATEFONA_BLUEGREEN_READY }}
+
+jobs:
+  build:
+    if: github.repository == 'sipyourdrink-ltd/patefona' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && github.actor == github.triggering_actor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      sha256: ${{ steps.package.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Verify dispatch, live main ref, repository role and both CI jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ops/bluegreen/gate.py
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Build production frontend
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+          pnpm build
+          python3 .sdd/ops/deploy_site_react.py check
+      - id: package
+        name: Rehearse the receiver checks and record bundle digest
+        run: |
+          python3 ops/bluegreen/pack.py "$GITHUB_SHA" "$PREVIOUS" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "sha256=$(sha256sum release.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+        shell: bash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: site-${{ github.sha }}
+          path: release.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  activate:
+    needs: build
+    if: inputs.mode == 'deploy' && vars.PATEFONA_BLUEGREEN_READY == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: patefona-production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site-${{ github.sha }}
+          path: ${{ runner.temp }}/payload
+      - name: Recheck identity, CI, main and exact bundle after environment approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+        run: |
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          echo "$EXPECTED  $RUNNER_TEMP/payload/release.tar.gz" | sha256sum --check --strict
+          python3 ops/bluegreen/gate.py
+      - name: Deliver to the fixed receiver and require verified post-switch receipt
+        shell: bash
+        env:
+          HOST: ${{ vars.PATEFONA_SSH_HOST }}
+          SERVICE_USER: ${{ vars.PATEFONA_SSH_USER }}
+          HOST_KEYS: ${{ vars.PATEFONA_KNOWN_HOSTS }}
+          KEY: ${{ secrets.PATEFONA_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && "$SERVICE_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ -n "$HOST_KEYS" && -n "$KEY" ]]
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -f "$dir/key" "$dir/hosts" && rmdir "$dir"' EXIT
+          printf '%s\n' "$HOST_KEYS" > "$dir/hosts"
+          printf '%s\n' "$KEY" > "$dir/key"
+          unset KEY HOST_KEYS
+          ssh -F /dev/null -T -i "$dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$dir/hosts" -o GlobalKnownHostsFile=/dev/null \
+            -o ForwardAgent=no -o ClearAllForwardings=yes -o ConnectTimeout=15 \
+            "$SERVICE_USER@$HOST" < "$RUNNER_TEMP/payload/release.tar.gz" \
+            | python3 ops/bluegreen/gate.py receipt | tee -a "$GITHUB_STEP_SUMMARY"

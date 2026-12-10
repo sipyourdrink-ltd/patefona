@@ -1,0 +1,30 @@
+name: Public receiver checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patefona-public-receivers
+  cancel-in-progress: false
+
+jobs:
+  samples:
+    if: github.repository == 'sipyourdrink-ltd/patefona' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the requested main revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install FFmpeg if needed
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Check combined playlist, eight MP3 streams and three HLS endpoints
+        run: python3 ops/streams/check.py --live

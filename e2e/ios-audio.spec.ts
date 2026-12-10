@@ -164,8 +164,8 @@ for (const wide of [false, true]) {
       })).toEqual([true, 1]);
     });
 
-    for (const delayed of [false, true]) {
-      test(`an acknowledged YouTube mute survives an immediate channel change (${delayed ? "delayed" : "synchronous"} readback)`, async ({ page }) => {
+    for (const source of ["synchronous", "delayed", "iframe", "refused"] as const) {
+      test(`preserves the confirmed TV mute on channel change (${source})`, async ({ page }) => {
         await installYoutubeFixture(page, false);
         const url = "/air?channel=tv&lang=en&video=cKfDDdFM7s0" + query;
         await page.goto(url);
@@ -175,21 +175,35 @@ for (const wide of [false, true]) {
         await expect(play).toBeVisible();
         await play.tap();
         await expect(page.locator(".set")).toHaveAttribute("data-status", "playing");
-        await page.evaluate(value => { (window as any).trace.deferMute = value; }, delayed);
-        await controls.getByRole("button", { name: "Mute", exact: true }).tap();
-        if (delayed) {
-          expect(await page.evaluate(() => localStorage.getItem("patefona:volume:tv"))).toBeNull();
-          await page.evaluate(() => { (window as any).trace.muted = true; });
+        const channel = wide ? controls.getByRole("combobox", { name: "Broadcast channel" })
+          : page.locator(".onair--card").getByRole("radio", { name: "Radio", exact: true });
+        if (source === "iframe") {
+          // Change the native control just before React handles the real channel switch.
+          // Both run within one browser event, so the polling timer cannot observe it.
+          await channel.evaluate(control => control.addEventListener(
+            control.tagName === "SELECT" ? "change" : "click",
+            () => { (window as any).trace.muted = true; }, { capture: true, once: true },
+          ));
+        } else {
+          await page.evaluate(mode => {
+            (window as any).trace.deferMute = mode === "delayed";
+            (window as any).trace.refuse = mode === "refused";
+          }, source);
+          await controls.getByRole("button", { name: "Mute", exact: true }).tap();
+          if (source === "delayed") {
+            expect(await page.evaluate(() => localStorage.getItem("patefona:volume:tv"))).toBeNull();
+            await page.evaluate(() => { (window as any).trace.muted = true; });
+          }
         }
-        if (wide) await controls.getByRole("combobox", { name: "Broadcast channel" }).selectOption("radio");
-        else await page.locator(".onair--card").getByRole("radio", { name: "Radio", exact: true }).tap();
+        if (wide) await channel.selectOption("radio"); else await channel.tap();
         await expect(controls.getByRole("button", { name: "Mute", exact: true })).toBeVisible();
-        expect(await page.evaluate(() => [localStorage.getItem("patefona:volume:tv"), localStorage.getItem("patefona:volume:radio")])).toEqual(["0", null]);
+        const saved = source !== "refused";
+        expect(await page.evaluate(() => [localStorage.getItem("patefona:volume:tv"), localStorage.getItem("patefona:volume:radio")])).toEqual([saved ? "0" : null, null]);
         await page.goto(url);
         expect(await page.evaluate(() => (window as any).trace.attempts)).toBe(0);
         await play.tap();
         await expect.poll(() => page.evaluate(() => (window as any).trace)).toMatchObject({
-          muted: true, commands: 1, attempts: 1, writes: 0,
+          muted: saved, commands: saved ? 1 : 0, attempts: 1, writes: 0,
         });
       });
     }
@@ -220,7 +234,7 @@ for (const wide of [false, true]) {
 
       // A saved mute must survive a provider refusing the first command,
       // a second tap, and retries without playing a loud frame.
-      await page.evaluate(() => localStorage.setItem("patefona:volume:tv", "0"));
+      expect(await page.evaluate(() => localStorage.getItem("patefona:volume:tv"))).toBe("0");
       await page.reload();
       await play.tap();
       await expect.poll(trace).toMatchObject({ commands: 1, attempts: 0, muted: false });

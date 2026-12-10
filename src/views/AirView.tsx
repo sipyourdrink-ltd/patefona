@@ -120,10 +120,12 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   const muteCheck = useRef<ReturnType<typeof setTimeout>>();
   const pendingMute = useRef<() => boolean>();
   const observedMute = useRef<boolean | null>(null);
+  const readExternalMute = useRef<() => void>();
   const finishMuteCheck = useCallback(() => {
     clearTimeout(muteCheck.current);
     pendingMute.current?.();
     pendingMute.current = undefined;
+    readExternalMute.current?.();
   }, []);
   const hardware = usesSystemVolume();
   const continueQueue = useRef<string>();
@@ -139,7 +141,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   queueRef.current = broadcast.queue;
   const offsetRef = useRef(selectedOffset);
   offsetRef.current = selectedOffset;
-  // Read any acknowledged command before the iframe's cleanup destroys its player.
+  // Capture cabinet and iframe changes while the outgoing player still accepts reads.
   useLayoutEffect(() => finishMuteCheck, [finishMuteCheck, active, prefs.channel, broadcast.now?.videoId, youtubeRequested]);
   useEffect(() => () => {
     clearTimeout(youtubeStartTimer.current);
@@ -211,16 +213,23 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   // YouTube has no mute-change event when listeners use the iframe controls.
   useEffect(() => {
     if (!hardware || !youtubeRequested || prefs.channel !== "tv") return;
-    const timer = window.setInterval(() => {
+    const observe = () => {
       const player = youtube.current;
       if (!player) return;
       const actual = readMute(player);
-      if (actual === observedMute.current) return;
+      const previous = observedMute.current;
+      if (actual === previous) return;
       observedMute.current = actual;
       setIframeMuted(actual);
-      if (actual !== null) radio.setMuted(actual);
-    }, 250);
-    return () => window.clearInterval(timer);
+      // A first readable value establishes a baseline. Only a change is a preference.
+      if (actual !== null && previous !== null) radio.setMuted(actual);
+    };
+    readExternalMute.current = observe;
+    const timer = window.setInterval(observe, 250);
+    return () => {
+      window.clearInterval(timer);
+      readExternalMute.current = undefined;
+    };
   }, [hardware, youtubeRequested, prefs.channel, radio.setMuted]);
 
   // Apply unmute in the original tap. On iOS the iframe owns its gain and

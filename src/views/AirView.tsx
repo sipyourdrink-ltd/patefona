@@ -298,6 +298,9 @@ export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boole
           <select className="tv-btn" value={prefs.channel} aria-label={s.channelAria} onChange={(event) => prefs.setChannel(event.target.value as Prefs["channel"])}>
             {(["radio", "kids", "tv", "tv1948"] as const).map((channel) => <option value={channel} key={channel}>{s[channel]}</option>)}
           </select>
+          <select className="tv-btn tv-era" value={prefs.skin} aria-label={s.skinsAria} onChange={(event) => prefs.setSkin(event.target.value as Prefs["skin"])}>
+            {(["tr1948", "ap1926", "plain"] as const).map((skin) => <option value={skin} key={skin}>{s[`skin_${skin}`]}</option>)}
+          </select>
           <input type="range" min="0" max="100" value={Math.round(playback.radio.volume * 100)} aria-label={s.volume} onChange={(event) => playback.radio.setVolume(event.target.valueAsNumber / 100)} />
         </div>
       </>}

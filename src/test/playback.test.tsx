@@ -644,13 +644,13 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.status).toBe("reconnecting");
     decks[0].play.mockImplementation(async () => {});
     await act(() => vi.advanceTimersByTimeAsync(700));
-    expect(decks[0].getAttribute("src")).toMatch(/^\/radio-am/);
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
     // The retry fails while still offline, then the network returns: still AM.
     act(() => { decks[0].dispatchEvent(new Event("error")); });
     act(() => { window.dispatchEvent(new Event("online")); });
     await act(() => vi.advanceTimersByTimeAsync(200));
     expect(result.current.lamp).toBe("am");
-    expect(decks[0].getAttribute("src")).toMatch(/^\/radio-am/);
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
     expect(result.current.amFallback).toBe(false);
   });
   it("keeps the listener's plain tone when /radio-am never starts on iPhone", async () => {

@@ -446,7 +446,9 @@ class RadioController {
 
     try {
       audio.pause();
-      audio.src = reconnect ? target + (target.includes("?") ? "&" : "?") + "_r=" + Date.now() : target;
+      // The edge serves /radio-am only without a query string; load() alone restarts it.
+      const bust = reconnect && target !== this.urls.am;
+      audio.src = bust ? target + (target.includes("?") ? "&" : "?") + "_r=" + Date.now() : target;
       this.applyVolume();
       if (reconnect) audio.load();
       this.resetProgress();

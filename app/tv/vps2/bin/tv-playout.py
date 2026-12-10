@@ -305,7 +305,7 @@ def write_m3u_files():
             "https://patefona.com/radio-world.mp3\n"
             "#EXTINF:-1,Patefona · EMPTY-V: 1948 (Audio Only AAC 128k)\n"
             "https://tv.patefona.com/tv/audio.m3u8\n"
-            "#EXTINF:-1,Patefona · EMPTY-V: 1948 (Video 640x480 + Tube Audio)\n"
+            "#EXTINF:-1,Patefona · EMPTY-V: 1948 (Video 960x720 + Tube Audio)\n"
             "https://tv.patefona.com/tv/live.m3u8\n"
         ),
     }

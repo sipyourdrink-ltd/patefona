@@ -2,6 +2,7 @@ import { HanukkahDecor } from "../components/HanukkahDecor";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
+import { ListeningBar } from "../components/ListeningBar";
 import { PlayerSet } from "../components/PlayerSet";
 import { OnAirCard } from "../components/OnAirCard";
 import { ProgrammeGrid } from "../components/ProgrammeGrid";
@@ -273,8 +274,8 @@ export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boole
   const onNextVideo = useCallback((video: string) => { setSelectedVideo(video); setSelectedOffset(0); }, []);
   const playback = useBroadcastPlayback(prefs, active, selectedVideo, playlistKey, selectedOffset, playRequest, onNextVideo);
   const { now, schedule } = playback.broadcast;
-  return (
-    <div className={tvLayout ? "air tv" : "air"} id="view-air">
+  const receiver = (
+    <div className={tvLayout ? "air tv" : "air"} id="view-air" hidden={!active} style={active ? undefined : { display: "none" }}>
       <div className="col col--stage">
         <PlayerSet prefs={prefs} playback={playback} active={active} />
         <HanukkahDecor part="bank" />
@@ -305,5 +306,12 @@ export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boole
         </div>
       </>}
     </div>
+  );
+  return (
+    <>
+      {(prefs.channel === "radio" || prefs.channel === "kids") &&
+        <ListeningBar key={prefs.channel} prefs={prefs} playback={playback} onAir={active} />}
+      {receiver}
+    </>
   );
 }

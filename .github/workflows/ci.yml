@@ -38,6 +38,8 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Build and test the production preview
         run: pnpm test:e2e
+      - name: Rehearse the built release and rollback in an isolated directory
+        run: python3 -m ops.bluegreen.rehearse "$GITHUB_SHA"
 
   ci-ok:
     if: github.repository == 'sipyourdrink-ltd/patefona'

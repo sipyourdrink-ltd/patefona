@@ -134,6 +134,6 @@ export function StudioSignalPath({ lang }: { lang: Lang }) {
         <SignalRow name={t.air} state="unmeasured" label={t.noAir}><span className="signal-detail">{t.noAirDetail}</span></SignalRow>
       </dl>
     </div>
-    <p className="signal-tv">{t.tv} · <a href="https://tv.patefona.com/tv/live.m3u8">{I18N[lang].studioFeedTv}</a> · 640×480</p>
+    <p className="signal-tv">{t.tv} · <a href="https://tv.patefona.com/tv/live.m3u8">{I18N[lang].studioFeedTv}</a> · 960×720</p>
   </section>;
 }

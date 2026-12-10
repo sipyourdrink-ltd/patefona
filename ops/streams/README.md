@@ -3,7 +3,7 @@
 Run the offline suite with Python 3.12 and FFmpeg from the repository root.
 
 ```sh
-python -m unittest discover -s ops/streams -p 'test_*.py'
+python -m pytest -q ops/streams
 ```
 
 Normal pytest CI also discovers these tests. They exercise the Icecast request
@@ -13,7 +13,8 @@ public endpoints. No station connection is required.
 
 For a live sample, choose **Actions → Public receiver checks → Run workflow**
 on `main`, or explicitly run `python3 ops/streams/check.py --live`.
-The manual workflow reads public media only. It has no deployment step,
+The same workflow runs on a push to main only when the public probe
+or its workflow changes. It reads public media only, has no deployment step,
 uses no station credentials, and saves no recordings.
 
 | Public endpoint | Observation |
@@ -36,3 +37,39 @@ The command exits 0 on all passes, 1 on any failure or 2 for inconclusive
 checks without failures. One runner's short observation cannot establish
 continuous uptime, regional routing elsewhere, audible differences, picture
 effects in the UI, YouTube playback or physical device compatibility.
+
+## Audio HLS staging measurements
+
+[Issue #20](https://github.com/sipyourdrink-ltd/patefona/issues/20) concerns
+an isolated synthetic audio source. Keep it separate from the station probes
+above. The offline reader makes no requests. It prints a redacted summary and
+the SHA-256 of the original observation. Its help includes the input format.
+
+```sh
+python3 ops/streams/hls_report.py --help
+python3 ops/streams/hls_report.py receipt.json --usd-per-gb 0.01
+```
+
+For one serial session, save the elapsed time and response bytes of **every**
+attempt, including errors. Record playlist windows, CORS from the intended
+origin, a partial range on one segment and non-silent decoded PCM for each
+complete segment. Interrupt two different edge reads on purpose. Retry the
+first via the edge and recover the second via the direct origin. Verify the
+next sequence is reachable after the initial playlist window. Both playlists
+and segments can be cached under [Smart Cache](https://bunny.net/docs/cdn/smart-cache).
+A decodable cached segment alone cannot demonstrate a progressing live feed.
+
+Supply the rate for the trial's traffic region. On 2026-12-10 the
+[standard regional rate table](https://bunny.net/pricing/cdn/) listed
+USD 0.01/GB in Europe and North America and USD 0.06/GB in the Middle East
+and Africa. At 128 kb/s a listener-hour has 0.0576 decimal GB of audio before
+overhead. This gives USD 0.000576 or USD 0.003456 of payload respectively.
+The report prices observed edge response bodies. Origin traffic, account
+minimums, headers, taxes and different regional mixes can change invoices.
+
+Keep a redacted input and output for each run. Record the UTC window, fixture
+digest, edge identity, cache behavior and failure injection method separately.
+The reader cannot authenticate a provider, prove automatic provider failover
+or establish uninterrupted listening. A simulation can test the reader only.
+Before changing routing, require a real staging observation and independent
+review. Keep credentials and internal locators out of the report.

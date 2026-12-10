@@ -565,6 +565,7 @@ class RadioController {
     this.setVolume(volume);
     if (changed) {
       if (this.state.lamp === "am" && !urls.am && !this.canUseGraph()) this.update({ lamp: "warm" });
+      if (this.state.amFallback) this.update({ amFallback: false });
       this.attempts = 0;
       this.tune();
     }
@@ -624,8 +625,11 @@ class RadioController {
       this.update({ error: "AM tone requires Web Audio." });
       return;
     }
+    // Remember the tone actually on before AM, including one forced by a channel switch.
+    const current = this.state.lamp;
     if (lamp !== "am") this.lastPlainTone = lamp;
-    if (lamp !== this.state.lamp) this.amPlayed = false;
+    else if (current !== "am") this.lastPlainTone = current;
+    if (lamp !== current) this.amPlayed = false;
     this.update({ lamp, error: null, amFallback: false });
     this.route();
     this.tune();

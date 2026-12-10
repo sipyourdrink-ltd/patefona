@@ -676,6 +676,23 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.lamp).toBe("warm");
     expect(result.current.amFallback).toBe(true);
   });
+  it("returns to the tone actually on and clears the AM notice on a channel switch", async () => {
+    native("iPhone", "iPhone Safari", 1);
+    const { result, rerender } = renderHook(({ channel }) => useRadio(channel), { initialProps: { channel: "radio" as Channel } });
+    await act(() => result.current.play());
+    act(() => result.current.setTone("clean"));
+    act(() => result.current.setTone("am"));
+    rerender({ channel: "kids" });
+    expect(result.current.lamp).toBe("warm");
+    rerender({ channel: "radio" });
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    act(() => { decks[0].dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+    rerender({ channel: "kids" });
+    expect(result.current.amFallback).toBe(false);
+  });
   it("has no AM for Kids and drops the lamp when switching to Kids", async () => {
     native("MacIntel", "Desktop Safari", 0);
     const { result, rerender } = renderHook(({ channel }) => useRadio(channel), { initialProps: { channel: "kids" as Channel } });

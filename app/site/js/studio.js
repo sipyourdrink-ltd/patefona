@@ -7,7 +7,7 @@
 // Zero hardcoded Cyrillic literals in this module (enforced by test_i18n.mjs; all copy lives in js/i18n.js).
 
 import { esc, icon } from "./cards.js?v=2026-12-04a";
-import { PROGRAMS } from "./i18n.js?v=2026-12-08a";
+import { PROGRAMS } from "./i18n.js?v=2026-12-10a";
 import { resolveBroadcastReceiptLinks } from "./receipt-links.js?v=2026-12-04a";
 
 export const REPO_URL = "https://github.com/sipyourdrink-ltd/patefona";
@@ -288,17 +288,7 @@ export async function verifyRunReceiptPayload(receiptDoc, jwksDoc) {
 /* ------------------------------------------------------------------ 24-Hour Clockwheel SVG */
 
 export function currentStationSlotIndex(now = new Date()) {
-  try {
-    const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Europe/Moscow",
-      hour: "2-digit",
-      hour12: false,
-    }).formatToParts(now);
-    const hr = Number(parts.find((p) => p.type === "hour")?.value || 0) % 24;
-    return Math.min(11, Math.max(0, Math.floor(hr / 2)));
-  } catch {
-    return Math.floor(now.getUTCHours() / 2);
-  }
+  return Math.floor(now.getUTCHours() / 2);
 }
 
 function polarToCartesian(cx, cy, r, deg) {

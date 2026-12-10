@@ -11,7 +11,7 @@ beforeEach(() => {
   vi.stubGlobal("crypto", webcrypto);
   vi.stubGlobal("fetch", vi.fn(async () => jsonResponse({}, 404)));
 });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe("Studio React contract", () => {
   it.each(["ru", "en"] as const)("renders 12 dayparts, four contribution doors and unchanged %s copy", async (lang) => {
@@ -32,6 +32,24 @@ describe("Studio React contract", () => {
     expect(container.querySelector('[data-cw-btn="0"]')).toHaveAttribute("aria-pressed", "true");
     expect(container.querySelector(".studio-wheel__win")).toHaveTextContent("00:00–02:00");
     await waitFor(() => expect(screen.queryByText(copy.studioProbingFeeds)).not.toBeInTheDocument());
+  });
+
+  it("releases Friday's selected sector at UTC midnight and follows the next live sector", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-11T22:30:00Z"));
+    const { container } = renderRoute(<StudioView prefs={makePrefs()} />);
+    const detail = () => container.querySelector("#studioClockDetail .eyebrow");
+    fireEvent.click(container.querySelector('[data-cw-btn="11"]')!);
+    expect(detail()).toHaveTextContent("22:00–00:00 UTC");
+
+    now.mockReturnValue(Date.parse("2026-12-12T00:00:01Z"));
+    fireEvent.focus(window);
+    expect(detail()).toHaveTextContent("00:00–02:00 UTC");
+    now.mockReturnValue(Date.parse("2026-12-12T13:00:00Z"));
+    fireEvent.focus(window);
+    expect(detail()).toHaveTextContent("12:00–14:00 UTC");
+    expect(container.querySelector(".cw-chip[aria-current=time]")).toHaveTextContent("The Whole Shelf");
+    expect(container.querySelectorAll(".cw-slice")).toHaveLength(12);
+    await waitFor(() => expect(screen.queryByText(I18N.en.studioProbingFeeds)).not.toBeInTheDocument());
   });
 
   it("reports unavailable verification without linking to the receipt index", async () => {
@@ -65,4 +83,24 @@ describe("Studio React contract", () => {
     badSignature.signing.signature_b64 = signature.toString("base64");
     expect(await verifyRunReceiptPayload(badSignature, jwks)).toMatchObject({ ok: false, reason: expect.stringMatching(/signature invalid/) });
   });
+});
+
+it("uses the production radio UTC grid and applies the Saturday Shelf override to the wheel and radio", async () => {
+  const { radioProgrammeBlocks, stationDayparts } = await import("../lib/stationClock");
+  const { currentStationSlotIndex } = await import("../../app/site/js/studio.js");
+  const radio = (await import("../../app/radio/station.json")).default;
+  const kids = (await import("../../app/radio/station-kids.json")).default;
+  const rotator = (await import("../../app/rotator/station.json")).default;
+  expect([radio.tz, kids.tz, rotator.tz]).toEqual(["UTC", "UTC", "UTC"]);
+  const kidsBoundary = Date.parse("2026-12-12T08:00:00Z") / 1000;
+  expect(radioProgrammeBlocks(kidsBoundary - 1, 3, true).map((slot) => [slot.program, slot.end])).toEqual([
+    ["bedtime", kidsBoundary], ["morning_tales", kidsBoundary + 6 * 3600], ["music_box", kidsBoundary + 12 * 3600],
+  ]);
+  const saturday = Date.parse("2026-12-12T12:00:00Z") / 1000;
+  expect(currentStationSlotIndex(new Date(saturday * 1000))).toBe(6);
+  expect(stationDayparts(saturday).slice(6, 9).map(({ program }) => program)).toEqual(["shelf", "shelf", "shelf"]);
+  expect(radioProgrammeBlocks(saturday, 2)).toEqual([
+    { start: saturday, end: saturday + 6 * 3600, program: "shelf" },
+    { start: saturday + 6 * 3600, end: saturday + 8 * 3600, program: "march" },
+  ]);
 });

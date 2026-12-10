@@ -17,7 +17,7 @@ function deck(path: string) {
 }
 
 function station(source: Source, stream = "/radio.mp3") {
-  const feed = { source, stream, primary: null as Record<string, unknown> | null };
+  const feed = { source, stream, statusAvailable: true, primary: null as Record<string, unknown> | null };
   const fetcher = vi.fn(async (url: string) => {
     switch (url) {
       case "/data/catalog.json": return Response.json({ scenes: [], videos: {} });
@@ -26,7 +26,9 @@ function station(source: Source, stream = "/radio.mp3") {
       case "/nowplaying.json":
       case "/nowplaying-kids.json":
         return feed.primary ? Response.json(feed.primary) : new Response(null, { status: 503 });
-      case "/status-json.xsl": return Response.json({ icestats: { source: feed.source } });
+      case "/status-json.xsl": return feed.statusAvailable
+        ? Response.json({ icestats: { source: feed.source } })
+        : new Response(null, { status: 503 });
       default: throw new Error("Unexpected request to " + url);
     }
   });
@@ -119,6 +121,27 @@ describe("Icecast now-playing fallback", () => {
     expect(result.current.schedule).toEqual(schedule);
   });
 
+  it.each([
+    { channel: "kids", statusAvailable: true, previous: "bedtime", active: "morning_tales", limit: 3 },
+    { channel: "kids", statusAvailable: false, previous: "bedtime", active: "morning_tales", limit: 3 },
+    { channel: "radio", statusAvailable: false, previous: "road", active: "kommunal", limit: 5 },
+  ] as const)("refreshes the $channel UTC grid and clears the track after a boundary with statusAvailable=$statusAvailable", async ({ channel, statusAvailable, previous, active, limit }) => {
+    vi.setSystemTime(new Date("2026-12-10T07:59:55Z"));
+    const { feed } = station(world, "/radio-eu.mp3");
+    feed.primary = { title: "Previous recording", p: previous };
+    const { result } = renderHook(() => useNowPlaying(channel, "en"));
+    await poll();
+    expect(result.current.now?.title).toBe("Previous recording");
+
+    feed.primary = null;
+    feed.statusAvailable = statusAvailable;
+    await poll(15_000);
+    expect(result.current.error).toBeTruthy();
+    expect(result.current.now).toBeNull();
+    expect(result.current.schedule).toHaveLength(limit);
+    expect(result.current.schedule.filter((slot) => slot.active).map((slot) => slot.program)).toEqual([active]);
+  });
+
   it("rejects the previous adult deck while switching to Kids", async () => {
     station([eu, kids]);
     const audioRef = { current: deck("/radio-eu.mp3") };
@@ -135,4 +158,29 @@ describe("Icecast now-playing fallback", () => {
     await poll();
     expect(result.current.now?.title).toBe("Kids warm");
   });
+});
+
+it("keeps an EMPTY-V programme spanning two published days together, clear of its music titles", async () => {
+  vi.useFakeTimers();
+  const boundary = Date.parse("2026-12-11T00:00:00Z") / 1000;
+  vi.setSystemTime((boundary - 10) * 1000);
+  const music = (t: number, d: number, p: string) => ({ t, d, p, k: "music", ref: "aaaaaaaaaaa" });
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url === "/data/catalog.json") return Response.json({ scenes: [], videos: { aaaaaaaaaaa: { title: "The same recording" } } });
+    if (url === "/data/schedule/index.json") return Response.json({ days: [
+      { date: "2026-12-10", start: boundary - 120, end: boundary },
+      { date: "2026-12-11", start: boundary, end: boundary + 240 },
+    ] });
+    if (url.endsWith("10.json")) return Response.json({ items: [music(boundary - 120, 90, "road"), music(boundary - 30, 30, "jazz")] });
+    if (url.endsWith("11.json")) return Response.json({ items: [music(boundary, 60, "jazz"), music(boundary + 60, 180, "watched")] });
+    throw new Error(url);
+  }));
+  const { result } = renderHook(() => useNowPlaying("tv", "en"));
+  await poll();
+  const slots = result.current.schedule.map(({ startsAt, program, active }) => [startsAt, program, active]);
+  expect(slots).toEqual([[boundary - 30, "jazz", true], [boundary + 60, "watched", false]]);
+  expect(result.current.now?.title).toBe("The same recording");
+  await poll(15_000);
+  expect(result.current.schedule.map(({ startsAt, program, active }) => [startsAt, program, active])).toEqual(slots);
 });

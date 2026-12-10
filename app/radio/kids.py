@@ -522,7 +522,7 @@ def build_kids_catalog(cat: dict, clicks: dict[str, dict]) -> dict:
 def build_kids_station() -> dict:
     return {
         "station": "patefona-radio-kids",
-        "tz": "Europe/Moscow",
+        "tz": "UTC",
         "epoch": "2026-11-29",
         "jingles": "none.json",  # soft built-in two-tone sine chime only; zero adult voice/literary liners
         "rules": {
@@ -564,9 +564,9 @@ def build_kids_station() -> dict:
             },
         },
         "grid": [
-            {"days": "*", "from": "00:00", "to": "07:00", "program": "bedtime"},
-            {"days": "*", "from": "07:00", "to": "13:00", "program": "morning_tales"},
-            {"days": "*", "from": "13:00", "to": "20:00", "program": "music_box"},
+            {"days": "*", "from": "00:00", "to": "08:00", "program": "bedtime"},
+            {"days": "*", "from": "08:00", "to": "14:00", "program": "morning_tales"},
+            {"days": "*", "from": "14:00", "to": "20:00", "program": "music_box"},
             {"days": "*", "from": "20:00", "to": "24:00", "program": "bedtime"},
         ],
         "dsp": {

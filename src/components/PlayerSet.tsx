@@ -1,3 +1,4 @@
+import { HanukkahDecor } from "../components/HanukkahDecor";
 import { useCallback, useRef, useState } from "react";
 import * as Slider from "@radix-ui/react-slider";
 import type { Prefs } from "../lib/usePreferences";
@@ -21,6 +22,9 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
   const cabinetRef = useRef<HTMLElement>(null);
   const flipButtonRef = useRef<HTMLButtonElement>(null);
   const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
+  const hlsChannel = prefs.channel === "tv1948";
+  const signal = hlsChannel ? tv : radio;
+  const availableLamps = hlsChannel ? (["clean", "am"] as const) : audioChannel ? undefined : ([] as const);
   const hardwareVolume = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   const identShowing = active && !isRearFlipped && playback.interstitial.active && playback.interstitial.videoShowing;
   const videoVisible = active && !isRearFlipped && (prefs.channel === "tv1948" || prefs.channel === "tv" && playback.youtubeRequested && !!now?.videoId && !cue);
@@ -38,23 +42,18 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
       else video.webkitEnterFullscreen?.();
     } catch { setFullscreenError(true); }
   }
-  useOscillograph(radio.analyserRef, canvasRef, active && !isRearFlipped && audioChannel);
-  useGalvoNeedle(radio.analyserRef, needleRef, active && !isRearFlipped && audioChannel);
+  useOscillograph(signal.analyserRef, canvasRef, active && !isRearFlipped && (audioChannel || hlsChannel));
+  useGalvoNeedle(signal.analyserRef, needleRef, active && !isRearFlipped && (audioChannel || hlsChannel));
   const flip = useCallback(() => {
-    if (!isRearFlipped) {
-      playback.stopYoutube();
-      if (prefs.channel === "tv1948") tv.pause();
-    }
+    if (!isRearFlipped && prefs.channel === "tv") playback.stopYoutube();
     setRearFlipped(!isRearFlipped);
-  }, [isRearFlipped, playback.stopYoutube, prefs.channel, tv.pause]);
+  }, [isRearFlipped, playback.stopYoutube, prefs.channel]);
   const idle = prefs.channel === "kids" ? s.kidsIdle : prefs.channel === "tv1948" ? s.tv1948Idle : prefs.channel === "tv" ? s.scheduleGone : s.radioIdle;
   const radioProgram = prefs.channel === "radio" ? now?.programme || s.radio : undefined;
-  const dial = radioProgram
-    ? [{ time: now?.time || "", program: radioProgram, title: radioProgram, active: true }]
-    : schedule.slice(0, 5);
+  const dial = schedule.slice(0, 5);
 
   return (
-    <section ref={cabinetRef} className="set" data-side={isRearFlipped ? "rear" : "front"} data-channel={prefs.channel} data-status={status} data-state={status} data-screen={videoShown ? "video" : "card"} data-ident={identShowing ? "on" : "off"} data-hls={videoShown && prefs.channel === "tv1948" ? "on" : "off"} data-lamp={radio.lamp} data-bg={radio.bgMode} aria-label={s.playerAria}>
+    <section ref={cabinetRef} className="set" data-side={isRearFlipped ? "rear" : "front"} data-channel={prefs.channel} data-status={status} data-state={status} data-screen={videoShown ? "video" : "card"} data-ident={identShowing ? "on" : "off"} data-hls={videoShown && prefs.channel === "tv1948" ? "on" : "off"} data-lamp={audioChannel || hlsChannel ? signal.lamp : undefined} data-bg={audioChannel || hlsChannel ? signal.bgMode : undefined} aria-label={s.playerAria}>
       <div className="set__body" hidden={isRearFlipped} style={isRearFlipped ? { display: "none" } : undefined}>
         <div className="set__screen">
           <div className="set__tube" ref={tubeRef}>
@@ -79,13 +78,18 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
         <div className="set__meters" aria-label={s.metersIdle}>
           <div className="scope"><div className="scope__glass"><canvas ref={canvasRef} data-testid="oscillograph" width={320} height={78} aria-label={s.scope} /></div><div className="ctl__label">{s.scope}</div></div>
           <div className="galvo"><div className="galvo__face"><div ref={needleRef} className="galvo__needle" /><div className="galvo__pivot" /></div><div className="ctl__label">{s.galvo}</div></div>
+          <HanukkahDecor part="oil" />
         </div>
         <div className="set__deck">
           <div className="ctl"><div className="ctl__label">{s.lamp}</div><div className="lamp__opts" role="radiogroup" aria-label={s.lamp}>
-            {(["clean", "warm", "am"] as const).map((mode) => <button key={mode} type="button" role="radio" aria-checked={radio.lamp === mode} disabled={!audioChannel || mode === "am" && !radio.dspAvailable} onClick={() => radio.setTone(mode)}>{s[`lamp_${mode}`]}</button>)}
+            {(hlsChannel ? ["clean", "am"] as const : ["clean", "warm", "am"] as const).map((mode) =>
+              <button key={mode} type="button" role="radio" aria-checked={(audioChannel || hlsChannel) && signal.lamp === mode}
+                disabled={hlsChannel ? mode === "am" && !tv.amAvailable : !audioChannel || mode === "am" && !radio.dspAvailable}
+                onClick={() => signal.setTone(mode)}>{s[`lamp_${mode}`]}</button>)}
+            {hlsChannel && tv.amFallback && <small role="status">{s.toneAmFallback}</small>}
           </div></div>
           <div className="ctl"><div className="ctl__label">{s.bg}</div><div className="bg__opts" role="radiogroup" aria-label={s.bgAria}>
-            {([["off", "off"], ["my_room", "room"], ["living_room", "living"], ["cafe", "cafe"]] as const).map(([mode, key]) => <button key={mode} type="button" role="radio" aria-checked={radio.bgMode === mode} disabled={!audioChannel || mode !== "off" && !radio.dspAvailable} onClick={() => radio.setBackgroundMode(mode)}>{s[`bg_${key}`]}</button>)}
+            {([["off", "off"], ["my_room", "room"], ["living_room", "living"], ["cafe", "cafe"]] as const).map(([mode, key]) => <button key={mode} type="button" role="radio" aria-checked={(audioChannel || hlsChannel) && signal.bgMode === mode} disabled={(!audioChannel && !hlsChannel) || mode !== "off" && !signal.dspAvailable} onClick={() => signal.setBackgroundMode(mode)}>{s[`bg_${key}`]}</button>)}
           </div></div>
           <div className="ctl ctl--volume"><div className="ctl__label">{s.volume}</div>
             <Slider.Root className="slider" value={[Math.round(radio.volume * 100)]} onValueChange={([value]) => radio.setVolume(value / 100)} max={100} step={1} disabled={hardwareVolume} title={hardwareVolume ? s.volumeIos : s.volume}>
@@ -96,14 +100,14 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           </div>
         </div>
         <div className="dialrow"><div className="nameplate"><span className="pilot" data-live={status === "playing"} aria-hidden="true" />Patefona</div><div className="dial" aria-hidden="true">
-          {dial.map((slot, i) => <div key={`${slot.time}-${slot.program}`} className={cn("dial__mark", slot.active && "dial__mark--now")} style={{ left: `${i * 20 + 10}%` }}><i>{slot.title || slot.program}</i><b>{slot.time}</b></div>)}<div className="dial__ptr" style={{ left: "10%" }} />
+          {dial.map((slot, i) => <div key={`${slot.time}-${slot.program}`} className={cn("dial__mark", slot.active && "dial__mark--now")} style={{ left: `${i * 20 + 10}%`, maxWidth: "calc(20% - 4px)" }}><i>{slot.title || slot.program}</i><b>{slot.time}</b></div>)}<div className="dial__ptr" style={{ left: "10%" }} />
         </div></div>
         <div className="set__caption"><div className="set__track"><b>{now?.title || "—"}</b>{now?.artist && ` · ${now.artist}`}</div>
           <button type="button" className={cn("btn", engaged ? "btn--ghost" : "btn--primary")} onClick={playback.toggle} aria-busy={status === "loading" || status === "reconnecting"} disabled={prefs.channel === "tv" && !now?.videoId && !cue}>{engaged ? s.pause : s.tuneIn}</button>
           <button ref={flipButtonRef} type="button" className="rack-flip" aria-pressed={isRearFlipped} onClick={flip}>{s.flipRearBtn}<kbd className="rack-flip__kbd">Tab</kbd></button>
         </div>
       </div>
-      <RearPanel isFlipped={isRearFlipped} onFlip={flip} lang={prefs.lang} lamp={radio.lamp} onSelectLamp={audioChannel ? radio.setTone : undefined} dspDisabled={!audioChannel || !radio.dspAvailable} cabinetRef={cabinetRef} flipButtonRef={flipButtonRef} isAirActive={active} />
+      <RearPanel isFlipped={isRearFlipped} onFlip={flip} lang={prefs.lang} lamp={signal.lamp} availableLamps={availableLamps} onSelectLamp={audioChannel || hlsChannel ? signal.setTone : undefined} dspDisabled={hlsChannel ? !tv.amAvailable : !audioChannel || !radio.dspAvailable} cabinetRef={cabinetRef} flipButtonRef={flipButtonRef} isAirActive={active} />
     </section>
   );
 }

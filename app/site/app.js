@@ -10,7 +10,7 @@
 
 import { rank, norm, decadeOf } from "./rank.js?v=2026-12-04d";
 import config from "./config.js?v=2026-12-04d";
-import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-08a";
+import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-10a";
 import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-04d";
 import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-04d";
 import { slider, radiogroup } from "./js/controls.js?v=2026-12-04d";
@@ -23,7 +23,7 @@ import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-04d";
 import { drawStation } from "./js/screenfx.js?v=2026-12-04d";
 import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-04d";
 import * as card from "./js/cards.js?v=2026-12-04d";
-import { radioGrade, radioGradeLabel, RADIO_GRADE_LEVEL } from "./js/radio-assoc.js?v=2026-12-08a";
+import { radioGrade, radioGradeLabel, RADIO_GRADE_LEVEL } from "./js/radio-assoc.js?v=2026-12-10a";
 import {
   bindSubscribeForm,
   bindStreamsActions,
@@ -51,7 +51,7 @@ import {
   renderShowcaseHtml,
   bindShowcaseActions,
 } from "./js/cabinet-extras-adult-am-06d2eebc7f5e.js";
-import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-08a";
+import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-10a";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);
@@ -824,13 +824,13 @@ function musicParts(s) {
 }
 const programName = (pid) => (PROGRAMS[pid] ? PROGRAMS[pid][lang === "ru" ? 0 : 1] : pid);
 const KIDS_DAYPARTS = [
-  { time: "07:00", p: "morning_tales", pos: 20 },
-  { time: "13:00", p: "music_box", pos: 50 },
-  { time: "20:00", p: "bedtime", pos: 80 },
+  { time: "08:00 UTC", p: "morning_tales", pos: 20 },
+  { time: "14:00 UTC", p: "music_box", pos: 50 },
+  { time: "20:00 UTC", p: "bedtime", pos: 80 },
 ];
 function kidsProgramNow(sec = nowS()) {
-  const hr = new Date(sec * 1000).getHours();
-  return hr >= 7 && hr < 13 ? "morning_tales" : hr >= 13 && hr < 20 ? "music_box" : "bedtime";
+  const hr = new Date(sec * 1000).getUTCHours();
+  return hr >= 8 && hr < 14 ? "morning_tales" : hr >= 14 && hr < 20 ? "music_box" : "bedtime";
 }
 const grade = (s) => card.confidence(GRADE_LEVEL[s.grade] || 1, T().grades[s.grade] || s.grade);
 const radioGradeChip = (g) => (g ? card.confidence(RADIO_GRADE_LEVEL[g] || 1, radioGradeLabel(g, lang)) : "");

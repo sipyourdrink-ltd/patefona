@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { CLOCKWHEEL_24H, REPO_URL, currentStationSlotIndex, verifyRunReceiptPayload } from "../../app/site/js/studio.js";
+import { CLOCKWHEEL_24H, REPO_URL, verifyRunReceiptPayload } from "../../app/site/js/studio.js";
+import { stationDayparts, utcClock } from "../lib/stationClock";
 import { cn } from "../lib/cn";
 import { I18N, PROGRAMS } from "../lib/i18n-full.js";
 import { resolveBroadcastReceiptLinks } from "../lib/receiptLinks.js";
@@ -63,18 +64,29 @@ function wedgePath(start: number, end: number) {
 }
 
 function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
-  const [live, setLive] = useState(currentStationSlotIndex);
-  const [selection, setSelection] = useState<number | null>(null);
-  const selected = selection ?? live;
-  const slot = CLOCKWHEEL_24H[selected];
-  const title = programName(slot.prog, lang);
-  const pattern = CLOCK_SLOTS[slot.clock as keyof typeof CLOCK_SLOTS] ?? CLOCK_SLOTS.standard;
-  const suggestion = `${issueUrl("clock.yml")}&title=${encodeURIComponent(`[Clock] ${slot.from}–${slot.to} ${title}`)}`;
+  const [now, setNow] = useState(() => Date.now() / 1000);
+  const slots = stationDayparts(now).map(({ start, end, program }, idx) => {
+    // The weekend Shelf overrides three clock sectors in the station grid.
+    const source = CLOCKWHEEL_24H.find((slot) => slot.prog === program)
+      ?? { clock: "standard", lufs: "-17.0 LUFS", line: 410 };
+    return { ...source, idx, start, end, from: utcClock(start), to: utcClock(end), prog: program };
+  });
+  const live = slots.findIndex((slot) => slot.start <= now && now < slot.end);
+  const [selectedStart, setSelectedStart] = useState<number | null>(null);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setLive(currentStationSlotIndex()), 15_000);
-    return () => window.clearInterval(timer);
+    const update = () => setNow(Date.now() / 1000);
+    const timer = window.setInterval(update, 15_000);
+    window.addEventListener("focus", update);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", update); };
   }, []);
+
+  const slot = slots.find((item) => item.start === selectedStart) ?? slots[live];
+  if (!slot) return null;
+  const selected = slot.idx;
+  const title = programName(slot.prog, lang);
+  const pattern = CLOCK_SLOTS[slot.clock as keyof typeof CLOCK_SLOTS] ?? CLOCK_SLOTS.standard;
+  const suggestion = `${issueUrl("clock.yml")}&title=${encodeURIComponent(`[Clock] ${slot.from}–${slot.to} UTC ${title}`)}`;
 
   return (
     <section className="prose__sec" aria-labelledby="h-studio-wheel">
@@ -84,8 +96,8 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
         <div className="studio-wheel-box">
           <svg className="studio-wheel" viewBox="0 0 280 280" role="img" aria-label={t.studioWheelAria}>
             <circle cx="140" cy="140" r="134" fill="none" stroke="currentColor" strokeOpacity="0.16" />
-            {CLOCKWHEEL_24H.map(({ idx, from }) => {
-              const start = idx * 30;
+            {slots.map(({ idx, from, start: instant }) => {
+              const start = new Date(instant * 1000).getUTCHours() * 15;
               const tick = polarPoint(127, start);
               const label = polarPoint(86, start + 15);
               return (
@@ -93,7 +105,7 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
                   key={idx}
                   className={cn("cw-slice", idx === selected && "is-selected", idx === live && "is-live")}
                   data-cw-idx={idx}
-                  onClick={() => setSelection(idx)}
+                  onClick={() => setSelectedStart(instant)}
                 >
                   <path d={wedgePath(start + 0.8, start + 29.2)} />
                   <text className="cw-slice__hr" x={tick.x} y={tick.y + 3} textAnchor="middle">{from.slice(0, 2)}</text>
@@ -109,7 +121,7 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
 
         <div className="studio-wheel-side">
           <div className="cw-detail" id="studioClockDetail">
-            <p className="eyebrow">{slot.from}–{slot.to} · {t.studioClockTypeLabel}: <code>{slot.clock}</code> · {slot.lufs}</p>
+            <p className="eyebrow">{slot.from}–{slot.to} UTC · {t.studioClockTypeLabel}: <code>{slot.clock}</code> · {slot.lufs}</p>
             <h3 className="stream-card__title">{title}</h3>
             <p className="stream-card__note">{t.studioClockPatternNote}</p>
             <ol className="cw-steps" aria-label={t.studioClockPatternAria}>
@@ -122,8 +134,8 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
               <ExternalButton href={suggestion}>{t.studioDoorClockBtn}</ExternalButton>
             </div>
           </div>
-          <div className="studio-wheel-chips" role="group" aria-label={t.studioWheelChipsAria}>
-            {CLOCKWHEEL_24H.map(({ idx, from, prog }) => (
+          <div className="studio-wheel-chips" role="group" aria-label={`${t.studioWheelChipsAria} · UTC`}>
+            {slots.map(({ idx, start, from, prog }) => (
               <button
                 key={idx}
                 type="button"
@@ -131,7 +143,7 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
                 data-cw-btn={idx}
                 aria-pressed={idx === selected}
                 aria-current={idx === live ? "time" : undefined}
-                onClick={() => setSelection(idx)}
+                onClick={() => setSelectedStart(start)}
               >
                 <span className="mono">{from}</span> <span>{programName(prog, lang)}</span>
               </button>

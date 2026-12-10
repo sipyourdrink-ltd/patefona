@@ -71,10 +71,17 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
   const [selectedStart, setSelectedStart] = useState<number | null>(null);
 
   useEffect(() => {
-    const update = () => setNow(Date.now() / 1000);
-    const timer = window.setInterval(update, 15_000);
+    let timer: number;
+    const update = () => {
+      window.clearTimeout(timer);
+      const time = Date.now();
+      setNow(time / 1000);
+      // A tab opened between ticks must still change sectors at the UTC boundary.
+      timer = window.setTimeout(update, 15_000 - (time % 15_000));
+    };
+    update();
     window.addEventListener("focus", update);
-    return () => { window.clearInterval(timer); window.removeEventListener("focus", update); };
+    return () => { window.clearTimeout(timer); window.removeEventListener("focus", update); };
   }, []);
 
   const slot = slots.find((item) => item.start === selectedStart) ?? slots[live];

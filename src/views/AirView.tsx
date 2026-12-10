@@ -289,30 +289,34 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
 }
 export type Playback = ReturnType<typeof useBroadcastPlayback>;
 
-export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boolean }) {
+export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = false }: {
+  prefs: Prefs; active?: boolean; tvLayout?: boolean; dedicatedTv?: boolean;
+}) {
   const location = useLocation();
   const navigate = useNavigate();
-  const tvLayout = active && new URLSearchParams(location.search).get("layout") === "tv";
   const s = I18N[prefs.lang];
   const setTvLayout = useCallback((enabled: boolean) => {
     const query = new URLSearchParams(location.search);
     query.set("channel", prefs.channel);
     if (enabled) query.set("layout", "tv");
-    else query.delete("layout");
+    else {
+      query.delete("layout");
+      query.delete("tv");
+    }
     navigate({ pathname: "/air", search: query.toString() }, { replace: true });
   }, [location.search, navigate, prefs.channel]);
   useEffect(() => {
     if (!tvLayout) return;
     document.documentElement.dataset.device = "tv";
     const exit = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !document.fullscreenElement) setTvLayout(false);
+      if (!dedicatedTv && event.key === "Escape" && !document.fullscreenElement) setTvLayout(false);
     };
     window.addEventListener("keydown", exit);
     return () => {
       delete document.documentElement.dataset.device;
       window.removeEventListener("keydown", exit);
     };
-  }, [tvLayout, setTvLayout]);
+  }, [tvLayout, dedicatedTv, setTvLayout]);
   const [selectedVideo, setSelectedVideo] = useState<string>();
   const [playlistKey, setPlaylistKey] = useState<string>();
   const [selectedOffset, setSelectedOffset] = useState(0);
@@ -348,7 +352,7 @@ export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boole
       </div>
       {tvLayout && <>
         <aside className="tv-rail" aria-label={s.onairNow}>
-          <div className="tv-rail__top"><span className="tv-rail__station">{s.stationName}</span><button type="button" className="tv-btn" onClick={() => setTvLayout(false)}>{s.tvExit}</button></div>
+          <div className="tv-rail__top"><span className="tv-rail__station">{s.stationName}</span>{!dedicatedTv && <button type="button" className="tv-btn" onClick={() => setTvLayout(false)}>{s.tvExit}</button>}</div>
           <p className="tv-rail__program">{now?.programme || s[prefs.channel]}</p>
           <p className="tv-rail__now">{now?.title || "—"}</p>
           {now?.artist && <p className="tv-rail__book">{now.artist}</p>}

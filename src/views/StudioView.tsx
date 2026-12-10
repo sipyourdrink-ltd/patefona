@@ -72,12 +72,7 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
     return { ...source, idx, start, end, from: utcClock(start), to: utcClock(end), prog: program };
   });
   const live = slots.findIndex((slot) => slot.start <= now && now < slot.end);
-  const [selection, setSelection] = useState<number | null>(null);
-  const selected = selection ?? live;
-  const slot = slots[selected];
-  const title = programName(slot.prog, lang);
-  const pattern = CLOCK_SLOTS[slot.clock as keyof typeof CLOCK_SLOTS] ?? CLOCK_SLOTS.standard;
-  const suggestion = `${issueUrl("clock.yml")}&title=${encodeURIComponent(`[Clock] ${slot.from}–${slot.to} UTC ${title}`)}`;
+  const [selectedStart, setSelectedStart] = useState<number | null>(null);
 
   useEffect(() => {
     const update = () => setNow(Date.now() / 1000);
@@ -85,6 +80,13 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
     window.addEventListener("focus", update);
     return () => { window.clearInterval(timer); window.removeEventListener("focus", update); };
   }, []);
+
+  const slot = slots.find((item) => item.start === selectedStart) ?? slots[live];
+  if (!slot) return null;
+  const selected = slot.idx;
+  const title = programName(slot.prog, lang);
+  const pattern = CLOCK_SLOTS[slot.clock as keyof typeof CLOCK_SLOTS] ?? CLOCK_SLOTS.standard;
+  const suggestion = `${issueUrl("clock.yml")}&title=${encodeURIComponent(`[Clock] ${slot.from}–${slot.to} UTC ${title}`)}`;
 
   return (
     <section className="prose__sec" aria-labelledby="h-studio-wheel">
@@ -103,7 +105,7 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
                   key={idx}
                   className={cn("cw-slice", idx === selected && "is-selected", idx === live && "is-live")}
                   data-cw-idx={idx}
-                  onClick={() => setSelection(idx)}
+                  onClick={() => setSelectedStart(instant)}
                 >
                   <path d={wedgePath(start + 0.8, start + 29.2)} />
                   <text className="cw-slice__hr" x={tick.x} y={tick.y + 3} textAnchor="middle">{from.slice(0, 2)}</text>
@@ -133,7 +135,7 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
             </div>
           </div>
           <div className="studio-wheel-chips" role="group" aria-label={`${t.studioWheelChipsAria} · UTC`}>
-            {slots.map(({ idx, from, prog }) => (
+            {slots.map(({ idx, start, from, prog }) => (
               <button
                 key={idx}
                 type="button"
@@ -141,7 +143,7 @@ function Clockwheel({ lang, t }: { lang: Lang; t: Copy }) {
                 data-cw-btn={idx}
                 aria-pressed={idx === selected}
                 aria-current={idx === live ? "time" : undefined}
-                onClick={() => setSelection(idx)}
+                onClick={() => setSelectedStart(start)}
               >
                 <span className="mono">{from}</span> <span>{programName(prog, lang)}</span>
               </button>

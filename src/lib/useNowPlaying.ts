@@ -220,10 +220,7 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           const audio = activeAudio?.current;
           const stream = audio?.currentSrc || audio?.getAttribute("src") || configured;
           const match = icecastMetadata(status?.icestats?.source, stream, channel, region);
-          if (!match) {
-            if (!expired) setState((previous) => ({ ...previous, now: null, schedule: channel === "kids" && previous.schedule.length ? previous.schedule : schedule.slice(0, scheduleLimit), loading: false, error: t.netError }));
-            return;
-          }
+          if (!match) throw new Error("No current metadata for the selected mount");
           data = match;
         }
         const [catalog, credits] = await Promise.all([catalogPromise, creditsPromise]);
@@ -243,7 +240,21 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         if (channel === "kids" && ref === "gcbcac23163" && now.title === "Franz Drdla — Serenade No. 1 in A major · Erika Morini (violin) & Sándor Vas (1923)") now.title = "Enrico Toselli — Serenade (Rimpianto), Op. 6 No. 1 · Erika Morini (violin) & Sándor Vas (1923)";
         if (!expired) setState({ channel, now, schedule, loading: false, error: null });
       } catch {
-        if (!expired) setState((previous) => ({ ...previous, schedule: schedule.length ? schedule : previous.schedule, loading: false, error: t.netError }));
+        if (expired) return;
+        if (channel === "radio" || channel === "kids") {
+          const at = Date.now() / 1000;
+          const planned = blockSlots(radioProgrammeBlocks(at, channel === "kids" ? 3 : 5, channel === "kids"), at, lang);
+          setState((previous) => {
+            // A Kids overrun can retain its last reported programme within the
+            // same nominal slot. The station grid takes over at the next boundary.
+            const nominal = planned[0];
+            const sameKidsSlot = channel === "kids" && nominal?.active && previous.schedule.some((slot) =>
+              (slot.active || slot.scheduled) && slot.startsAt === nominal.startsAt);
+            return { channel, now: null, schedule: sameKidsSlot ? previous.schedule : planned, loading: false, error: t.netError };
+          });
+        } else {
+          setState((previous) => ({ ...previous, schedule: schedule.length ? schedule : previous.schedule, loading: false, error: t.netError }));
+        }
       } finally { if (!expired) timer = setTimeout(poll, nextPoll); }
     }
     void poll();

@@ -17,7 +17,7 @@ function deck(path: string) {
 }
 
 function station(source: Source, stream = "/radio.mp3") {
-  const feed = { source, stream, primary: null as Record<string, unknown> | null };
+  const feed = { source, stream, statusAvailable: true, primary: null as Record<string, unknown> | null };
   const fetcher = vi.fn(async (url: string) => {
     switch (url) {
       case "/data/catalog.json": return Response.json({ scenes: [], videos: {} });
@@ -26,7 +26,9 @@ function station(source: Source, stream = "/radio.mp3") {
       case "/nowplaying.json":
       case "/nowplaying-kids.json":
         return feed.primary ? Response.json(feed.primary) : new Response(null, { status: 503 });
-      case "/status-json.xsl": return Response.json({ icestats: { source: feed.source } });
+      case "/status-json.xsl": return feed.statusAvailable
+        ? Response.json({ icestats: { source: feed.source } })
+        : new Response(null, { status: 503 });
       default: throw new Error("Unexpected request to " + url);
     }
   });
@@ -117,6 +119,27 @@ describe("Icecast now-playing fallback", () => {
     await poll(15_000);
     expect(result.current.now).toBeNull();
     expect(result.current.schedule).toEqual(schedule);
+  });
+
+  it.each([
+    { channel: "kids", statusAvailable: true, previous: "bedtime", active: "morning_tales", limit: 3 },
+    { channel: "kids", statusAvailable: false, previous: "bedtime", active: "morning_tales", limit: 3 },
+    { channel: "radio", statusAvailable: false, previous: "road", active: "kommunal", limit: 5 },
+  ] as const)("refreshes the $channel UTC grid and clears the track after a boundary with statusAvailable=$statusAvailable", async ({ channel, statusAvailable, previous, active, limit }) => {
+    vi.setSystemTime(new Date("2026-12-10T07:59:55Z"));
+    const { feed } = station(world, "/radio-eu.mp3");
+    feed.primary = { title: "Previous recording", p: previous };
+    const { result } = renderHook(() => useNowPlaying(channel, "en"));
+    await poll();
+    expect(result.current.now?.title).toBe("Previous recording");
+
+    feed.primary = null;
+    feed.statusAvailable = statusAvailable;
+    await poll(15_000);
+    expect(result.current.error).toBeTruthy();
+    expect(result.current.now).toBeNull();
+    expect(result.current.schedule).toHaveLength(limit);
+    expect(result.current.schedule.filter((slot) => slot.active).map((slot) => slot.program)).toEqual([active]);
   });
 
   it("rejects the previous adult deck while switching to Kids", async () => {

@@ -30,14 +30,17 @@ for (const zone of ["UTC", "Europe/Moscow", "Asia/Jerusalem"]) {
   test.describe(zone, () => {
     test.use({ timezoneId: zone });
     test("the same UTC instant selects the same programme across midnight", async ({ page }, info) => {
-      await page.clock.install({ time: new Date("2026-12-10T23:59:50Z") });
+      await page.clock.install({ time: new Date("2026-12-11T23:59:50Z") });
       await page.goto("/studio?lang=en");
       const current = page.locator(".cw-chip[aria-current=time]");
       await expect(page.locator(".studio-wheel__tz")).toHaveText("UTC · 24 H");
       await expect(current).toContainText("22:00");
+      await current.click();
       await expect(page.locator("#studioClockDetail .eyebrow")).toContainText("22:00–00:00 UTC");
       await page.clock.fastForward(20_000);
       await expect(current).toContainText("00:00");
+      await expect(current).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#studioClockDetail .eyebrow")).toContainText("00:00–02:00 UTC");
       await page.clock.fastForward(2 * 60 * 60 * 1000);
       await expect(current).toContainText("02:00");
       await expect(page.locator("#studioClockDetail .eyebrow")).toContainText("02:00–04:00 UTC");

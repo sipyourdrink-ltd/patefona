@@ -230,7 +230,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
       finishMuteCheck();
       const before = readMute(player);
       if (before === null) { setIframeMuted(null); return; }
-      const target = !before;
+      const target = !iframeMuted;
       const confirm = () => {
         if (readMute(player) !== target) return false;
         observedMute.current = target;
@@ -239,7 +239,9 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
         return true;
       };
       try {
-        if (target) player.mute(); else player.unMute();
+        if (before !== target) {
+          if (target) player.mute(); else player.unMute();
+        }
         if (!confirm()) {
           pendingMute.current = confirm;
           muteCheck.current = setTimeout(() => {

@@ -50,6 +50,37 @@ python3 ops/streams/hls_report.py --help
 python3 ops/streams/hls_report.py receipt.json --usd-per-gb 0.01
 ```
 
+To prepare a two-minute synthetic feed, run this in the isolated origin's
+document root. Start the probe after at least two segments are visible.
+
+```sh
+mkdir -p gp04
+ffmpeg -nostdin -v error -re -f lavfi -i sine=frequency=440:sample_rate=48000 -t 120 \
+  -c:a aac -b:a 128k -f hls -hls_time 2 -hls_list_size 4 -hls_flags temp_file+delete_segments \
+  -hls_segment_filename 'gp04/tone-%06d.ts' gp04/live.m3u8
+```
+
+Serve `/gp04/` on the isolated origin and pull zone. Allow the player's Origin
+on both, support byte ranges, and keep the live playlist fresh. On the test
+edge only, configure segment requests with the exact query `?gp04_fault=503`
+to return HTTP 503 before cache lookup. Keep these errors out of the normal
+segment cache. The client sends the query twice, first retrying the same
+segment without it, then requesting the next segment from the direct origin.
+
+```sh
+python3 -m ops.streams.hls_capture "$EDGE_BASE_URL" "$ORIGIN_BASE_URL" \
+  --browser-origin "$PLAYER_ORIGIN" --bunny-staging > receipt.json &&
+  python3 ops/streams/hls_report.py receipt.json --usd-per-gb "$REGIONAL_RATE"
+```
+
+The capture needs Unix, Python and FFmpeg. Without `--bunny-staging`, both
+base URLs must use loopback IPs and the receipt says `simulation`. Staging
+requires the native HTTPS `*.b-cdn.net` edge and a separate HTTPS origin.
+Only use a zone reserved for this fixture. Each run is capped at 60 seconds,
+15 GETs, 32 KiB per playlist and 1 MiB per media response. The client observes
+first non-silent mono 8 kHz PCM at the decoder's output, after downloading the
+segment. It emits a receipt only after both recovery paths finish.
+
 For one serial session, save the elapsed time and response bytes of **every**
 attempt, including errors. Record playlist windows, CORS from the intended
 origin, a partial range on one segment and non-silent decoded PCM for each

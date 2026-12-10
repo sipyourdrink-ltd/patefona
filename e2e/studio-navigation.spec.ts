@@ -45,21 +45,27 @@ for (const mobile of [false, true]) {
   });
 }
 
-test("Kids and dedicated TV devices have no Studio links or direct access", async ({ page }) => {
+test("the Kids channel has no Studio links or direct access", async ({ page }) => {
   await page.goto("/studio?channel=kids");
   await expect(page).toHaveURL(/\/air$/);
   await expect(page.locator(`${header}, ${footer}`)).toHaveCount(0);
-  await page.addInitScript(() => {
-    new MutationObserver((_, observer) => {
-      if (document.documentElement) {
-        document.documentElement.dataset.device = "tv";
-        observer.disconnect();
-      }
-    }).observe(document, { childList: true });
+});
+
+test("dedicated TV excludes Studio even after leaving the temporary TV layout", async ({ page }) => {
+  // Supply the device marker in the initial HTML, before React mounts.
+  await page.route(/\/(?:air|studio)\?/, async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace("<html", '<html data-device="tv"');
+    await route.fulfill({ response, body });
   });
   await page.goto("/studio?channel=radio");
   await expect(page.locator("html")).toHaveAttribute("data-device", "tv");
   await expect(page).toHaveURL(/\/air$/);
+  await expect(page.locator(`${header}, ${footer}`)).toHaveCount(0);
+  await page.goto("/air?channel=radio&layout=tv");
+  await expect(page.locator(".tv-ctl")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".tv-ctl")).toHaveCount(0);
   await expect(page.locator(`${header}, ${footer}`)).toHaveCount(0);
 });
 
@@ -70,5 +76,15 @@ test("leaving TV layout restores both Studio links without changing the TV chann
   await page.keyboard.press("Escape");
   await expect(page.locator(".tv-ctl")).toHaveCount(0);
   await expect(page.locator("html")).toHaveAttribute("data-channel", "tv1948");
+  await expectStudioLinks(page, "Control Room");
+});
+
+test("a runtime TV marker also revokes an already open Studio route", async ({ page }) => {
+  await page.goto("/studio?lang=en&channel=radio");
+  await expect(page.locator(".studio-wheel")).toBeVisible();
+  await page.evaluate(() => { document.documentElement.dataset.device = "tv"; });
+  await expect(page).toHaveURL(/\/air$/);
+  await expect(page.locator(`${header}, ${footer}`)).toHaveCount(0);
+  await page.evaluate(() => { delete document.documentElement.dataset.device; });
   await expectStudioLinks(page, "Control Room");
 });

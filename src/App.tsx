@@ -32,9 +32,12 @@ export function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const airActive = location.pathname === "/air" || location.pathname === "/";
+  // Leaving the temporary layout clears data-device. Preserve a TV marker
+  // supplied by the host before AirView mounted.
+  const [dedicatedTv] = React.useState(isTvDevice);
   const tvDevice = React.useSyncExternalStore(subscribeToDevice, isTvDevice);
   const tvLayout = airActive && new URLSearchParams(location.search).get("layout") === "tv";
-  const studioAvailable = prefs.channel !== "kids" && !tvDevice && !tvLayout;
+  const studioAvailable = prefs.channel !== "kids" && !dedicatedTv && !tvDevice && !tvLayout;
   const copy = I18N[prefs.lang];
 
   useEffect(() => {

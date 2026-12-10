@@ -27,6 +27,10 @@ function isTvDevice() {
   return document.documentElement.dataset.device === "tv";
 }
 
+// Match television platforms and receiver models. Android, Silk and Tizen
+// alone also appear on phones, tablets or watches.
+const tvBrowser = /\b(?:Smart[ -]?TV|Android TV|Google ?TV|BRAVIA|SHIELD TV|Mi[ -]?Box|MiTV|AFT[A-Z0-9]+|Web0S|webOS\.TV|VIDAA|NetCast|HbbTV|CrKey|Chromecast|TV Bro)\b/i;
+
 export function App() {
   const prefs = usePreferences();
   const location = useLocation();
@@ -34,10 +38,14 @@ export function App() {
   const airActive = location.pathname === "/air" || location.pathname === "/";
   // Leaving the temporary layout clears data-device. Preserve a TV marker
   // supplied by the host before AirView mounted.
-  const [dedicatedTv] = React.useState(isTvDevice);
+  const [hostTv] = React.useState(isTvDevice);
+  const dedicatedTv = tvBrowser.test(navigator.userAgent);
   const tvDevice = React.useSyncExternalStore(subscribeToDevice, isTvDevice);
-  const tvLayout = airActive && new URLSearchParams(location.search).get("layout") === "tv";
-  const studioAvailable = prefs.channel !== "kids" && !dedicatedTv && !tvDevice && !tvLayout;
+  const query = new URLSearchParams(location.search);
+  // The legacy setup URL uses the presence of ?tv; its value is optional.
+  const tvRequested = query.has("tv") || query.get("layout") === "tv";
+  const tvLayout = airActive && (dedicatedTv || tvRequested);
+  const studioAvailable = prefs.channel !== "kids" && !hostTv && !dedicatedTv && !tvDevice && !tvRequested;
   const copy = I18N[prefs.lang];
 
   useEffect(() => {
@@ -83,7 +91,7 @@ export function App() {
       <TopBar prefs={prefs} studioAvailable={studioAvailable} />
       <HanukkahDecor part="header" />
       <main id="main" className="pf-main" tabIndex={-1}>
-        <AirView prefs={prefs} active={airActive} />
+        <AirView prefs={prefs} active={airActive} tvLayout={tvLayout} dedicatedTv={dedicatedTv} />
         <Suspense fallback={<div className="page skeleton" role="status" aria-busy="true">{UI_STATES[prefs.lang].loading}</div>}>
         <Routes>
           <Route path="/" element={<Navigate to={`/air${location.search}${location.hash}`} replace />} />
@@ -94,7 +102,7 @@ export function App() {
           {["about", "credits", "privacy", "terms", "pricing", "streams", "mcp"].map((tab) => (
             <Route key={tab} path={`/${tab}`} element={<AboutView key={tab} prefs={prefs} initialTab={tab} />} />
           ))}
-          <Route path="/studio" element={studioAvailable ? <StudioView prefs={prefs} /> : <Navigate to="/air" replace />} />
+          <Route path="/studio" element={studioAvailable ? <StudioView prefs={prefs} /> : <Navigate to={tvRequested ? `/air${location.search}` : "/air"} replace />} />
           <Route path="/showcase" element={prefs.channel === "kids" ? <Navigate to="/air" replace /> : <ShowcaseView prefs={prefs} />} />
           <Route path="/hanukkah" element={<HanukkahView prefs={prefs} />} />
           <Route path="*" element={<Navigate to="/air" replace />} />

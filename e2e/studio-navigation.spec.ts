@@ -88,3 +88,58 @@ test("a runtime TV marker also revokes an already open Studio route", async ({ p
   await page.evaluate(() => { delete document.documentElement.dataset.device; });
   await expectStudioLinks(page, "Control Room");
 });
+
+for (const flag of ["tv=1", "tv", "tv=0"]) {
+  test(`published TV flag ${flag} opens the receiver and can be exited on desktop`, async ({ page }) => {
+    await page.goto(`/?${flag}&channel=tv1948`);
+    await expect(page.locator(".tv-ctl select").first()).toHaveValue("tv1948", { timeout: 3000 });
+    await expect(page.locator(".tv-ctl")).toBeVisible();
+    await expect(page.locator(`${header}, ${footer}`)).toHaveCount(0);
+    await page.locator(".tv-rail__top button").click();
+    await expect(page.locator(".tv-ctl")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/air\?channel=tv1948$/);
+    await expectStudioLinks(page, "Аппаратная");
+    await page.reload();
+    await expectStudioLinks(page, "Аппаратная");
+  });
+}
+
+const tvBrowsers = {
+  "Samsung Tizen": "Mozilla/5.0 (SMART-TV; Linux; Tizen 6.0) AppleWebKit/537.36 TV Safari/537.36",
+  "LG webOS": "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 WebAppManager Safari/537.36",
+  "Android TV": "Mozilla/5.0 (Linux; Android 11; SHIELD Android TV Build/RQ1A) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+  "Fire TV": "Mozilla/5.0 (Linux; Android 9; AFTMM Build/PS7633) AppleWebKit/537.36 Silk/112.6 Safari/537.36",
+};
+for (const [name, userAgent] of Object.entries(tvBrowsers)) {
+  test.describe(name, () => {
+    test.use({ userAgent });
+    test("dedicated hardware boots the TV layout and keeps Studio inaccessible", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.locator(".tv-ctl")).toBeVisible({ timeout: 3000 });
+      await page.keyboard.press("Escape");
+      await expect(page.locator(".tv-ctl")).toBeVisible();
+      await expect(page.locator(`${header}, ${footer}`)).toHaveCount(0);
+      await page.goto("/studio");
+      await expect(page).toHaveURL(/\/air$/);
+      await expect(page.locator(".tv-ctl")).toBeVisible();
+      await expect(page.locator(`${header}, ${footer}, .studio-wheel`)).toHaveCount(0);
+    });
+  });
+}
+
+for (const [name, userAgent] of Object.entries({
+  "Android phone": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36",
+  "Fire tablet": "Mozilla/5.0 (Linux; Android 9; KFTRWI Build/PS7326) AppleWebKit/537.36 Silk/112.6 Safari/537.36",
+})) {
+  test.describe(name, () => {
+    test.use({ userAgent });
+    test("a saved TV channel still permits both Studio links and the route", async ({ page }) => {
+      await page.addInitScript(() => localStorage.setItem("patefona:prefs", JSON.stringify({ lang: "en", channel: "tv1948" })));
+      await page.goto("/");
+      await expectStudioLinks(page, "Control Room");
+      await expect(page.locator("html")).toHaveAttribute("data-channel", "tv1948");
+      await page.locator(header).click();
+      await expect(page.locator(".studio-wheel")).toBeVisible();
+    });
+  });
+}

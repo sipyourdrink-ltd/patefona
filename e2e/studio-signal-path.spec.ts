@@ -41,6 +41,8 @@ test("the same channel has independent grid, playout, mount and audio-return row
   await page.locator('nav a[href="/studio"]').first().click();
   const panel = page.getByRole("region", { name: "Radio signal path" });
   const row = (n: number) => panel.locator(".signal-row").nth(n);
+  await expect(panel.locator(".signal-tv a")).toHaveAttribute("href", "https://tv.patefona.com/tv/live.m3u8");
+  await expect(panel.locator(".signal-tv")).toContainText("960×720");
   await expect(row(0)).toContainText("The Whole Shelf");
   await expect(row(1)).toContainText("Declared programme differs");
   await expect(row(1)).toContainText("#abcd012345");

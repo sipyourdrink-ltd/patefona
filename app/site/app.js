@@ -51,7 +51,7 @@ import {
   renderShowcaseHtml,
   bindShowcaseActions,
 } from "./js/cabinet-extras-adult-am-06d2eebc7f5e.js";
-import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-10a";
+import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-10b";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);

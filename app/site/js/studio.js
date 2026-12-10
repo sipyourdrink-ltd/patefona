@@ -35,7 +35,7 @@ export const CLOCKWHEEL_24H = [
   { idx: 6, from: "12:00", to: "14:00", prog: "nep", clock: "standard", lufs: "-17.0 LUFS", line: 371 },
   { idx: 7, from: "14:00", to: "16:00", prog: "fools", clock: "talky", lufs: "-17.0 LUFS", line: 377 },
   { idx: 8, from: "16:00", to: "18:00", prog: "murakami", clock: "standard", lufs: "-17.0 LUFS", line: 383 },
-  { idx: 9, from: "18:00", to: "20:00", prog: "march", clock: "talky", lufs: "-17.0 LUFS", line: 389 },
+  { idx: 9, from: "18:00", to: "20:00", prog: "march", clock: "standard", lufs: "-17.0 LUFS", line: 389 },
   { idx: 10, from: "20:00", to: "22:00", prog: "highway", clock: "standard", lufs: "-17.0 LUFS", line: 395 },
   { idx: 11, from: "22:00", to: "24:00", prog: "jazz", clock: "standard", lufs: "-18.8 LUFS", line: 401 },
 ];

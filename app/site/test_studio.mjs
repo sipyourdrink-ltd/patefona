@@ -34,6 +34,16 @@ const {
 assert.equal(CLOCKWHEEL_24H.length, 12, "Expected 12 two-hour daypart wedges");
 assert.equal(CLOCKWHEEL_24H[0].from, "00:00");
 assert.equal(CLOCKWHEEL_24H[11].to, "24:00");
+const station = JSON.parse(fs.readFileSync(new URL("../radio/station.json", import.meta.url), "utf8"));
+for (const { idx, prog, clock } of CLOCKWHEEL_24H) {
+  const expected = station.programs[prog].clock;
+  assert.equal(clock, expected, `Clock type for ${prog} must match the radio schedule`);
+  for (const lang of ["ru", "en"]) {
+    const html = renderStudioHtml(lang, I18N[lang], { selectedSlotIdx: idx, liveSlotIdx: idx });
+    const steps = Array.from(html.matchAll(/<li class="cw-step"><code>([^<]+)<\/code><\/li>/g), (m) => m[1]);
+    assert.deepEqual(steps, station.clocks[expected], `Studio steps for ${prog} (${lang})`);
+  }
+}
 
 // 2. Studio HTML renders cleanly in both RU and EN with all 4 contribution doors, PDD 2027,
 //    plain rel="noopener noreferrer" external links, and zero forbidden/private/overclaim terms

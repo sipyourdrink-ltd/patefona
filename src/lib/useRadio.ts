@@ -8,6 +8,7 @@ export type BgMode = "off" | "my_room" | "living_room" | "cafe";
 
 interface RadioState {
   status: AudioStatus;
+  confirmedChannel: "radio" | "kids" | null;
   volume: number;
   muted: boolean;
   lamp: ToneLamp;
@@ -30,6 +31,7 @@ const STREAMS: Record<Channel, Streams> = {
 
 const INITIAL_STATE: RadioState = {
   status: "idle",
+  confirmedChannel: null,
   volume: 0.8,
   muted: false,
   lamp: "warm",
@@ -363,7 +365,11 @@ class RadioController {
     this.attempts = 0;
     this.hasPlayed = true;
     this.resetProgress();
-    this.update({ status: "playing", error: null });
+    // Native handoffs leave the old deck audible until the standby plays.
+    // The selected channel may already have changed before this event.
+    const confirmedChannel = (["radio", "kids"] as const).find((channel) =>
+      this.activeUrl === STREAMS[channel].clean || this.activeUrl === STREAMS[channel].warm) ?? null;
+    this.update({ status: "playing", confirmedChannel, error: null });
     this.route();
   }
 

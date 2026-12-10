@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
 import type { Lang, Prefs } from "../lib/usePreferences";
 import { cn } from "../lib/cn";
+import { DECORATION_PREF, decorationsHidden, Dreidel, hanukkahLights, Tubes } from "../components/HanukkahDecor";
 
 type ExhibitCopy = [title: string, story: string, action: string, firstResult: string, secondResult: string];
 
@@ -26,54 +27,8 @@ const EXHIBITS: Exhibit[] = [
   { id: "end", en: ["After the end", "The world ended at 23:59. The midnight program started on time.", "Leave a message on air", "To the next shift: the oil is in the cupboard.", "Message logged. No forwarding address required."], ru: ["После конца света", "Мир кончился в 23:59. Полуночная передача началась по расписанию.", "Оставить сообщение в эфире", "Следующей смене: масло в шкафу.", "Сообщение записано. Обратный адрес не требуется."] },
 ];
 
-const LIGHT_ORDER = [8, 7, 6, 5, 0, 4, 3, 2, 1];
-const LIGHTING_TIMES = [
-  "04T15:54", "05T17:14", "06T16:54", "07T16:54",
-  "08T16:54", "09T16:54", "10T16:54", "11T15:55",
-].map((time) => Date.parse(`2026-12-${time}:00+02:00`));
-const ENDS_AT = Date.parse("2026-12-12T17:16:00+02:00");
-const DECORATION_PREF = "pf:hn:hidden";
-const DREIDEL_FACES = ["נ", "ג", "ה", "פ"];
-const DREIDEL_MESSAGES = {
-  en: ["No fault found.", "Carry on broadcasting.", "Accounting objects.", "Miracle approved."],
-  ru: ["Сбой не найден.", "Продолжайте вещание.", "Бухгалтерия возражает.", "Чудо утверждено."],
-};
-
-function initialLights() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("hn") === "preview") {
-    return Math.max(0, Math.min(8, Math.trunc(Number(params.get("hn-lights") || 8)) || 0));
-  }
-  const now = Date.now();
-  return now >= ENDS_AT ? 8 : LIGHTING_TIMES.filter((start) => start <= now).length;
-}
-
 function exhibitFromHash() {
   return Math.max(0, EXHIBITS.findIndex(({ id }) => `#${id}` === window.location.hash));
-}
-
-function decorationsHidden() {
-  try {
-    return localStorage.getItem(DECORATION_PREF) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function Tubes({ count, lang }: { count: number; lang: Lang }) {
-  return (
-    <div className="hn-tubes" role="img" aria-label={lang === "ru" ? `${count} из 8 ламп` : `${count} of 8 lights`}>
-      {LIGHT_ORDER.map((number) => (
-        <span
-          key={number}
-          className={cn("hn-tube", number === 0 && "hn-shamash", count > 0 && number <= count && "hn-lit")}
-        >
-          <i><b /></i>
-          <small>{number === 0 ? "S" : `0${number}`}</small>
-        </span>
-      ))}
-    </div>
-  );
 }
 
 function useExhibitAudio() {
@@ -139,13 +94,11 @@ function useExhibitAudio() {
 
 export function HanukkahView({ prefs }: { prefs: Prefs }) {
   const { lang, setLang } = prefs;
-  const [lights, setLights] = useState(initialLights);
+  const [lights, setLights] = useState(() => hanukkahLights(window.location.search, Date.now(), 8));
   const [hidden, setHidden] = useState(decorationsHidden);
   const [active, setActive] = useState(exhibitFromHash);
   const [step, setStep] = useState(0);
-  const [dreidelFace, setDreidelFace] = useState<number | null>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const dreidelMotion = useAnimationControls();
   const signalMotion = useAnimationControls();
   const reducedMotion = useReducedMotion();
   const { play, stop } = useExhibitAudio();
@@ -225,17 +178,6 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
       void signalMotion.start({ opacity: [0.3, 1], transition: { duration: 0.24, ease: "easeOut" } });
     }
     void play(exhibit);
-  }
-
-  function spinDreidel() {
-    setDreidelFace(Math.floor(Math.random() * DREIDEL_FACES.length));
-    if (!reducedMotion) {
-      void dreidelMotion.start({
-        rotateY: [0, 360, 720],
-        y: [0, -8, 0],
-        transition: { duration: 0.42, ease: "easeOut" },
-      });
-    }
   }
 
   return (
@@ -369,16 +311,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
               "The oil was supposed to last one day. Accounting has been notified.",
               "Масла должно было хватить на сутки. Бухгалтерия уведомлена.",
             )}</p>
-            <motion.button
-              type="button"
-              className="hn-spin"
-              animate={dreidelMotion}
-              aria-label={label("Spin the dreidel", "Вращать савивон")}
-              onClick={spinDreidel}
-            >
-              {dreidelFace === null ? "פ" : DREIDEL_FACES[dreidelFace]}
-            </motion.button>
-            <span aria-live="polite">{dreidelFace === null ? "" : DREIDEL_MESSAGES[lang][dreidelFace]}</span>
+            <Dreidel lang={lang} />
             <p><a href={galleryHref}>{label("Open the Hanukkah gallery", "Открыть ханукальную галерею")}</a></p>
           </div>
           {!hidden && (

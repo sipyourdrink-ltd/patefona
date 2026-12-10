@@ -136,3 +136,28 @@ describe("Icecast now-playing fallback", () => {
     expect(result.current.now?.title).toBe("Kids warm");
   });
 });
+
+it("keeps an EMPTY-V programme spanning two published days together, clear of its music titles", async () => {
+  vi.useFakeTimers();
+  const boundary = Date.parse("2026-12-11T00:00:00Z") / 1000;
+  vi.setSystemTime((boundary - 10) * 1000);
+  const music = (t: number, d: number, p: string) => ({ t, d, p, k: "music", ref: "aaaaaaaaaaa" });
+  vi.stubGlobal("fetch", vi.fn(async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url === "/data/catalog.json") return Response.json({ scenes: [], videos: { aaaaaaaaaaa: { title: "The same recording" } } });
+    if (url === "/data/schedule/index.json") return Response.json({ days: [
+      { date: "2026-12-10", start: boundary - 120, end: boundary },
+      { date: "2026-12-11", start: boundary, end: boundary + 240 },
+    ] });
+    if (url.endsWith("10.json")) return Response.json({ items: [music(boundary - 120, 90, "road"), music(boundary - 30, 30, "jazz")] });
+    if (url.endsWith("11.json")) return Response.json({ items: [music(boundary, 60, "jazz"), music(boundary + 60, 180, "watched")] });
+    throw new Error(url);
+  }));
+  const { result } = renderHook(() => useNowPlaying("tv", "en"));
+  await poll();
+  const slots = result.current.schedule.map(({ startsAt, program, active }) => [startsAt, program, active]);
+  expect(slots).toEqual([[boundary - 30, "jazz", true], [boundary + 60, "watched", false]]);
+  expect(result.current.now?.title).toBe("The same recording");
+  await poll(15_000);
+  expect(result.current.schedule.map(({ startsAt, program, active }) => [startsAt, program, active])).toEqual(slots);
+});

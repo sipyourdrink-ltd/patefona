@@ -14,12 +14,12 @@ test("Radio supplies the dial, standby card, report and TV-layout rail without r
   await page.goto("/?channel=radio#tv");
   await expect(page.locator(".tv-rail__program")).toHaveText("Songs Under Surveillance");
   await expect(page.locator(".tv-rail__now")).toHaveText("Radio recording");
-  await expect(page.locator(".tv-rail__next")).toHaveCount(0);
+  await expect(page.locator(".tv-rail__next p")).toHaveCount(2);
   await page.getByRole("button", { name: "Exit", exact: true }).click();
   await expect(page.locator("#onair-program")).toHaveText("Songs Under Surveillance");
   await expect(page.locator(".dial__mark--now i")).toHaveText("Songs Under Surveillance");
   await expect(page.locator("#screenCard")).toContainText("Songs Under Surveillance");
-  await expect(page.locator(".next")).toHaveCount(0);
+  await expect(page.locator(".next__item")).toHaveCount(5);
   await page.locator(".report-trigger").click();
   const report = new URL((await page.locator(".report-pop a").first().getAttribute("href"))!);
   expect(report.searchParams.get("body")).toContain("Programme: watched");
@@ -27,7 +27,7 @@ test("Radio supplies the dial, standby card, report and TV-layout rail without r
   program = "";
   await page.clock.fastForward(16_000);
   await expect(page.locator("#onair-program")).toHaveText("Radio");
-  await expect(page.locator(".dial__mark--now i")).toHaveText("Radio");
+  await expect(page.locator(".dial__mark--now i")).not.toBeEmpty();
   expect(videoRequests).toEqual([]);
 });
 

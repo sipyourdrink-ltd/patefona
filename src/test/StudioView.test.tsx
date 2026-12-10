@@ -66,3 +66,23 @@ describe("Studio React contract", () => {
     expect(await verifyRunReceiptPayload(badSignature, jwks)).toMatchObject({ ok: false, reason: expect.stringMatching(/signature invalid/) });
   });
 });
+
+it("uses the production radio UTC grid and applies the Saturday Shelf override to the wheel and radio", async () => {
+  const { radioProgrammeBlocks, stationDayparts } = await import("../lib/stationClock");
+  const { currentStationSlotIndex } = await import("../../app/site/js/studio.js");
+  const radio = (await import("../../app/radio/station.json")).default;
+  const kids = (await import("../../app/radio/station-kids.json")).default;
+  const rotator = (await import("../../app/rotator/station.json")).default;
+  expect([radio.tz, kids.tz, rotator.tz]).toEqual(["UTC", "UTC", "UTC"]);
+  const kidsBoundary = Date.parse("2026-12-12T08:00:00Z") / 1000;
+  expect(radioProgrammeBlocks(kidsBoundary - 1, 3, true).map((slot) => [slot.program, slot.end])).toEqual([
+    ["bedtime", kidsBoundary], ["morning_tales", kidsBoundary + 6 * 3600], ["music_box", kidsBoundary + 12 * 3600],
+  ]);
+  const saturday = Date.parse("2026-12-12T12:00:00Z") / 1000;
+  expect(currentStationSlotIndex(new Date(saturday * 1000))).toBe(6);
+  expect(stationDayparts(saturday).slice(6, 9).map(({ program }) => program)).toEqual(["shelf", "shelf", "shelf"]);
+  expect(radioProgrammeBlocks(saturday, 2)).toEqual([
+    { start: saturday, end: saturday + 6 * 3600, program: "shelf" },
+    { start: saturday + 6 * 3600, end: saturday + 8 * 3600, program: "march" },
+  ]);
+});

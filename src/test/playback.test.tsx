@@ -149,7 +149,11 @@ describe("broadcast metadata contracts", () => {
     expect(result.current.now?.artist).toBe("Performer");
     expect(result.current.now?.licence).toBe("Public domain");
     expect(result.current.now?.programme).toBe("Songs Under Surveillance");
-    expect(result.current.schedule).toEqual([]);
+    expect(result.current.schedule.map((slot) => slot.program)).toEqual(["watched", "nep", "fools", "murakami", "march"]);
+    expect(result.current.schedule[0]).toMatchObject({ active: true, time: "On air now" });
+    expect(result.current.schedule[1]).toMatchObject({ startsAt: time, active: false, scheduled: true });
+    expect(result.current.schedule[2].startsAt).toBe(Date.parse("2026-12-09T14:00:00Z") / 1000);
+    expect(result.current.schedule.map((slot) => slot.title)).not.toContain("Actual live recording");
     expect(fetcher.mock.calls.map(([url]) => url)).not.toContain("/data/schedule/index.json");
     expect(result.current.loading).toBe(false);
   });
@@ -363,5 +367,79 @@ describe("scheduled TV interstitials", () => {
     expect(playVideo).toHaveBeenCalledTimes(1);
     rerender(<MemoryRouter initialEntries={["/air"]}><AirView prefs={prefs} active={false} /></MemoryRouter>);
     expect(container.querySelector("iframe")).toBeNull();
+  });
+});
+
+describe("TV1948 native audio renditions", () => {
+  function receiver(labels = ["Clean", "AM 1926"]) {
+    vi.useFakeTimers();
+    vi.spyOn(navigator, "platform", "get").mockReturnValue("iPhone");
+    const context = vi.fn();
+    vi.stubGlobal("AudioContext", context);
+    const video = document.createElement("video");
+    const tracks = labels.map((label, index) => ({ label, enabled: index === 0 }));
+    let position = 0;
+    Object.defineProperties(video, {
+      audioTracks: { value: tracks }, paused: { value: false }, readyState: { value: 3 },
+      currentTime: { get: () => position, set: (time) => { position = time; } },
+    });
+    video.canPlayType = vi.fn().mockReturnValue("probably");
+    video.play = vi.fn().mockResolvedValue(undefined);
+    video.pause = vi.fn();
+    video.load = vi.fn();
+    const { result, unmount } = renderHook(() => useTvHls("/clean.m3u8", "/am.m3u8"));
+    Object.defineProperty(result.current.videoRef, "current", { value: video, writable: true });
+    return { result, video, tracks, context, unmount };
+  }
+  it("waits for one native AM rendition and an advancing media clock while keeping Safari's native output", async () => {
+    const { result, video, tracks, context } = receiver();
+    act(() => result.current.setTone("am"));
+    expect(video.play).not.toHaveBeenCalled();
+    await act(() => result.current.play());
+    expect(video.getAttribute("src")).toBe("/am.m3u8");
+    act(() => video.dispatchEvent(new Event("loadedmetadata")));
+    expect(tracks.map((track) => track.enabled)).toEqual([false, true]);
+    act(() => video.dispatchEvent(new Event("playing")));
+    expect(result.current.status).toBe("loading");
+    act(() => {
+      video.dispatchEvent(new Event("timeupdate"));
+      video.currentTime = 1.5;
+      video.dispatchEvent(new Event("timeupdate"));
+    });
+    expect(result.current.status).toBe("playing");
+    act(() => result.current.setBackgroundMode("cafe"));
+    expect(result.current.bgMode).toBe("off");
+    expect(context).not.toHaveBeenCalled();
+    act(() => video.dispatchEvent(new Event("pause")));
+    act(() => result.current.setTone("clean"));
+    expect(video.play).toHaveBeenCalledTimes(1);
+    expect(video.hasAttribute("src")).toBe(false);
+  });
+  it("falls back once when AM is ambiguous or stalls, and cancels the watchdog on pause", async () => {
+    const { result, video, tracks } = receiver(["Clean", "AM 1926", "AM 1926"]);
+    act(() => result.current.setTone("am"));
+    await act(() => result.current.play());
+    act(() => video.dispatchEvent(new Event("loadedmetadata")));
+    expect(tracks.map((track) => track.enabled)).toEqual([true, false, false]);
+    await act(() => vi.advanceTimersByTimeAsync(15_100));
+    expect(result.current.amFallback).toBe(true);
+    expect(result.current.lamp).toBe("clean");
+    expect(video.getAttribute("src")).toBe("/clean.m3u8");
+    expect(video.play).toHaveBeenCalledTimes(2);
+    act(() => result.current.setTone("am"));
+    act(() => result.current.pause());
+    await act(() => vi.advanceTimersByTimeAsync(16_000));
+    expect(video.play).toHaveBeenCalledTimes(3);
+    expect(video.hasAttribute("src")).toBe(false);
+  });
+  it("a denied gesture never retries Clean or starts a second playback attempt", async () => {
+    const { result, video } = receiver();
+    vi.mocked(video.play).mockRejectedValue(new DOMException("Gesture required", "NotAllowedError"));
+    act(() => result.current.setTone("am"));
+    await act(() => result.current.play());
+    await act(() => vi.advanceTimersByTimeAsync(16_000));
+    expect(result.current.status).toBe("paused");
+    expect(result.current.amFallback).toBe(false);
+    expect(video.play).toHaveBeenCalledTimes(1);
   });
 });

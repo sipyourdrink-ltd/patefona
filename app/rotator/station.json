@@ -1,6 +1,6 @@
 {
   "station": "patefona",
-  "tz": "Europe/Moscow",
+  "tz": "UTC",
   "epoch": "2026-11-29",
   "rules": {
     "video_rest_min": 300,

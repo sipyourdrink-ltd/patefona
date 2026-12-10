@@ -13,6 +13,15 @@ import kids  # noqa: E402
 import playout  # noqa: E402
 
 
+class KidsStationTests(unittest.TestCase):
+    def test_public_station_matches_the_utc_generator_without_a_catalogue(self) -> None:
+        station = kids.build_kids_station()
+        self.assertEqual(station["tz"], "UTC")
+        self.assertEqual([row["from"] for row in station["grid"]], ["00:00", "08:00", "14:00", "20:00"])
+        generated = json.dumps(station, ensure_ascii=False, indent=1) + "\n"
+        self.assertEqual(generated, kids.STATION_OUT.read_text())
+
+
 class KidsWhitelistTests(unittest.TestCase):
     def test_positive_curation_admits_gentle_repertoire_and_blocks_heavy_or_eu(self) -> None:
         # 1. Clean World-PD Saint-Saëns Aquarium -> both day & sleep

@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { TopBar } from "./components/TopBar";
 import { AirView } from "./views/AirView";
+import { HanukkahProvider, HanukkahDecor } from "./components/HanukkahDecor";
 import { SiteFooter } from "./components/SiteFooter";
 import { usePreferences } from "./lib/usePreferences";
 import { I18N } from "./lib/i18n-full";
@@ -59,9 +60,10 @@ export function App() {
   }, [location.hash, location.search, navigate]);
 
   return (
-    <>
+    <HanukkahProvider active={airActive && new URLSearchParams(location.search).get("layout") !== "tv"} search={location.search} lang={prefs.lang}>
       <a className="skip" href="#main">{copy.skip}</a>
       <TopBar prefs={prefs} />
+      <HanukkahDecor part="header" />
       <main id="main" className="pf-main" tabIndex={-1}>
         <div hidden={!airActive} style={airActive ? undefined : { display: "none" }}>
           <AirView prefs={prefs} active={airActive} />
@@ -84,6 +86,6 @@ export function App() {
         </Suspense>
       </main>
       <SiteFooter prefs={prefs} />
-    </>
+    </HanukkahProvider>
   );
 }

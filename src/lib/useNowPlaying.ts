@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { Channel, Lang } from "./usePreferences";
+import { radioProgrammeBlocks, type ProgrammeBlock } from "./stationClock";
 import { I18N, PROGRAMS } from "./i18n-full.ts";
 import { localizeAuthor, localizeBook, localizeChapter } from "./i18nCatalog.ts";
 
 export const TV_HLS_URL = "https://tv.patefona.com/tv/live.m3u8";
+export const TV_AM_HLS_URL = "https://patefona.com/tv/am/master.m3u8";
 export const TV_NOW_URL = "https://tv.patefona.com/tv/now.json";
 interface Scene { id: number; vid?: string; music?: string; author?: string; book?: string; chapter?: string; scene?: string; grade?: string; en?: { music?: string; book?: string; chapter?: string; scene?: string } }
 interface Catalog { scenes: Scene[]; playlists?: { key: string; ids: string[] }[]; videos: Record<string, { title?: string; channel?: string; dur?: number; playable?: boolean; embeddable?: boolean }> }
@@ -16,7 +18,7 @@ export interface NowPlaying {
   programme?: string; program?: string; time?: string; until?: string; startsAt?: number; duration?: number; videoId?: string; ref?: string; hash?: string; scope?: string;
   book?: string; author?: string; chapter?: string; scene?: string; grade?: string; isPressing?: boolean; selected?: boolean; musicTitle?: string;
 }
-export interface ScheduleSlot { time: string; program: string; title?: string; artist?: string; active?: boolean; startsAt?: number }
+export interface ScheduleSlot { time: string; program: string; title?: string; artist?: string; active?: boolean; startsAt?: number; scheduled?: boolean }
 export interface TvInterstitial { key: string; ref: string; startsAt: number; endsAt: number; video?: string; audio?: string; videoOffset?: number; videoDuration?: number; disclosure?: string; synthetic: boolean }
 export interface BroadcastData { now: NowPlaying | null; schedule: ScheduleSlot[]; loading: boolean; error: string | null; queue?: { ids: string[]; index: number }; interstitial?: TvInterstitial }
 const pendingBroadcast: BroadcastData = { now: null, schedule: [], loading: true, error: null };
@@ -29,9 +31,27 @@ const safeUrl = (value: unknown) => {
   if (typeof value !== "string") return undefined;
   try { const url = new URL(value); return url.protocol === "https:" || url.protocol === "http:" ? url.href : undefined; } catch { return undefined; }
 };
-const hhmm = (seconds: number, lang: Lang) => new Date(seconds * 1000).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", hour12: false });
+const hhmm = (seconds: number, lang: Lang) => new Date(seconds * 1000).toLocaleTimeString(lang, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const programName = (id: string, lang: Lang) => PROGRAMS[id as keyof typeof PROGRAMS]?.[lang === "ru" ? 0 : 1] ?? id;
 const copyForProgram = (program: string, lang: Lang) => (I18N[lang].progDesc as Record<string, string>)[program] || (I18N[lang] as unknown as Record<string, string>)[`kidsDaypartDesc_${program}`] || "";
+function blockSlots(blocks: ProgrammeBlock[], at: number, lang: Lang): ScheduleSlot[] {
+  return blocks.map(({ start, end, program }) => ({
+    time: hhmm(start, lang), startsAt: start, program, title: programName(program, lang),
+    artist: copyForProgram(program, lang), active: start <= at && at < end,
+  }));
+}
+
+function tvProgrammeBlocks(items: ScheduleItem[], at: number): ProgrammeBlock[] {
+  const blocks: ProgrammeBlock[] = [];
+  for (const item of items) {
+    if (!item.p || !(item.d > 0)) continue;
+    const previous = blocks.at(-1);
+    if (previous?.program === item.p && previous.end === item.t) previous.end = item.t + item.d;
+    else blocks.push({ start: item.t, end: item.t + item.d, program: item.p });
+  }
+  return blocks.filter((block) => block.end > at).slice(0, 5);
+}
+
 function sceneMetadata(scene: Scene | undefined, lang: Lang) {
   if (!scene) return {};
   return { book: localizeBook(scene.book || "", scene.en?.book, lang), author: localizeAuthor(scene.author || "", lang),
@@ -89,12 +109,18 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
       const day = await json<Day>(`/data/schedule/${index.days[dayIndex].date}.json`, true);
       const itemIndex = day.items.findIndex((item) => item.t <= time && time < item.t + item.d);
       if (itemIndex < 0) return null;
-      let items = day.items.slice(itemIndex);
-      if (index.days[dayIndex + 1]) {
-        const nextDay = await json<Day>(`/data/schedule/${index.days[dayIndex + 1].date}.json`, true).catch(() => null);
-        if (nextDay) items = [...items, ...nextDay.items];
-      }
-      return { current: day.items[itemIndex], following: items.filter((item) => item.t > time && item.k === "music"), dayItems: day.items };
+      const previous = index.days[dayIndex - 1];
+      const next = index.days[dayIndex + 1];
+      const readDay = (date: string) => json<Day>(`/data/schedule/${date}.json`, true).catch(() => null);
+      const [previousDay, nextDay] = await Promise.all([
+        previous?.end === index.days[dayIndex].start && day.items.slice(0, itemIndex + 1).every((item) => item.p === day.items[itemIndex].p) ? readDay(previous.date) : null,
+        next?.start === index.days[dayIndex].end ? readDay(next.date) : null,
+      ]);
+      const items = [...day.items, ...(nextDay?.items || [])];
+      return {
+        current: day.items[itemIndex], following: items.filter((item) => item.t > time && item.k === "music"),
+        dayItems: day.items, programmes: tvProgrammeBlocks([...(previousDay?.items || []), ...items], time),
+      };
     }
     async function scheduledIdentsActive() {
       const probe = new AbortController();
@@ -148,12 +174,17 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           const now: NowPlaying = { title: String(data.title || ""), artist: String(data.music_performer || data.performer || ""), composer: String(data.composer || data.music_composer || ""), musicTitle: String(data.music_title || ""), licence: String(data.music_licence || data.licence || ""), licenceUrl: safeUrl(data.music_licence_url || data.licence_url), sourceUrl: safeUrl(data.music_source_url || data.music_page || data.source_url), programme: t.tv1948 };
           if (data.id === "t11-brahms-trio-livligdrom-1916" && data.music_id === "c9b4ca40b6a") { now.title = "En livlig drøm (1916)"; now.musicTitle = t.tv1948BrahmsMusicTitle; }
           else if (data.id === "t17-beethoven-dansegalskab-1917" && data.music_id === "c205d726561") { now.title = "Dansegalskab (1917)"; now.musicTitle = t.tv1948T17MusicTitle; now.artist = "Musopen String Quartet"; }
+          if (now.title) schedule = [{ time: t.onairNow, program: t.tv1948, title: now.title, active: true }];
           if (!expired) setState({ channel, now, schedule, loading: false, error: null });
           return;
         }
         const catalogPromise = json<Catalog>("/data/catalog.json", true).catch(() => null);
         if (channel === "tv") {
-          const [catalog, aired] = await Promise.all([catalogPromise, selectedVideo ? null : timeline(time).catch(() => null)]);
+          let timetableUnavailable = false;
+          const [catalog, aired] = await Promise.all([catalogPromise, selectedVideo ? null : timeline(time).catch(() => {
+            timetableUnavailable = true;
+            return null;
+          })]);
           if (!catalog) throw new Error(t.netError);
           const selected = selectedVideo && /^[\w-]{11}$/.test(selectedVideo) && catalog.videos[selectedVideo]?.playable !== false && catalog.videos[selectedVideo]?.embeddable !== false && catalog.videos[selectedVideo] ? selectedVideo : undefined;
           const queueIds = selected && playlistKey ? catalog.playlists?.find((playlist) => playlist.key === playlistKey)?.ids.filter((id) => /^[\w-]{11}$/.test(id) && catalog.videos[id] && catalog.videos[id].playable !== false && catalog.videos[id].embeddable !== false) : undefined;
@@ -166,13 +197,15 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
             .find((entry) => entry.ref !== "8HLUpWIW860" && catalog.videos[entry.ref]?.playable !== false && catalog.videos[entry.ref]?.embeddable !== false && catalog.videos[entry.ref]);
           const videoId = selected || (item?.ref && catalog.videos[item.ref]?.playable !== false && catalog.videos[item.ref] ? item.ref : undefined);
           const scene = catalog.scenes.find((entry) => selected ? entry.vid === selected : entry.id === item?.s) || catalog.scenes.find((entry) => entry.vid === videoId);
-          schedule = (aired?.following || []).slice(0, 5).map((next) => ({ time: hhmm(next.t, lang), startsAt: next.t, program: next.p, title: catalog.videos[next.ref]?.title || programName(next.p, lang), artist: sceneMetadata(catalog.scenes.find((entry) => entry.id === next.s), lang).book }));
+          schedule = blockSlots(aired?.programmes || [], time, lang);
           if (selected) schedule = (queue ? queue.ids.slice(queue.index + 1, queue.index + 6) : []).map((id, index) => ({ time: String(queue!.index + index + 2).padStart(2, "0"), program: "", title: catalog.videos[id].title || "", artist: sceneMetadata(catalog.scenes.find((entry) => entry.vid === id), lang).book }));
           const now: NowPlaying | null = videoId ? { title: lang === "en" && scene?.en?.music ? scene.en.music : catalog.videos[videoId]?.title || scene?.music || "", ...sceneMetadata(scene, lang), programme: selected ? sceneMetadata(scene, lang).book : programName(item?.p || "", lang), program: item?.p, videoId, selected: Boolean(selected), startsAt: selected ? undefined : item?.t, duration: selected ? undefined : item?.d, time: selected || !item ? undefined : hhmm(item.t, lang), hash: selected ? undefined : item?.h } : null;
           if (now?.selected) now.duration = catalog.videos[now.videoId!]?.dur;
-          if (!expired) setState({ channel, now, schedule, loading: false, error: now || bumper ? null : t.scheduleGone, queue, interstitial: bumper });
+          if (!expired) setState({ channel, now, schedule, loading: false, error: now || bumper ? null : timetableUnavailable ? t.netError : t.scheduleGone, queue, interstitial: bumper });
           return;
         }
+        const scheduleLimit = channel === "kids" ? 3 : 5;
+        schedule = blockSlots(radioProgrammeBlocks(time, scheduleLimit + 1, channel === "kids"), time, lang);
         const creditsPromise = json<{ credits: Credit[] }>("/data/radio-credits.json", true).catch(() => ({ credits: [] }));
         const config: { status?: string; stream?: string } = channel === "radio" ? await json<{ status?: string; stream?: string }>("/data/radio.json", true).catch(() => ({})) : {};
         let data: Record<string, unknown>;
@@ -188,7 +221,7 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           const stream = audio?.currentSrc || audio?.getAttribute("src") || configured;
           const match = icecastMetadata(status?.icestats?.source, stream, channel, region);
           if (!match) {
-            if (!expired) setState((previous) => ({ ...previous, now: null, loading: false, error: t.netError }));
+            if (!expired) setState((previous) => ({ ...previous, now: null, schedule: channel === "kids" && previous.schedule.length ? previous.schedule : schedule.slice(0, scheduleLimit), loading: false, error: t.netError }));
             return;
           }
           data = match;
@@ -197,9 +230,15 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         const ref = typeof data.ref === "string" ? data.ref : undefined;
         const credit = credits.credits.find((item) => item.id === ref);
         const scene = catalog?.scenes.find((item) => item.id === credit?.scene);
-        const hour = new Date().getHours();
-        const program = typeof data.p === "string" ? data.p : channel === "kids" ? (hour >= 7 && hour < 13 ? "morning_tales" : hour >= 13 && hour < 20 ? "music_box" : "bedtime") : "";
-        if (channel === "kids") schedule = ([['07:00', 'morning_tales'], ['13:00', 'music_box'], ['20:00', 'bedtime']] as const).map(([time, id]) => ({ time, program: id, title: programName(id, lang), artist: copyForProgram(id, lang), active: program === id }));
+        const program = typeof data.p === "string" ? data.p : channel === "kids" ? schedule[0]?.program || "" : "";
+        if (program && schedule[0]?.program !== program) {
+          // A recording can finish after a nominal daypart boundary. The live
+          // metadata identifies its actual programme, but only dates the track.
+          const planned = schedule.filter((slot) => slot.program !== program).map((slot) =>
+            slot.active ? { ...slot, active: false, scheduled: true } : slot);
+          schedule = [{ time: t.onairNow, program, title: programName(program, lang), active: true }, ...planned];
+        }
+        schedule = schedule.slice(0, scheduleLimit);
         const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ...sceneMetadata(scene, lang), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
         if (channel === "kids" && ref === "gcbcac23163" && now.title === "Franz Drdla — Serenade No. 1 in A major · Erika Morini (violin) & Sándor Vas (1923)") now.title = "Enrico Toselli — Serenade (Rimpianto), Op. 6 No. 1 · Erika Morini (violin) & Sándor Vas (1923)";
         if (!expired) setState({ channel, now, schedule, loading: false, error: null });

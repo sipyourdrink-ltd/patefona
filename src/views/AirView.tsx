@@ -1,3 +1,4 @@
+import { HanukkahDecor } from "../components/HanukkahDecor";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
@@ -6,7 +7,7 @@ import { OnAirCard } from "../components/OnAirCard";
 import { ProgrammeGrid } from "../components/ProgrammeGrid";
 import { WhyPlaying } from "../components/WhyPlaying";
 import type { YouTubePlayer } from "../components/YouTubeFrame";
-import { useNowPlaying, TV_HLS_URL, type TvInterstitial } from "../lib/useNowPlaying";
+import { useNowPlaying, TV_HLS_URL, TV_AM_HLS_URL, type TvInterstitial } from "../lib/useNowPlaying";
 import { useRadio, type AudioStatus } from "../lib/useRadio";
 import { useTvHls } from "../lib/useTvHls";
 import { I18N } from "../lib/i18n-full";
@@ -103,7 +104,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
   const radio = useRadio(prefs.channel, audioChannel);
   const broadcast = useNowPlaying(prefs.channel, prefs.lang, selectedVideo, playlistKey, radio.audioRef);
-  const tv = useTvHls(prefs.channel === "tv1948" ? TV_HLS_URL : "");
+  const tv = useTvHls(prefs.channel === "tv1948" ? TV_HLS_URL : "", prefs.channel === "tv1948" ? TV_AM_HLS_URL : "");
   const youtube = useRef<YouTubePlayer | null>(null);
   const youtubeIntent = useRef(false);
   const continueQueue = useRef<string>();
@@ -274,7 +275,9 @@ export function AirView({ prefs, active = true }: { prefs: Prefs; active?: boole
     <div className={tvLayout ? "air tv" : "air"} id="view-air">
       <div className="col col--stage">
         <PlayerSet prefs={prefs} playback={playback} active={active} />
+        <HanukkahDecor part="bank" />
         <WhyPlaying prefs={prefs} broadcast={playback.broadcast} />
+        <HanukkahDecor part="memo" />
       </div>
       <div className="col col--info">
         <OnAirCard prefs={prefs} playback={playback} onTvLayout={() => setTvLayout(true)} />

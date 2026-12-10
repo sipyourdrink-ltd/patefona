@@ -1,6 +1,6 @@
 {
  "station": "patefona-radio-kids",
- "tz": "Europe/Moscow",
+ "tz": "UTC",
  "epoch": "2026-11-29",
  "jingles": "none.json",
  "rules": {
@@ -78,18 +78,18 @@
   {
    "days": "*",
    "from": "00:00",
-   "to": "07:00",
+   "to": "08:00",
    "program": "bedtime"
   },
   {
    "days": "*",
-   "from": "07:00",
-   "to": "13:00",
+   "from": "08:00",
+   "to": "14:00",
    "program": "morning_tales"
   },
   {
    "days": "*",
-   "from": "13:00",
+   "from": "14:00",
    "to": "20:00",
    "program": "music_box"
   },

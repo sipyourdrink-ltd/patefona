@@ -2,7 +2,7 @@
 .hn-toggle{text-align:right;padding:2px 3%;font-size:12px}
 .hn-toggle button{background:none;border:0;text-decoration:underline;color:var(--ink,#1c1a17);cursor:pointer}
 .hn-garland{height:23px;text-align:center}
-.hn-garland svg{width:min(90%,800px);height:23px;fill:none;stroke:var(--line-2,#9e8e70)}
+.hn-garland svg{display:block;margin-inline:auto;width:min(90%,800px);height:23px;fill:none;stroke:var(--line-2,#9e8e70)}
 .hn-garland ellipse{fill:var(--mustard,#c9932e)}
 .hn-bank-label{font-size:11px;letter-spacing:.08em}
 .hn-tubes{display:flex;justify-content:center;align-items:end;gap:clamp(4px,1vw,14px);padding:8px 0}
@@ -13,6 +13,7 @@
 .hn-tube.hn-lit b{border-color:#ffd28a;box-shadow:0 0 5px #c9932e}
 .hn-shamash{transform:translateY(-7px)}
 .hn-oil{display:grid;justify-items:center;gap:4px;color:var(--room-ink,#efe5cf);font-size:9px}
+[data-variant="editorial"] .set__meters .hn-oil{color:var(--ink-2)}
 .hn-oil i{height:26px;width:12px;background:#c9932e;border:2px solid #695534;border-radius:5px}
 .hn-stamp{border:1px solid var(--accent,#9a2e24);color:var(--accent,#9a2e24);font-size:11px;letter-spacing:.08em;text-align:center;padding:7px;margin-top:12px;transform:rotate(-1deg)}
 .hn-memo{border:1px dashed var(--line-2,#9e8e70);padding:12px;margin-top:20px;color:var(--ink,#1c1a17)}
@@ -310,3 +311,9 @@
 .hn-exhibit-footer { font: 400 var(--fs-s)/1.5 var(--sans); }
 @media (prefers-reduced-motion: reduce) { .hn-demo *, .hn-demo *::before, .hn-demo *::after { transition: none !important; animation: none !important; } }
 .hn-demo-page .hn-oil { color: var(--ink-2); font-size: var(--fs-xs); }
+
+
+@media (max-width: 1099px) {
+  .air .hn-bank { order: 2; }
+  .air .hn-memo { order: 5; }
+}

@@ -38,6 +38,7 @@ export function SystemAudioControls({ prefs, playback, compact }: Props) {
       <small>{youtube ? s.youtubeNativeTone : hls ? s.tvNativeTone : radio.amAvailable ? s.radioNativeToneAm : s.radioNativeTone}
         {muted === null && " " + s.youtubeNativeMute}
       </small>
+      {!hls && !youtube && radio.amFallback && <strong role="status">{s.radioAmFallback}</strong>}
       {hls && (tv.amFallback || pending) &&
         <strong role="status">{tv.amFallback ? s.toneAmFallback : s.nativeAmPending}</strong>}
     </div>

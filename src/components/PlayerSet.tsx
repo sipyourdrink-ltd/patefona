@@ -88,6 +88,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
                 disabled={hlsChannel ? mode === "am" && !tv.amAvailable : !audioChannel || mode === "am" && !radio.amAvailable}
                 onClick={() => signal.setTone(mode)}>{s[`lamp_${mode}`]}</button>)}
             {hlsChannel && tv.amFallback && <small role="status">{s.toneAmFallback}</small>}
+            {audioChannel && radio.amFallback && <small role="status">{s.radioAmFallback}</small>}
           </div></div>
           <div className="ctl"><div className="ctl__label">{s.bg}</div><div className="bg__opts" role="radiogroup" aria-label={s.bgAria}>
             {([["off", "off"], ["my_room", "room"], ["living_room", "living"], ["cafe", "cafe"]] as const).map(([mode, key]) => <button key={mode} type="button" role="radio" aria-checked={(audioChannel || hlsChannel) && signal.bgMode === mode} disabled={(!audioChannel && !hlsChannel) || mode !== "off" && !signal.dspAvailable} onClick={() => signal.setBackgroundMode(mode)}>{s[`bg_${key}`]}</button>)}

@@ -620,10 +620,14 @@ describe("radio AM without Web Audio", () => {
     }));
     act(() => result.current.setTone("am"));
     await act(() => vi.advanceTimersByTimeAsync(10));
-    // The default Valve stream keeps playing; no second swap is attempted.
+    // The default Valve stream keeps playing; no second swap is attempted,
+    // and the radio is not reported as offline.
     expect(result.current.lamp).toBe("warm");
     expect(result.current.status).toBe("playing");
-    expect(result.current.error).toMatch(/AM 1926 is unavailable/);
+    expect(result.current.amFallback).toBe(true);
+    expect(result.current.error).toBeNull();
+    act(() => result.current.setTone("clean"));
+    expect(result.current.amFallback).toBe(false);
   });
   it("retunes the single iPhone element to /radio-am and keeps AM through network drops after it has played", async () => {
     vi.useFakeTimers();
@@ -647,7 +651,7 @@ describe("radio AM without Web Audio", () => {
     await act(() => vi.advanceTimersByTimeAsync(200));
     expect(result.current.lamp).toBe("am");
     expect(decks[0].getAttribute("src")).toMatch(/^\/radio-am/);
-    expect(result.current.error ?? "").not.toMatch(/AM 1926 is unavailable/);
+    expect(result.current.amFallback).toBe(false);
   });
   it("keeps the listener's plain tone when /radio-am never starts on iPhone", async () => {
     native("iPhone", "iPhone Safari", 1);
@@ -658,7 +662,19 @@ describe("radio AM without Web Audio", () => {
     act(() => result.current.setTone("am"));
     act(() => { decks[0].dispatchEvent(new Event("error")); });
     expect(result.current.lamp).toBe("clean");
-    expect(result.current.error).toMatch(/AM 1926 is unavailable/);
+    expect(result.current.amFallback).toBe(true);
+  });
+  it("falls back from an iPhone /radio-am that connects but never advances", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    await act(() => vi.advanceTimersByTimeAsync(12_500));
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
   });
   it("has no AM for Kids and drops the lamp when switching to Kids", async () => {
     native("MacIntel", "Desktop Safari", 0);

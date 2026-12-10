@@ -15,6 +15,8 @@ interface RadioState {
   lamp: ToneLamp;
   bgMode: BgMode;
   error: string | null;
+  // The server AM stream failed to start and the previous tone was restored.
+  amFallback: boolean;
 }
 
 interface Streams {
@@ -43,6 +45,7 @@ const INITIAL_STATE: RadioState = {
   lamp: "warm",
   bgMode: "off",
   error: null,
+  amFallback: false,
 };
 
 const BACKGROUND_PRESETS = { off: "off", my_room: "room", living_room: "living", cafe: "cafe" } as const;
@@ -50,7 +53,6 @@ const RECONNECT_DELAYS = [600, 1500, 3000, 6000, 10000, 15000];
 const STARTUP_MS = 10000;
 const FREEZE_MS = 8000;
 const CROSSFADE_MS = 100;
-const AM_FALLBACK = "AM 1926 is unavailable right now.";
 const dbToLin = (db: number) => 10 ** (db / 20);
 
 type RadioAudio = HTMLAudioElement & { webkitCurrentPlaybackTargetIsWireless?: boolean };
@@ -389,7 +391,8 @@ class RadioController {
     // Silent MP3 frames still advance the media clock.
     const limit = this.hasPlayed ? FREEZE_MS : STARTUP_MS;
     if (!this.recordProgress() && Date.now() - this.lastProgress >= limit) {
-      this.scheduleReconnect("The audio stream stopped advancing.");
+      // Never advancing before the first frame is a start failure.
+      this.scheduleReconnect("The audio stream stopped advancing.", undefined, !this.hasPlayed);
     }
   };
 
@@ -407,8 +410,7 @@ class RadioController {
       // Once AM has played it reconnects like any other tone. Only an AM
       // stream that fails to start while online returns to the last plain tone.
       if (mediaFailure && !this.amPlayed && navigator.onLine !== false) {
-        this.update({ lamp: this.lastPlainTone });
-        error = AM_FALLBACK;
+        this.update({ lamp: this.lastPlainTone, amFallback: true });
       }
     }
     if (this.attempts >= RECONNECT_DELAYS.length) {
@@ -515,9 +517,9 @@ class RadioController {
       if (url === this.urls.am) {
         // The AM stream is optional: keep the tone that is still playing.
         const kept = this.activeUrl === this.urls.warm ? "warm" : "clean";
-        this.update({ lamp: kept, error: AM_FALLBACK });
+        this.update({ lamp: kept, amFallback: true });
         if (outgoing.paused || outgoing.ended || outgoing.error || !ownsUrl(this.urls, this.activeUrl)) {
-          this.scheduleReconnect(AM_FALLBACK);
+          this.scheduleReconnect("The audio stream failed.");
         }
         return;
       }
@@ -624,7 +626,7 @@ class RadioController {
     }
     if (lamp !== "am") this.lastPlainTone = lamp;
     if (lamp !== this.state.lamp) this.amPlayed = false;
-    this.update({ lamp, error: null });
+    this.update({ lamp, error: null, amFallback: false });
     this.route();
     this.tune();
   }

@@ -109,6 +109,11 @@ def capture(edge, origin, browser_origin, staging):
         finally:
             conn.close()
 
+    # This synthetic feed writes one immutable filename per media sequence.
+    # A sliding window may repeat the same pair, but cannot rename or recycle it.
+    file_by_seq = {}
+    seq_by_file = {}
+
     def playlist():
         row, body = request("edge", "playlist", "live.m3u8")
         lines = body.decode("utf-8-sig").splitlines()
@@ -126,6 +131,10 @@ def capture(edge, origin, browser_origin, staging):
 
         first, target = tag("#EXT-X-MEDIA-SEQUENCE:"), tag("#EXT-X-TARGETDURATION:")
         require(1 <= target <= 10, "target duration outside 1..10 seconds")
+        for seq, filename in enumerate(names, start=first):
+            require(file_by_seq.setdefault(seq, filename) == filename
+                    and seq_by_file.setdefault(filename, seq) == seq,
+                    "synthetic segment identity changed")
         row.update(first=first, last=first + len(names) - 1)
         return first, names, target
 

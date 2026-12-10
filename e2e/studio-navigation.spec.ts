@@ -105,6 +105,8 @@ for (const flag of ["tv=1", "tv", "tv=0"]) {
 }
 
 const tvBrowsers = {
+  "Xiaomi Mi Box 4": "Mozilla/5.0 (Linux; Android 9; MIBOX4 Build/PI) AppleWebKit/537.36 Chrome/106.0.0.0 Safari/537.36",
+  "Xiaomi Mi Box 3": "Mozilla/5.0 (Linux; Android 8; MIBOX3 Build/OPR6) AppleWebKit/537.36 Chrome/106.0.0.0 Safari/537.36",
   "Samsung Tizen": "Mozilla/5.0 (SMART-TV; Linux; Tizen 6.0) AppleWebKit/537.36 TV Safari/537.36",
   "LG webOS": "Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 WebAppManager Safari/537.36",
   "Android TV": "Mozilla/5.0 (Linux; Android 11; SHIELD Android TV Build/RQ1A) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
@@ -128,6 +130,7 @@ for (const [name, userAgent] of Object.entries(tvBrowsers)) {
 }
 
 for (const [name, userAgent] of Object.entries({
+  "Xiaomi phone": "Mozilla/5.0 (Linux; Android 11; Mi 11 Build/RKQ1) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36",
   "Android phone": "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36",
   "Fire tablet": "Mozilla/5.0 (Linux; Android 9; KFTRWI Build/PS7326) AppleWebKit/537.36 Silk/112.6 Safari/537.36",
 })) {

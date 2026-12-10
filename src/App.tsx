@@ -29,7 +29,7 @@ function isTvDevice() {
 
 // Match television platforms and receiver models. Android, Silk and Tizen
 // alone also appear on phones, tablets or watches.
-const tvBrowser = /\b(?:Smart[ -]?TV|Android TV|Google ?TV|BRAVIA|SHIELD TV|Mi[ -]?Box|MiTV|AFT[A-Z0-9]+|Web0S|webOS\.TV|VIDAA|NetCast|HbbTV|CrKey|Chromecast|TV Bro)\b/i;
+const tvBrowser = /\b(?:Smart[ -]?TV|Android TV|Google ?TV|BRAVIA|SHIELD TV|Mi[ -]?Box(?:\d+)?|MiTV|AFT[A-Z0-9]+|Web0S|webOS\.TV|VIDAA|NetCast|HbbTV|CrKey|Chromecast|TV Bro)\b/i;
 
 export function App() {
   const prefs = usePreferences();

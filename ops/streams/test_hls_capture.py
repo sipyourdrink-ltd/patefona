@@ -21,8 +21,9 @@ class Fixture(http.server.BaseHTTPRequestHandler):
         if url.path == "/gp04/live.m3u8":
             seq = self.server.refresh
             self.server.refresh = 1
+            first, second = self.server.refresh_pair if seq else (0, 1)
             body = (f"#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXT-X-MEDIA-SEQUENCE:{seq}\n"
-                    f"#EXTINF:1,\ntone-{seq}.ts\n#EXTINF:1,\ntone-{seq + 1}.ts\n").encode()
+                    f"#EXTINF:1,\ntone-{first}.ts\n#EXTINF:1,\ntone-{second}.ts\n").encode()
         elif url.query == "gp04_fault=503":
             status, body = self.server.fault_status, b"planned interruption"
         else:
@@ -45,10 +46,11 @@ class Fixture(http.server.BaseHTTPRequestHandler):
 
 
 @contextmanager
-def endpoint(directory, fault_status=503):
+def endpoint(directory, fault_status=503, refresh_pair=(1, 2)):
     with http.server.HTTPServer(("127.0.0.1", 0), Fixture) as server:
         server.directory, server.refresh, server.paths = directory, 0, []
         server.fault_status = fault_status
+        server.refresh_pair = refresh_pair
         thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.05})
         thread.start()
         try:
@@ -84,6 +86,19 @@ def test_loopback_capture_decodes_and_counts_real_responses(tone_files):
     assert [r["seq"] for r in rows if r.get("peak", 0) > 0] == [0, 1, 2]
     assert summary["direct_origin_ms"][0] > 0 and summary["reconnect_ms"][0] > 0
     assert summary["body_bytes"] - summary["edge_body_bytes"] == (tone_files / "tone-2.ts").stat().st_size
+
+
+@pytest.mark.parametrize("refresh_pair", [
+    pytest.param((2, 3), id="overlap-points-to-another-file"),
+    pytest.param((1, 0), id="old-file-reappears-at-a-new-sequence"),
+])
+def test_refuses_changed_segment_identity(tone_files, refresh_pair):
+    with endpoint(tone_files, refresh_pair=refresh_pair) as (edge, _), endpoint(tone_files) as (origin, paths):
+        result = subprocess.run([sys.executable, "-m", "ops.streams.hls_capture", edge, origin,
+                                 "--browser-origin", "https://player.example"],
+                                capture_output=True, timeout=12)
+    assert result.returncode == 2 and not result.stdout and not paths
+    assert b"segment identity" in result.stderr
 
 
 def test_refuses_receipt_when_fault_is_ignored(tone_files):

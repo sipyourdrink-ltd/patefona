@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { StudioTestBench } from "../components/StudioTestBench";
 import { CLOCKWHEEL_24H, REPO_URL, verifyRunReceiptPayload } from "../../app/site/js/studio.js";
 import { stationDayparts, utcClock } from "../lib/stationClock";
 import { cn } from "../lib/cn";
@@ -361,6 +362,7 @@ export function StudioView({ prefs }: { prefs: Prefs }) {
       </div>
 
       <LiveFeeds t={t} />
+      <StudioTestBench lang={lang} />
       <Clockwheel lang={lang} t={t} />
       <ReceiptVerifier t={t} />
 

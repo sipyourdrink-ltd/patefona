@@ -577,3 +577,119 @@ describe("TV1948 native audio renditions", () => {
     expect(video.play).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("radio AM without Web Audio", () => {
+  const native = (platform: string, ua: string, touches: number) => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
+    vi.spyOn(navigator, "platform", "get").mockReturnValue(platform);
+    vi.stubGlobal("navigator", Object.assign(Object.create(navigator), { maxTouchPoints: touches }));
+  };
+  it.each([
+    ["MacIntel", "Desktop Safari", 0],
+  ] as const)("swaps the native element to /radio-am and back on %s", async (platform, ua, touches) => {
+    vi.useFakeTimers();
+    native(platform, ua, touches);
+    const { result } = renderHook(() => useRadio("radio"));
+    expect(result.current.dspAvailable).toBe(false);
+    expect(result.current.amAvailable).toBe(true);
+    await act(() => result.current.play());
+    act(() => result.current.toggleMute());
+    act(() => result.current.setTone("am"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    expect(result.current.lamp).toBe("am");
+    const am = decks.at(-1)!;
+    expect(am.getAttribute("src")).toBe("/radio-am");
+    expect(am.muted).toBe(true);
+    expect(result.current.status).toBe("playing");
+    act(() => result.current.setTone("warm"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    expect(decks.at(-1)!.getAttribute("src")).toBe("/radio-warm.mp3");
+    act(() => result.current.setTone("clean"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    expect(decks.at(-1)!.getAttribute("src")).toBe("/radio.mp3");
+  });
+  it("falls back to Clean when /radio-am does not start", async () => {
+    vi.useFakeTimers();
+    native("MacIntel", "Desktop Safari", 0);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    vi.stubGlobal("Audio", vi.fn(function () {
+      const deck = createDeck();
+      deck.play.mockImplementation(async () => { deck.dispatchEvent(new Event("error")); });
+      return deck;
+    }));
+    act(() => result.current.setTone("am"));
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    // The default Valve stream keeps playing; no second swap is attempted.
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.status).toBe("playing");
+    expect(result.current.error).toMatch(/AM 1926 is unavailable/);
+  });
+  it("retunes the single iPhone element to /radio-am, retries a stall once, then returns to the last plain tone", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    expect(result.current.amAvailable).toBe(true);
+    await act(() => result.current.play());
+    act(() => result.current.setTone("am"));
+    expect(decks).toHaveLength(1);
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    // AM played, then a transient drop: keep AM and retry the same stream.
+    act(() => { decks[0].dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.status).toBe("reconnecting");
+    decks[0].play.mockImplementation(async () => {});
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    expect(decks[0].getAttribute("src")).toMatch(/^\/radio-am/);
+    // The retry fails too: give up on AM and return to Valve, the tone before AM.
+    act(() => { decks[0].dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.error).toMatch(/AM 1926 is unavailable/);
+  });
+  it("keeps the listener's plain tone when /radio-am never starts on iPhone", async () => {
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    act(() => result.current.setTone("clean"));
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    act(() => { decks[0].dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("clean");
+    expect(result.current.error).toMatch(/AM 1926 is unavailable/);
+  });
+  it("has no AM for Kids and drops the lamp when switching to Kids", async () => {
+    native("MacIntel", "Desktop Safari", 0);
+    const { result, rerender } = renderHook(({ channel }) => useRadio(channel), { initialProps: { channel: "kids" as Channel } });
+    expect(result.current.amAvailable).toBe(false);
+    act(() => result.current.setTone("am"));
+    expect(result.current.lamp).not.toBe("am");
+    rerender({ channel: "radio" });
+    act(() => result.current.setTone("am"));
+    expect(result.current.lamp).toBe("am");
+    rerender({ channel: "kids" });
+    expect(result.current.lamp).toBe("warm");
+  });
+  it("keeps the in-graph DSP AM on Web Audio devices and never requests /radio-am", async () => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 Chrome/120 Safari/537.36");
+    vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux x86_64");
+    const node = (): Record<string, unknown> => ({
+      connect: vi.fn(), disconnect: vi.fn(), start: vi.fn(), frequency: {}, Q: {}, curve: null,
+      gain: { value: 0, setTargetAtTime: vi.fn(), cancelScheduledValues: vi.fn(), setValueAtTime: vi.fn() },
+    });
+    vi.stubGlobal("AudioContext", vi.fn(function () {
+      const base: Record<string, unknown> = {
+        sampleRate: 8000, currentTime: 0, state: "running", destination: node(),
+        resume: async () => {}, suspend: async () => {}, close: async () => {},
+        createBuffer: () => ({ getChannelData: () => new Float32Array(8000 * 9) }),
+      };
+      return new Proxy(base, { get: (target, key: string) => key in target ? target[key] : node });
+    }));
+    const { result } = renderHook(() => useRadio("radio"));
+    expect(result.current.dspAvailable).toBe(true);
+    await act(() => result.current.play());
+    act(() => result.current.setTone("am"));
+    expect(result.current.lamp).toBe("am");
+    expect(decks.map(deck => deck.getAttribute("src"))).not.toContain("/radio-am");
+    expect(decks[0].getAttribute("src")).toBe("/radio.mp3");
+  });
+});

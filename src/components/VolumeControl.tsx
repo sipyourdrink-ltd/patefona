@@ -11,22 +11,21 @@ export function SystemAudioControls({ prefs, playback, compact }: Props) {
   const hls = prefs.channel === "tv1948";
   const youtube = prefs.channel === "tv";
   const signal = hls ? tv : radio;
-  const alternate = hls ? "am" : "warm";
+  const tones = hls ? (["clean", "am"] as const) : radio.amAvailable ? (["clean", "warm", "am"] as const) : (["clean", "warm"] as const);
   const muted = youtube && !interstitial.active ? iframeMuted : radio.muted;
   const pending = hls && tv.lamp === "am" && tv.status === "loading";
   return (
     <div className="system-audio">
       {!youtube && (compact ? (
         <select className="tv-btn" aria-label={s.lamp} value={signal.lamp}
-          onChange={event => signal.setTone(event.target.value === "clean" ? "clean" : alternate)}>
-          <option value="clean">{s.lamp_clean}</option>
-          <option value={alternate} disabled={hls && !tv.amAvailable}>{s[`lamp_${alternate}`]}</option>
+          onChange={event => signal.setTone(event.target.value as typeof tones[number])}>
+          {tones.map(tone => <option key={tone} value={tone} disabled={tone === "am" && hls && !tv.amAvailable}>{s[`lamp_${tone}`]}</option>)}
         </select>
       ) : (
         <div className="lamp__opts" role="radiogroup" aria-label={s.lamp}>
-          {(["clean", alternate] as const).map(tone => (
+          {tones.map(tone => (
             <button key={tone} type="button" role="radio" aria-checked={signal.lamp === tone}
-              disabled={tone === "am" && !tv.amAvailable} onClick={() => signal.setTone(tone)}>
+              disabled={tone === "am" && hls && !tv.amAvailable} onClick={() => signal.setTone(tone)}>
               {s[`lamp_${tone}`]}
             </button>
           ))}
@@ -36,7 +35,7 @@ export function SystemAudioControls({ prefs, playback, compact }: Props) {
         {muted ? s.unmuteAudio : s.muteAudio}
       </button>}
       <span>{s.volumeIos}</span>
-      <small>{youtube ? s.youtubeNativeTone : hls ? s.tvNativeTone : s.radioNativeTone}
+      <small>{youtube ? s.youtubeNativeTone : hls ? s.tvNativeTone : radio.amAvailable ? s.radioNativeToneAm : s.radioNativeTone}
         {muted === null && " " + s.youtubeNativeMute}
       </small>
       {hls && (tv.amFallback || pending) &&

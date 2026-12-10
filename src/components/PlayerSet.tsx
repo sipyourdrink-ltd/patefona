@@ -85,7 +85,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           <div className="ctl"><div className="ctl__label">{s.lamp}</div><div className="lamp__opts" role="radiogroup" aria-label={s.lamp}>
             {(hlsChannel ? ["clean", "am"] as const : ["clean", "warm", "am"] as const).map((mode) =>
               <button key={mode} type="button" role="radio" aria-checked={(audioChannel || hlsChannel) && signal.lamp === mode}
-                disabled={hlsChannel ? mode === "am" && !tv.amAvailable : !audioChannel || mode === "am" && !radio.dspAvailable}
+                disabled={hlsChannel ? mode === "am" && !tv.amAvailable : !audioChannel || mode === "am" && !radio.amAvailable}
                 onClick={() => signal.setTone(mode)}>{s[`lamp_${mode}`]}</button>)}
             {hlsChannel && tv.amFallback && <small role="status">{s.toneAmFallback}</small>}
           </div></div>
@@ -108,7 +108,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           <button ref={flipButtonRef} type="button" className="rack-flip" aria-pressed={isRearFlipped} onClick={flip}>{s.flipRearBtn}<kbd className="rack-flip__kbd">Tab</kbd></button>
         </div>
       </div>
-      <RearPanel isFlipped={isRearFlipped} onFlip={flip} lang={prefs.lang} lamp={signal.lamp} availableLamps={availableLamps} onSelectLamp={audioChannel || hlsChannel ? signal.setTone : undefined} dspDisabled={hlsChannel ? !tv.amAvailable : !audioChannel || !radio.dspAvailable} cabinetRef={cabinetRef} flipButtonRef={flipButtonRef} isAirActive={active} />
+      <RearPanel isFlipped={isRearFlipped} onFlip={flip} lang={prefs.lang} lamp={signal.lamp} availableLamps={availableLamps} onSelectLamp={audioChannel || hlsChannel ? signal.setTone : undefined} dspDisabled={hlsChannel ? !tv.amAvailable : !audioChannel || !radio.amAvailable} cabinetRef={cabinetRef} flipButtonRef={flipButtonRef} isAirActive={active} />
     </section>
   );
 }

@@ -3,15 +3,14 @@ import { Link } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
 import { I18N } from "../lib/i18n-full.ts";
 
-export function SiteFooter({ prefs }: { prefs: Prefs }) {
+export function SiteFooter({ prefs, studioAvailable }: { prefs: Prefs; studioAvailable: boolean }) {
   const t = I18N[prefs.lang];
   const kids = prefs.channel === "kids";
-  const tv = prefs.channel === "tv" || prefs.channel === "tv1948";
   return <footer className="site-footer">
     <p className="site-footer__note">{t.footerBefore}<a href="https://alexchernysh.com" rel="noopener">{t.footerSite}</a>{" "}<span className="age-mark" title={kids ? t.ageNoteKids : t.ageNote}>{kids ? t.ageBadgeKids : t.ageBadge}</span></p>
     <nav className="site-footer__nav" aria-label={t.footerNavAria}>
       <Link to="/about">{t.navAbout}</Link>
-      {!kids && !tv && <Link to="/studio">{t.navStudio}</Link>}
+      {studioAvailable && <Link to="/studio">{t.navStudio}</Link>}
       {!kids && <Link to="/showcase">{t.navShowcase}</Link>}
       <Link to="/streams">{t.navStreams}</Link><Link to="/mcp">{t.navMcp}</Link>
       <Link to="/pricing">{t.navPricing}</Link><Link to="/credits">{t.navCredits}</Link>

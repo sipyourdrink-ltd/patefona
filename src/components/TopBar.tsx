@@ -4,14 +4,13 @@ import { I18N } from "../lib/i18n-full.ts";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { VariantSwitch } from "./VariantSwitch";
 
-export function TopBar({ prefs }: { prefs: Prefs }) {
+export function TopBar({ prefs, studioAvailable }: { prefs: Prefs; studioAvailable: boolean }) {
   const t = I18N[prefs.lang];
   const loc = useLocation();
   const kids = prefs.channel === "kids";
-  const tv = prefs.channel === "tv" || prefs.channel === "tv1948";
   const nav = [
     ["/air", t.tabAir], ["/shelf", t.tabShelf], ["/find", t.tabFind], ["/about", t.tabAbout],
-    ...(!kids && !tv ? [["/studio", t.navStudio]] : []),
+    ...(studioAvailable ? [["/studio", t.navStudio]] : []),
     ...(!kids ? [["/showcase", t.navShowcase]] : []),
     ["/hanukkah", prefs.lang === "ru" ? "Последний эфир" : "The Last Broadcast"],
   ];

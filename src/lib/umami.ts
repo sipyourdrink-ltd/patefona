@@ -6,6 +6,8 @@
  *   requests at once, and query strings and fragments are removed from URLs and referrers before sending.
  */
 
+import { initialPreferences } from "./usePreferences";
+
 const SCRIPT_ID = "umamiScript";
 const SCRIPT_SRC = "https://analytics.alexchernysh.com/script.js";
 const WEBSITE_ID = "67a15905-3b22-40b5-997a-233c7032f6c8";
@@ -30,12 +32,14 @@ export function privacySignal(): boolean {
   return nav.globalPrivacyControl === true || nav.doNotTrack === "1" || win.doNotTrack === "1";
 }
 
-/** Conservative: any sign of the Kids channel (live page, link or saved choice) counts. */
+/**
+ * Conservative: the live page, a Kids link, or the saved choice counts. The saved choice is resolved with the
+ * app's own precedence, so a stale legacy `patefona:channel` never outranks a newer `patefona:prefs` choice.
+ */
 export function kidsActive(): boolean {
   if (document.documentElement.dataset.channel === "kids") return true;
   try { if (new URLSearchParams(location.search).get("channel") === "kids") return true; } catch { /* no location */ }
-  const prefs = readJson("patefona:prefs") as { channel?: unknown } | null;
-  return prefs?.channel === "kids" || readJson("patefona:channel") === "kids";
+  try { return initialPreferences().channel === "kids"; } catch { return true; }
 }
 
 export function analyticsOptedOut(): boolean {

@@ -21,8 +21,9 @@ describe("consent-gated Umami", () => {
     delete document.documentElement.dataset.channel;
     setSignal("globalPrivacyControl", undefined);
     setSignal("doNotTrack", null);
+    history.replaceState(null, "", "/");
   });
-  afterEach(() => script()?.remove());
+  afterEach(() => { script()?.remove(); history.replaceState(null, "", "/"); });
 
   it("adds no script and sends nothing without consent", () => {
     expect(maybeLoadUmami()).toBe(false);
@@ -52,12 +53,22 @@ describe("consent-gated Umami", () => {
     ["umami:disabled", () => localStorage.setItem("umami:disabled", "true")],
     ["the live Kids channel", () => { document.documentElement.dataset.channel = "kids"; }],
     ["a saved Kids channel", () => localStorage.setItem("patefona:prefs", JSON.stringify({ channel: "kids" }))],
+    ["a legacy saved Kids channel", () => localStorage.setItem("patefona:channel", JSON.stringify("kids"))],
+    ["a Kids link", () => history.replaceState(null, "", "/?channel=kids")],
   ])("never loads or sends with consent when %s is set", (_name, apply) => {
     grant();
     apply();
     expect(maybeLoadUmami()).toBe(false);
     expect(script()).toBeNull();
     expect(patefonaBeforeSend("pageview", { url: "https://patefona.com/" })).toBe(false);
+  });
+
+  it("a newer radio choice outranks a stale legacy Kids key", () => {
+    grant();
+    localStorage.setItem("patefona:channel", JSON.stringify("kids"));
+    localStorage.setItem("patefona:prefs", JSON.stringify({ channel: "radio" }));
+    expect(maybeLoadUmami()).toBe(true);
+    expect(patefonaBeforeSend("pageview", { url: "https://patefona.com/" })).not.toBe(false);
   });
 
   it("strips query strings and fragments from the URL and referrer", () => {

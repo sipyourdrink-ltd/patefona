@@ -52,6 +52,9 @@ const BACKGROUND_PRESETS = { off: "off", my_room: "room", living_room: "living",
 const RECONNECT_DELAYS = [600, 1500, 3000, 6000, 10000, 15000];
 const STARTUP_MS = 10000;
 const FREEZE_MS = 8000;
+const AM_SOFT_FAILURE_LIMIT = 2;
+const MEDIA_ERR_NETWORK = 2;
+type StartFailure = false | "soft" | "hard";
 const CROSSFADE_MS = 100;
 const dbToLin = (db: number) => 10 ** (db / 20);
 
@@ -249,13 +252,15 @@ class RadioController {
       if (!this.intended || this.standby || this.retry !== undefined) return;
       if (this.recordProgress()) return;
       if (audio.paused || Date.now() - this.lastProgress >= 4000) {
-        this.scheduleReconnect("The audio stream stalled.", undefined, !this.hasPlayed);
+        this.scheduleReconnect("The audio stream stalled.", undefined, this.hasPlayed ? false : "soft");
       }
     };
     const onError = () => {
-      if (this.activeUrl) this.scheduleReconnect(audio.error?.message || "The audio stream failed.", undefined, true);
+      // A network error may be the listener's connection, not the stream.
+      const failure = audio.error?.code === MEDIA_ERR_NETWORK ? "soft" : "hard";
+      if (this.activeUrl) this.scheduleReconnect(audio.error?.message || "The audio stream failed.", undefined, failure);
     };
-    const onEnded = () => this.scheduleReconnect("The live stream ended.", undefined, !this.hasPlayed);
+    const onEnded = () => this.scheduleReconnect("The live stream ended.", undefined, this.hasPlayed ? false : "soft");
     const onWireless = () => {
       if (!audio.webkitCurrentPlaybackTargetIsWireless) return;
       const keepAm = this.state.lamp === "am" && this.urls.am && !this.graph;
@@ -365,7 +370,10 @@ class RadioController {
   private markPlaying() {
     // A late event from a retired channel cannot cancel the new one's retry.
     if (!ownsUrl(this.urls, this.activeUrl)) return;
-    if (this.urls.am && this.activeUrl === this.urls.am) this.amPlayed = true;
+    if (this.urls.am && this.activeUrl === this.urls.am) {
+      this.amPlayed = true;
+      this.amSoftFailures = 0;
+    }
     this.clearRetry();
     this.attempts = 0;
     this.hasPlayed = true;
@@ -392,24 +400,29 @@ class RadioController {
     const limit = this.hasPlayed ? FREEZE_MS : STARTUP_MS;
     if (!this.recordProgress() && Date.now() - this.lastProgress >= limit) {
       // Never advancing before the first frame is a start failure.
-      this.scheduleReconnect("The audio stream stopped advancing.", undefined, !this.hasPlayed);
+      this.scheduleReconnect("The audio stream stopped advancing.", undefined, this.hasPlayed ? false : "soft");
     }
   };
 
   // Server-rendered AM bookkeeping for devices without Web Audio.
   private lastPlainTone: "clean" | "warm" = "warm";
   private amPlayed = false;
+  private amSoftFailures = 0;
 
-  // `mediaFailure` marks an element error or a refused start, as opposed to a
-  // stall, an ended live stream, a watchdog or the network coming back.
-  private scheduleReconnect(error: string, delay?: number, mediaFailure = false) {
+  // `failure` says how a start failed before the first frame: "hard" for a
+  // refused start or a non-network element error; "soft" for a stall, an early
+  // end, a watchdog or a network error, which a flaky connection also causes.
+  // false covers drops after playback and the network coming back.
+  private scheduleReconnect(error: string, delay?: number, failure: StartFailure = false) {
     if (!this.intended || this.standby || (this.retry !== undefined && delay === undefined)) return;
     this.clearRetry();
     this.finishFade();
     if (!this.graph && this.urls.am && this.activeUrl === this.urls.am && this.state.lamp === "am") {
       // Once AM has played it reconnects like any other tone. Only an AM
       // stream that fails to start while online returns to the last plain tone.
-      if (mediaFailure && !this.amPlayed && navigator.onLine !== false) {
+      // A soft failure retries AM once before giving it up.
+      if (failure && !this.amPlayed && navigator.onLine !== false &&
+          (failure === "hard" || ++this.amSoftFailures >= AM_SOFT_FAILURE_LIMIT)) {
         this.update({ lamp: this.lastPlainTone, amFallback: true });
       }
     }
@@ -443,7 +456,10 @@ class RadioController {
     this.activeUrl = target;
     this.hasPlayed = false;
     // A fresh load must prove AM again; a reconnect of the same AM stream keeps it.
-    if (!reconnect) this.amPlayed = false;
+    if (!reconnect) {
+      this.amPlayed = false;
+      this.amSoftFailures = 0;
+    }
     this.resumeGraph();
 
     try {
@@ -460,7 +476,7 @@ class RadioController {
       if (!this.intended || id !== this.loadId) return;
       const name = playErrorName(error);
       if (name === "NotAllowedError") this.stop("off", message(error));
-      else if (name !== "AbortError") this.scheduleReconnect(message(error), undefined, true);
+      else if (name !== "AbortError") this.scheduleReconnect(message(error), undefined, "hard");
     }
   }
 

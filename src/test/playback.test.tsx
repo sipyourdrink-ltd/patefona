@@ -701,12 +701,19 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.lamp).toBe("clean");
     expect(result.current.amFallback).toBe(true);
   });
-  it("falls back from an iPhone /radio-am that ends before its first frame", async () => {
+  it("retries, then falls back from an iPhone /radio-am that ends before its first frame", async () => {
+    vi.useFakeTimers();
     native("iPhone", "iPhone Safari", 1);
     const { result } = renderHook(() => useRadio("radio"));
     await act(() => result.current.play());
     decks[0].play.mockImplementation(async () => {});
     act(() => result.current.setTone("am"));
+    act(() => { decks[0].dispatchEvent(new Event("ended")); });
+    // One early end can be the listener's connection: AM is retried once.
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.amFallback).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
     act(() => { decks[0].dispatchEvent(new Event("ended")); });
     expect(result.current.lamp).toBe("warm");
     expect(result.current.amFallback).toBe(true);
@@ -720,6 +727,48 @@ describe("radio AM without Web Audio", () => {
     act(() => result.current.setTone("am"));
     expect(decks[0].getAttribute("src")).toBe("/radio-am");
     await act(() => vi.advanceTimersByTimeAsync(12_500));
+    // The first silent start is retried on AM.
+    expect(result.current.lamp).toBe("am");
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    await act(() => vi.advanceTimersByTimeAsync(12_500));
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+  });
+  it("keeps AM when a flaky network stalls the first /radio-am start and the retry plays", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    const playing = decks[0].play.getMockImplementation()!;
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    // Wi-Fi without internet: navigator.onLine stays true, the start stalls.
+    await act(() => vi.advanceTimersByTimeAsync(10_500));
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.status).toBe("reconnecting");
+    decks[0].play.mockImplementation(playing);
+    await act(() => vi.advanceTimersByTimeAsync(1_000));
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    expect(result.current.status).toBe("playing");
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.amFallback).toBe(false);
+  });
+  it("treats a network error on the first /radio-am start as soft and a decode error as final", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    decks[0].play.mockImplementation(async () => {});
+    const fail = (code: number) => {
+      Object.defineProperty(decks[0], "error", { value: { code, message: "" }, configurable: true });
+      act(() => { decks[0].dispatchEvent(new Event("error")); });
+    };
+    act(() => result.current.setTone("am"));
+    fail(2);
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.amFallback).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    fail(4);
     expect(result.current.lamp).toBe("warm");
     expect(result.current.amFallback).toBe(true);
   });

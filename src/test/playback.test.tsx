@@ -608,6 +608,43 @@ describe("radio AM without Web Audio", () => {
     await act(() => vi.advanceTimersByTimeAsync(120));
     expect(decks.at(-1)!.getAttribute("src")).toBe("/radio.mp3");
   });
+  it("keeps AM after a cancelled Clean tap on desktop Safari when the AM stream errors", async () => {
+    vi.useFakeTimers();
+    native("MacIntel", "Desktop Safari", 0);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    act(() => result.current.setTone("am"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    const am = decks.find(deck => deck.getAttribute("src") === "/radio-am")!;
+    expect(result.current.lamp).toBe("am");
+    vi.stubGlobal("Audio", vi.fn(function () {
+      const deck = createDeck();
+      deck.play.mockImplementation(async () => {});
+      return deck;
+    }));
+    act(() => result.current.setTone("clean"));
+    act(() => result.current.setTone("am"));
+    act(() => { am.dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.amFallback).toBe(false);
+  });
+  it("keeps the audible tone without an offline error when a plain standby fails", async () => {
+    vi.useFakeTimers();
+    native("MacIntel", "Desktop Safari", 0);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    expect(result.current.lamp).toBe("warm");
+    vi.stubGlobal("Audio", vi.fn(function () {
+      const deck = createDeck();
+      deck.play.mockImplementation(async () => { deck.dispatchEvent(new Event("error")); });
+      return deck;
+    }));
+    act(() => result.current.setTone("clean"));
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.status).toBe("playing");
+    expect(result.current.error).toBeNull();
+  });
   it("falls back to Clean when /radio-am does not start", async () => {
     vi.useFakeTimers();
     native("MacIntel", "Desktop Safari", 0);

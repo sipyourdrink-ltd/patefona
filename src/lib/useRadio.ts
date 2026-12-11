@@ -442,6 +442,8 @@ class RadioController {
     const target = this.targetUrl();
     this.activeUrl = target;
     this.hasPlayed = false;
+    // A fresh load must prove AM again; a reconnect of the same AM stream keeps it.
+    if (!reconnect) this.amPlayed = false;
     this.resumeGraph();
 
     try {
@@ -529,7 +531,10 @@ class RadioController {
       if (outgoing.paused || outgoing.ended || outgoing.error || !ownsUrl(this.urls, this.activeUrl)) {
         this.scheduleReconnect(error);
       } else {
-        this.update({ error });
+        // The previous stream is still audible: keep its tone instead of reporting the radio offline.
+        const playing: ToneLamp = this.urls.am && this.activeUrl === this.urls.am ? "am"
+          : this.activeUrl === this.urls.warm ? "warm" : "clean";
+        this.update({ lamp: playing });
       }
     };
     const timer = window.setTimeout(fail, STARTUP_MS);
@@ -631,7 +636,6 @@ class RadioController {
     const current = this.state.lamp;
     if (lamp !== "am") this.lastPlainTone = lamp;
     else if (current !== "am") this.lastPlainTone = current;
-    if (lamp !== current) this.amPlayed = false;
     this.update({ lamp, error: null, amFallback: false });
     this.route();
     this.tune();

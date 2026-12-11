@@ -5,6 +5,7 @@ import { I18N } from "./i18n-full.ts";
 import { UI_STATES } from "./i18n";
 import { Cc0DatasetCard } from "../views/ShowcaseView";
 import streams from "../content/direct-streams.json";
+import { analyticsOptedOut, maybeLoadUmami } from "./umami";
 
 const ROUTES = new Set(["air", "shelf", "find", "about", "credits", "pricing", "privacy", "terms", "showcase", "studio", "hanukkah", "streams", "mcp"]);
 const TAGS = new Set(["article", "a", "svg", "path", "p", "h1", "h2", "h3", "span", "div", "b", "section", "strong", "code", "em", "button", "form", "label", "input", "dl", "dt", "dd", "br", "ul", "li", "pre"]);
@@ -58,17 +59,19 @@ function readPreference(key: string) {
 function PrivacyControls({ lang, source }: { lang: Lang; source: Element }) {
   const t = I18N[lang];
   const [telemetry, setTelemetry] = useState(() => readPreference("patefona:telemetry"));
-  const [analyticsOff, setAnalyticsOff] = useState(() => readPreference("patefona:analytics_off") !== false);
+  // Pageviews are on for a consenting visitor until they object (Art. 21), as in the policy and the previous build.
+  const [analyticsOff, setAnalyticsOff] = useState(() => analyticsOptedOut());
   const dnt = navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
   const notes = source.querySelectorAll(".privacy-ctl__bar .meta");
   function setChoice(key: string, value: unknown) {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* memory-only when storage is blocked */ }
+    maybeLoadUmami();
   }
   return <section className="prose-card privacy-ctl" aria-labelledby="h-priv-ctl">
     <div className="privacy-ctl__head"><p className="eyebrow" id="h-priv-ctl">{t.privCtlEyebrow}</p><span className="stamp" role="status">{dnt ? t.privBaseGpc : telemetry === "granted" ? t.privStatusGranted : telemetry === "declined" ? t.privStatusDeclined : t.privStatusDefault}</span></div>
     <div className="privacy-ctl__bar"><p className="meta">{notes[0]?.textContent}</p><button className="btn btn--ghost" type="button" disabled={dnt} onClick={() => { const value = telemetry === "granted" ? "declined" : "granted"; setTelemetry(value); setChoice("patefona:telemetry", value); }}>{telemetry === "granted" ? t.privBtnDisable : t.privBtnEnable}</button></div>
     <div className="privacy-ctl__head privacy-ctl__sub"><p className="eyebrow">{t.privBaseEyebrow}</p><span className="stamp" role="status">{dnt ? t.privBaseGpc : analyticsOff ? t.privBaseOff : t.privBaseOn}</span></div>
-    <div className="privacy-ctl__bar"><p className="meta">{notes[1]?.textContent}</p><button className="btn btn--ghost" type="button" disabled={dnt} onClick={() => { const off = !analyticsOff; setAnalyticsOff(off); setChoice("patefona:analytics_off", off); try { if (off) localStorage.setItem("umami:disabled", "true"); else localStorage.removeItem("umami:disabled"); } catch { /* optional storage */ } }}>{analyticsOff ? t.privBaseBtnOn : t.privBaseBtnOff}</button></div>
+    <div className="privacy-ctl__bar"><p className="meta">{notes[1]?.textContent}</p><button className="btn btn--ghost" type="button" disabled={dnt} onClick={() => { const off = !analyticsOff; setAnalyticsOff(off); setChoice("patefona:analytics_off", off); try { if (off) localStorage.setItem("umami:disabled", "true"); else { localStorage.removeItem("umami:disabled"); localStorage.removeItem("umami.disabled"); } } catch { /* optional storage */ } maybeLoadUmami(); }}>{analyticsOff ? t.privBaseBtnOn : t.privBaseBtnOff}</button></div>
   </section>;
 }
 

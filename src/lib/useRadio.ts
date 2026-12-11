@@ -15,16 +15,23 @@ interface RadioState {
   lamp: ToneLamp;
   bgMode: BgMode;
   error: string | null;
+  // The server AM stream failed to start and the previous tone was restored.
+  amFallback: boolean;
 }
 
 interface Streams {
   clean: string;
   warm: string;
+  // Server-rendered AM for devices that cannot run the Web Audio DSP.
+  am?: string;
 }
+
+const ownsUrl = (streams: Streams, url: string) =>
+  url === streams.clean || url === streams.warm || (streams.am !== undefined && url === streams.am);
 
 const TV_AUDIO = { clean: "/tv/audio.mp3", warm: "/tv/audio.mp3" };
 const STREAMS: Record<Channel, Streams> = {
-  radio: { clean: "/radio.mp3", warm: "/radio-warm.mp3" },
+  radio: { clean: "/radio.mp3", warm: "/radio-warm.mp3", am: "/radio-am" },
   kids: { clean: "/radio-kids.mp3", warm: "/radio-kids-warm.mp3" },
   tv: TV_AUDIO,
   tv1948: TV_AUDIO,
@@ -38,12 +45,16 @@ const INITIAL_STATE: RadioState = {
   lamp: "warm",
   bgMode: "off",
   error: null,
+  amFallback: false,
 };
 
 const BACKGROUND_PRESETS = { off: "off", my_room: "room", living_room: "living", cafe: "cafe" } as const;
 const RECONNECT_DELAYS = [600, 1500, 3000, 6000, 10000, 15000];
 const STARTUP_MS = 10000;
 const FREEZE_MS = 8000;
+const AM_SOFT_FAILURE_LIMIT = 2;
+const MEDIA_ERR_NETWORK = 2;
+type StartFailure = false | "soft" | "hard";
 const CROSSFADE_MS = 100;
 const dbToLin = (db: number) => 10 ** (db / 20);
 
@@ -241,16 +252,19 @@ class RadioController {
       if (!this.intended || this.standby || this.retry !== undefined) return;
       if (this.recordProgress()) return;
       if (audio.paused || Date.now() - this.lastProgress >= 4000) {
-        this.scheduleReconnect("The audio stream stalled.");
+        this.scheduleReconnect("The audio stream stalled.", undefined, this.hasPlayed ? false : "soft");
       }
     };
     const onError = () => {
-      if (this.activeUrl) this.scheduleReconnect(audio.error?.message || "The audio stream failed.");
+      // A network error may be the listener's connection, not the stream.
+      const failure = audio.error?.code === MEDIA_ERR_NETWORK ? "soft" : "hard";
+      if (this.activeUrl) this.scheduleReconnect(audio.error?.message || "The audio stream failed.", undefined, failure);
     };
-    const onEnded = () => this.scheduleReconnect("The live stream ended.");
+    const onEnded = () => this.scheduleReconnect("The live stream ended.", undefined, this.hasPlayed ? false : "soft");
     const onWireless = () => {
       if (!audio.webkitCurrentPlaybackTargetIsWireless) return;
-      this.update({ lamp: this.state.lamp === "am" ? "warm" : this.state.lamp, bgMode: "off" });
+      const keepAm = this.state.lamp === "am" && this.urls.am && !this.graph;
+      this.update({ lamp: this.state.lamp === "am" && !keepAm ? "warm" : this.state.lamp, bgMode: "off" });
       this.route();
     };
     const listeners = {
@@ -319,7 +333,7 @@ class RadioController {
     const { volume, muted } = this.state;
     // A pending channel may have a different saved level. Never apply
     // its audible output to the old programme, including on retry.
-    const outgoing = this.activeUrl && this.activeUrl !== this.urls.clean && this.activeUrl !== this.urls.warm;
+    const outgoing = this.activeUrl && !ownsUrl(this.urls, this.activeUrl);
     const quiet = muted || volume === 0 || Boolean(outgoing);
     this.audio.muted = quiet;
     if (this.graph) {
@@ -339,7 +353,8 @@ class RadioController {
   }
 
   private targetUrl() {
-    return this.graph || this.state.lamp === "clean" ? this.urls.clean : this.urls.warm;
+    if (this.graph || this.state.lamp === "clean") return this.urls.clean;
+    return this.state.lamp === "am" && this.urls.am ? this.urls.am : this.urls.warm;
   }
 
   private clearRetry() {
@@ -354,13 +369,17 @@ class RadioController {
 
   private markPlaying() {
     // A late event from a retired channel cannot cancel the new one's retry.
-    if (this.activeUrl !== this.urls.clean && this.activeUrl !== this.urls.warm) return;
+    if (!ownsUrl(this.urls, this.activeUrl)) return;
+    if (this.urls.am && this.activeUrl === this.urls.am) {
+      this.amPlayed = true;
+      this.amSoftFailures = 0;
+    }
     this.clearRetry();
     this.attempts = 0;
     this.hasPlayed = true;
     this.resetProgress();
     const confirmedChannel = (["radio", "kids"] as const).find((channel) =>
-      this.activeUrl === STREAMS[channel].clean || this.activeUrl === STREAMS[channel].warm) ?? null;
+      ownsUrl(STREAMS[channel], this.activeUrl)) ?? null;
     this.update({ status: "playing", confirmedChannel, error: null });
     this.route();
   }
@@ -380,14 +399,33 @@ class RadioController {
     // Silent MP3 frames still advance the media clock.
     const limit = this.hasPlayed ? FREEZE_MS : STARTUP_MS;
     if (!this.recordProgress() && Date.now() - this.lastProgress >= limit) {
-      this.scheduleReconnect("The audio stream stopped advancing.");
+      // Never advancing before the first frame is a start failure.
+      this.scheduleReconnect("The audio stream stopped advancing.", undefined, this.hasPlayed ? false : "soft");
     }
   };
 
-  private scheduleReconnect(error: string, delay?: number) {
+  // Server-rendered AM bookkeeping for devices without Web Audio.
+  private lastPlainTone: "clean" | "warm" = "warm";
+  private amPlayed = false;
+  private amSoftFailures = 0;
+
+  // `failure` says how a start failed before the first frame: "hard" for a
+  // refused start or a non-network element error; "soft" for a stall, an early
+  // end, a watchdog or a network error, which a flaky connection also causes.
+  // false covers drops after playback and the network coming back.
+  private scheduleReconnect(error: string, delay?: number, failure: StartFailure = false) {
     if (!this.intended || this.standby || (this.retry !== undefined && delay === undefined)) return;
     this.clearRetry();
     this.finishFade();
+    if (!this.graph && this.urls.am && this.activeUrl === this.urls.am && this.state.lamp === "am") {
+      // Once AM has played it reconnects like any other tone. Only an AM
+      // stream that fails to start while online returns to the last plain tone.
+      // A soft failure retries AM once before giving it up.
+      if (failure && !this.amPlayed && navigator.onLine !== false &&
+          (failure === "hard" || ++this.amSoftFailures >= AM_SOFT_FAILURE_LIMIT)) {
+        this.update({ lamp: this.lastPlainTone, amFallback: true });
+      }
+    }
     if (this.attempts >= RECONNECT_DELAYS.length) {
       this.stop("off", error);
       return;
@@ -417,11 +455,18 @@ class RadioController {
     const target = this.targetUrl();
     this.activeUrl = target;
     this.hasPlayed = false;
+    // A fresh load must prove AM again; a reconnect of the same AM stream keeps it.
+    if (!reconnect) {
+      this.amPlayed = false;
+      this.amSoftFailures = 0;
+    }
     this.resumeGraph();
 
     try {
       audio.pause();
-      audio.src = reconnect ? target + (target.includes("?") ? "&" : "?") + "_r=" + Date.now() : target;
+      // The edge serves /radio-am only without a query string; load() alone restarts it.
+      const bust = reconnect && target !== this.urls.am;
+      audio.src = bust ? target + (target.includes("?") ? "&" : "?") + "_r=" + Date.now() : target;
       this.applyVolume();
       if (reconnect) audio.load();
       this.resetProgress();
@@ -431,7 +476,7 @@ class RadioController {
       if (!this.intended || id !== this.loadId) return;
       const name = playErrorName(error);
       if (name === "NotAllowedError") this.stop("off", message(error));
-      else if (name !== "AbortError") this.scheduleReconnect(message(error));
+      else if (name !== "AbortError") this.scheduleReconnect(message(error), undefined, "hard");
     }
   }
 
@@ -489,12 +534,23 @@ class RadioController {
     const fail = () => {
       if (this.standby?.audio !== audio) return;
       this.abortStandby();
+      if (url === this.urls.am) {
+        // The AM stream is optional: keep the tone that is still playing.
+        const kept = this.activeUrl === this.urls.warm ? "warm" : "clean";
+        this.update({ lamp: kept, amFallback: true });
+        if (outgoing.paused || outgoing.ended || outgoing.error || !ownsUrl(this.urls, this.activeUrl)) {
+          this.scheduleReconnect("The audio stream failed.");
+        }
+        return;
+      }
       const error = "The standby audio stream did not start.";
-      if (outgoing.paused || outgoing.ended || outgoing.error ||
-          (this.activeUrl !== this.urls.clean && this.activeUrl !== this.urls.warm)) {
+      if (outgoing.paused || outgoing.ended || outgoing.error || !ownsUrl(this.urls, this.activeUrl)) {
         this.scheduleReconnect(error);
       } else {
-        this.update({ error });
+        // The previous stream is still audible: keep its tone instead of reporting the radio offline.
+        const playing: ToneLamp = this.urls.am && this.activeUrl === this.urls.am ? "am"
+          : this.activeUrl === this.urls.warm ? "warm" : "clean";
+        this.update({ lamp: playing });
       }
     };
     const timer = window.setTimeout(fail, STARTUP_MS);
@@ -531,6 +587,8 @@ class RadioController {
     this.urls = urls;
     this.setVolume(volume);
     if (changed) {
+      if (this.state.lamp === "am" && !urls.am && !this.canUseGraph()) this.update({ lamp: "warm" });
+      if (this.state.amFallback) this.update({ amFallback: false });
       this.attempts = 0;
       this.tune();
     }
@@ -541,8 +599,9 @@ class RadioController {
     this.intended = true;
     this.attempts = 0;
     this.update({ status: "loading", error: null });
-    if (!this.ensureGraph() && (this.state.lamp === "am" || this.state.bgMode !== "off")) {
-      this.update({ lamp: this.state.lamp === "am" ? "warm" : this.state.lamp, bgMode: "off" });
+    const dropAm = this.state.lamp === "am" && !this.urls.am;
+    if (!this.ensureGraph() && (dropAm || this.state.bgMode !== "off")) {
+      this.update({ lamp: dropAm ? "warm" : this.state.lamp, bgMode: "off" });
     }
     this.route();
     try {
@@ -585,11 +644,15 @@ class RadioController {
   }
 
   setTone(lamp: ToneLamp) {
-    if (lamp === "am" && !this.canUseGraph()) {
+    if (lamp === "am" && !this.canUseGraph() && !this.urls.am) {
       this.update({ error: "AM tone requires Web Audio." });
       return;
     }
-    this.update({ lamp, error: null });
+    // Remember the tone actually on before AM, including one forced by a channel switch.
+    const current = this.state.lamp;
+    if (lamp !== "am") this.lastPlainTone = lamp;
+    else if (current !== "am") this.lastPlainTone = current;
+    this.update({ lamp, error: null, amFallback: false });
     this.route();
     this.tune();
   }
@@ -699,5 +762,7 @@ export function useRadio(channel: Channel, enabled = true) {
   const setBackgroundMode = useCallback((mode: BgMode) => controller.current?.setBackgroundMode(mode), []);
 
   const dspAvailable = !prefersNativeAudio() && Boolean(window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
-  return { ...state, play, pause, setVolume, setMuted, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef, dspAvailable };
+  // AM: in-graph DSP where Web Audio works, otherwise the server-rendered stream if this channel has one.
+  const amAvailable = dspAvailable || Boolean(STREAMS[channel].am);
+  return { ...state, play, pause, setVolume, setMuted, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef, dspAvailable, amAvailable };
 }

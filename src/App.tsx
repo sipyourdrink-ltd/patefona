@@ -7,6 +7,7 @@ import { SiteFooter } from "./components/SiteFooter";
 import { usePreferences } from "./lib/usePreferences";
 import { I18N } from "./lib/i18n-full";
 import { UI_STATES } from "./lib/i18n";
+import { maybeLoadUmami } from "./lib/umami";
 
 const ShelfView = lazy(() => import("./views/ShelfView").then((module) => ({ default: module.ShelfView })));
 const FindView = lazy(() => import("./views/FindView").then((module) => ({ default: module.FindView })));
@@ -65,6 +66,8 @@ export function App() {
     document.documentElement.lang = prefs.lang;
     document.title = copy.docTitle;
     document.querySelector('meta[name="description"]')?.setAttribute("content", copy.docDesc);
+    // Consent-gated and never on Kids; leaving Kids with consent on loads it, entering Kids blocks every send.
+    maybeLoadUmami();
   }, [prefs.variant, prefs.skin, prefs.channel, prefs.lang, copy]);
 
   useEffect(() => {

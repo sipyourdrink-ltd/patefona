@@ -240,7 +240,11 @@ class RadioController {
     this.audioRef.current = audio;
 
     const onPlaying = () => {
-      if (this.intended && this.activeUrl && !audio.paused) this.markPlaying();
+      // A retune reuses the element on iOS. Its previous load can still signal
+      // playing while the new load has asked to play but has no frames yet.
+      if (this.intended && this.activeUrl && !audio.paused && audio.readyState >= audio.HAVE_FUTURE_DATA) {
+        this.markPlaying();
+      }
     };
     const onWaiting = () => {
       if (this.intended && !this.standby && this.state.status === "playing") {

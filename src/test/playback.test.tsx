@@ -1,4 +1,5 @@
 import { act, renderHook, render, cleanup, fireEvent, within } from "@testing-library/react";
+import { useState } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useRadio } from "../lib/useRadio";
@@ -9,18 +10,24 @@ import type { Channel } from "../lib/usePreferences";
 import { AirView } from "../views/AirView";
 import type { Prefs } from "../lib/usePreferences";
 
-type Deck = HTMLAudioElement & { progress: number; isPaused: boolean; play: ReturnType<typeof vi.fn> };
+type Deck = HTMLAudioElement & { progress: number; isPaused: boolean; readiness: number; play: ReturnType<typeof vi.fn> };
 let decks: Deck[];
 function createDeck() {
   const audio = document.createElement("audio") as Deck;
   audio.progress = 0;
   audio.isPaused = true;
+  audio.readiness = audio.HAVE_NOTHING;
   Object.defineProperties(audio, {
     paused: { get: () => audio.isPaused },
+    readyState: { get: () => audio.readiness },
     currentTime: { get: () => audio.progress, set: (v: number) => { audio.progress = v; } },
     ended: { get: () => false },
   });
-  audio.play = vi.fn(async () => { audio.isPaused = false; audio.dispatchEvent(new Event("playing")); });
+  audio.play = vi.fn(async () => {
+    audio.isPaused = false;
+    audio.readiness = audio.HAVE_FUTURE_DATA;
+    audio.dispatchEvent(new Event("playing"));
+  });
   audio.pause = vi.fn(() => { audio.isPaused = true; });
   audio.load = vi.fn();
   decks.push(audio);
@@ -752,6 +759,100 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.status).toBe("playing");
     expect(result.current.lamp).toBe("am");
     expect(result.current.amFallback).toBe(false);
+  });
+  it("ignores a late native AM playing event while Kids is still buffering", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    vi.stubGlobal("fetch", vi.fn(() => json({})));
+    localStorage.setItem("patefona:volume:radio", "63");
+    localStorage.setItem("patefona:volume:kids", "27");
+    const volumeWrites = vi.spyOn(HTMLMediaElement.prototype, "volume", "set");
+    const prefs: Omit<Prefs, "channel" | "setChannel"> = {
+      lang: "en", theme: "light", variant: "atelier", skin: "plain",
+      setLang: vi.fn(), setTheme: vi.fn(), setVariant: vi.fn(), setSkin: vi.fn(),
+    };
+    function Receiver() {
+      const [channel, setChannel] = useState<Channel>("radio");
+      return <MemoryRouter initialEntries={["/air"]}><AirView prefs={{ ...prefs, channel, setChannel }} /></MemoryRouter>;
+    }
+    const { container } = render(<Receiver />);
+    const card = within(container.querySelector<HTMLElement>(".onair--card")!);
+    const controls = within(container.querySelector<HTMLElement>(".system-audio")!);
+    const status = () => container.querySelector(".set")!.getAttribute("data-status");
+    const choose = async (name: string) => {
+      await act(async () => { fireEvent.click(card.getByRole("radio", { name })); });
+    };
+    await act(async () => { fireEvent.click(card.getByRole("button", { name: "Tune in" })); });
+    fireEvent.click(controls.getByRole("button", { name: "Mute" }));
+    const deck = decks.find(audio => audio.getAttribute("src") === "/radio-warm.mp3")!;
+    const loads: { source: string | null; resolve: () => void; reject: (reason: unknown) => void }[] = [];
+    deck.play.mockImplementation(() => {
+      deck.readiness = deck.HAVE_NOTHING;
+      deck.isPaused = false;
+      return new Promise<void>((resolve, reject) => loads.push({ source: deck.getAttribute("src"), resolve, reject }));
+    });
+    const trace = (step: string) => {
+      if (process.env.PATEFONA_TRACE_AM_HANDOFF) {
+        const channel = card.getAllByRole("radio").find(radio => radio.getAttribute("aria-checked") === "true")?.textContent;
+        const tone = controls.getAllByRole("radio").find(radio => radio.getAttribute("aria-checked") === "true")?.textContent;
+        console.info(step, { channel, tone, status: status(), source: deck.getAttribute("src"), readyState: deck.readyState, muted: deck.muted,
+          radioLevel: localStorage.getItem("patefona:volume:radio"), kidsLevel: localStorage.getItem("patefona:volume:kids") });
+      }
+    };
+    const startCurrentLoad = async () => {
+      await act(async () => {
+        deck.readiness = deck.HAVE_FUTURE_DATA;
+        deck.dispatchEvent(new Event("playing"));
+        loads.at(-1)!.resolve();
+      });
+    };
+
+    trace("Radio muted");
+    fireEvent.click(controls.getByRole("radio", { name: "AM 1926" }));
+    expect(loads[0].source).toBe("/radio-am");
+    act(() => { deck.dispatchEvent(new Event("ended")); });
+    expect(status()).toBe("reconnecting");
+    trace("AM ended before the first frame");
+    await act(() => vi.advanceTimersByTimeAsync(600));
+    expect(loads.map(load => load.source)).toEqual(["/radio-am", "/radio-am"]);
+    expect(deck.muted).toBe(true);
+    await act(async () => { loads[0].reject(new DOMException("Retry replaced the first load", "AbortError")); });
+    trace("Bare AM retry pending");
+
+    await choose("Music Box 0+");
+    expect(card.getByRole("radio", { name: "Music Box 0+" })).toHaveAttribute("aria-checked", "true");
+    expect(controls.queryByRole("radio", { name: "AM 1926" })).toBeNull();
+    expect(controls.getByRole("radio", { name: "Valve" })).toHaveAttribute("aria-checked", "true");
+    expect(loads[2].source).toBe("/radio-kids-warm.mp3");
+    expect(deck.muted).toBe(false);
+    expect(status()).toBe("loading");
+    trace("Kids buffering");
+
+    act(() => { deck.dispatchEvent(new Event("playing")); });
+    trace("Late AM playing event");
+    expect(status(), "Kids has not received a frame yet").toBe("loading");
+    await act(async () => { loads[1].reject(new DOMException("Retired AM load failed", "NotSupportedError")); });
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    expect(status()).toBe("loading");
+    expect(loads).toHaveLength(3);
+    trace("Late AM play rejection did not schedule another load");
+    await startCurrentLoad();
+    expect(status()).toBe("playing");
+    trace("Kids plays after its own first frames");
+
+    await choose("Radio");
+    expect(card.getByRole("radio", { name: "Radio" })).toHaveAttribute("aria-checked", "true");
+    expect(loads[3].source).toBe("/radio-warm.mp3");
+    expect(deck.muted).toBe(true);
+    await startCurrentLoad();
+    expect(status()).toBe("playing");
+    trace("Radio restored muted");
+    fireEvent.click(controls.getByRole("button", { name: "Unmute" }));
+    expect(deck.muted).toBe(false);
+    expect(localStorage.getItem("patefona:volume:radio")).toBe("63");
+    expect(localStorage.getItem("patefona:volume:kids")).toBe("27");
+    expect(volumeWrites).not.toHaveBeenCalled();
+    trace("Radio saved level restored without writing system volume");
   });
   it("treats a network error on the first /radio-am start as soft and a decode error as final", async () => {
     vi.useFakeTimers();

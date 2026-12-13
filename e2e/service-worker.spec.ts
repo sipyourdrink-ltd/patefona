@@ -59,3 +59,62 @@ test("the installed worker caches the app and refreshes data without storing liv
   const directNavigation = await context.newPage();
   await expect(directNavigation.goto("/api/pwa.json")).rejects.toThrow();
 });
+
+test("the controlled 404 route keeps its status online and has a 404 document offline", async ({ context, page, request }) => {
+  const staticPage = await request.get("/404.html");
+  expect(staticPage.status()).toBe(200);
+  const errorDocument = await staticPage.body();
+  const unknown = "/service-worker-fixture-unknown";
+  const missingAsset = "/assets/__service_worker_fixture_missing__.js";
+  const ordinaryMissingPaths = ["/404/", unknown, missingAsset];
+  let offline = false;
+
+  // Use nginx when available. Vite preview needs a fixture for the origin 404.
+  const origin404 = await request.get("/404");
+  if (origin404.status() !== 404 || !(await origin404.body()).equals(errorDocument)) {
+    await context.route((url) => ["/404", ...ordinaryMissingPaths].includes(url.pathname), (route) => {
+      if (offline) return route.abort("internetdisconnected");
+      return route.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body: errorDocument });
+    });
+  }
+  await page.goto("/about");
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe("activated");
+
+  const tab = await context.newPage();
+  for (const path of ["/404", "/404?lang=en", ...ordinaryMissingPaths, "/404.html"]) {
+    const response = (await tab.goto(path))!;
+    expect.soft(response.status(), `Online ${path}`).toBe(path === "/404.html" ? 200 : 404);
+    expect.soft((await response.body()).equals(errorDocument), `Body of ${path}`).toBe(true);
+  }
+
+  offline = true;
+  await context.setOffline(true);
+  for (const path of ["/404", "/404.html", "/404?lang=ru"]) {
+    const response = (await tab.goto(path))!;
+    expect.soft(response.status(), `Offline ${path}`).toBe(path === "/404.html" ? 200 : 404);
+    expect.soft(response.fromServiceWorker(), `Offline worker response for ${path}`).toBe(true);
+    expect.soft((await response.body()).equals(errorDocument), `Offline body of ${path}`).toBe(true);
+  }
+  await expect(tab.goto(unknown)).rejects.toThrow();
+  await expect(tab.goto("/404/")).rejects.toThrow();
+});
+
+test("preserves the precached /index aliases online and offline", async ({ context, page, request }) => {
+  const shell = await request.get("/index.html");
+  expect(shell.status()).toBe(200);
+  const shellBody = await shell.body();
+  await page.goto("/about");
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe("activated");
+
+  const tab = await context.newPage();
+  for (const offline of [false, true]) {
+    await context.setOffline(offline);
+    for (const path of ["/index", "/index?utm_source=sw-regression", "/index.html", "/"]) {
+      const response = (await tab.goto(path))!;
+      const navigation = `${offline ? "Offline" : "Online"} ${path}`;
+      expect.soft(response.status(), navigation).toBe(200);
+      expect.soft(response.fromServiceWorker(), navigation).toBe(true);
+      expect.soft((await response.body()).equals(shellBody), navigation).toBe(true);
+    }
+  }
+});

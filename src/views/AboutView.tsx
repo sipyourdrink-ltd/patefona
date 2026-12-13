@@ -8,6 +8,7 @@ import { useCatalog } from "../lib/catalog";
 import { EditorialContent } from "../lib/editorial";
 import { Cc0DatasetCard } from "./ShowcaseView";
 import editorial from "../content/editorial.json";
+import SydIcon from "../components/SydIcon";
 
 export function AboutView({ prefs, initialTab = "about" }: { prefs: Prefs; initialTab?: string }) {
   const key = ["about", "mcp", "streams"].includes(initialTab) && prefs.channel === "kids" ? `${initialTab}Kids` : initialTab;
@@ -48,7 +49,7 @@ function CreditsList({ prefs }: { prefs: Prefs }) {
   const scenes = useMemo(() => new Map(catalog?.scenes.map((scene) => [scene.id, scene])), [catalog]);
   const visible = useMemo(() => credits.filter((credit) => !query || [credit.music, credit.file, credit.artist, credit.display_title?.en, credit.display_title?.ru].join(" ").toLocaleLowerCase().includes(query.toLocaleLowerCase())), [credits, query]);
   return <section className="page credits-page">
-    <Link className="more" to="/air">← {t.tabAir}</Link>
+    <Link className="more" to="/air"><SydIcon name="arrow-left" size={14} /> {t.tabAir}</Link>
     <div className="page__head"><div><h1 className="page__title">{t.creditsTitle}</h1><p className="page__lead">{t.creditsIntro} <Link to="/showcase">{t.navShowcase}</Link></p></div></div>
     <Cc0DatasetCard lang={prefs.lang} />
     <div className="search"><label htmlFor="credits-query">{t.findLabel}</label><input type="search" id="credits-query" placeholder={t.findPh} value={query} onChange={(event) => setQuery(event.target.value)} /></div>

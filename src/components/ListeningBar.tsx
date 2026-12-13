@@ -4,6 +4,7 @@ import { I18N } from "../lib/i18n-full";
 import type { Prefs } from "../lib/usePreferences";
 import type { Playback } from "../views/AirView";
 import "../styles/listening-bar.css";
+import SydIcon from "./SydIcon";
 
 export function ListeningBar({ prefs, playback, onAir }: { prefs: Prefs; playback: Playback; onAir: boolean }) {
   const { channel, lang } = prefs;
@@ -34,9 +35,11 @@ export function ListeningBar({ prefs, playback, onAir }: { prefs: Prefs; playbac
         <span className="listening-bar__title" role="status">{detail}</span>
       </Link>
       <button type="button" className="btn btn--primary" onClick={playback.toggle}>
-        <svg className="icon" viewBox="0 0 20 20" aria-hidden="true">
-          <path d={pending ? "M4 4h12v12H4z" : audible ? "M5 4h3v12H5zm7 0h3v12h-3z" : "M6 3.5 17 10 6 16.5z"} />
-        </svg>
+        {pending ? (
+          <svg className="icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="M4 4h12v12H4z" />
+          </svg>
+        ) : <SydIcon className="icon" size={18} name={audible ? "pause-fill" : "play-fill"} />}
         {action}
       </button>
     </section>

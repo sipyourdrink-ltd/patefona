@@ -60,21 +60,30 @@ export function initialPreferences(): Values {
   return values;
 }
 
-export function usePreferences(): Prefs {
+export function usePreferences(linkLang?: string | null): Prefs {
   const [values, setValues] = useState(initialPreferences);
-  const [chosen, setChosen] = useState(false);
+  const pendingChoice = useRef(false);
   const current = useRef(values);
   current.current = values;
 
+  // A legacy hash may introduce a query after the first paint. Keep it passive,
+  // including after the listener made a previous explicit choice.
+  useEffect(() => {
+    if (linkLang === "ru" || linkLang === "en") {
+      setValues(previous => previous.lang === linkLang ? previous : { ...previous, lang: linkLang });
+    }
+  }, [linkLang]);
+
   useEffect(() => {
     // Match the legacy privacy contract: a passive visit does not write storage.
-    if (!chosen) return;
+    if (!pendingChoice.current) return;
+    pendingChoice.current = false;
     try { localStorage.setItem(KEY, JSON.stringify(values)); } catch { /* Private-mode storage is optional. */ }
-  }, [values, chosen]);
+  }, [values]);
 
   const update = useCallback(<K extends keyof Values>(key: K, value: Values[K]) => {
     if (!(allowed[key] as readonly string[]).includes(value) || current.current[key] === value) return;
-    setChosen(true);
+    pendingChoice.current = true;
     setValues((previous) => ({ ...previous, [key]: value }));
   }, []);
   const setLang = useCallback((v: Lang) => update("lang", v), [update]);

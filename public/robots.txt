@@ -1,6 +1,8 @@
 # patefona.com — crawling & AI content signals policy
 # Search indexing and user-initiated / real-time AI grounding allowed; model training disallowed.
 
+Sitemap: https://patefona.com/sitemap.xml
+
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /

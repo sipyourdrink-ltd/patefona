@@ -6,8 +6,7 @@
     <meta name="theme-color" content="#EFE5CF" />
     <title>Патефона — музыка, которая звучит в книгах</title>
     <meta name="description" content="Музыка, которую слышат герои книг: сцена, глава и запись. Эфир по расписанию: ТВ и радио." />
-    <!-- Link-preview and structured data for scrapers that do not run JavaScript. Site-level on purpose: this one
-         shell serves every route, so there is no static rel=canonical (it would name the home page for all of them). -->
+    <!-- Link previews and structured data describe the site. The React app sets the canonical for each public page. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Patefona" />
     <meta property="og:title" content="Патефона — музыка, которая звучит в книгах" />
@@ -31,14 +30,33 @@
             "alternateName": "Patefona",
             "description": "Музыка, которую слышат герои книг: сцена, глава и запись. Эфир по расписанию: ТВ и радио.",
             "inLanguage": ["ru", "en"],
+            "author": { "@id": "https://alexchernysh.com/#person" },
+            "publisher": { "@id": "https://alexchernysh.com/#person" },
             "about": { "@id": "https://patefona.com/#station" }
           },
           {
-            "@type": "RadioStation",
+            "@type": ["RadioStation", "WebApplication"],
+            "applicationCategory": "MultimediaApplication",
+            "author": { "@id": "https://alexchernysh.com/#person" },
+            "publisher": { "@id": "https://alexchernysh.com/#person" },
             "@id": "https://patefona.com/#station",
             "url": "https://patefona.com/",
             "name": "Patefona",
-            "alternateName": "Патефона"
+            "alternateName": "Патефона",
+            "inLanguage": ["ru", "en"]
+          },
+          {
+            "@type": "Brand",
+            "@id": "https://sipyourdrink.ltd/#brand",
+            "url": "https://sipyourdrink.ltd",
+            "name": "Sip Your Drink"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://alexchernysh.com/#person",
+            "url": "https://alexchernysh.com",
+            "name": "Alex Chernysh",
+            "brand": { "@id": "https://sipyourdrink.ltd/#brand" }
           }
         ]
       }

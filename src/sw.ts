@@ -43,4 +43,27 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+async function fetchNotFound(request: Request): Promise<Response> {
+  try {
+    return await fetch(request);
+  } catch (error) {
+    const fallback = await worker.matchPrecache("/404.html");
+    if (!fallback) throw error;
+    return new Response(fallback.body, {
+      status: 404,
+      headers: { "Content-Type": fallback.headers.get("Content-Type") ?? "text/html; charset=utf-8" },
+    });
+  }
+}
+
+// Claim /404 before Serwist can resolve it as an alias of /404.html.
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin === self.location.origin && url.pathname === "/404") {
+    event.respondWith(fetchNotFound(request));
+  }
+});
+
 worker.addEventListeners();

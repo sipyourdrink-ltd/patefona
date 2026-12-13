@@ -6,12 +6,14 @@ import { UI_STATES } from "./i18n";
 import { Cc0DatasetCard } from "../views/ShowcaseView";
 import streams from "../content/direct-streams.json";
 import { analyticsOptedOut, maybeLoadUmami } from "./umami";
+import { MCP_GUIDE_PATH } from "./spaRoutes";
 
-const ROUTES = new Set(["air", "shelf", "find", "about", "credits", "pricing", "privacy", "terms", "showcase", "studio", "hanukkah", "streams", "mcp"]);
+const ROUTES = new Set(["air", "shelf", "find", "about", "credits", "pricing", "privacy", "terms", "showcase", "studio", "hanukkah", "streams"]);
 const TAGS = new Set(["article", "a", "svg", "path", "p", "h1", "h2", "h3", "span", "div", "b", "section", "strong", "code", "em", "button", "form", "label", "input", "dl", "dt", "dd", "br", "ul", "li", "pre"]);
 const ATTRIBUTE_NAMES: Record<string, string> = { class: "className", for: "htmlFor", tabindex: "tabIndex", viewbox: "viewBox", "fill-rule": "fillRule", "fill-opacity": "fillOpacity", "stroke-width": "strokeWidth", "stroke-linecap": "strokeLinecap", "stroke-linejoin": "strokeLinejoin", "stroke-miterlimit": "strokeMiterlimit", autocomplete: "autoComplete", inputmode: "inputMode" };
 
 function internalRoute(href: string) {
+  if (href === "#mcp") return MCP_GUIDE_PATH;
   const match = href.match(/^#([a-z]+)$/);
   if (match && ROUTES.has(match[1])) return `/${match[1]}`;
   return null;

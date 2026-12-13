@@ -13,5 +13,7 @@
 export const SPA_ROUTE_ALTERNATION =
   "air|shelf(?:/[^/.]+)?|find|studio|showcase|hanukkah|about|pricing|streams|mcp|terms|privacy|credits";
 
+export const MCP_GUIDE_PATH = "/about?tab=mcp";
+
 /** Matches `pathname + search`, which is what the service worker's NavigationRoute tests. */
 export const SPA_ROUTES = new RegExp(`^/(?:(?:${SPA_ROUTE_ALTERNATION})/?)?(?:\\?.*)?$`);

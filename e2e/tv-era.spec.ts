@@ -86,31 +86,36 @@ test("TV eras change the decoded picture, retain the entire film and preserve pl
   await checkContinuity();
 });
 
-test("TV mode exposes a keyboard era selector and retains its choice through fullscreen", async ({ page }) => {
-  const checkContinuity = await playFilm(page);
-  await page.getByRole("button", { name: "TV mode", exact: true }).click();
-  const selector = page.locator(".tv-ctl").getByRole("combobox", { name: "Player era" });
-  await expect(selector).toBeVisible();
-  await selector.focus();
-  await selector.press("Home");
-  await expect(selector).toHaveValue("tr1948");
-  await selector.press("ArrowDown");
-  await expect(selector).toHaveValue("ap1926");
-  const video = page.locator(".hls-video");
-  const cinema = await video.evaluate(async v => {
-    await Promise.all(v.getAnimations().map(animation => animation.finished));
-    return getComputedStyle(v).filter;
+// A fresh native select in each case gives type-ahead a single initial letter.
+for (const { key, value, label } of [
+  { key: "t", value: "tr1948", label: "TV-radiogram 1948" },
+  { key: "c", value: "ap1926", label: "Control room 1926" },
+]) {
+  test(`TV keyboard selects ${label} and retains it through fullscreen`, async ({ page }) => {
+    const checkContinuity = await playFilm(page);
+    await page.getByRole("button", { name: "TV mode", exact: true }).click();
+    const selector = page.locator(".tv-ctl").getByRole("combobox", { name: "Player era" });
+    await expect(selector).toBeVisible();
+    await expect(selector).toHaveValue("plain");
+    await selector.focus();
+    await selector.press(key);
+    await expect(selector).toHaveValue(value);
+    const video = page.locator(".hls-video");
+    const cinema = await video.evaluate(async v => {
+      await Promise.all(v.getAnimations().map(animation => animation.finished));
+      return getComputedStyle(v).filter;
+    });
+    expect(cinema).not.toBe("none");
+    await page.getByRole("button", { name: "Fullscreen", exact: true }).click();
+    await expect(page.locator(".set__tube:fullscreen")).toBeVisible();
+    await expect(video).toHaveCSS("filter", cinema);
+    await expect(video).toHaveCSS("object-fit", "contain");
+    await page.evaluate(() => document.exitFullscreen());
+    await page.getByRole("button", { name: "Exit", exact: true }).click();
+    await expect(page.getByRole("radio", { name: label, exact: true })).toHaveAttribute("aria-checked", "true");
+    await checkContinuity();
   });
-  expect(cinema).not.toBe("none");
-  await page.getByRole("button", { name: "Fullscreen", exact: true }).click();
-  await expect(page.locator(".set__tube:fullscreen")).toBeVisible();
-  await expect(video).toHaveCSS("filter", cinema);
-  await expect(video).toHaveCSS("object-fit", "contain");
-  await page.evaluate(() => document.exitFullscreen());
-  await page.getByRole("button", { name: "Exit", exact: true }).click();
-  await expect(page.getByRole("radio", { name: "Control room 1926" })).toHaveAttribute("aria-checked", "true");
-  await checkContinuity();
-});
+}
 
 test("TV mode at 390px keeps all controls accessible outside the picture in every era", async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 844 });

@@ -6,6 +6,7 @@ import type { Prefs } from "../lib/usePreferences";
 import { I18N } from "../lib/i18n-full.ts";
 import { cn } from "../lib/cn";
 import type { Playback } from "../views/AirView";
+import SydIcon from "./SydIcon";
 
 export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playback: Playback; onTvLayout: () => void }) {
   const s = I18N[prefs.lang];
@@ -30,7 +31,7 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
       <h1 className="onair__program" id="onair-program">{now?.programme || s[prefs.channel]}</h1>
       <div className="onair__actions">
         <button type="button" className="btn btn--primary btn--xl" onClick={playback.toggle} aria-busy={status === "loading" || status === "reconnecting"} disabled={prefs.channel === "tv" && !now?.videoId && !playback.broadcast.interstitial}>
-          <svg className="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{engaged ? <path d="M5 4h3v12H5zm7 0h3v12h-3z" /> : <path d="M6 3.5 17 10 6 16.5z" />}</svg> {engaged ? s.pause : s.tuneIn}
+          <SydIcon className="icon" size={18} name={engaged ? "pause-fill" : "play-fill"} /> {engaged ? s.pause : s.tuneIn}
         </button>
         <div className="seg seg--lg" role="radiogroup" aria-label={s.channelAria}>
           {(["tv", "tv1948", "radio", "kids"] as const).map((channel) => <button type="button" role="radio" key={channel} aria-checked={prefs.channel === channel} onClick={() => prefs.setChannel(channel)}>{s[channel]}</button>)}
@@ -51,8 +52,8 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
         <button type="button" className="btn btn--ghost" onClick={onTvLayout}>{s.tvAria}</button>
         <Popover.Root open={reportOpen} onOpenChange={setReportOpen}>
           <Popover.Trigger asChild><button type="button" className="report-trigger" aria-expanded={reportOpen}><FlagIcon /> {s.reportBtn}</button></Popover.Trigger>
-          <Popover.Portal><Popover.Content className="report-pop" sideOffset={6}>
-            <div className="report-pop__head"><div className="report-pop__lead">{s.reportWhy}</div><Popover.Close className="icon-btn report-pop__close" aria-label={s.reportCloseAria}>×</Popover.Close></div>
+          <Popover.Portal><Popover.Content className="report-pop" sideOffset={6} collisionPadding={8}>
+            <div className="report-pop__head"><div className="report-pop__lead">{s.reportWhy}</div><Popover.Close className="icon-btn report-pop__close" aria-label={s.reportCloseAria}><SydIcon className="icon" size={16} name="x" /></Popover.Close></div>
             <div className="report-pop__chips" aria-label={s.reportCatAria}>
               {(["repeat", "level", "track", "other"] as const).map((category) => <a className="chip" key={category} href={reportUrl(s[`reportCat_${category}`])} target="_blank" rel="noopener noreferrer">{s[`reportCat_${category}`]}</a>)}
             </div><Popover.Arrow />

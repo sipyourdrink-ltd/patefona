@@ -71,9 +71,9 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-`/` opens `/air`. The other main views are `/shelf`, `/find`, `/studio`, `/showcase`, `/hanukkah` and `/about`. Individual shelves use `/shelf/:id`. The About view also has client routes for `/credits`, `/privacy`, `/terms`, `/pricing`, `/streams` and `/mcp`. The router accepts older links such as `/#shelf` and `/#tv1948`.
+`/` opens `/air`. The other main views are `/shelf`, `/find`, `/studio`, `/showcase`, `/hanukkah` and `/about`. Individual shelves use `/shelf/:id`. The About view also has client routes for `/credits`, `/privacy`, `/terms`, `/pricing` and `/streams`. The router accepts older links such as `/#shelf` and `/#tv1948`.
 
-A static host needs to serve `index.html` for direct visits to receiver views and keep streams and assets on their own paths. The repository’s Caddy configuration forwards direct `/mcp` requests to the protocol server. Open `/#mcp` for the receiver’s MCP information page. [Caddy routes](app/deploy/patefona.caddy)
+A static host needs to serve `index.html` for direct visits to receiver views and keep streams and assets on their own paths. The repository’s Caddy configuration forwards direct `/mcp` requests to the protocol server. The receiver’s MCP guide is at `/about?tab=mcp`. Existing `/#mcp` bookmarks open the same guide. [Caddy routes](app/deploy/patefona.caddy)
 
 Run the type, React and legacy checks and build `dist/`, then run Chromium against the production preview.
 

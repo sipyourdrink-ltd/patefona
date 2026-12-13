@@ -4,7 +4,7 @@ import { TopBar } from "./components/TopBar";
 import { AirView } from "./views/AirView";
 import { HanukkahProvider, HanukkahDecor } from "./components/HanukkahDecor";
 import { SiteFooter } from "./components/SiteFooter";
-import { usePreferences } from "./lib/usePreferences";
+import { usePreferences, type Lang } from "./lib/usePreferences";
 import { I18N } from "./lib/i18n-full";
 import { UI_STATES } from "./lib/i18n";
 import { maybeLoadUmami } from "./lib/umami";
@@ -32,22 +32,60 @@ function isTvDevice() {
 // alone also appear on phones, tablets or watches.
 const tvBrowser = /\b(?:Smart[ -]?TV|Android TV|Google ?TV|BRAVIA|SHIELD TV|Mi[ -]?Box(?:\d+)?|MiTV|AFT[A-Z0-9]+|Web0S|webOS\.TV|VIDAA|NetCast|HbbTV|CrKey|Chromecast|TV Bro)\b/i;
 
+const publicDiscoveryPages = new Set(["/", "/air", "/about", "/streams", "/credits", "/terms", "/privacy"]);
+
 export function App() {
-  const prefs = usePreferences();
   const location = useLocation();
   const navigate = useNavigate();
-  const airActive = location.pathname === "/air" || location.pathname === "/";
+  const path = location.pathname.replace(/\/$/, "") || "/";
+  const airActive = path === "/air" || path === "/";
   // Leaving the temporary layout clears data-device. Preserve a TV marker
   // supplied by the host before AirView mounted.
   const [hostTv] = React.useState(isTvDevice);
   const dedicatedTv = tvBrowser.test(navigator.userAgent);
   const tvDevice = React.useSyncExternalStore(subscribeToDevice, isTvDevice);
   const query = new URLSearchParams(location.search);
+  const guideTabSelected = query.get("tab") === "mcp";
+  const preferences = usePreferences(query.get("lang"));
+  const prefs = {
+    ...preferences,
+    setLang(lang: Lang) {
+      preferences.setLang(lang);
+      // A manual language switch must survive reloading an explicit locale URL.
+      const next = new URLSearchParams(location.search);
+      next.set("lang", lang);
+      navigate({ search: next.toString(), hash: location.hash }, { replace: true });
+    },
+  };
   // The legacy setup URL uses the presence of ?tv; its value is optional.
   const tvRequested = query.has("tv") || query.get("layout") === "tv";
   const tvLayout = airActive && (dedicatedTv || tvRequested);
   const studioAvailable = prefs.channel !== "kids" && !hostTv && !dedicatedTv && !tvDevice && !tvRequested;
   const copy = I18N[prefs.lang];
+
+  useEffect(() => {
+    if (!publicDiscoveryPages.has(path) || (path === "/about" && guideTabSelected)) return;
+
+    const base = new URL(airActive ? "/" : path, "https://patefona.com").href;
+    // Bare paths honor saved preferences. Both language-specific links must
+    // select their advertised language even when the other one is saved.
+    const urls = { ru: base + "?lang=ru", en: base + "?lang=en", "x-default": base };
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = urls[prefs.lang];
+    const alternates = Object.entries(urls).map(([lang, href]) => {
+      const link = document.createElement("link");
+      link.rel = "alternate";
+      link.hreflang = lang;
+      link.href = href;
+      return link;
+    });
+    document.head.append(canonical, ...alternates);
+    return () => {
+      canonical.remove();
+      alternates.forEach(link => link.remove());
+    };
+  }, [path, airActive, guideTabSelected, prefs.lang]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -74,7 +112,12 @@ export function App() {
     // Preserve published links from the hash-router without consuming in-page anchors.
     const hash = location.hash.slice(1);
     const route = hash.split(/[/?]/, 1)[0];
-    if (["air", "shelf", "find", "about", "studio", "showcase", "hanukkah", "credits", "privacy", "terms", "pricing", "streams", "mcp"].includes(route)) {
+    if (route === "mcp") {
+      const separator = hash.indexOf("?");
+      const search = new URLSearchParams(separator === -1 ? location.search : hash.slice(separator + 1));
+      search.set("tab", "mcp");
+      navigate(`/about?${search}`, { replace: true });
+    } else if (["air", "shelf", "find", "about", "studio", "showcase", "hanukkah", "credits", "privacy", "terms", "pricing", "streams"].includes(route)) {
       navigate(`/${hash}${hash.includes("?") ? "" : location.search}`, { replace: true });
     } else if (["radio", "kids", "tv1948", "tv"].includes(route)) {
       const query = new URLSearchParams(location.search);
@@ -102,7 +145,8 @@ export function App() {
           <Route path="/shelf" element={<ShelfView prefs={prefs} />} />
           <Route path="/shelf/:id" element={<ShelfView prefs={prefs} />} />
           <Route path="/find" element={<FindView prefs={prefs} />} />
-          {["about", "credits", "privacy", "terms", "pricing", "streams", "mcp"].map((tab) => (
+          <Route path="/about" element={<AboutView prefs={prefs} initialTab={query.get("tab") === "mcp" ? "mcp" : "about"} />} />
+          {["credits", "privacy", "terms", "pricing", "streams"].map((tab) => (
             <Route key={tab} path={`/${tab}`} element={<AboutView key={tab} prefs={prefs} initialTab={tab} />} />
           ))}
           <Route path="/studio" element={studioAvailable ? <StudioView prefs={prefs} /> : <Navigate to={tvRequested ? `/air${location.search}` : "/air"} replace />} />

@@ -6,6 +6,7 @@ import { UI_STATES } from "../lib/i18n";
 import { localizePlaylist } from "../lib/i18nCatalog.ts";
 import { duration, sceneLabels, scenePlaybackUrl, useCatalog } from "../lib/catalog";
 import type { Catalog, CatalogPlaylist } from "../lib/catalog";
+import SydIcon from "../components/SydIcon";
 
 function Cover({ playlist, prefs }: { playlist: CatalogPlaylist; prefs: Prefs }) {
   const [failed, setFailed] = useState(false);
@@ -26,7 +27,7 @@ export function ShelfView({ prefs }: { prefs: Prefs }) {
   const t = I18N[prefs.lang];
   const { catalog, loading, error, retry } = useCatalog();
   return <section className="page shelf-page" aria-labelledby="shelf-title">
-    {id && <Link to="/shelf" className="more">← {t.back}</Link>}
+    {id && <Link to="/shelf" className="more"><SydIcon name="arrow-left" size={14} /> {t.back}</Link>}
     {(!id || !catalog) && <div className="page__head">
       <div><p className="eyebrow">{t.stationName}</p><h1 className="page__title" id="shelf-title">{t.shelfTitle}</h1></div>
       <p className="page__lead">{t.shelfLead}</p>
@@ -84,7 +85,7 @@ function PlaylistDetail({ id, prefs, catalog }: { id: string; prefs: Prefs; cata
             <span className="track__where">{localized ? [localized.author, localized.book, localized.chapter].filter(Boolean).join(" · ") : video?.channel}</span>
           </span>
           <span className="track__dur">{video?.dur ? duration(video.dur) : "—"}</span>
-          {unavailable && <span className="meta">{t.ytOnly} ↗</span>}
+          {unavailable && <span className="meta">{t.ytOnly} <SydIcon name="arrow-up-right" /></span>}
         </>;
         return <li key={`${vid}-${index}`}>{unavailable ? <a className="track" href={`https://www.youtube.com/watch?v=${encodeURIComponent(vid)}`} target="_blank" rel="noopener noreferrer">{contents}</a>
           : <Link className="track" to={scenePlaybackUrl(vid, playlist.key)} state={{ play: true }} onClick={() => prefs.setChannel("tv")}>{contents}</Link>}</li>;

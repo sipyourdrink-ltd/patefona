@@ -410,30 +410,31 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
             "grade": sc.get("grade") if sc else None,
         }
 
-    # 2. Live Radio (Icecast / nowplaying.json)
-    np_url = os.environ.get("PATEFONA_NOWPLAYING_URL", "https://patefona.com/nowplaying.json")
+    # The geo alias resolves for the mixer host, not the requested broadcast.
+    np_url = os.environ.get("PATEFONA_NOWPLAYING_URL", f"https://patefona.com/nowplaying-{region}.json")
     ice_url = os.environ.get("PATEFONA_ICECAST_STATUS_URL", "https://patefona.com/status-json.xsl")
     radio_title = ""
     np_js = fetcher(np_url)
-    if isinstance(np_js, dict) and np_js.get("title"):
+    if isinstance(np_js, dict) and np_js.get("title") and np_js.get("scope", region) == region:
         radio_title = str(np_js["title"])
     else:
         ice_js = fetcher(ice_url)
         sources = (ice_js or {}).get("icestats", {}).get("source") or []
         if isinstance(sources, dict):
             sources = [sources]
-        target_suffix = "/radio-world.mp3" if region == "world" else "/radio.mp3"
-        picked = next((s for s in sources if str(s.get("listenurl", "")).endswith(target_suffix)), None) or (sources[0] if sources else None)
-        if picked and picked.get("title"):
-            radio_title = str(picked["title"])
+        for mount in (f"/radio-{region}.mp3", f"/radio-{region}-warm.mp3"):
+            picked = next((s for s in sources if s.get("title") and str(s.get("listenurl", "")).endswith(mount)), None)
+            if picked:
+                radio_title = str(picked["title"])
+                break
 
     rec_part, _, book_part = radio_title.partition(" · ")
     cred = STORE.credit_by_norm.get(STORE.norm_rec(rec_part)) if rec_part else None
     linked_scene = STORE.scene_by_id.get(cred["scene"]) if cred and isinstance(cred.get("scene"), int) else None
     radio_payload = {
         "region": region,
-        "streamUrl": "https://patefona.com/radio-world-warm.mp3" if region == "world" else "https://patefona.com/radio-warm.mp3",
-        "cleanStreamUrl": "https://patefona.com/radio-world.mp3" if region == "world" else "https://patefona.com/radio.mp3",
+        "streamUrl": f"https://patefona.com/radio-{region}-warm.mp3",
+        "cleanStreamUrl": f"https://patefona.com/radio-{region}.mp3",
         "rawTitle": radio_title or None,
         "recording": (cred.get("music") if cred else rec_part) or None,
         "artist": (str(cred.get("artist", "")).splitlines()[0] if cred and cred.get("artist") else None),
@@ -487,6 +488,7 @@ def tool_setup_device(args: dict) -> dict:
 
     st = _stream_url_for(stream_key)
     url = st["url"]
+    sonos_uri = url.replace("https://", "x-rincon-mp3radio://", 1) if url.endswith(".mp3") else url
     af = FFMPEG_BG_FILTERS[bg_raw]
     mpv_af = f' --af="lavfi=[{af}]"' if af else ""
     ffplay_af = f' -af "{af}"' if af else ""
@@ -572,10 +574,10 @@ def tool_setup_device(args: dict) -> dict:
             ],
             "commands": [
                 "# Play immediately on Sonos speaker via Python SoCo:",
-                f'python3 -c "import soco; z = soco.by_name(\'<ROOM_NAME>\') or next(iter(soco.discover())); z.play_uri(\'x-rincon-mp3radio://patefona.com/radio-warm.mp3\', title=\'Patefona Radio\')"',
+                f'python3 -c "import soco; z = soco.by_name(\'<ROOM_NAME>\') or next(iter(soco.discover())); z.play_uri(\'{sonos_uri}\', title=\'Patefona Radio\')"',
                 f"# Or add custom radio URL in Sonos / WiiM Home App -> TuneIn / Open Network Stream: {url}",
             ],
-            "notes": "For Sonos MP3 radio streams, `https://patefona.com/radio-warm.mp3` (`x-rincon-mp3radio://...`) connects in <1s.",
+            "notes": "Sonos MP3 radio streams use x-rincon-mp3radio://. Check device support before using HLS.",
         },
         "home_assistant": {
             "platform": "Home Assistant (`media_player.play_media`)",

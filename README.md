@@ -13,9 +13,15 @@
 </p>
 </div>
 
-24/7 non-commercial radio of public-domain 78 rpm records mixed with music tied to scenes in novels, late-1940s KVN-49 HLS television, and stateless MCP server powering **[patefona.com](https://patefona.com)** (admitted public-domain and open-licensed recordings; the catalogue holds `720` book scenes and `31` curated shelves).
+**[Patefona](https://patefona.com)** is a 24/7 non-commercial radio station curated by Alex Chernysh.
+It pairs public-domain 78 rpm records with music tied to scenes in novels.
+The station also streams a late-1940s KVN-49 TV channel over HLS.
+The [catalogue](public/data/catalog.json) lists 720 book scenes and 31 curated shelves.
 
-This repository contains the station engine and DSP filters, the React 18 and TypeScript receiver in `src/`, the legacy WebGL/Web Audio cabinet in `app/site/`, deployment units, and a 5-track public-domain fixture under `examples/`. Audio archives and production schedules live outside Git.
+**[Build your first schedule offline](#quickstart-offline-5-track-public-domain-fixture)** with Python 3.12+.
+The [five-track example](examples/README.md) uses metadata only. The station’s audio archive and live schedules are managed separately.
+
+For playback, [run the React receiver](#react-receiver). To query the station, [connect to its stateless MCP server](docs/mcp.md).
 
 ---
 
@@ -71,9 +77,16 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-`/` opens `/air`. The other main views are `/shelf`, `/find`, `/studio`, `/showcase`, `/hanukkah` and `/about`. Individual shelves use `/shelf/:id`. The About view also has client routes for `/credits`, `/privacy`, `/terms`, `/pricing` and `/streams`. The router accepts older links such as `/#shelf` and `/#tv1948`.
+`/` opens `/air`. Select **Tune in** (**Включить эфир**) to start playback.
+Live streams and hosted media require a network connection.
 
-A static host needs to serve `index.html` for direct visits to receiver views and keep streams and assets on their own paths. The repository’s Caddy configuration forwards direct `/mcp` requests to the protocol server. The receiver’s MCP guide is at `/about?tab=mcp`. Existing `/#mcp` bookmarks open the same guide. [Caddy routes](app/deploy/patefona.caddy)
+The other main views are `/shelf`, `/find`, `/studio`, `/showcase`, `/hanukkah` and `/about`. Individual shelves use `/shelf/:id`.
+The About view also has client routes for `/credits`, `/privacy`, `/terms`, `/pricing` and `/streams`.
+The router accepts older links such as `/#shelf` and `/#tv1948`.
+
+A static host needs to serve `index.html` for direct visits to receiver views and keep streams and assets on their own paths.
+The [Caddy configuration](app/deploy/patefona.caddy) forwards direct `/mcp` requests to the protocol server.
+The receiver’s MCP guide is at `/about?tab=mcp`. Existing `/#mcp` bookmarks open the same guide.
 
 Run the type, React and legacy checks and build `dist/`, then run Chromium against the production preview.
 
@@ -83,43 +96,50 @@ pnpm exec playwright install --with-deps chromium
 pnpm test:e2e
 ```
 
-The production build registers `/sw.js` at the site root. The worker keeps the app shell, install manifest and icons available offline. Live radio and video streams require a network connection.
+The production build registers `/sw.js` at the site root. The worker keeps the app shell, install manifest and icons available offline.
+
+For bilingual editorial changes, edit [the page templates](app/site/js/pages.js) or their copy inputs.
+Run [`node scripts/sync-editorial-copy.mjs`](scripts/sync-editorial-copy.mjs) to regenerate the [React snapshots](src/content/).
 
 ## Quickstart (Offline, 5-Track Public-Domain Fixture)
 
-Requires **Python 3.12+** (and `pytest` to run the test runner; `ffmpeg`/`ffprobe` optional for live audio-render tests, `node` optional for the localization gate). No API keys or network access are needed.
+Run this from the repository root in a POSIX shell with **Python 3.12+** and time zone data for `Europe/Moscow`.
+The scheduler uses the Python standard library and needs no audio files, API keys or network access.
 
 ```sh
-# 1. Run the full unit, integration, and 5-track fixture test suite
-pytest
+patefona_out=$(mktemp -d)
+patefona_example() {
+  python3 -I app/rotator/rotator.py \
+    --station examples/station.json \
+    --catalog examples/catalog.json \
+    --out "$patefona_out" "$@"
+}
 
-# 2. Compile and verify a 3-day deterministic hash-chained schedule from examples/
-python3 -I app/rotator/rotator.py \
-  --station examples/station.json \
-  --catalog examples/catalog.json \
-  --out /tmp/patefona-example-schedule \
-  build --days 3 --from 2026-12-01
-
-python3 -I app/rotator/rotator.py \
-  --station examples/station.json \
-  --catalog examples/catalog.json \
-  --out /tmp/patefona-example-schedule \
-  verify
-
-# 3. Inspect what airs at a given UTC timestamp and run the habitual-listener audit
-python3 -I app/rotator/rotator.py \
-  --station examples/station.json \
-  --catalog examples/catalog.json \
-  --out /tmp/patefona-example-schedule \
-  now --at 2026-12-01T19:30:00Z
-
-# 4. Run the bilingual UI localization & hardcoded-Cyrillic gate (requires Node.js)
-node app/site/test_i18n.mjs
+patefona_example build --days 3 --from 2026-12-01
+patefona_example verify
 ```
+
+Look for **`✅ verified 3 files`**. The verifier checks the hash chain and compares each day with a fresh replay.
+
+In the same shell, inspect a slot and audit repeats. Expect Bach’s Cello Suite No. 1 at the sample time.
+The audit warns about repeats because the example has only five tracks.
+
+```sh
+patefona_example now --at 2026-12-01T19:30:00Z
+patefona_example audit
+```
+
+### Optional checks
+
+- On Linux, run `python3 -m pytest -q` with pytest, `ffmpeg`, `ffprobe` and `rsync` installed.
+  The Icecast integration test also needs `icecast2`. See the [CI workflow](.github/workflows/ci.yml) for the Python and pytest versions.
+- Run `node app/site/test_i18n.mjs` with Node.js 24 to check the legacy receiver’s Russian and English strings.
 
 ### Companion Manifests for `bernstein-broadcast`
 
-While `app/rotator/rotator.py` compiles and verifies the live schedules in this repository (`app/deploy/schedule_keeper.py`), `examples/bernstein-station.json` and `examples/bernstein-catalog.json` expose the same 5-track public-domain fixture in [`bernstein-broadcast`](https://github.com/sipyourdrink-ltd/bernstein-addons) schema for external schedule compilation, `asrun.jsonl` reconciliation, and Ed25519 `run-receipt/v1` day attestation:
+The [schedule keeper](app/deploy/schedule_keeper.py) uses Patefona’s own rotator.
+If you have the external [`bernstein-broadcast`](https://github.com/sipyourdrink-ltd/bernstein-addons) command installed, the same five tracks are available in `examples/bernstein-station.json` and `examples/bernstein-catalog.json`.
+These manifests support external schedule compilation, `asrun.jsonl` reconciliation and Ed25519 `run-receipt/v1` day attestation.
 
 ```sh
 bernstein-broadcast compile --station examples/bernstein-station.json --out /tmp/patefona-bernstein --days 3
@@ -133,14 +153,15 @@ bernstein-broadcast verify  --station examples/bernstein-station.json --out /tmp
 | Path | Purpose |
 |---|---|
 | `app/rotator/` | Deterministic hash-chained schedule compiler, `qsin` crossfade planner, nocturnal guards, and listener-overlap auditor. |
-| `app/radio/` | Continuous `f32le` Icecast playout engine, `-17 LUFS` / valve DSP filter graph, Kids 0+ curator, cue/LUFS analyzer, shellac declicker, synthetic `:00`/`:30` time-mark generator, and silence monitor. |
-| `app/tv/` | 24/7 late-1940s KVN-49 kinescope HLS & optional RTMP playout supervisor, offline FFmpeg renderer, systemd units, and nginx origin config. |
+| [`app/radio/`](app/radio/README.md) | Continuous `f32le` Icecast playout engine, `-17 LUFS` / valve DSP filter graph, Kids 0+ curator, cue/LUFS analyzer, shellac declicker, synthetic `:00`/`:30` time-mark generator, and silence monitor. |
+| [`app/tv/` (in Russian)](app/tv/README.md) | 24/7 late-1940s KVN-49 kinescope HLS & optional RTMP playout supervisor, offline FFmpeg renderer, systemd units, and nginx origin config. |
 | `app/mixer/` | Stateless Streamable HTTP MCP server (`POST /mcp`), quota-guarded `/api/mix` server, and Resend HMAC-SHA256 double opt-in handler. |
-| `src/` | React and TypeScript receiver, routes, radio and HLS playback, service worker and Vitest tests. |
+| `src/` | React 18 and TypeScript receiver, routes, radio and HLS playback, service worker and Vitest tests. |
 | `public/` | Static catalogue data, icons, the install manifest and the `PT Serif` / `PT Sans Narrow` fonts under `OFL-1.1`, copied into the React build. |
 | `e2e/` | Playwright tests for the built receiver, including playback, navigation and offline behavior. |
 | `app/site/` | Legacy ES-module receiver with 3 cabinets × 3 eras, WebGL barrel-CRT shader, shared 6-stage Background Mode EQ, legacy service worker, compatibility tests and SEP-1649 `/.well-known/mcp.json`. |
 | `app/deploy/` | Unprivileged `cap_drop: [ALL]` Docker Compose stack, CF-IPCountry EU/World Icecast geo-proxy, Caddy edge config, and atomic `rsync` deploy script. |
+| `ops/` | [Public receiver checks](ops/streams/README.md) and [frontend release and rollback](docs/site-release.md). |
 | `examples/` | Self-contained 5-track public-domain literary catalog & station manifests (`patefona` and `bernstein-broadcast` schemas). |
 | `tests/` | End-to-end integration tests exercising `examples/` across the rotator, DSP playout, Kids filter, and stateless MCP server. |
 
@@ -148,5 +169,9 @@ bernstein-broadcast verify  --station examples/bernstein-station.json --out /tmp
 
 ## License & Security
 
-- **Code:** [Apache License 2.0](LICENSE). Bundled third-party font and shader notices are documented in [`NOTICE`](NOTICE) and [`app/site/THIRD_PARTY.md`](app/site/THIRD_PARTY.md).
-- **Security & Attribution Reports:** See [`SECURITY.md`](SECURITY.md) (`concerns@patefona.com`).
+| Topic | Where to look |
+|---|---|
+| Code | [Apache License 2.0](LICENSE), [`NOTICE`](NOTICE) and [third-party notices](app/site/THIRD_PARTY.md) for bundled components. |
+| Recordings | Public-domain and open-licensed recordings have separate terms. The [radio credits](public/data/radio-credits.json) list sources, licence status and available attribution. |
+| Contributions | [Submission and rights guidelines](CONTRIBUTING.md). |
+| Security, privacy or attribution concerns | Report privately to `concerns@patefona.com` as described in [`SECURITY.md`](SECURITY.md). |

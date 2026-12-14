@@ -1,7 +1,7 @@
 [project]
 name = "patefona"
-version = "1.0.0"
-description = "24/7 public-domain 78 rpm & literary radio, late-1940s KVN-49 HLS television, and stateless MCP server (bernstein-broadcast compatible)."
+version = "1.0.1"
+description = "Patefona Broadcast Kit for self-hosted internet radio and TV with scheduling, DSP, Icecast MP3 and HLS playout, web receivers and MCP broadcast receipt verification."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
@@ -23,4 +23,5 @@ pythonpath = [
   "app/radio",
   "app/mixer",
   "app/deploy",
+  ".",
 ]

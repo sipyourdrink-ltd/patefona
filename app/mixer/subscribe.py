@@ -297,6 +297,7 @@ def render_status_page(kind: str, lang: str, origin: str, unsub_url: str = "", r
     )
     return f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow"><title>{html.escape(title)}</title>
 <style>
   body{{margin:0;padding:72px 24px;background:#EFE5CF;color:#1C1A17;font-family:Georgia,'Times New Roman',serif;text-align:center;}}

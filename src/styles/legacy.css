@@ -456,11 +456,13 @@
 .report-trigger:hover .icon, .report-trigger[aria-expanded="true"] .icon { color: var(--accent); }
 
 .report-pop {
-  display: grid; gap: var(--s-3); padding: var(--s-4);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); padding: var(--s-4);
+  max-inline-size: var(--radix-popover-content-available-width);
+  z-index: 40;
   background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--r-m); box-shadow: var(--sh-1);
 }
 .report-pop__head { display: flex; align-items: start; justify-content: space-between; gap: var(--s-2); }
-.report-pop__lead { font: 400 var(--fs-s)/1.4 var(--sans); color: var(--ink-2); }
+.report-pop__lead { font: 400 var(--fs-s)/1.4 var(--sans); color: var(--ink-2); overflow-wrap: anywhere; }
 .report-pop__close { width: 32px; height: 32px; }
 .report-pop__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .report-pop__form { display: grid; gap: var(--s-3); }

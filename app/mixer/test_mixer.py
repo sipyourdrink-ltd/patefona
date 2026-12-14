@@ -87,10 +87,28 @@ class LlmClientTests(unittest.TestCase):
             self.call(self.ok(b'\xff\xfe{"choices": []}'))
 
     def test_non_utf8_error_body_does_not_raise_unicode_error(self):
+        body = io.BytesIO(b"\xff\xfe provider canary")
+
         def boom(*a, **k):
-            raise urllib.error.HTTPError("u", 400, "bad", {}, io.BytesIO(b"\xff\xfe broken"))
-        with self.assertRaises(RuntimeError):
+            raise urllib.error.HTTPError("u", 400, "bad", {}, body)
+        with self.assertRaises(RuntimeError) as caught:
             self.call(boom)
+        self.assertNotIn("provider canary", str(caught.exception))
+        self.assertEqual(caught.exception.status, 400)
+        self.assertTrue(body.closed)
+
+    def test_provider_details_stay_out_of_errors(self):
+        for payload, status in (
+            (b'{"error":{"code":403,"message":"provider canary"}}', 403),
+            (b'{"error":{"code":"provider canary"}}', None),
+            (b'{"error":"provider canary"}', None),
+            (b'{"choices":[{"message":{"content":"ok"}}],"usage":{"cost":"provider canary"}}', None),
+        ):
+            with self.subTest(payload=payload):
+                with self.assertRaises(RuntimeError) as caught:
+                    self.call(self.ok(payload))
+                self.assertNotIn("provider canary", str(caught.exception))
+                self.assertEqual(getattr(caught.exception, "status", None), status)
 
     def test_busy_only_without_a_response(self):
         def refused(*a, **k):
@@ -100,16 +118,17 @@ class LlmClientTests(unittest.TestCase):
             raise urllib.error.HTTPError("u", 429, "slow", {}, io.BytesIO(b""))
         with self.assertRaises(llm_client.Busy):
             self.call(refused)
-        with self.assertRaises(llm_client.Busy):
+        with self.assertRaises(llm_client.Busy) as caught:
             self.call(limited)
+        self.assertEqual(caught.exception.status, 429)
 
     def test_good_answer_and_error_object_shapes(self):
         content, meta = self.call(self.ok(b'{"choices": [{"message": {"content": "{}"}}], "model": "m", "usage": null}'))
         self.assertEqual((content, meta["model"]), ("{}", "m"))
-        with self.assertRaises(llm_client.Busy):
-            self.call(self.ok(b'{"error": {"code": 429}}'))
-        with self.assertRaises(RuntimeError):  # non-dict error must not AttributeError
-            self.call(self.ok(b'{"error": "nope"}'))
+        with self.assertRaises(llm_client.Busy) as caught:
+            self.call(self.ok(b'{"error": {"code": 429, "message": "provider canary"}}'))
+        self.assertEqual(caught.exception.status, 429)
+        self.assertNotIn("provider canary", str(caught.exception))
 
 
 if __name__ == "__main__":

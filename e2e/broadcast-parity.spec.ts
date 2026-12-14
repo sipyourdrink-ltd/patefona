@@ -31,6 +31,73 @@ test("Radio supplies the dial, standby card, report and TV-layout rail without r
   expect(videoRequests).toEqual([]);
 });
 
+for (const { lang, channel, closeLabel } of [
+  { lang: "ru", channel: "kids", closeLabel: "Закрыть форму сигнала" },
+  { lang: "en", channel: "radio", closeLabel: "Close report form" },
+]) {
+  test(`report close is reachable at 390px for ${lang} ${channel}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/air?lang=${lang}&channel=${channel}`);
+    const trigger = page.locator(".report-trigger");
+    await trigger.click();
+
+    const report = page.getByRole("dialog");
+    const close = report.getByRole("button", { name: closeLabel, exact: true });
+    await expect(report).toBeInViewport({ ratio: 1 });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    await expect(close.locator('svg[aria-hidden="true"][focusable="false"] path').first()).toBeVisible();
+    await close.click();
+    await expect(report).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
+}
+
+for (const { lang, channel, width, height, title, side } of [
+  { lang: "ru", channel: "kids", width: 390, height: 844, title: "Offline example", side: "bottom" },
+  { lang: "en", channel: "radio", width: 320, height: 640, title: "Offline example", side: "bottom" },
+  { lang: "ru", channel: "kids", width: 390, height: 844, title: "Smoke test orchestra — Pictures at an Exhibition", side: "top" },
+]) {
+  test(`report categories stay above the player for ${lang} ${channel} at ${width}px opening ${side}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.route(/\/nowplaying[^/]*\.json(?:\?.*)?$/, route => route.fulfill({
+      json: { t: Math.floor(Date.now() / 1000), title, p: "jazz", ref: "offline" },
+    }));
+    await page.goto(`/air?lang=${lang}&channel=${channel}`);
+    await expect(page.locator(".onair__music")).toHaveText(title);
+    await page.evaluate(() => document.fonts.ready);
+    const trigger = page.locator(".report-trigger");
+    const report = page.getByRole("dialog");
+    const links = report.getByRole("link");
+
+    const checkPlacement = async (placement?: "top" | "bottom") => {
+      await trigger.click();
+      await expect(report).toHaveAttribute("data-side", placement ?? /^(top|bottom)$/);
+      await expect(links).toHaveCount(4);
+      await expect.poll(() => links.evaluateAll(categories => categories.map(link => {
+        const box = link.getBoundingClientRect();
+        const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        return hit?.closest("a") === link;
+      }))).toEqual([true, true, true, true]);
+      await page.keyboard.press("Escape");
+      await expect(report).toHaveCount(0);
+      await expect(trigger).toBeFocused();
+    };
+
+    // At the natural scroll position, fonts and the now-playing card can
+    // change which way Radix opens. The four hit targets must work either way.
+    await checkPlacement();
+    if (side === "top") {
+      // Keep the trigger above the mobile tabs with little room below it.
+      const bottom = await trigger.evaluate(button => button.getBoundingClientRect().bottom);
+      await page.setViewportSize({ width, height: Math.min(height, Math.ceil(bottom) + 80) });
+      await checkPlacement("top");
+      await page.setViewportSize({ width, height });
+    }
+    await trigger.evaluate(button => button.scrollIntoView({ block: "center", behavior: "instant" }));
+    await checkPlacement("bottom");
+  });
+}
+
 test("Radio and EMPTY-V 1948 restore independent mute and level settings in two tabs", async ({ page }) => {
   await page.goto("/air?channel=radio");
   await page.evaluate(() => {

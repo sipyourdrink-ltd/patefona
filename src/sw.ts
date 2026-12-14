@@ -7,7 +7,7 @@ declare const self: ServiceWorkerGlobalScope & { __SW_MANIFEST: (PrecacheEntry |
 // Keep the precache used by clients upgrading from the previous service worker.
 setCacheNameDetails({ prefix: "workbox" });
 
-const livePath = /^\/(?:radio|nowplaying|status-json|media\/|idents\/|jingles\/|api\/|tv-proxy\/|\.well-known\/)/;
+const livePath = /^\/(?:mcp\/?(?:\?|$)|radio|nowplaying|status-json|media\/|idents\/|jingles\/|api\/|tv-proxy\/|\.well-known\/)/;
 const mediaFile = /\.(mp3|mp4|m3u8?|ts|wav)(?:\?|$)/i;
 
 const worker = new Serwist({
@@ -41,6 +41,29 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((names) => Promise.all(names.filter((name) => name.startsWith("patefona-shell-")).map((name) => caches.delete(name)))),
   );
+});
+
+async function fetchNotFound(request: Request): Promise<Response> {
+  try {
+    return await fetch(request);
+  } catch (error) {
+    const fallback = await worker.matchPrecache("/404.html");
+    if (!fallback) throw error;
+    return new Response(fallback.body, {
+      status: 404,
+      headers: { "Content-Type": fallback.headers.get("Content-Type") ?? "text/html; charset=utf-8" },
+    });
+  }
+}
+
+// Claim /404 before Serwist can resolve it as an alias of /404.html.
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  if (url.origin === self.location.origin && url.pathname === "/404") {
+    event.respondWith(fetchNotFound(request));
+  }
 });
 
 worker.addEventListeners();

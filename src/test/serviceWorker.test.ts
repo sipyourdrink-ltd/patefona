@@ -51,10 +51,11 @@ describe("service worker", () => {
     const options = captured.options as CapturedOptions;
     expect(options.precacheOptions.navigateFallback).toBe("/index.html");
     expect(options.precacheOptions.navigateFallbackAllowlist).toEqual([SPA_ROUTES]);
-    for (const path of ["/air", "/air?lang=en", "/shelf/OST1", "/find", "/studio", "/showcase", "/hanukkah", "/about", "/credits"]) {
+    for (const path of ["/air", "/air?lang=en", "/shelf/OST1", "/find", "/studio", "/showcase", "/hanukkah", "/about", "/about?tab=mcp", "/credits"]) {
       expect(usesShell(options, path), path).toBe(true);
     }
-    for (const path of ["/press/", "/tavrem/", "/tavrem/en/", "/SKILL.md", "/llms.txt", "/sitemap.xml", "/hanukkah/index.html", "/nope", "/data/catalog.json", "/radio.mp3"]) {
+    for (const path of ["/press/", "/tavrem/", "/tavrem/en/", "/SKILL.md", "/llms.txt", "/sitemap.xml", "/hanukkah/index.html", "/nope", "/data/catalog.json", "/radio.mp3",
+      "/mcp", "/mcp/", "/mcp?client=1", "/mcp/?client=1", "/api/mcp", "/.well-known/mcp.json"]) {
       expect(usesShell(options, path), path).toBe(false);
     }
   });

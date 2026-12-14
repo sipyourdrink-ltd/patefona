@@ -1,0 +1,10 @@
+name: "Broadcast feedback / Сообщение об эфире"
+description: "Report a playback issue / Сообщить о проблеме с воспроизведением"
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: "What happened? / Что произошло?"
+      description: "Public issue. Omit titles, times and personal details. / Обращение публичное. Не указывайте названия, время и личные данные."
+    validations:
+      required: true

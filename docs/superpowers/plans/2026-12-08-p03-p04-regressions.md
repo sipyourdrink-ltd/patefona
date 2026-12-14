@@ -8,7 +8,10 @@
 
 **Tech Stack:** Python `unittest`, JavaScript `node:assert`, Playwright Chrome, local HTTP fixtures, generated MP3/HLS and a synthetic YouTube iframe API.
 
-**Spec:** `/Users/sasha/code/_archive/2026-12-07-kimi-handoff/Kimi-старт.md` sections P03/P04; existing `.sdd/ops/p03-hymn-regression-20261207/` and `.sdd/ops/p04-radio-tv-controls-20261207/`.
+**Regression checks from the repository root**
+
+- P03 schedule ownership — `python3 -I app/rotator/test_rotator.py RotatorTest.test_watched_hymn_blocks_never_get_a_jazz_intro`
+- P04 playback controls and channel graphics — `node app/site/test_safari_fixes.mjs`
 
 ## Global Constraints
 

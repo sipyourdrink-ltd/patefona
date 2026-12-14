@@ -10,7 +10,7 @@ import server
 
 
 def fake_fetcher(url: str, timeout: float = 2.5):
-    if "nowplaying.json" in url:
+    if url == "https://patefona.com/nowplaying-eu.json":
         return {"title": "Sadko: Song of the Indian Guest · «Двенадцать стульев»", "scope": "eu"}
     if "tv/now.json" in url:
         return {"id": "t1-moon-1902", "title": "La Danza / Le Voyage dans la Lune (1902)", "duration": 259.2}
@@ -103,6 +103,36 @@ class TestMcpJsonRpc(unittest.TestCase):
         self.assertEqual(sc["tv1948AndRadioII"]["title"], "La Danza / Le Voyage dans la Lune (1902)")
         self.assertIsNotNone(sc["literaryClock"])
 
+    def test_now_playing_uses_the_requested_region_for_metadata_and_playback(self):
+        feeds = {
+            "https://patefona.com/nowplaying.json": {"title": "Geo default"},
+            "https://patefona.com/nowplaying-eu.json": {"title": "EU track"},
+            "https://patefona.com/nowplaying-world.json": {"title": "World track"},
+        }
+        for args, region in (({}, "eu"), ({"region": "eu"}, "eu"), ({"region": "world"}, "world")):
+            with self.subTest(args=args):
+                radio = mcp_server.tool_now_playing(args, fetcher=feeds.get)["radioI"]
+                self.assertEqual(radio["region"], region)
+                self.assertEqual(radio["rawTitle"], feeds[f"https://patefona.com/nowplaying-{region}.json"]["title"])
+                self.assertEqual(radio["streamUrl"], f"https://patefona.com/radio-{region}-warm.mp3")
+                self.assertEqual(radio["cleanStreamUrl"], f"https://patefona.com/radio-{region}.mp3")
+
+    def test_now_playing_fallback_never_borrows_another_mounts_title(self):
+        sources = [
+            {"listenurl": "https://patefona.com/radio-kids.mp3", "title": "Kids track"},
+            {"listenurl": "https://patefona.com/radio-eu.mp3", "title": "EU track"},
+            {"listenurl": "https://patefona.com/radio-world-warm.mp3", "title": "World track"},
+        ]
+        feeds = {"https://patefona.com/status-json.xsl": {"icestats": {"source": sources}}}
+        for region, expected in (("eu", "EU track"), ("world", "World track")):
+            with self.subTest(region=region):
+                radio = mcp_server.tool_now_playing({"region": region}, fetcher=feeds.get)["radioI"]
+                self.assertEqual(radio["rawTitle"], expected)
+        sources.pop()
+        feeds["https://patefona.com/nowplaying-world.json"] = {"title": "EU track", "scope": "eu"}
+        radio = mcp_server.tool_now_playing({"region": "world"}, fetcher=feeds.get)["radioI"]
+        self.assertIsNone(radio["rawTitle"])
+
     def test_list_streams_includes_mp3_hls_and_m3u(self):
         resp = self.rpc("tools/call", {"name": "list_streams", "arguments": {}})
         sc = resp["result"]["structuredContent"]
@@ -124,6 +154,15 @@ class TestMcpJsonRpc(unittest.TestCase):
             self.assertIn("crossfeed", sc["ffmpegAudioFilter"])
             self.assertNotIn("bs2b", sc["ffmpegAudioFilter"])
             self.assertIn("aecho", sc["ffmpegAudioFilter"])
+
+    def test_sonos_play_uri_uses_the_same_stream_as_the_selection(self):
+        for stream in ("warm", "clean", "world_pd", "tv_audio", "tv_video"):
+            with self.subTest(stream=stream):
+                setup = mcp_server.tool_setup_device({"device": "sonos", "stream": stream})
+                url = setup["selectedStream"]["url"]
+                uri = "x-rincon-mp3radio://" + url.removeprefix("https://") if url.endswith(".mp3") else url
+                command = next(line for line in setup["commands"] if "z.play_uri(" in line)
+                self.assertIn(f"z.play_uri('{uri}',", command)
 
     def test_ffmpeg_bg_filters_execute_and_step_down_monotonically(self):
         import re

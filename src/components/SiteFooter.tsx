@@ -2,6 +2,7 @@ import { HanukkahDecor } from "../components/HanukkahDecor";
 import { Link } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
 import { I18N } from "../lib/i18n-full.ts";
+import { MCP_GUIDE_PATH } from "../lib/spaRoutes";
 
 export function SiteFooter({ prefs, studioAvailable }: { prefs: Prefs; studioAvailable: boolean }) {
   const t = I18N[prefs.lang];
@@ -12,7 +13,7 @@ export function SiteFooter({ prefs, studioAvailable }: { prefs: Prefs; studioAva
       <Link to="/about">{t.navAbout}</Link>
       {studioAvailable && <Link to="/studio">{t.navStudio}</Link>}
       {!kids && <Link to="/showcase">{t.navShowcase}</Link>}
-      <Link to="/streams">{t.navStreams}</Link><Link to="/mcp">{t.navMcp}</Link>
+      <Link to="/streams">{t.navStreams}</Link><Link to={MCP_GUIDE_PATH}>{t.navMcp}</Link>
       <Link to="/pricing">{t.navPricing}</Link><Link to="/credits">{t.navCredits}</Link>
       <Link to="/terms">{t.navTerms}</Link><Link to="/privacy">{t.navPrivacy}</Link>
     </nav>

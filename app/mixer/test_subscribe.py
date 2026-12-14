@@ -9,6 +9,7 @@ from subscribe import (
     SubscribeLimiter,
     build_signed_url,
     confirm_subscription,
+    render_status_page,
     request_double_opt_in,
     unsubscribe_contact,
 )
@@ -26,6 +27,13 @@ CFG = {
 
 
 class TestSubscribeDoubleOptIn(unittest.TestCase):
+    def test_status_pages_suppress_referrers(self):
+        for lang in ("en", "ru"):
+            for kind in ("confirmed", "unsubscribed", "invalid", "error"):
+                with self.subTest(lang=lang, kind=kind):
+                    page = render_status_page(kind, lang, CFG["origin"])
+                    self.assertIn('<meta name="referrer" content="no-referrer">', page.split("</head>")[0])
+
     def test_double_opt_in_sends_email_only_and_adds_contact_on_confirm(self):
         calls = []
 

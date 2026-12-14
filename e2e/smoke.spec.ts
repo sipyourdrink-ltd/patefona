@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "./fixtures";
 
 test("air loads its styled front panel, live metadata and working audio graph", async ({ page }) => {
@@ -72,6 +73,33 @@ test("all seven destinations are reachable through navigation", async ({ page })
     await expect(page).toHaveURL(new RegExp(`/${route}(?:[?#]|$)`));
     await expect(page.getByRole("main")).toBeVisible();
   }
+});
+
+test("MCP guide opens as HTML without navigating to the MCP transport", async ({ page, baseURL }) => {
+  const origin = new URL("/", baseURL).origin;
+  const serverCard = JSON.parse(readFileSync(new URL("../app/site/.well-known/mcp.json", import.meta.url), "utf8"));
+  await page.route((url) => url.origin !== origin || /^\/(?:api\/)?mcp\/?$/.test(url.pathname),
+    (route) => route.abort());
+
+  await page.goto("/about");
+  const footerLink = page.locator("footer").getByRole("link", { name: "MCP", exact: true });
+  await expect(footerLink).toHaveAttribute("href", "/about?tab=mcp");
+  const guide = await page.goto(await footerLink.getAttribute("href") as string);
+  expect(guide?.status()).toBe(200);
+  expect(guide?.headers()["content-type"]).toMatch(/^text\/html\b/i);
+
+  const article = page.locator("main article");
+  await expect(article.getByRole("heading", { name: "MCP & AI Agents" })).toBeVisible();
+  await expect(article.locator("code").filter({ hasText: serverCard.remotes[0].url }).first()).toBeVisible();
+  for (const href of ["/.well-known/mcp.json", "/.well-known/agent-skills/index.json", "/SKILL.md", "/llms.txt"]) {
+    await expect(article.locator(`a[href="${href}"]`).first()).toBeVisible();
+  }
+
+  await page.goto("/?lang=en#mcp");
+  await expect(page).toHaveURL(new URL("/about?lang=en&tab=mcp", origin).href);
+  await expect(article.getByRole("heading", { name: "MCP & AI Agents" })).toBeVisible();
+  expect((await page.reload())?.status()).toBe(200);
+  await expect(article.getByRole("heading", { name: "MCP & AI Agents" })).toBeVisible();
 });
 
 test("all 31 catalogue links resolve by key and a shelf opens playable scene records", async ({ page }) => {

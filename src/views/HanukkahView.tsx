@@ -3,6 +3,7 @@ import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
 import type { Lang, Prefs } from "../lib/usePreferences";
 import { cn } from "../lib/cn";
 import { DECORATION_PREF, decorationsHidden, Dreidel, hanukkahLights, Tubes } from "../components/HanukkahDecor";
+import SydIcon from "../components/SydIcon";
 
 type ExhibitCopy = [title: string, story: string, action: string, firstResult: string, secondResult: string];
 
@@ -184,7 +185,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
     <div className="hn-demo-page">
       <div className="hn-demo" lang={lang}>
         <header className="hn-exhibit-header">
-          <a href="/air">{label("← Patefona", "← Патефона")}</a>
+          <a href="/air"><SydIcon name="arrow-left" size={14} /> {label("Patefona", "Патефона")}</a>
           <button
             type="button"
             id="exhibit-language"
@@ -322,7 +323,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
           <div className="hn-exhibit-footer">
             <a href="/air">{label("Return to the broadcast", "Вернуться в эфир")}</a>
             <a href="https://bernstein.run/blog/miracles-with-receipts">
-              {label("Miracles with Receipts at Bernstein ↗", "Ханукальная выставка Bernstein ↗")}
+              {label("Miracles with Receipts at Bernstein", "Ханукальная выставка Bernstein")} <SydIcon name="arrow-up-right" />
             </a>
           </div>
         </footer>

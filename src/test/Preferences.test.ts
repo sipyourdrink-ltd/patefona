@@ -42,6 +42,19 @@ describe("preferences preserve legacy privacy and tolerate malformed storage", (
     expect(write).not.toHaveBeenCalled();
   });
 
+  it("updates language on a passive route change without rewriting a previous explicit choice", () => {
+    const { result, rerender } = renderHook((lang: string) => usePreferences(lang), { initialProps: "ru" });
+    act(() => result.current.setTheme("dark"));
+    const saved = localStorage.getItem("patefona:prefs");
+    const write = vi.spyOn(Storage.prototype, "setItem");
+    rerender("en");
+    expect(result.current.lang).toBe("en");
+    expect(write).not.toHaveBeenCalled();
+    expect(localStorage.getItem("patefona:prefs")).toBe(saved);
+    rerender("invalid");
+    expect(result.current.lang).toBe("en");
+  });
+
   it("still changes UI preferences when private-mode storage is unavailable", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new DOMException("Unavailable", "SecurityError"); });
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new DOMException("Unavailable", "SecurityError"); });

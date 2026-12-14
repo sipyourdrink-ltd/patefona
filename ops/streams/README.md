@@ -81,6 +81,14 @@ Only use a zone reserved for this fixture. Each run is capped at 60 seconds,
 first non-silent mono 8 kHz PCM at the decoder's output, after downloading the
 segment. It emits a receipt only after both recovery paths finish.
 
+In a loopback simulation, either fault request can instead send HTTP 200
+with the full segment's `Content-Length` and close after a nonempty prefix.
+The capture records `declared_bytes` and the received `bytes`. It decodes
+only the complete retry or fallback, which must match the sequence, length
+and prefix. The report includes `partial_edge_bytes` once in edge traffic
+and cost. Status 0 remains reserved for no response. Bunny staging still
+requires the two HTTP 503 responses.
+
 For one serial session, save the elapsed time and response bytes of **every**
 attempt, including errors. Record playlist windows, CORS from the intended
 origin, a partial range on one segment and non-silent decoded PCM for each

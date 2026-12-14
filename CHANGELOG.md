@@ -8,9 +8,10 @@ This patch follows the existing `1.0.0` project metadata and introduces versione
 The source includes catalogue tools, the radio scheduler, DSP and Icecast MP3 playout, TV rendering and HLS playout, web receivers, the MCP server, broadcast receipt verification, examples and operator tools.
 
 - **First run.** Build, replay and audit a three-day schedule offline using five example tracks. Both `pytest` and `python3 -m pytest` can discover the repository modules.
-- **Receiver.** Use arrow keys to change the channel, tone and background mode. Handle offline `/404` navigation before the service worker checks cached aliases. Wrap the error heading when the stylesheet is unavailable.
+- **Receiver.** Use arrow keys to change the channel, tone and background mode. Handle offline `/404` navigation before the service worker checks cached aliases. Wrap the error heading when the stylesheet is unavailable. Accept taps at fractional edges of narrow volume controls.
 - **Mixer privacy.** Limit provider error details in diagnostics and suppress referrers from subscription pages. Explain which fields the mixer caches, the limit on active entries and the absence of a fixed expiry time.
 - **MCP.** Match now-playing metadata and stream URLs to the requested region. Use the selected stream in Sonos setup commands. Document the preferred Streamable HTTP endpoint and the existing registry alias.
 - **Playlists.** Keep the TV and MCP combined M3U playlists in sync. Both list six MP3 feeds (warm and clean for Radio, World and Music Box 0+) and two HLS feeds (TV audio and video).
+- **Deployment.** Block public URLs for the receiver's private release state.
 
 The earlier `website-*` tag identifies a legacy receiver build. Kit releases have their own version history.

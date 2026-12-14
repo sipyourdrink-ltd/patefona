@@ -129,30 +129,39 @@ class LoggingTests(Base):
         secret = "sk-test-v1-abcdef123456"
 
         def boom():
-            raise RuntimeError(f"LLM gateway error: bad key {secret} for request")
+            raise RuntimeError(f"provider canary: {secret}\nsuper-private-query")
         server.State.mixer = FakeMixer(boom)
         err = io.StringIO()
         with mock.patch.dict("os.environ", {"MIXER_LLM_API_KEY": secret}), mock.patch.object(sys, "stderr", err):
             with self.assertRaises(server.Failed):
                 server.mix_once("k", "super-private-query", "ru", "c1")
-        text = err.getvalue()
-        self.assertIn("RuntimeError", text)
-        self.assertNotIn(secret, text)
-        self.assertNotIn("abcdef123456", text)
-        self.assertNotIn("super-private-query", text)
+        self.assertEqual(err.getvalue(), "mixer error in mixer: RuntimeError\n")
 
-    def test_get_log_message_strips_query_string_and_email(self):
+    def test_only_numeric_http_status_is_logged(self):
+        for status, suffix in ((429, " status=429"), ("provider canary", ""), (999, "")):
+            with self.subTest(status=status), mock.patch.object(sys, "stderr", io.StringIO()) as err:
+                exc = Busy("provider canary")
+                exc.status = status
+                server.log_error("upstream busy", exc)
+                self.assertEqual(err.getvalue(), f"mixer error in upstream busy: Busy{suffix}\n")
+
+    def test_signed_pages_suppress_referrers_and_log_only_the_path(self):
         port = self.serve()
         err = io.StringIO()
-        with mock.patch.object(sys, "stderr", err):
-            c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
-            c.request("GET", "/api/subscribe/confirm?e=private-reader%40example.com&l=en&x=1&t=deadbeef")
-            r = c.getresponse()
-            r.read()
-            c.close()
-        self.assertEqual(r.status, 400)
+        for prefix in ("/api/subscribe", "/api/mix/subscribe"):
+            for action in ("confirm", "unsubscribe"):
+                path = f"{prefix}/{action}"
+                with self.subTest(path=path), mock.patch.object(sys, "stderr", err):
+                    c = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+                    c.request("GET", path + "?e=private-reader%40example.com&l=en&x=1&t=deadbeef")
+                    r = c.getresponse()
+                    r.read()
+                    c.close()
+                    self.assertEqual(r.status, 400)
+                    self.assertEqual(r.getheader("Referrer-Policy"), "no-referrer")
+                    self.assertEqual(r.getheader("Cache-Control"), "no-store")
+                    self.assertIn(f"{path} 400", err.getvalue())
         logged = err.getvalue()
-        self.assertIn("/api/subscribe/confirm 400", logged)
         self.assertNotIn("private-reader", logged)
         self.assertNotIn("example.com", logged)
         self.assertNotIn("deadbeef", logged)

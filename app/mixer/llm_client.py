@@ -27,6 +27,16 @@ class BadOutput(Exception):
     """The model answered without a usable JSON object; the caller degrades to local search."""
 
 
+def _gateway_error(code, *, busy):
+    """Keep only an HTTP-style status. Provider details can include the request."""
+    error_type = Busy if busy else RuntimeError
+    if type(code) is not int or not 100 <= code <= 599:
+        return error_type("LLM gateway error")
+    exc = error_type(f"LLM gateway status {code}")
+    exc.status = code
+    return exc
+
+
 def chat(messages, *, model=DEFAULT_MODEL, max_tokens=4000, json_mode=True, timeout=int(os.environ.get("MIXER_TIMEOUT", "60"))):
     if not model.endswith(":free"):
         raise ValueError(f"refusing non-free model id: {model}")
@@ -45,13 +55,7 @@ def chat(messages, *, model=DEFAULT_MODEL, max_tokens=4000, json_mode=True, time
         r = urllib.request.urlopen(req, timeout=timeout)
     except urllib.error.HTTPError as e:
         try:
-            if e.code in (408, 429, 500, 502, 503, 504):
-                raise Busy(f"HTTP {e.code}") from None
-            try:
-                detail = e.read(300).decode("utf-8", errors="replace")
-            except (OSError, http.client.HTTPException):
-                detail = ""
-            raise RuntimeError(f"LLM gateway HTTP {e.code}: {detail[:300]}") from None
+            raise _gateway_error(e.code, busy=e.code in (408, 429, 500, 502, 503, 504)) from None
         finally:
             e.close()
     except (urllib.error.URLError, OSError, http.client.HTTPException) as e:  # no response at all
@@ -67,9 +71,7 @@ def chat(messages, *, model=DEFAULT_MODEL, max_tokens=4000, json_mode=True, time
     if "error" in js:
         err = js["error"]
         code = err.get("code") if isinstance(err, dict) else None
-        if code in (429, 502, 503):
-            raise Busy(str(code))
-        raise RuntimeError(f"LLM gateway error: {json.dumps(err)[:300]}")
+        raise _gateway_error(code, busy=code in (429, 502, 503))
     choices = js.get("choices")
     if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
         raise BadOutput("no choices in response")
@@ -82,7 +84,7 @@ def chat(messages, *, model=DEFAULT_MODEL, max_tokens=4000, json_mode=True, time
     usage = js.get("usage")
     usage = usage if isinstance(usage, dict) else {}
     if usage.get("cost"):
-        raise RuntimeError(f"unexpected cost {usage['cost']} on a free model")
+        raise RuntimeError("unexpected cost on a free model")
     return content, {"model": js.get("model"), "provider": js.get("provider"), "usage": usage}
 
 

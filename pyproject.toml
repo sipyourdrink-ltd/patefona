@@ -1,6 +1,6 @@
 [project]
 name = "patefona"
-version = "1.0.2"
+version = "1.0.3"
 description = "Patefona Broadcast Kit for self-hosted internet radio and TV with scheduling, DSP, Icecast MP3 and HLS playout, web receivers and MCP broadcast receipt verification."
 readme = "README.md"
 requires-python = ">=3.12"

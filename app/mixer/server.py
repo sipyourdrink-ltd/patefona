@@ -19,7 +19,6 @@ import argparse
 import ipaddress
 import json
 import os
-import re
 import sys
 import threading
 import urllib.parse
@@ -50,19 +49,12 @@ def norm(q):
     return " ".join(str(q).lower().replace("ё", "е").split())[:200]
 
 
-_KEY_RE = re.compile(r"sk-[A-Za-z0-9_\-]+")
-
-
 def log_error(where, exc):
-    """One stderr line: where + exception type + short message, with anything key-shaped redacted.
-    Never takes the query text."""
-    text = f"{type(exc).__name__}: {exc}"
-    key = os.environ.get("MIXER_LLM_API_KEY", "")
-    if key:
-        text = text.replace(key, "[redacted]")
-    text = _KEY_RE.sub("sk-[redacted]", text).replace("\n", " ")[:200]
+    """Log only the fixed call site, exception type and optional numeric status."""
+    status = getattr(exc, "status", None)
+    suffix = f" status={status}" if type(status) is int and 100 <= status <= 599 else ""
     try:
-        sys.stderr.write(f"mixer error in {where}: {text}\n")
+        sys.stderr.write(f"mixer error in {where}: {type(exc).__name__}{suffix}\n")
         sys.stderr.flush()
     except (OSError, ValueError):
         pass
@@ -136,10 +128,12 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def send_html(self, code, html_str):
+    def send_html(self, code, html_str, *, no_referrer=False):
         body = html_str.encode("utf-8")
         self.send_response(code)
         self.send_header("Cache-Control", "no-store")
+        if no_referrer:
+            self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
@@ -205,10 +199,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_mcp(405, {"jsonrpc": "2.0", "id": None, "error": {"code": -32000, "message": "Method not allowed. This endpoint is stateless: use POST."}})
         elif parsed.path in ("/api/subscribe/confirm", "/api/mix/subscribe/confirm"):
             code, page = confirm_subscription(parsed.query)
-            self.send_html(code, page)
+            self.send_html(code, page, no_referrer=True)
         elif parsed.path in ("/api/subscribe/unsubscribe", "/api/mix/subscribe/unsubscribe"):
             code, page = unsubscribe_contact(parsed.query, one_click_post=False)
-            self.send_html(code, page)
+            self.send_html(code, page, no_referrer=True)
         else:
             self.send(404, {"error": "not found"})
 

@@ -1,6 +1,7 @@
-# Contributing to Patefona
+# Contributing to Patefona Broadcast Kit
 
-Patefona is an independent, non-commercial solo hobby station curated by Alex Chernysh, pairing archival 78 rpm shellac recordings with the literary scenes where they sound.
+For code changes, start with the [offline schedule and test instructions](README.md#quickstart-offline-5-track-public-domain-fixture).
+The media guidelines below apply to [patefona.com](https://patefona.com), the independent, non-commercial reference station curated by Alex Chernysh.
 
 - **Optional community contributions:** Self-contained 15–20 s spoken guest station bumpers or verified public-domain pre-1926 78 rpm transfers may be shared via GitHub Issues, Pull Requests, or [studio@patefona.com](mailto:studio@patefona.com).
 - **Licensing:** Code and metadata contributions are accepted under Apache-2.0 (per [LICENSE](LICENSE)); audio, text, and catalogue contributions must be `CC0-1.0`, `CC-BY-4.0`, or documented public domain.

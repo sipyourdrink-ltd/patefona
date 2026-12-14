@@ -2,6 +2,11 @@
 
 Each entry describes the [source kit](docs/kit-release.md). See [GitHub Releases](https://github.com/sipyourdrink-ltd/patefona/releases) for published tags and downloads.
 
+## 1.0.3
+
+- **Seasonal presentation.** Remove Hanukkah navigation and automatic receiver decorations, including stale preview links. Keep the historical exhibition at its direct URL without festive decorations by default.
+- **Archive navigation.** Preserve the selected exhibit when switching language and reloading its bookmark.
+
 ## 1.0.2
 
 - **Feedback privacy.** The web receiver opens the empty broadcast feedback form without adding listening, player or device details to its URL.

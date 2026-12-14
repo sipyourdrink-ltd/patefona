@@ -1,4 +1,3 @@
-import { HanukkahDecor } from "../components/HanukkahDecor";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
@@ -388,9 +387,7 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
     <div className={tvLayout ? "air tv" : "air"} id="view-air" hidden={!active} style={active ? undefined : { display: "none" }}>
       <div className="col col--stage">
         <PlayerSet prefs={prefs} playback={playback} active={active} />
-        <HanukkahDecor part="bank" />
         <WhyPlaying prefs={prefs} broadcast={playback.broadcast} />
-        <HanukkahDecor part="memo" />
       </div>
       <div className="col col--info">
         <OnAirCard prefs={prefs} playback={playback} onTvLayout={() => setTvLayout(true)} />

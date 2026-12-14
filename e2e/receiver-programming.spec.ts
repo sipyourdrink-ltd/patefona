@@ -53,38 +53,28 @@ for (const zone of ["UTC", "Europe/Moscow", "Asia/Jerusalem"]) {
   });
 }
 
-test("homepage decorations respect Jerusalem lighting, preferences, language, and mobile layout", async ({ page }, info) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("the station stays undecorated during former lighting dates and with stale preview links", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.clock.install({ time: new Date("2026-12-10T14:53:50Z") });
-  await page.goto("/air?lang=en");
-  const bank = page.locator(".hn-bank");
-  await expect(bank.getByRole("img")).toHaveAccessibleName("6 of 8 lights");
-  await expect(bank.locator(".hn-tube small")).toHaveText(["08", "07", "06", "05", "S", "04", "03", "02", "01"]);
-  await page.clock.fastForward(30_000);
-  await expect(bank.getByRole("img")).toHaveAccessibleName("7 of 8 lights");
-  await expect(bank.locator(".hn-lit")).toHaveCount(8);
-  await expect(page.locator(".hn-oil")).toBeHidden();
-  await expect(page.locator(".hn-stamp")).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await bank.screenshot({ path: info.outputPath("homepage-lamps-mobile.png") });
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.screenshot({ path: info.outputPath("homepage-hanukkah.png"), fullPage: true });
-  await page.getByRole("button", { name: "Hide decorations" }).click();
-  await expect(bank).toHaveCount(0);
+  for (const path of ["/?lang=en", "/air?lang=ru&hn=preview&hn-lights=2"]) {
+    await page.goto(path);
+    await expect(page.locator(".onair--card")).toBeVisible();
+    await page.clock.fastForward(30_000);
+    await expect(page.locator('.hn-decor, a[href^="/hanukkah"]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+test("archive links preserve the selected broadcast and language without seasonal decorations", async ({ page }) => {
+  await page.goto("/hanukkah?lang=ru#shellac");
+  await expect(page.getByRole("heading", { name: "Шеллаковый архив" })).toBeVisible();
+  await expect(page.locator(".hn-toggle, .hn-garland, .hn-exhibit-lamp, .hn-object, .hn-exhibit-decorations, .hn-memo, .hn-footer")).toHaveCount(0);
+  await expect(page.locator('a[href*="miracles-with-receipts"]')).toHaveCount(0);
+  await page.getByRole("tab").last().click();
+  await page.locator("#exhibit-language").click();
+  await expect(page).toHaveURL(/\/hanukkah\?lang=en#end$/);
   await page.reload();
-  await expect(page.getByRole("button", { name: "Show decorations" })).toBeVisible();
-  await page.getByRole("button", { name: "Show decorations" }).click();
-  await page.goto("/air?lang=ru&hn=preview&hn-lights=2");
-  await expect(bank.getByRole("img")).toHaveAccessibleName("2 из 8 ламп");
-  await bank.click();
-  await expect(page).toHaveURL(/\/hanukkah\?lang=ru/);
-  await expect(page.locator(".hn-garland.hn-decor")).toHaveCount(0);
-  await page.clock.setSystemTime(new Date("2026-12-12T15:16:00Z"));
-  await page.goto("/air?lang=en");
-  await expect(page.locator(".hn-decor")).toHaveCount(0);
-  await page.goto("/hanukkah?lang=en");
-  await expect(page.locator(".hn-tubes").first()).toHaveAccessibleName("8 of 8 lights");
+  await expect(page.getByRole("heading", { name: "After the end" })).toBeVisible();
 });
 
 for (const sharedMaster of [true, false]) {

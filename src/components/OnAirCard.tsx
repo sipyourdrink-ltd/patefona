@@ -1,4 +1,3 @@
-import { HanukkahDecor } from "../components/HanukkahDecor";
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import * as Popover from "@radix-ui/react-popover";
@@ -58,7 +57,6 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
           </Popover.Portal>
         </Popover.Root>
       </div>
-      <HanukkahDecor part="stamp" />
     </section>
   );
 }

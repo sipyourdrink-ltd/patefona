@@ -24,16 +24,27 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("React shell and calm-UI contracts", () => {
-  it("provides a labelled brand, main landmark, footer and seven route links", () => {
+  it("provides a labelled brand, main landmark, footer and six permanent route links", () => {
     renderApp();
     expect(screen.getByRole("link", { name: "Patefona" })).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    for (const route of ["air", "shelf", "find", "about", "studio", "showcase", "hanukkah"]) {
+    for (const route of ["air", "shelf", "find", "about", "studio", "showcase"]) {
       expect(document.querySelector(`nav a[href="/${route}"]`)).toBeTruthy();
     }
+    expect(document.querySelector('nav a[href^="/hanukkah"]')).toBeNull();
     expect(screen.getByTestId("broadcast")).toHaveAttribute("data-channel", "radio");
     expect(document.querySelector('script[src*="analytics"]')).toBeNull();
+  });
+
+  it.each([
+    ["2026-12-10T15:00:00Z", "?lang=ru"],
+    ["2026-12-12T15:16:00Z", "?lang=en&hn=preview&hn-lights=8"],
+  ])("keeps the broadcast free of seasonal links and decorations at %s with %s", (date, search) => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse(date));
+    window.history.replaceState({}, "", `/air${search}`);
+    renderApp();
+    expect(document.querySelector('.hn-decor, a[href^="/hanukkah"]')).toBeNull();
   });
 
   it("follows system theme changes and removes its listener on unmount", () => {

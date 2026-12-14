@@ -9,7 +9,7 @@ The source includes catalogue tools, the radio scheduler, DSP and Icecast MP3 pl
 
 - **First run.** Build, replay and audit a three-day schedule offline using five example tracks. Both `pytest` and `python3 -m pytest` can discover the repository modules.
 - **Receiver.** Use arrow keys to change the channel, tone and background mode. Handle offline `/404` navigation before the service worker checks cached aliases. Wrap the error heading when the stylesheet is unavailable.
-- **Mixer privacy.** Limit provider error details in diagnostics and suppress referrers from subscription pages.
+- **Mixer privacy.** Limit provider error details in diagnostics and suppress referrers from subscription pages. Explain which fields the mixer caches, the limit on active entries and the absence of a fixed expiry time.
 - **MCP.** Match now-playing metadata and stream URLs to the requested region. Use the selected stream in Sonos setup commands. Document the preferred Streamable HTTP endpoint and the existing registry alias.
 - **Playlists.** Keep the TV and MCP combined M3U playlists in sync. Both list six MP3 feeds (warm and clean for Radio, World and Music Box 0+) and two HLS feeds (TV audio and video).
 

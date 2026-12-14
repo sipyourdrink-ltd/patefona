@@ -16,6 +16,9 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
 
+# Editorial decisions are independent of YouTube's current embed status.
+WITHDRAWN_VIDEO_IDS = frozenset({"IlSKZAXVtsE"})
+
 GRADE = {  # sheet «Тип» -> evidence grade (strongest first)
     "названо": "named",
     "по цитате": "quoted",
@@ -27,6 +30,17 @@ GRADE = {  # sheet «Тип» -> evidence grade (strongest first)
 
 ISO = re.compile(r"^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$")
 YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-2]\d)\b")
+
+
+def apply_withdrawals(videos: dict, source_digest: str) -> str:
+    """Keep the archive intact and give the resulting scheduler inputs a distinct identity."""
+    withdrawn = sorted(WITHDRAWN_VIDEO_IDS.intersection(videos))
+    if not withdrawn:
+        return source_digest
+    for vid in withdrawn:
+        videos[vid]["playable"] = False
+    effective = {"inputs_sha256": source_digest, "withdrawn_video_ids": withdrawn}
+    return hashlib.sha256(json.dumps(effective, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def iso_seconds(s: str) -> int:
@@ -184,7 +198,7 @@ def main() -> None:
 
     catalog = {
         "schema": "readaudiotistia.catalog/1",
-        "inputs_sha256": inputs.hexdigest(),
+        "inputs_sha256": apply_withdrawals(videos, inputs.hexdigest()),
         "playlists": playlists,
         "scenes": scenes,
         "videos": videos,

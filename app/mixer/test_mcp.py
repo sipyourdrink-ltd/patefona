@@ -155,6 +155,15 @@ class TestMcpJsonRpc(unittest.TestCase):
             self.assertNotIn("bs2b", sc["ffmpegAudioFilter"])
             self.assertIn("aecho", sc["ffmpegAudioFilter"])
 
+    def test_sonos_play_uri_uses_the_same_stream_as_the_selection(self):
+        for stream in ("warm", "clean", "world_pd", "tv_audio", "tv_video"):
+            with self.subTest(stream=stream):
+                setup = mcp_server.tool_setup_device({"device": "sonos", "stream": stream})
+                url = setup["selectedStream"]["url"]
+                uri = "x-rincon-mp3radio://" + url.removeprefix("https://") if url.endswith(".mp3") else url
+                command = next(line for line in setup["commands"] if "z.play_uri(" in line)
+                self.assertIn(f"z.play_uri('{uri}',", command)
+
     def test_ffmpeg_bg_filters_execute_and_step_down_monotonically(self):
         import re
         import shutil

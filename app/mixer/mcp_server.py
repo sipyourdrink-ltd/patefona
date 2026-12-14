@@ -488,6 +488,7 @@ def tool_setup_device(args: dict) -> dict:
 
     st = _stream_url_for(stream_key)
     url = st["url"]
+    sonos_uri = url.replace("https://", "x-rincon-mp3radio://", 1) if url.endswith(".mp3") else url
     af = FFMPEG_BG_FILTERS[bg_raw]
     mpv_af = f' --af="lavfi=[{af}]"' if af else ""
     ffplay_af = f' -af "{af}"' if af else ""
@@ -573,10 +574,10 @@ def tool_setup_device(args: dict) -> dict:
             ],
             "commands": [
                 "# Play immediately on Sonos speaker via Python SoCo:",
-                f'python3 -c "import soco; z = soco.by_name(\'<ROOM_NAME>\') or next(iter(soco.discover())); z.play_uri(\'x-rincon-mp3radio://patefona.com/radio-warm.mp3\', title=\'Patefona Radio\')"',
+                f'python3 -c "import soco; z = soco.by_name(\'<ROOM_NAME>\') or next(iter(soco.discover())); z.play_uri(\'{sonos_uri}\', title=\'Patefona Radio\')"',
                 f"# Or add custom radio URL in Sonos / WiiM Home App -> TuneIn / Open Network Stream: {url}",
             ],
-            "notes": "For Sonos MP3 radio streams, `https://patefona.com/radio-warm.mp3` (`x-rincon-mp3radio://...`) connects in <1s.",
+            "notes": "Sonos MP3 radio streams use x-rincon-mp3radio://. Check device support before using HLS.",
         },
         "home_assistant": {
             "platform": "Home Assistant (`media_player.play_media`)",

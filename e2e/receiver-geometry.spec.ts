@@ -113,6 +113,29 @@ for (const mobile of [false, true]) {
   });
 }
 
+test.describe("high-DPI touch receiver", () => {
+  test.use({ viewport: { width: 720, height: 540 }, deviceScaleFactor: 2, hasTouch: true, reducedMotion: "reduce" });
+
+  test("fractional taps inside the volume rail reach both ends and leave mute usable", async ({ page }) => {
+    await page.goto("/air?lang=en&theme=dark");
+    const thumb = page.getByRole("slider", { name: "Volume", exact: true });
+    await thumb.press("Home");
+    await page.evaluate(() => document.fonts.ready);
+    const box = await trackBox(page);
+    const y = box.y + box.height / 2;
+    // A touch just inside the rail can round outside it during browser hit testing.
+    await page.touchscreen.tap(box.x + box.width - 0.125, y);
+    await expectLevel(page, 100);
+    const mute = page.locator(".vol-readout");
+    await mute.tap();
+    await expect(mute).toHaveAttribute("aria-pressed", "true");
+    await mute.tap();
+    await expectLevel(page, 100);
+    await page.touchscreen.tap(box.x + 0.125, y);
+    await expectLevel(page, 0);
+  });
+});
+
 test("drag capture, keyboard and channel gain agree after a horizontal scroll", async ({ page }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
   await page.goto("/air");

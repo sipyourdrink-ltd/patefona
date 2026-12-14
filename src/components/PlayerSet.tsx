@@ -1,5 +1,4 @@
 import { SystemAudioControls } from "./VolumeControl";
-import { HanukkahDecor } from "../components/HanukkahDecor";
 import { useCallback, useRef, useState } from "react";
 import * as Slider from "@radix-ui/react-slider";
 import type { Prefs } from "../lib/usePreferences";
@@ -79,7 +78,6 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
         <div className="set__meters" aria-label={s.metersIdle}>
           <div className="scope"><div className="scope__glass"><canvas ref={canvasRef} data-testid="oscillograph" width={320} height={78} aria-label={s.scope} /></div><div className="ctl__label">{s.scope}</div></div>
           <div className="galvo"><div className="galvo__face"><div ref={needleRef} className="galvo__needle" /><div className="galvo__pivot" /></div><div className="ctl__label">{s.galvo}</div></div>
-          <HanukkahDecor part="oil" />
         </div>
         <div className="set__deck">
           {playback.hardware ? <SystemAudioControls prefs={prefs} playback={playback} /> : <>

@@ -1,4 +1,3 @@
-import { HanukkahDecor } from "../components/HanukkahDecor";
 import { Link } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
 import { I18N } from "../lib/i18n-full.ts";
@@ -18,6 +17,5 @@ export function SiteFooter({ prefs, studioAvailable }: { prefs: Prefs; studioAva
       <Link to="/terms">{t.navTerms}</Link><Link to="/privacy">{t.navPrivacy}</Link>
     </nav>
     {!kids && <p className="site-footer__repo"><a className="repo-plaque" href="https://github.com/sipyourdrink-ltd/patefona" target="_blank" rel="noopener noreferrer"><span>sipyourdrink-ltd/patefona</span><span aria-hidden="true"> · </span><span>Apache-2.0</span></a></p>}
-    <HanukkahDecor part="footer" />
   </footer>;
 }

@@ -251,7 +251,10 @@ def bootstrap(site, sha):
 
 def http_get(route):
     url = "https://patefona.com" + route + "?release_probe=" + uuid.uuid4().hex
-    request = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity"})
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Patefona-release-verifier/1 (+https://github.com/sipyourdrink-ltd/patefona)",
+        "Cache-Control": "no-cache", "Accept-Encoding": "identity",
+    })
     try:
         with urllib.request.urlopen(request, timeout=8) as response:
             require(response.geturl() == url and response.status == 200, "unexpected response on " + route)

@@ -12,7 +12,6 @@ export function TopBar({ prefs, studioAvailable }: { prefs: Prefs; studioAvailab
     ["/air", t.tabAir], ["/shelf", t.tabShelf], ["/find", t.tabFind], ["/about", t.tabAbout],
     ...(studioAvailable ? [["/studio", t.navStudio]] : []),
     ...(!kids ? [["/showcase", t.navShowcase]] : []),
-    ["/hanukkah", prefs.lang === "ru" ? "Последний эфир" : "The Last Broadcast"],
   ];
   return <header className="top">
     <Link to="/air" className="wordmark" aria-label="Patefona">

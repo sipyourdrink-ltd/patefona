@@ -5,7 +5,6 @@ import { BrowserRouter } from "react-router-dom";
 import { App } from "./App";
 import "./styles/tokens.css";
 import "./styles/legacy.css";
-import "./styles/hanukkah.css";
 import "./styles/tv-era.css";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {

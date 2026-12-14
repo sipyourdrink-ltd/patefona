@@ -11,11 +11,10 @@ import tempfile
 import time
 from urllib.parse import urlsplit
 
-from .hls_report import require
+from .hls_report import MEDIA_LIMIT, PLAYLIST_LIMIT, require
 
 
 ROOT = "/gp04/"
-LIMIT = 1024 * 1024
 
 
 def endpoints(edge, origin, staging):
@@ -86,16 +85,22 @@ def capture(edge, origin, browser_origin, staging):
         try:
             conn.request("GET", ROOT + name + ("?gp04_fault=503" if fault else ""), headers=headers)
             response = conn.getresponse()
-            limit = 32768 if kind == "playlist" else LIMIT
+            limit = PLAYLIST_LIMIT if kind == "playlist" else MEDIA_LIMIT
             body = response.read(limit + 1)
             require(len(body) <= limit, "response exceeded byte limit")
             length = response.getheader("Content-Length")
-            require(length is None or int(length) == len(body), "truncated HTTP response")
+            declared = int(length) if length is not None else len(body)
+            # Only the two loopback fault requests may end mid-segment.
+            short = (fault and not staging and response.status == 200
+                     and length is not None and length.isascii() and length.isdecimal()
+                     and response.getheader("Transfer-Encoding") is None
+                     and 0 < len(body) < declared <= limit)
+            require(short or declared == len(body), "truncated HTTP response")
             row = dict(ms=elapsed(), via=via, kind=kind, status=response.status, bytes=len(body))
             rows.append(row)
             if seq is not None:
                 row["seq"] = seq
-            if fault:
+            if fault and not short:
                 require(response.status == 503, "staging fault query did not yield HTTP 503")
             else:
                 require(response.status == (206 if kind == "range" else 200), f"unexpected HTTP {response.status}")
@@ -103,11 +108,20 @@ def capture(edge, origin, browser_origin, staging):
                 require(row["cors"], "missing CORS for supplied browser origin")
                 if kind == "range":
                     row["content_range"] = response.getheader("Content-Range")
-                if kind == "segment":
+                if short:
+                    row["declared_bytes"] = declared
+                elif kind == "segment":
                     row["ms"], row["peak"] = pcm(body, elapsed)
             return row, body
         finally:
             conn.close()
+
+    def recover(name, seq, via):
+        attempt, prefix = request("edge", "segment", name, seq, fault=True)
+        _, full = request(via, "segment", name, seq)
+        if "declared_bytes" in attempt:
+            require(len(full) == attempt["declared_bytes"] and full.startswith(prefix),
+                    "recovered segment differs from interrupted transfer")
 
     # This synthetic feed writes one immutable filename per media sequence.
     # A sliding window may repeat the same pair, but cannot rename or recycle it.
@@ -146,8 +160,7 @@ def capture(edge, origin, browser_origin, staging):
     partial, sample = request("edge", "range", names[-2], last - 1)
     require(len(sample) == 32 and sample == full[:32] and len(full) > len(sample)
             and partial["content_range"] == f"bytes 0-31/{len(full)}", "range does not match full segment")
-    request("edge", "segment", names[-1], last, fault=True)
-    request("edge", "segment", names[-1], last)
+    recover(names[-1], last, "edge")
     previous_first = first
     for _ in range(8):
         time.sleep(min(target, 2))
@@ -157,8 +170,7 @@ def capture(edge, origin, browser_origin, staging):
         previous_first = first
         if first + len(names) > last + 1:
             name = names[last + 1 - first]
-            request("edge", "segment", name, last + 1, fault=True)
-            request("origin", "segment", name, last + 1)
+            recover(name, last + 1, "origin")
             return {"source": "bunny-staging" if staging else "simulation", "requests": rows}
     raise ValueError("live playlist did not advance within eight refreshes")
 

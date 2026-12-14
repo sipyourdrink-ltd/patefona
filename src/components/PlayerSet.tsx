@@ -9,6 +9,7 @@ import { useOscillograph, useGalvoNeedle } from "../lib/useInstruments";
 import type { Playback } from "../views/AirView";
 import { YouTubeFrame } from "./YouTubeFrame";
 import { RearPanel } from "./RearPanel";
+import { radioButtonProps } from "./radioButtonProps";
 
 type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
@@ -84,13 +85,13 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           {playback.hardware ? <SystemAudioControls prefs={prefs} playback={playback} /> : <>
           <div className="ctl"><div className="ctl__label">{s.lamp}</div><div className="lamp__opts" role="radiogroup" aria-label={s.lamp}>
             {(hlsChannel ? ["clean", "am"] as const : ["clean", "warm", "am"] as const).map((mode) =>
-              <button key={mode} type="button" role="radio" aria-checked={(audioChannel || hlsChannel) && signal.lamp === mode}
+              <button key={mode} type="button" {...radioButtonProps((audioChannel || hlsChannel) && signal.lamp === mode)}
                 disabled={hlsChannel ? mode === "am" && !tv.amAvailable : !audioChannel || mode === "am" && !radio.dspAvailable}
                 onClick={() => signal.setTone(mode)}>{s[`lamp_${mode}`]}</button>)}
             {hlsChannel && tv.amFallback && <small role="status">{s.toneAmFallback}</small>}
           </div></div>
           <div className="ctl"><div className="ctl__label">{s.bg}</div><div className="bg__opts" role="radiogroup" aria-label={s.bgAria}>
-            {([["off", "off"], ["my_room", "room"], ["living_room", "living"], ["cafe", "cafe"]] as const).map(([mode, key]) => <button key={mode} type="button" role="radio" aria-checked={(audioChannel || hlsChannel) && signal.bgMode === mode} disabled={(!audioChannel && !hlsChannel) || mode !== "off" && !signal.dspAvailable} onClick={() => signal.setBackgroundMode(mode)}>{s[`bg_${key}`]}</button>)}
+            {([["off", "off"], ["my_room", "room"], ["living_room", "living"], ["cafe", "cafe"]] as const).map(([mode, key]) => <button key={mode} type="button" {...radioButtonProps((audioChannel || hlsChannel) && signal.bgMode === mode)} disabled={(!audioChannel && !hlsChannel) || mode !== "off" && !signal.dspAvailable} onClick={() => signal.setBackgroundMode(mode)}>{s[`bg_${key}`]}</button>)}
           </div></div>
           <div className="ctl ctl--volume"><div className="ctl__label">{s.volume}</div>
             <Slider.Root className="slider" value={[Math.round(radio.volume * 100)]} onValueChange={([value]) => radio.setVolume(value / 100)} max={100} step={1} title={s.volume}>

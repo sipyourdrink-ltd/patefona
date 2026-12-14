@@ -6,6 +6,7 @@ import type { Prefs } from "../lib/usePreferences";
 import { I18N } from "../lib/i18n-full.ts";
 import { cn } from "../lib/cn";
 import type { Playback } from "../views/AirView";
+import { radioButtonProps } from "./radioButtonProps";
 import SydIcon from "./SydIcon";
 
 export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playback: Playback; onTvLayout: () => void }) {
@@ -34,7 +35,7 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
           <SydIcon className="icon" size={18} name={engaged ? "pause-fill" : "play-fill"} /> {engaged ? s.pause : s.tuneIn}
         </button>
         <div className="seg seg--lg" role="radiogroup" aria-label={s.channelAria}>
-          {(["tv", "tv1948", "radio", "kids"] as const).map((channel) => <button type="button" role="radio" key={channel} aria-checked={prefs.channel === channel} onClick={() => prefs.setChannel(channel)}>{s[channel]}</button>)}
+          {(["tv", "tv1948", "radio", "kids"] as const).map((channel) => <button type="button" key={channel} {...radioButtonProps(prefs.channel === channel)} onClick={() => prefs.setChannel(channel)}>{s[channel]}</button>)}
         </div>
       </div>
       <div className="onair__now" aria-live="polite" aria-atomic="true">

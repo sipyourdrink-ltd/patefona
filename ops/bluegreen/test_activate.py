@@ -53,6 +53,49 @@ def bundle(files, sha=NEW, previous=OLD, mutate=lambda entries: None):
     return stream
 
 
+class PublicProbeTest(unittest.TestCase):
+    def test_probe_identifies_itself_and_hashes_the_public_response(self):
+        body = b"published worker"
+
+        def open_request(request, timeout):
+            self.assertEqual(request.get_method(), "GET")
+            prefix = "https://patefona.com/sw.js?release_probe="
+            self.assertTrue(request.full_url.startswith(prefix))
+            self.assertEqual(release.uuid.UUID(request.full_url[len(prefix):]).version, 4)
+            self.assertEqual(request.get_header("User-agent"),
+                             "Patefona-release-verifier/1 (+https://github.com/sipyourdrink-ltd/patefona)")
+            self.assertEqual(request.get_header("Cache-control"), "no-cache")
+            self.assertEqual(request.get_header("Accept-encoding"), "identity")
+            self.assertEqual(timeout, 8)
+            response = io.BytesIO(body)
+            response.status = 200
+            response.geturl = lambda: request.full_url
+            return response
+
+        with patch.object(release.urllib.request, "urlopen", side_effect=open_request) as opened:
+            self.assertEqual(release.http_get("/sw.js"), release.digest(body))
+        self.assertEqual(opened.call_count, 1)
+
+    def test_refusals_and_redirected_responses_still_fail(self):
+        for status, redirected in ((403, False), (404, False), (404, True), (200, True)):
+            with self.subTest(status=status, redirected=redirected):
+                def open_request(request, timeout):
+                    url = "https://elsewhere.example/sw.js" if redirected else request.full_url
+                    if status != 200:
+                        raise release.urllib.error.HTTPError(url, status, "test response", {}, None)
+                    response = io.BytesIO(b"worker")
+                    response.status = status
+                    response.geturl = lambda: url
+                    return response
+
+                with patch.object(release.urllib.request, "urlopen", side_effect=open_request):
+                    if status == 404 and not redirected:
+                        self.assertIsNone(release.http_get("/assets/__pf_missing__.js"))
+                    else:
+                        with self.assertRaises((release.urllib.error.HTTPError, ValueError)):
+                            release.http_get("/sw.js")
+
+
 class ActivationTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

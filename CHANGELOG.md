@@ -2,6 +2,11 @@
 
 Each entry describes the [source kit](docs/kit-release.md). See [GitHub Releases](https://github.com/sipyourdrink-ltd/patefona/releases) for published tags and downloads.
 
+## 1.0.4
+
+- **HLS verification.** Recover interrupted synthetic transfers through an edge retry and origin fallback for the same segment. Count partial response bytes once and reject incomplete or inconsistent recovery receipts. The Bunny staging trial remains separate.
+- **Release verification.** Identify public receiver probes with an explicit Patefona user agent while retaining HTTPS, response hashes, routing checks and fail-closed behavior.
+
 ## 1.0.3
 
 - **Seasonal presentation.** Remove Hanukkah navigation and automatic receiver decorations, including stale preview links. Keep the historical exhibition at its direct URL without festive decorations by default.

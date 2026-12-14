@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "2dd9128cf445fbde4c519ce042c3e2d7fcd0dfa255a64973d782209ce5628377",
+ "inputs_sha256": "d6eea09bdd4eeec52b12a18e5a366acb921cd3779856d08892f3de8d780ec572",
  "playlists": [
   {
    "about": "«Двенадцать стульев»",
@@ -12486,7 +12486,7 @@
    "channel": "Mariinsky Theatre",
    "dur": 593,
    "embeddable": true,
-   "playable": true,
+   "playable": false,
    "title": "Левша"
   },
   "Iqu_51trOVI": {

@@ -83,7 +83,8 @@ if [ "$PRUNE_SITE" = 1 ]; then SITE_SYNC=("${R[@]}" "${HOST_OWNED[@]}"); fi
 if [ "$SITE_UI" = 1 ]; then
   "${SITE_SYNC[@]}" --exclude 'test_*.mjs' --exclude 'tools/' "$APP/site/" "$HOST:$DEST/site/"
 else
-  "${SITE_SYNC[@]}" "$APP/site/data/" "$HOST:$DEST/site/data/"
+  # Transfer the directory itself so /data/... exclusions stay anchored at the site root.
+  "${SITE_SYNC[@]}" "$APP/site/data" "$HOST:$DEST/site/"
   [ -d "$APP/site/jingles" ] && "${P[@]}" "$APP/site/jingles/" "$HOST:$DEST/site/jingles/"
 fi
 if [ "$SITE_ONLY" = 1 ]; then

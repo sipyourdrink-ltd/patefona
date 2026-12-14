@@ -2,6 +2,12 @@
 
 Each entry describes the [source kit](docs/kit-release.md). See [GitHub Releases](https://github.com/sipyourdrink-ltd/patefona/releases) for published tags and downloads.
 
+## 1.0.5
+
+- **TV catalogue.** Withdraw the specific Mariinsky Theatre recording of «Левша» from automatic playback. Keep its archive entry and published schedule history; the catalogue builder preserves the exclusion after fresh availability checks.
+- **MCP schedule.** Observe current recording availability, including atomic catalogue updates. Report withdrawn current slots as unavailable with the next music start time, and omit unavailable recordings from upcoming playback without moving later slots.
+- **Deployment.** Preserve host-owned catalogues and schedules when synchronizing only site data, including pruning mode.
+
 ## 1.0.4
 
 - **HLS verification.** Recover interrupted synthetic transfers through an edge retry and origin fallback for the same segment. Count partial response bytes once and reject incomplete or inconsistent recovery receipts. The Bunny staging trial remains separate.

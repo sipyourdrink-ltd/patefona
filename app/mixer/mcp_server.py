@@ -218,6 +218,7 @@ class ArchiveStore:
         self.credits: list[dict] = []
         self.credit_by_norm: dict[str, dict] = {}
         self._example_days: list[dict] | None = None
+        self._tv_catalog: tuple[tuple[int, ...], frozenset[str]] | None = None
 
     @staticmethod
     def norm_rec(s: str) -> str:
@@ -293,6 +294,39 @@ class ArchiveStore:
         self._example_days = list(_rot.replay(inp, ep + datetime.timedelta(days=1)))
         return self._example_days
 
+    def _playable_ids(self, catalog: Path) -> frozenset[str]:
+        # Availability can change without a new schedule, input digest or archive.
+        # Read the identity and data from the same open file across atomic replacements.
+        try:
+            with self._lock, catalog.open("rb") as src:
+                st = os.fstat(src.fileno())
+                stamp = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+                if self._tv_catalog and self._tv_catalog[0] == stamp:
+                    return self._tv_catalog[1]
+                data = json.load(src)
+                if not isinstance(data, dict) or not isinstance(data.get("videos"), dict):
+                    return frozenset()
+                playable = frozenset(
+                    vid for vid, video in data["videos"].items()
+                    if isinstance(video, dict) and vid != "8HLUpWIW860"  # also retired in the TV player's automatic queue
+                    and video.get("playable") is not False and video.get("embeddable") is not False
+                )
+                self._tv_catalog = stamp, playable
+                return playable
+        except (OSError, ValueError):
+            return frozenset()
+
+    def _available_slots(self, catalog: Path, current: dict, upcoming: list[dict]) -> tuple[dict, list[dict]]:
+        playable = self._playable_ids(catalog)
+
+        def admitted(item: dict) -> bool:
+            return item.get("k") != "music" or item.get("ref") in playable
+
+        if not admitted(current):
+            # The frozen slot still owns this time. Never advance the next recording.
+            current = {"k": "unavailable", "t": current["t"], "d": current["d"], "p": current.get("p", "")}
+        return current, [item for item in upcoming if admitted(item)]
+
     def schedule_at(self, ts: float) -> tuple[dict | None, list[dict]]:
         """Returns (current_slot_info, upcoming_items) around unix timestamp `ts`."""
         self.ensure()
@@ -316,7 +350,7 @@ class ArchiveStore:
             upcoming = list(items[lo + 1 :])
             if len(fb_days) > 1 and day is fb_days[0]:
                 upcoming.extend(fb_days[1].get("items", []))
-            return items[lo], upcoming
+            return self._available_slots(_EXAMPLE_CATALOG, items[lo], upcoming)
         idx = json.loads(idx_p.read_text(encoding="utf-8"))
         days = idx.get("days", [])
         cur_day_meta = next((d for d in days if d["start"] <= ts < d["end"]), None)
@@ -349,7 +383,7 @@ class ArchiveStore:
             nx_p = self.site_dir / "data" / "schedule" / f"{nx_meta['date']}.json"
             if nx_p.exists():
                 upcoming.extend(json.loads(nx_p.read_text(encoding="utf-8")).get("items", []))
-        return cur, upcoming
+        return self._available_slots(self.site_dir / "data/catalog.json", cur, upcoming)
 
 
 STORE = ArchiveStore()
@@ -388,7 +422,8 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
     sched_payload = None
     if cur_it:
         scene_id = cur_it.get("s")
-        if (cur_it.get("k") == "jingle" or scene_id not in STORE.scene_by_id) and upcoming:
+        unavailable = cur_it.get("k") == "unavailable"
+        if not unavailable and (cur_it.get("k") == "jingle" or scene_id not in STORE.scene_by_id) and upcoming:
             nxt_music = next((x for x in upcoming if x.get("k") != "jingle" and x.get("s") in STORE.scene_by_id), None)
             if nxt_music:
                 scene_id = nxt_music.get("s")
@@ -409,6 +444,11 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
             "quote": (sc.get("en", {}).get("scene") or sc.get("scene")) if sc else None,
             "grade": sc.get("grade") if sc else None,
         }
+        if unavailable:
+            cue = next((it for it in upcoming if it.get("k") == "music"), None)
+            sched_payload["nextMusicStartsAtUtc"] = (
+                datetime.datetime.fromtimestamp(cue["t"], datetime.timezone.utc).isoformat() if cue else None
+            )
 
     # The geo alias resolves for the mixer host, not the requested broadcast.
     np_url = os.environ.get("PATEFONA_NOWPLAYING_URL", f"https://patefona.com/nowplaying-{region}.json")
@@ -791,7 +831,7 @@ def tool_get_schedule(args: dict, now_ts: float | None = None) -> dict:
     for it in seq:
         if not it or it["t"] > horizon:
             break
-        if it.get("k") == "jingle":
+        if it.get("k") in ("jingle", "unavailable"):
             continue
         pid = it.get("p", "")
         if prog_filter and pid != prog_filter:
@@ -1279,7 +1319,7 @@ TOOLS_SPEC = [
     {
         "name": "now_playing",
         "title": "Now Playing on Patefona",
-        "description": "Returns the live track on Radio (EU or World pre-1926 recordings), EMPTY-V: 1948 (late-1940s KVN-49 kinescope), and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds).",
+        "description": "Returns the live track on Radio (EU or World pre-1926 recordings), EMPTY-V: 1948 (late-1940s KVN-49 kinescope), and the current deterministic literary broadcast slot (book, author, chapter, quote, remaining seconds). Unavailable music slots report slotKind 'unavailable' and nextMusicStartsAtUtc when known.",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",
@@ -1347,7 +1387,7 @@ TOOLS_SPEC = [
     {
         "name": "get_schedule",
         "title": "Get Broadcast Schedule",
-        "description": "Returns upcoming deterministic literary broadcast slots and programme blocks over the next N hours.",
+        "description": "Returns upcoming deterministic literary broadcast slots and programme blocks over the next N hours. Unavailable recordings are omitted without shifting later start times.",
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
         "inputSchema": {
             "type": "object",

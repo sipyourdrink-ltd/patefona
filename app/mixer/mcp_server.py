@@ -1420,7 +1420,7 @@ RESOURCES_SPEC = [
     {
         "uri": "patefona://streams.m3u",
         "name": "Patefona Combined Streams Playlist (.m3u)",
-        "description": "Direct M3U playlist with Radio (Valve, Clean, World PD), EMPTY-V: 1948 audio and KVN-49 video.",
+        "description": "Warm and clean feeds for Radio, World and Music Box 0+, plus EMPTY-V: 1948 audio and KVN-49 video.",
         "mimeType": "audio/x-mpegurl",
     },
 ]
@@ -1451,8 +1451,14 @@ def default_m3u_text() -> str:
         "https://patefona.com/radio-warm.mp3\n"
         "#EXTINF:-1,Patefona — Radio · Clean (128k MP3)\n"
         "https://patefona.com/radio.mp3\n"
-        "#EXTINF:-1,Patefona — Radio (World) · Pre-1926 recordings (128k MP3)\n"
+        "#EXTINF:-1,Patefona — Radio (World) · Pre-1926 recordings · Valve / Warm (128k MP3)\n"
         "https://patefona.com/radio-world-warm.mp3\n"
+        "#EXTINF:-1,Patefona — Radio (World) · Pre-1926 recordings · Clean (128k MP3)\n"
+        "https://patefona.com/radio-world.mp3\n"
+        "#EXTINF:-1,Patefona — Music Box 0+ · Valve / Warm (128k MP3)\n"
+        "https://patefona.com/radio-kids-warm.mp3\n"
+        "#EXTINF:-1,Patefona — Music Box 0+ · Clean (128k MP3)\n"
+        "https://patefona.com/radio-kids.mp3\n"
         "#EXTINF:-1,Patefona — EMPTY-V: 1948 · Audio only (128k AAC HLS)\n"
         "https://tv.patefona.com/tv/audio.m3u8\n"
         "#EXTINF:-1,Patefona — EMPTY-V: 1948 · KVN-49 Kinescope Video (4:3 HLS)\n"

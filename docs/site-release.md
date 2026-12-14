@@ -1,5 +1,7 @@
 # Patefona frontend release
 
+For the full source distribution, see [Patefona Broadcast Kit releases](kit-release.md).
+
 **Actions → Deploy React site (maintainers) → Run workflow**, branch **main**.
 A push, merge, tag or scheduled job cannot start this workflow. It ships only the
 React frontend. Radio, schedules, catalogs, TV, hosted media, nginx and Docker

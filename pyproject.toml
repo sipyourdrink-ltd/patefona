@@ -23,4 +23,5 @@ pythonpath = [
   "app/radio",
   "app/mixer",
   "app/deploy",
+  ".",
 ]

@@ -1,6 +1,7 @@
 import type { Prefs } from "../lib/usePreferences";
 import type { Playback } from "../views/AirView";
 import { I18N } from "../lib/i18n-full";
+import { radioButtonProps } from "./radioButtonProps";
 
 type Props = { prefs: Prefs; playback: Playback; compact?: boolean };
 
@@ -25,7 +26,7 @@ export function SystemAudioControls({ prefs, playback, compact }: Props) {
       ) : (
         <div className="lamp__opts" role="radiogroup" aria-label={s.lamp}>
           {(["clean", alternate] as const).map(tone => (
-            <button key={tone} type="button" role="radio" aria-checked={signal.lamp === tone}
+            <button key={tone} type="button" {...radioButtonProps(signal.lamp === tone)}
               disabled={tone === "am" && !tv.amAvailable} onClick={() => signal.setTone(tone)}>
               {s[`lamp_${tone}`]}
             </button>

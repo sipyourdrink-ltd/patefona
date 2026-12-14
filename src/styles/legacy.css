@@ -633,6 +633,8 @@
 .ctl--volume:hover .slider__thumb { transform: scale(1.15); }
 .vol-readout { font: 700 var(--fs-xs)/1 var(--mono); color: var(--room-ink-2); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
 @media (any-pointer: coarse) {
+  /* Catch taps rounded past either end without changing the width Radix uses for values. */
+  .slider::before { content: ""; position: absolute; inset: 0 -1px; }
   /* Keep taps at the rail's high end outside the browser's nearby mute-button target. */
   .vol-readout { margin-inline-start: var(--s-3); }
 }

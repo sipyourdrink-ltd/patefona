@@ -1,6 +1,7 @@
 """Exercise dispatch policy and real packaging without a network or credentials."""
 import io
 from pathlib import Path
+import re
 
 import pytest
 
@@ -72,6 +73,15 @@ def test_receiver_must_confirm_the_pair():
     for change in [dict(previous=NEW), dict(active=OLD), dict(verified="true"), dict(verified=False)]:
         with pytest.raises(ValueError):
             gate.verify_receipt(good | change, NEW, OLD)
+
+
+def test_nginx_hides_receiver_state_but_keeps_public_paths():
+    config = (Path(__file__).resolve().parents[2] / "app/deploy/nginx.conf").read_text()
+    denied = tuple(re.findall(r"(?m)^\s*location\s+\^~\s+(\S+)\s*\{\s*return\s+404;\s*\}", config))
+    for name in (activate.CURRENT, f"{activate.RELEASES}/{OLD}/release.json", ".pf-lock", ".pf-next-test"):
+        assert f"/{name}".startswith(denied), name
+    for name in (*activate.MUTABLE, ".well-known/mcp.json", "assets/main-12345678.js", "air", "studio"):
+        assert not f"/{name}".startswith(denied), name
 
 
 def test_reproducible_package_excludes_data_and_path_dependent_sourcemaps(tmp_path):

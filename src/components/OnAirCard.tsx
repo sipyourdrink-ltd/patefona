@@ -12,7 +12,7 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
   const { broadcast: { now, loading, error: metadataError }, engaged, status } = playback;
   const [reportOpen, setReportOpen] = useState(false);
   const channelCopy = prefs.channel === "radio" ? s.playingRadio : prefs.channel === "kids" ? s.playingKids : prefs.channel === "tv1948" ? s.playingTv1948 : s.playingTv;
-  const playbackCopy = status === "playing" ? channelCopy : status === "loading" || status === "reconnecting" ? s.tuning : status === "paused" ? s.pausedNote : s[prefs.channel];
+  const playbackCopy = status === "playing" ? channelCopy : status === "loading" ? s.tuning : status === "paused" ? s.pausedNote : s[prefs.channel];
   const failureCopy = prefs.channel === "kids" ? s.kidsOff : prefs.channel === "tv1948" ? s.tv1948Off : s.radioOff;
   const reportUrl = (category: string) => {
     const url = new URL("https://github.com/sipyourdrink-ltd/patefona/issues/new");
@@ -43,8 +43,8 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
         {now?.book && <p className="scene__book">{now.book}</p>}
         {now?.licence && <div className="licence">{now.licenceUrl ? <a className="licence-badge" href={now.licenceUrl} target="_blank" rel="noopener noreferrer">{now.licence}</a> : <span className="licence-badge">{now.licence}</span>} <Link to="/credits">{s.credits}</Link></div>}
         {now?.hash && <p className="meta"><code>#{now.hash.slice(0, 12)}</code></p>}
-        {(status === "loading" || status === "reconnecting") && <p className="notice is-loading" role="status">{s.tuning}…</p>}
-        {playback.error && <p className="notice is-error" role="alert">{prefs.channel === "tv" ? playback.error : failureCopy}</p>}
+        {(status === "loading" || status === "reconnecting") && <p className="notice is-loading" role="status">{status === "reconnecting" ? s.reconnecting : s.tuning}…</p>}
+        {status !== "reconnecting" && playback.error && <p className="notice is-error" role="alert">{prefs.channel === "tv" ? playback.error : failureCopy}</p>}
         {metadataError && <p className="notice is-error" role="status">{metadataError}</p>}
       </div>
       <div className="onair__tools">

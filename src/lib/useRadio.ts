@@ -633,7 +633,7 @@ class RadioController {
     this.finishFade();
     this.activeUrl = "";
     releaseAudio(this.audio);
-    this.update({ status, error });
+    this.update({ status, error, amFallback: false });
     this.route();
     window.clearTimeout(this.suspend);
     if (this.graph) {

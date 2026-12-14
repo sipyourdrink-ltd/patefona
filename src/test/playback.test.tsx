@@ -9,6 +9,8 @@ import { useOscillograph, useGalvoNeedle } from "../lib/useInstruments";
 import type { Channel } from "../lib/usePreferences";
 import { AirView } from "../views/AirView";
 import type { Prefs } from "../lib/usePreferences";
+import { I18N } from "../lib/i18n-full";
+import { makePrefs, renderRoute } from "./helpers";
 
 type Deck = HTMLAudioElement & { progress: number; isPaused: boolean; readiness: number; play: ReturnType<typeof vi.fn> };
 let decks: Deck[];
@@ -791,6 +793,59 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.lamp).toBe("am");
     expect(result.current.amFallback).toBe(false);
   });
+  it.each(["tv", "tv1948"] as const)("clears the AM notice across a paused round trip through %s", async channel => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result, rerender } = renderHook(({ channel }: { channel: Channel }) =>
+      useRadio(channel, channel === "radio"), { initialProps: { channel: "radio" as Channel } });
+    await act(() => result.current.play());
+    act(() => result.current.setTone("clean"));
+    decks[0].play.mockRejectedValueOnce(new DOMException("AM unavailable", "NotSupportedError"));
+    await act(async () => result.current.setTone("am"));
+    await act(() => vi.advanceTimersByTimeAsync(600));
+    expect(result.current).toMatchObject({ status: "playing", lamp: "clean", amFallback: true });
+    rerender({ channel });
+    rerender({ channel: "radio" });
+    expect(result.current).toMatchObject({ status: "paused", lamp: "clean", amFallback: false });
+    expect(decks[0].hasAttribute("src")).toBe(false);
+    await act(() => result.current.play());
+    expect(result.current).toMatchObject({ status: "playing", lamp: "clean", amFallback: false });
+    expect(decks[0].getAttribute("src")).toBe("/radio.mp3");
+  });
+  it("announces recovery from an AM failure and alerts if the plain stream also runs out of retries", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new Error("No metadata"))));
+    const s = I18N.ru;
+    const { container } = renderRoute(<AirView prefs={makePrefs({ lang: "ru" })} />, "/air");
+    const card = within(container.querySelector<HTMLElement>(".onair--card")!);
+    const controls = within(container.querySelector<HTMLElement>(".system-audio")!);
+    await act(async () => { fireEvent.click(card.getByRole("button", { name: s.tuneIn })); });
+    const deck = decks[0];
+    deck.play.mockRejectedValueOnce(new DOMException("AM unavailable", "NotSupportedError"));
+    deck.play.mockImplementation(async () => {
+      Object.defineProperty(deck, "error", { configurable: true, value: { code: 2, message: "Network failure" } });
+      deck.dispatchEvent(new Event("error"));
+    });
+    const am = controls.getByRole("radio", { name: s.lamp_am });
+    am.focus();
+    await act(async () => { fireEvent.click(am); });
+    expect(am).toHaveFocus();
+    expect(controls.getByRole("status")).toHaveTextContent(s.radioAmFallback);
+    expect(card.queryByRole("alert")).toBeNull();
+    expect(card.getByText("Подключаемся снова…")).toHaveAttribute("role", "status");
+    expect(card.getByText(s.netError)).toHaveAttribute("role", "status");
+    expect(card.getByRole("button", { name: s.pause })).toHaveAttribute("aria-busy", "true");
+    for (const delay of [600, 1_500, 3_000, 6_000, 10_000, 15_000]) {
+      await act(() => vi.advanceTimersByTimeAsync(delay - 1));
+      expect(card.queryByRole("alert")).toBeNull();
+      await act(() => vi.advanceTimersByTimeAsync(1));
+    }
+    expect(deck.play).toHaveBeenCalledTimes(8);
+    expect(card.getByRole("alert")).toHaveTextContent(s.radioOff);
+    expect(card.getByRole("button", { name: s.tuneIn })).toHaveAttribute("aria-busy", "false");
+    expect(controls.queryByRole("status")).toBeNull();
+  });
   it("ignores a late native AM playing event while Kids is still buffering", async () => {
     vi.useFakeTimers();
     native("iPhone", "iPhone Safari", 1);
@@ -843,6 +898,8 @@ describe("radio AM without Web Audio", () => {
     expect(loads[0].source).toBe("/radio-am");
     act(() => { deck.dispatchEvent(new Event("ended")); });
     expect(status()).toBe("reconnecting");
+    expect(card.queryByRole("alert")).toBeNull();
+    expect(card.getByText("Reconnecting…")).toHaveAttribute("role", "status");
     trace("AM ended before the first frame");
     await act(() => vi.advanceTimersByTimeAsync(600));
     expect(loads.map(load => load.source)).toEqual(["/radio-am", "/radio-am"]);

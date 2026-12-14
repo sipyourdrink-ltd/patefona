@@ -1,5 +1,5 @@
 import { HanukkahDecor } from "../components/HanukkahDecor";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import * as Popover from "@radix-ui/react-popover";
 import type { Prefs } from "../lib/usePreferences";
@@ -13,19 +13,10 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
   const s = I18N[prefs.lang];
   const { broadcast: { now, loading, error: metadataError }, engaged, status } = playback;
   const [reportOpen, setReportOpen] = useState(false);
+  const reportHintId = useId();
   const channelCopy = prefs.channel === "radio" ? s.playingRadio : prefs.channel === "kids" ? s.playingKids : prefs.channel === "tv1948" ? s.playingTv1948 : s.playingTv;
   const playbackCopy = status === "playing" ? channelCopy : status === "loading" || status === "reconnecting" ? s.tuning : status === "paused" ? s.pausedNote : s[prefs.channel];
   const failureCopy = prefs.channel === "kids" ? s.kidsOff : prefs.channel === "tv1948" ? s.tv1948Off : s.radioOff;
-  const reportUrl = (category: string) => {
-    const url = new URL("https://github.com/sipyourdrink-ltd/patefona/issues/new");
-    const ua = navigator.userAgent;
-    const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Other";
-    const os = /iP(?:hone|ad|od)/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "Other";
-    url.searchParams.set("title", `[Broadcast] ${category}`);
-    const programme = now?.program ? `Programme: ${now.program}\n` : "";
-    url.searchParams.set("body", `Category: ${category}\nChannel: ${prefs.channel}\n${programme}Track: ${now?.title || "—"}\nReference: ${now?.ref || now?.videoId || "—"}\nHash: ${now?.hash || "—"}\nTone: ${playback.radio.lamp}\nBackground: ${playback.radio.bgMode}\nBrowser: ${browser}\nOS: ${os}\nTime: ${new Date().toISOString()}\n`);
-    return url.href;
-  };
   return (
     <section className="onair onair--card" aria-busy={loading} aria-labelledby="onair-program">
       <div className="onair__head"><div className="eyebrow">{s.onairNow}{now?.time && ` · ${now.time}`}</div><span className={cn("stamp", status === "playing" ? "stamp--live" : "stamp--paused")}>{status === "playing" ? s.live : status === "paused" ? s.paused : s.now}</span></div>
@@ -53,12 +44,18 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
         <button type="button" className="btn btn--ghost" onClick={onTvLayout}>{s.tvAria}</button>
         <Popover.Root open={reportOpen} onOpenChange={setReportOpen}>
           <Popover.Trigger asChild><button type="button" className="report-trigger" aria-expanded={reportOpen}><FlagIcon /> {s.reportBtn}</button></Popover.Trigger>
-          <Popover.Portal><Popover.Content className="report-pop" sideOffset={6} collisionPadding={8}>
-            <div className="report-pop__head"><div className="report-pop__lead">{s.reportWhy}</div><Popover.Close className="icon-btn report-pop__close" aria-label={s.reportCloseAria}><SydIcon className="icon" size={16} name="x" /></Popover.Close></div>
-            <div className="report-pop__chips" aria-label={s.reportCatAria}>
-              {(["repeat", "level", "track", "other"] as const).map((category) => <a className="chip" key={category} href={reportUrl(s[`reportCat_${category}`])} target="_blank" rel="noopener noreferrer">{s[`reportCat_${category}`]}</a>)}
-            </div><Popover.Arrow />
-          </Popover.Content></Popover.Portal>
+          <Popover.Portal>
+            <Popover.Content className="report-pop" sideOffset={6} collisionPadding={8} aria-label={s.reportBtn}>
+              <div className="report-pop__head">
+                <div className="report-pop__lead" id={reportHintId}>{s.reportPublicHint}</div>
+                <Popover.Close className="icon-btn report-pop__close" aria-label={s.reportCloseAria}><SydIcon className="icon" size={16} name="x" /></Popover.Close>
+              </div>
+              <a className="btn btn--primary report-pop__send" aria-describedby={reportHintId}
+                href="https://github.com/sipyourdrink-ltd/patefona/issues/new?template=broadcast.yml"
+                target="_blank" rel="noopener noreferrer">{s.reportOpenForm}</a>
+              <Popover.Arrow />
+            </Popover.Content>
+          </Popover.Portal>
         </Popover.Root>
       </div>
       <HanukkahDecor part="stamp" />

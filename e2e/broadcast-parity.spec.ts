@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { test, expect } from "./fixtures";
 
+const broadcastForm = "https://github.com/sipyourdrink-ltd/patefona/issues/new?template=broadcast.yml";
+
 test("Radio supplies the dial, standby card, report and TV-layout rail without requesting the video grid", async ({ page }) => {
   let program = "watched";
   const videoRequests: string[] = [];
@@ -21,8 +23,7 @@ test("Radio supplies the dial, standby card, report and TV-layout rail without r
   await expect(page.locator("#screenCard")).toContainText("Songs Under Surveillance");
   await expect(page.locator(".next__item")).toHaveCount(5);
   await page.locator(".report-trigger").click();
-  const report = new URL((await page.locator(".report-pop a").first().getAttribute("href"))!);
-  expect(report.searchParams.get("body")).toContain("Programme: watched");
+  await expect(page.getByRole("dialog").getByRole("link")).toHaveAttribute("href", broadcastForm);
   await page.keyboard.press("Escape");
   program = "";
   await page.clock.fastForward(16_000);
@@ -31,9 +32,34 @@ test("Radio supplies the dial, standby card, report and TV-layout rail without r
   expect(videoRequests).toEqual([]);
 });
 
-for (const { lang, channel, closeLabel } of [
-  { lang: "ru", channel: "kids", closeLabel: "Закрыть форму сигнала" },
-  { lang: "en", channel: "radio", closeLabel: "Close report form" },
+test("keyboard feedback opens the blank GitHub form without sending player context", async ({ page, context }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "userAgent", { value: "Mozilla/5.0 (Windows NT 10.0) Firefox/130.0" });
+  });
+  // Intercept the new tab's first request. The fixture supplies a programme, track, reference, hash and time.
+  await context.route("https://github.com/**", route => route.fulfill({ contentType: "text/plain", body: "Offline fixture" }));
+  await page.goto("/air?lang=en&channel=radio");
+  await expect(page.locator(".onair__music")).toContainText("Smoke test orchestra");
+  await page.locator(".report-trigger").press("Enter");
+  const report = page.getByRole("dialog");
+  const link = report.getByRole("link");
+  await expect(link).toHaveCount(1);
+  await expect(link).toHaveAttribute("href", broadcastForm);
+  await expect(report.getByRole("button", { name: "Close report form" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(link).toBeFocused();
+  const outgoing = context.waitForEvent("request", request => request.url().startsWith("https://github.com/"));
+  await page.keyboard.press("Enter");
+  const request = await outgoing;
+  expect(request.url()).toBe(broadcastForm);
+  expect(request.method()).toBe("GET");
+  expect(request.postData()).toBeNull();
+  expect(await request.headerValue("referer")).toBeNull();
+});
+
+for (const { lang, channel, closeLabel, action, warning } of [
+  { lang: "ru", channel: "kids", closeLabel: "Закрыть форму сигнала", action: "Открыть форму на GitHub", warning: "Обращения на GitHub видны всем. Не указывайте названия, время и личные данные." },
+  { lang: "en", channel: "radio", closeLabel: "Close report form", action: "Open GitHub form", warning: "GitHub issues are public. Leave out titles, times and personal details." },
 ]) {
   test(`report close is reachable at 390px for ${lang} ${channel}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -43,6 +69,12 @@ for (const { lang, channel, closeLabel } of [
 
     const report = page.getByRole("dialog");
     const close = report.getByRole("button", { name: closeLabel, exact: true });
+    const link = report.getByRole("link", { name: action, exact: true });
+    await expect(report.getByText(warning, { exact: true })).toBeVisible();
+    await expect(link).toHaveAccessibleDescription(warning);
+    await expect(link).toHaveAttribute("href", broadcastForm);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
     await expect(report).toBeInViewport({ ratio: 1 });
     await expect(close).toBeInViewport({ ratio: 1 });
     await expect(close.locator('svg[aria-hidden="true"][focusable="false"] path').first()).toBeVisible();
@@ -57,7 +89,7 @@ for (const { lang, channel, width, height, title, side } of [
   { lang: "en", channel: "radio", width: 320, height: 640, title: "Offline example", side: "bottom" },
   { lang: "ru", channel: "kids", width: 390, height: 844, title: "Smoke test orchestra — Pictures at an Exhibition", side: "top" },
 ]) {
-  test(`report categories stay above the player for ${lang} ${channel} at ${width}px opening ${side}`, async ({ page }) => {
+  test(`report link stays above the player for ${lang} ${channel} at ${width}px opening ${side}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.route(/\/nowplaying[^/]*\.json(?:\?.*)?$/, route => route.fulfill({
       json: { t: Math.floor(Date.now() / 1000), title, p: "jazz", ref: "offline" },
@@ -67,24 +99,25 @@ for (const { lang, channel, width, height, title, side } of [
     await page.evaluate(() => document.fonts.ready);
     const trigger = page.locator(".report-trigger");
     const report = page.getByRole("dialog");
-    const links = report.getByRole("link");
+    const link = report.getByRole("link");
 
     const checkPlacement = async (placement?: "top" | "bottom") => {
       await trigger.click();
       await expect(report).toHaveAttribute("data-side", placement ?? /^(top|bottom)$/);
-      await expect(links).toHaveCount(4);
-      await expect.poll(() => links.evaluateAll(categories => categories.map(link => {
-        const box = link.getBoundingClientRect();
+      await expect(link).toHaveCount(1);
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await expect.poll(() => link.evaluate(anchor => {
+        const box = anchor.getBoundingClientRect();
         const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-        return hit?.closest("a") === link;
-      }))).toEqual([true, true, true, true]);
+        return hit?.closest("a") === anchor;
+      })).toBe(true);
       await page.keyboard.press("Escape");
       await expect(report).toHaveCount(0);
       await expect(trigger).toBeFocused();
     };
 
     // At the natural scroll position, fonts and the now-playing card can
-    // change which way Radix opens. The four hit targets must work either way.
+    // change which way Radix opens. The link must work either way.
     await checkPlacement();
     if (side === "top") {
       // Keep the trigger above the mobile tabs with little room below it.

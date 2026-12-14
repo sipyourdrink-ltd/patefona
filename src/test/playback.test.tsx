@@ -654,7 +654,7 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.status).toBe("playing");
     expect(result.current.error).toBeNull();
   });
-  it("falls back to Clean when /radio-am does not start", async () => {
+  it("keeps Valve playing when the native /radio-am standby fails to start", async () => {
     vi.useFakeTimers();
     native("MacIntel", "Desktop Safari", 0);
     const { result } = renderHook(() => useRadio("radio"));

@@ -2,7 +2,6 @@ import React, { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { TopBar } from "./components/TopBar";
 import { AirView } from "./views/AirView";
-import { HanukkahProvider, HanukkahDecor } from "./components/HanukkahDecor";
 import { SiteFooter } from "./components/SiteFooter";
 import { usePreferences, type Lang } from "./lib/usePreferences";
 import { I18N } from "./lib/i18n-full";
@@ -132,10 +131,9 @@ export function App() {
   }, [location.hash, location.search, navigate]);
 
   return (
-    <HanukkahProvider active={airActive && !tvLayout} search={location.search} lang={prefs.lang}>
+    <>
       <a className="skip" href="#main">{copy.skip}</a>
       <TopBar prefs={prefs} studioAvailable={studioAvailable} />
-      <HanukkahDecor part="header" />
       <main id="main" className="pf-main" tabIndex={-1}>
         <AirView prefs={prefs} active={airActive} tvLayout={tvLayout} dedicatedTv={dedicatedTv} />
         <Suspense fallback={<div className="page skeleton" role="status" aria-busy="true">{UI_STATES[prefs.lang].loading}</div>}>
@@ -157,6 +155,6 @@ export function App() {
         </Suspense>
       </main>
       <SiteFooter prefs={prefs} studioAvailable={studioAvailable} />
-    </HanukkahProvider>
+    </>
   );
 }

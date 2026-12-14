@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { motion, useAnimationControls, useReducedMotion } from "framer-motion";
-import type { Lang, Prefs } from "../lib/usePreferences";
-import { cn } from "../lib/cn";
-import { DECORATION_PREF, decorationsHidden, Dreidel, hanukkahLights, Tubes } from "../components/HanukkahDecor";
+import { useLocation, useNavigate } from "react-router-dom";
+import type { Prefs } from "../lib/usePreferences";
+import { DECORATION_PREF, decorationsHidden, Dreidel, Tubes } from "../components/HanukkahDecor";
 import SydIcon from "../components/SydIcon";
+import "../styles/hanukkah.css";
 
 type ExhibitCopy = [title: string, story: string, action: string, firstResult: string, secondResult: string];
 
@@ -94,9 +95,17 @@ function useExhibitAudio() {
 }
 
 export function HanukkahView({ prefs }: { prefs: Prefs }) {
-  const { lang, setLang } = prefs;
-  const [lights, setLights] = useState(() => hanukkahLights(window.location.search, Date.now(), 8));
+  const { lang } = prefs;
+  const { search } = useLocation();
+  const navigate = useNavigate();
+  const query = new URLSearchParams(search);
+  const preview = query.get("hn") === "preview";
+  const [lights, setLights] = useState(() => {
+    const night = Math.trunc(Number(query.get("hn-lights") || 8)) || 0;
+    return Math.max(0, Math.min(8, night));
+  });
   const [hidden, setHidden] = useState(decorationsHidden);
+  const decorated = preview && !hidden;
   const [active, setActive] = useState(exhibitFromHash);
   const [step, setStep] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -110,8 +119,6 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
   const tabId = `exhibit-tab-${exhibit.id}`;
   const galleryHref = "#gallery";
   const nextLang = lang === "ru" ? "en" : "ru";
-
-  useEffect(() => setLang(prefs.lang), [prefs.lang]);
 
   useEffect(() => {
     const previous = document.title;
@@ -135,9 +142,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
     stop();
     setActive(index);
     setStep(0);
-    const url = new URL(window.location.href);
-    url.hash = EXHIBITS[index].id;
-    window.history.replaceState(window.history.state, "", url);
+    navigate({ search, hash: EXHIBITS[index].id }, { replace: true });
   }
 
   function moveTab(event: KeyboardEvent<HTMLElement>) {
@@ -153,14 +158,6 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
     event.preventDefault();
     select(index);
     tabs.current[index]?.focus();
-  }
-
-  function toggleLanguage() {
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", nextLang);
-    window.history.replaceState(window.history.state, "", url);
-    setLang(nextLang);
-    prefs.setLang(nextLang);
   }
 
   function toggleDecorations() {
@@ -191,7 +188,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
             id="exhibit-language"
             lang={nextLang}
             aria-label={label("Русский", "English")}
-            onClick={toggleLanguage}
+            onClick={() => prefs.setLang(nextLang)}
           >
             {nextLang.toUpperCase()}
           </button>
@@ -209,12 +206,14 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
           )}</p>
         </section>
 
-        <div className="hn-toggle">
-          <button type="button" onClick={toggleDecorations}>
-            {hidden ? label("Show decorations", "Показать украшения") : label("Hide decorations", "Скрыть украшения")}
-          </button>
-        </div>
-        {!hidden && (
+        {preview && (
+          <div className="hn-toggle">
+            <button type="button" onClick={toggleDecorations}>
+              {hidden ? label("Show decorations", "Показать украшения") : label("Hide decorations", "Скрыть украшения")}
+            </button>
+          </div>
+        )}
+        {decorated && (
           <a className="hn-garland" href={galleryHref} aria-label={label("Open Hanukkah gallery", "Открыть ханукальную галерею")}>
             <svg viewBox="0 0 800 30" aria-hidden="true">
               {Array.from({ length: 8 }, (_, i) => (
@@ -227,24 +226,26 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
           </a>
         )}
 
-        <div className="hn-exhibit-lamp">
-          <div id="bank">
-            {!hidden && (
-              <div className="hn-lamp-caption">
-                <a className="hn-bank-label" href={galleryHref}>
-                  {label("MIRACLE CIRCUIT", "ЦЕПЬ ЧУДА")} · 0{lights}/08
-                </a>
-                <span className="hn-keepsakes" aria-hidden="true"><i className="hn-doughnut" /><i className="hn-jug" /></span>
-              </div>
-            )}
-            <Tubes count={lights} lang={lang} />
+        {preview && (
+          <div className="hn-exhibit-lamp">
+            <div id="bank">
+              {decorated && (
+                <div className="hn-lamp-caption">
+                  <a className="hn-bank-label" href={galleryHref}>
+                    {label("MIRACLE CIRCUIT", "ЦЕПЬ ЧУДА")} · 0{lights}/08
+                  </a>
+                  <span className="hn-keepsakes" aria-hidden="true"><i className="hn-doughnut" /><i className="hn-jug" /></span>
+                </div>
+              )}
+              <Tubes count={lights} lang={lang} />
+            </div>
+            <div className="hn-night-label">
+              <label htmlFor="night">{label("Preview night", "Посмотреть ночь")}</label>
+              <output id="number" htmlFor="night">{lights} / 8</output>
+            </div>
+            <input id="night" type="range" min={0} max={8} value={lights} onChange={(event) => setLights(event.target.valueAsNumber)} />
           </div>
-          <div className="hn-night-label">
-            <label htmlFor="night">{label("Preview night", "Посмотреть ночь")}</label>
-            <output id="number" htmlFor="night">{lights} / 8</output>
-          </div>
-          <input id="night" type="range" min={0} max={8} value={lights} onChange={(event) => setLights(event.target.valueAsNumber)} />
-        </div>
+        )}
 
         <nav
           id="exhibit-tuner"
@@ -280,7 +281,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
               <span className="hn-instrument" />
               <motion.span className="hn-signal" id="exhibit-signal" animate={signalMotion} />
             </div>
-            <div className="hn-object"><span className="hn-doughnut" /><span className="hn-jug" /></div>
+            {decorated && <div className="hn-object"><span className="hn-doughnut" /><span className="hn-jug" /></div>}
           </div>
           <div className="hn-scene-copy">
             <h2 id="exhibit-title">{title}</h2>
@@ -292,7 +293,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
           </div>
         </section>
 
-        {!hidden && (
+        {decorated && (
           <div className="hn-exhibit-decorations">
             <div className="hn-oil">
               <span>{label("OIL RESERVE", "ЗАПАС МАСЛА")}</span>
@@ -306,25 +307,29 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
         )}
 
         <footer>
-          <div className="hn-memo">
-            <small>{label("INTERNAL MEMORANDUM № 08", "СЛУЖЕБНАЯ ЗАПИСКА № 08")}</small>
-            <p>{label(
-              "The oil was supposed to last one day. Accounting has been notified.",
-              "Масла должно было хватить на сутки. Бухгалтерия уведомлена.",
-            )}</p>
-            <Dreidel lang={lang} />
-            <p><a href={galleryHref}>{label("Open the Hanukkah gallery", "Открыть ханукальную галерею")}</a></p>
-          </div>
-          {!hidden && (
+          {decorated && (
+            <div className="hn-memo">
+              <small>{label("INTERNAL MEMORANDUM № 08", "СЛУЖЕБНАЯ ЗАПИСКА № 08")}</small>
+              <p>{label(
+                "The oil was supposed to last one day. Accounting has been notified.",
+                "Масла должно было хватить на сутки. Бухгалтерия уведомлена.",
+              )}</p>
+              <Dreidel lang={lang} />
+              <p><a href={galleryHref}>{label("Open the Hanukkah gallery", "Открыть ханукальную галерею")}</a></p>
+            </div>
+          )}
+          {decorated && (
             <a className="hn-footer" href={galleryHref}>
               {label("Powered by an accounting discrepancy.", "Работает на бухгалтерском расхождении.")}
             </a>
           )}
           <div className="hn-exhibit-footer">
             <a href="/air">{label("Return to the broadcast", "Вернуться в эфир")}</a>
-            <a href="https://bernstein.run/blog/miracles-with-receipts">
-              {label("Miracles with Receipts at Bernstein", "Ханукальная выставка Bernstein")} <SydIcon name="arrow-up-right" />
-            </a>
+            {preview && (
+              <a href="https://bernstein.run/blog/miracles-with-receipts">
+                {label("Miracles with Receipts at Bernstein", "Ханукальная выставка Bernstein")} <SydIcon name="arrow-up-right" />
+              </a>
+            )}
           </div>
         </footer>
       </div>

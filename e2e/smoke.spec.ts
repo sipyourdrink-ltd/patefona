@@ -66,9 +66,10 @@ test("legacy channel links normalize without saving a passive visitor preference
   }
 });
 
-test("all seven destinations are reachable through navigation", async ({ page }) => {
+test("navigation offers the six permanent destinations", async ({ page }) => {
   await page.goto("/air");
-  for (const route of ["shelf", "find", "about", "studio", "showcase", "hanukkah", "air"]) {
+  await expect(page.locator(".top .nav a")).toHaveCount(6);
+  for (const route of ["shelf", "find", "about", "studio", "showcase", "air"]) {
     await page.locator(`nav a[href="/${route}"]`).first().click();
     await expect(page).toHaveURL(new RegExp(`/${route}(?:[?#]|$)`));
     await expect(page.getByRole("main")).toBeVisible();

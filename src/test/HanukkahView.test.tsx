@@ -5,13 +5,30 @@ import { makePrefs, renderRoute } from "./helpers";
 
 beforeEach(() => {
   localStorage.clear();
-  window.history.replaceState({}, "", "/hanukkah?hn=preview&hn-lights=8");
+  window.history.replaceState({}, "", "/hanukkah");
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
+const preview = "/hanukkah?hn=preview&hn-lights=8";
+
 describe("Hanukkah gallery React contract", () => {
+  it.each(["", "?hn-lights=8", "?hn=off&hn-lights=8"])("keeps the archive undecorated for /hanukkah%s", (search) => {
+    localStorage.setItem("pf:hn:hidden", "0");
+    const path = `/hanukkah${search}#shellac`;
+    window.history.replaceState({}, "", path);
+    const { container } = renderRoute(<HanukkahView prefs={makePrefs()} />, path);
+    expect(screen.getAllByRole("tab")).toHaveLength(10);
+    expect(screen.getByRole("tabpanel")).toHaveAttribute("data-scene", "shellac");
+    expect(container.querySelector(".hn-toggle, .hn-garland, .hn-exhibit-lamp, .hn-object, .hn-exhibit-decorations, .hn-memo, .hn-footer")).toBeNull();
+  });
+
+  it("allows an explicit gallery preview with a selected night", () => {
+    renderRoute(<HanukkahView prefs={makePrefs()} />, "/hanukkah?hn=preview&hn-lights=2");
+    expect(screen.getByRole("img", { name: "2 of 8 lights" })).toBeInTheDocument();
+  });
+
   it("keeps all ten exhibits keyboard accessible and numbers the tubes right to left", () => {
-    const { container } = renderRoute(<HanukkahView prefs={makePrefs()} />);
+    const { container } = renderRoute(<HanukkahView prefs={makePrefs()} />, preview);
     const tabs = screen.getAllByRole("tab");
     expect(tabs).toHaveLength(10);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
@@ -62,7 +79,7 @@ describe("Hanukkah gallery React contract", () => {
   });
 
   it("retains the independent decoration preference", () => {
-    const { container } = renderRoute(<HanukkahView prefs={makePrefs({ lang: "ru" })} />);
+    const { container } = renderRoute(<HanukkahView prefs={makePrefs({ lang: "ru" })} />, preview);
     fireEvent.click(screen.getByRole("button", { name: "Скрыть украшения" }));
     expect(localStorage.getItem("pf:hn:hidden")).toBe("1");
     expect(container.querySelector(".hn-garland")).toBeNull();

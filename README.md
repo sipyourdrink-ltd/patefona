@@ -119,7 +119,8 @@ pnpm dev
 `/` opens `/air`. Select **Tune in** (**Включить эфир**) to start playback.
 Live streams and hosted media require a network connection.
 
-The other main views are `/shelf`, `/find`, `/studio`, `/showcase`, `/hanukkah` and `/about`. Individual shelves use `/shelf/:id`.
+The other main views are `/shelf`, `/find`, `/studio`, `/showcase` and `/about`. Individual shelves use `/shelf/:id`.
+Existing links to the archived exhibition at `/hanukkah` still work.
 The About view also has client routes for `/credits`, `/privacy`, `/terms`, `/pricing` and `/streams`.
 The router accepts older links such as `/#shelf` and `/#tv1948`.
 

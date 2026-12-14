@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from app.deploy import icecast_entry
+from app.mixer import mcp_server
 from app.radio import aircheck
 from ops.streams import check
 
@@ -68,6 +69,51 @@ class DeliveryContracts(unittest.TestCase):
             check.combined()
         with patch.object(check, "fetch", return_value=(body.replace("\\n", "\n") + check.VIDEO).encode()):
             self.assertRaises(check.Invalid, check.combined)
+
+    def test_advertised_playlists_cover_the_same_feeds_as_the_receiver(self):
+        def rpc(method, **params):
+            request = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+            status, reply = mcp_server.handle_mcp_post(json.dumps(request).encode(), fetcher=self.fail)
+            self.assertEqual(status, 200)
+            return reply["result"]
+
+        site = ROOT / "app/site"
+        card = json.loads((site / ".well-known/mcp.json").read_bytes())
+        combined = card["_meta"]["com.patefona/streamsM3u"]
+        self.assertEqual(combined, check.TV + "patefona-streams.m3u")
+        self.assertIn(combined, (site / "llms.txt").read_text())
+        self.assertIn(combined, rpc("resources/read", uri="patefona://skill")["contents"][0]["text"])
+        listing = rpc("tools/call", name="list_streams", arguments={})["structuredContent"]
+        self.assertEqual(listing["combinedPlaylistM3u"], combined)
+        streams = {s["key"]: s for s in listing["streams"]}
+        self.assertEqual(streams["all_m3u"]["url"], combined)
+        for key in ("warm", "clean", "world_pd", "all_m3u"):
+            self.assertEqual(streams[key]["m3u"], combined)
+        direct = [s[field] for s in listing["streams"] if s["key"] != "all_m3u"
+                  for field in ("url", "url_warm", "url_clean") if field in s]
+        self.assertCountEqual(direct, check.PLAYLIST)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            load_tv(Path(tmp)).write_m3u_files()
+            tv = (Path(tmp) / "patefona-streams.m3u").read_text()
+        embedded = rpc("resources/read", uri="patefona://streams.m3u")["contents"][0]
+        self.assertEqual(embedded["mimeType"], "audio/x-mpegurl")
+        for source, body in ((combined, tv), (embedded["uri"], embedded["text"])):
+            with self.subTest(source=source):
+                lines = body.splitlines()
+                self.assertEqual(lines[0], "#EXTM3U")
+                captions, urls = lines[1::2], lines[2::2]
+                self.assertCountEqual(urls, check.PLAYLIST)
+                for caption, url in zip(captions, urls, strict=True):
+                    self.assertTrue(caption.startswith("#EXTINF:-1,"))
+                    if url.endswith(".mp3"):
+                        self.assertIn("Valve" if "-warm." in url else "Clean", caption)
+                        if "-world" in url:
+                            self.assertIn("World", caption)
+                        if "-kids" in url:
+                            self.assertIn("Music Box 0+", caption)
+                    else:
+                        self.assertIn("Video" if url == check.VIDEO else "Audio", caption)
 
     def test_tv_playlist_order_resume_and_exact_boundary(self):
         with tempfile.TemporaryDirectory() as tmp:

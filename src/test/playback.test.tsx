@@ -741,6 +741,37 @@ describe("radio AM without Web Audio", () => {
     expect(result.current.lamp).toBe("warm");
     expect(result.current.amFallback).toBe(true);
   });
+  it("retires the timed-out AM retry so late audio cannot cancel the return to Valve", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    const [deck] = decks;
+    const playing = deck.play.getMockImplementation()!;
+    deck.play.mockImplementation(async () => {
+      deck.isPaused = false;
+      deck.readiness = deck.HAVE_NOTHING;
+    });
+    act(() => result.current.setTone("am"));
+    // Both AM loads time out. The plain stream is due after the retry delay.
+    await act(() => vi.advanceTimersByTimeAsync(22_000));
+    expect(result.current.amFallback).toBe(true);
+    expect(result.current.lamp).toBe("warm");
+    deck.play.mockImplementation(playing);
+    act(() => {
+      deck.readiness = deck.HAVE_ENOUGH_DATA;
+      deck.dispatchEvent(new Event("playing"));
+    });
+    expect(result.current.status).toBe("reconnecting");
+    expect(deck.paused).toBe(true);
+    expect(deck.hasAttribute("src")).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(1_500));
+    expect(decks).toHaveLength(1);
+    expect(new URL(deck.src).pathname).toBe("/radio-warm.mp3");
+    expect(result.current.status).toBe("playing");
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+  });
   it("keeps AM when a flaky network stalls the first /radio-am start and the retry plays", async () => {
     vi.useFakeTimers();
     native("iPhone", "iPhone Safari", 1);

@@ -427,6 +427,11 @@ class RadioController {
       // A soft failure retries AM once before giving it up.
       if (failure && !this.amPlayed && navigator.onLine !== false &&
           (failure === "hard" || ++this.amSoftFailures >= AM_SOFT_FAILURE_LIMIT)) {
+        // Retire AM before the retry delay. Otherwise a late first frame can
+        // play under the previous tone's lamp and cancel its pending load.
+        ++this.loadId;
+        this.activeUrl = "";
+        releaseAudio(this.audio);
         this.update({ lamp: this.lastPlainTone, amFallback: true });
       }
     }

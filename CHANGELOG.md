@@ -2,6 +2,11 @@
 
 Each entry describes the [source kit](docs/kit-release.md). See [GitHub Releases](https://github.com/sipyourdrink-ltd/patefona/releases) for published tags and downloads.
 
+## 1.0.2
+
+- **Feedback privacy.** The web receiver opens the empty broadcast feedback form without adding listening, player or device details to its URL.
+- **Feedback clarity.** One keyboard-accessible action opens the form. English and Russian copy explains that GitHub issues are public.
+
 ## 1.0.1
 
 This patch follows the existing `1.0.0` project metadata and introduces versioned distribution of the full kit.

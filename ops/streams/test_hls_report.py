@@ -42,6 +42,47 @@ def test_reject_invalid_observations(index, change):
         report.evaluate(json.dumps(data).encode(), RATE)
 
 
+@pytest.mark.parametrize("index,change", [
+    (3, {"status": 0}), (3, {"status": 503}), (3, {"via": "origin"}), (3, {"cors": False}),
+    (3, {"bytes": 0}), (3, {"bytes": 64000}), (3, {"declared_bytes": True}), (3, {"peak": 1}),
+    (4, {"bytes": 63999}), (4, {"seq": 3}), (4, {"via": "origin"}),
+])
+def test_reject_invalid_short_transfers_and_recoveries(index, change):
+    data = json.loads(EXAMPLE)
+    data["requests"][3].update(status=200, bytes=188, declared_bytes=64000, cors=True)
+    data["requests"][index].update(change)
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(data).encode(), RATE)
+
+
+def test_loopback_cutoff_cannot_replace_staging_fault():
+    data = json.loads(EXAMPLE)
+    data["requests"][3].update(status=200, bytes=188, declared_bytes=64000, cors=True)
+    assert report.evaluate(json.dumps(data).encode(), RATE)["partial_edge_bytes"] == 188
+    data["source"] = "bunny-staging"
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(data).encode(), RATE)
+
+
+@pytest.mark.parametrize("violation", ["attempts", "duration", "playlist", "media", "delayed"])
+def test_short_transfer_requires_a_bounded_session_and_immediate_recovery(violation):
+    data = json.loads(EXAMPLE)
+    rows = data["requests"]
+    rows[3].update(status=200, bytes=188, declared_bytes=64000, cors=True)
+    if violation == "attempts":
+        rows[:0] = [rows[0]] * 8
+    elif violation == "duration":
+        rows[-1]["ms"] = 60001
+    elif violation == "playlist":
+        rows[0]["bytes"] = 32769
+    elif violation == "media":
+        rows[-1]["bytes"] = 1048577
+    else:
+        rows.insert(4, dict(rows[0], ms=4200))
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(data).encode(), RATE)
+
+
 @pytest.mark.parametrize("index", range(8))
 def test_reject_partial_observations(index):
     data = json.loads(EXAMPLE)

@@ -11,6 +11,8 @@ last are inclusive media sequence numbers. Probe bytes 0..N-1 on a segment
 also decoded in full. Exercise an edge retry and direct-origin recovery on
 separate interrupted segments. Decode through a fresh sequence beyond the
 initial edge playlist. Status 0 means transport failure with no response.
+For a simulated HTTP 200 cutoff, bytes counts only the received prefix and
+declared_bytes records Content-Length. Only the complete retry has a peak.
 
 Example (illustrative numbers only):
 {"source":"simulation","requests":[
@@ -38,6 +40,10 @@ from pathlib import Path
 import sys
 
 
+MEDIA_LIMIT = 1024 * 1024
+PLAYLIST_LIMIT = 32 * 1024
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -62,6 +68,7 @@ def evaluate(body: bytes, rate: Decimal):
             and data["source"] in ("simulation", "bunny-staging")
             and isinstance(data["requests"], list), "invalid observation")
     counts, sizes = Counter(), Counter()
+    partial_edge_bytes = 0
     windows, ranges, decoded = {}, [], {}
     last_ms = last_seq = pending = start = None
     initial_end = None
@@ -77,6 +84,10 @@ def evaluate(body: bytes, rate: Decimal):
         counts[key] += 1
         sizes[key] += size
         fields = {"ms", "via", "kind", "status", "bytes"}
+        if pending is not None and "declared_bytes" in pending:
+            expected = "edge" if pending["seq"] == initial_end else "origin"
+            require(kind == "segment" and status == 200 and via == expected
+                    and size == pending["declared_bytes"], "invalid recovery after short transfer")
         if kind == "playlist":
             require(set(row) == fields | {"first", "last", "cors"} and status == 200, "invalid playlist")
             first, last = number(row, "first"), number(row, "last")
@@ -98,18 +109,28 @@ def evaluate(body: bytes, rate: Decimal):
             else:
                 require(last_seq is None or seq == last_seq + 1, "segment gap or duplicate")
                 if pending is not None:
-                    require(seq == pending[0], "retry changed segment")
+                    require(seq == pending["seq"], "retry changed segment")
+                if "declared_bytes" in row:
+                    require(set(row) == fields | {"seq", "cors", "declared_bytes"}
+                            and data["source"] == "simulation" and via == "edge" and status == 200
+                            and start is not None and pending is None and row["cors"] is True
+                            and initial_end is not None and seq in (initial_end, initial_end + 1)
+                            and 0 < size < number(row, "declared_bytes") <= MEDIA_LIMIT,
+                            "invalid short transfer")
+                    partial_edge_bytes += size
+                    pending = row
+                    continue
                 if status == 0 or 500 <= status <= 599:
                     require(set(row) == fields | {"seq"} and via == "edge" and start is not None
                             and (status or size == 0), "invalid interruption")
-                    pending = pending or (seq, ms)
+                    pending = pending or row
                     continue
                 require(set(row) == fields | {"seq", "cors", "peak"} and status == 200
                         and number(row, "peak", 1) <= 32768, "expected decoded non-silent segment")
                 require(via == "edge" or pending is not None, "origin without edge failure")
                 if pending is not None:
-                    require(ms > pending[1], "missing recovery time")
-                    recovery[via].append(ms - pending[1])
+                    require(ms > pending["ms"], "missing recovery time")
+                    recovery[via].append(ms - pending["ms"])
                     pending = None
                 if start is None:
                     require(ms > 0, "missing startup time")
@@ -119,6 +140,10 @@ def evaluate(body: bytes, rate: Decimal):
         require(size > 0 and row.get("cors") is True, "missing body or CORS evidence")
 
     require(pending is None and all(recovery.values()), "missing reconnect or fallback")
+    if partial_edge_bytes:
+        require(len(data["requests"]) <= 15 and last_ms <= 60000
+                and all(r["bytes"] <= (PLAYLIST_LIMIT if r["kind"] == "playlist" else MEDIA_LIMIT)
+                        for r in data["requests"]), "short transfer session exceeded capture limits")
     require(initial_end < last_seq <= windows["edge"][1], "missing decoded progress beyond initial edge playlist")
     require(ranges, "missing edge range probe")
     for seq, size, header in ranges:
@@ -130,6 +155,7 @@ def evaluate(body: bytes, rate: Decimal):
         "receipt_sha256": hashlib.sha256(body).hexdigest(),
         "startup_ms": start, "reconnect_ms": recovery["edge"], "direct_origin_ms": recovery["origin"],
         "requests": sum(counts.values()), "body_bytes": sum(sizes.values()),
+        "partial_edge_bytes": partial_edge_bytes,
         "by_route": {k: {"requests": n, "body_bytes": sizes[k]} for k, n in counts.items()},
         "edge_body_bytes": edge, "usd_per_gb": str(rate),
         "estimated_edge_body_usd": str(Decimal(edge) * rate / 1_000_000_000),

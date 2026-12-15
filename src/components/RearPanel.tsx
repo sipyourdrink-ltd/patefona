@@ -233,11 +233,12 @@ export function RearPanel({
 
   useLayoutEffect(() => {
     const focused = document.activeElement;
+    const openedFromButton = isFlipped && focused === flipButtonRef?.current;
     const lostFocusedJack = isFlipped && focused && previousSelectable.current.some(
       (mode) => jackRefs.current[mode] === focused && !selectable.includes(mode),
     );
     previousSelectable.current = selectable;
-    if (!chordFocused.current && !lostFocusedJack) return;
+    if (!openedFromButton && !chordFocused.current && !lostFocusedJack) return;
     chordFocused.current = false;
     const rearControl = tabbableLamp ? jackRefs.current[tabbableLamp] : serviceButtonRef.current;
     (isFlipped ? rearControl : flipButtonRef?.current)?.focus({ preventScroll: true });

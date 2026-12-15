@@ -17,6 +17,36 @@ function mediaRequests(page: Page) {
   return streams;
 }
 
+for (const reducedMotion of ["reduce", "no-preference"] as const) {
+  test(`front button moves focus to the selected rear jack and Escape returns it (${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/air?channel=radio&lang=en");
+    const opener = page.locator(".set__body .rack-flip");
+    const selected = page.locator(".rear-chassis").getByRole("radio", { checked: true });
+    await page.locator(".set__caption .btn").press("Tab");
+    await expect(opener).toBeFocused();
+    for (const key of ["Enter", "Space"]) {
+      await page.keyboard.press(key);
+      await expect(selected).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(page.locator("#rearCalBtn")).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(opener).toBeFocused();
+      await expect(page.locator(".set__rear")).toHaveCount(0);
+    }
+  });
+}
+
+test("the rear panel focuses service without jacks and leaves outside focus alone", async ({ page }) => {
+  await page.goto("/air?channel=tv&lang=en");
+  await page.locator(".set__body .rack-flip").press("Enter");
+  await expect(page.locator("#rearCalBtn")).toBeFocused();
+  const outside = page.locator(".onair__actions").getByRole("radio", { checked: true });
+  await outside.press("Escape");
+  await expect(outside).toBeFocused();
+  await expect(page.locator(".set")).toHaveAttribute("data-side", "rear");
+});
+
 test("channel arrows wrap while stopped and retune a playing receiver", async ({ page }) => {
   const streams = mediaRequests(page);
   await page.goto("/air?channel=radio&lang=en");

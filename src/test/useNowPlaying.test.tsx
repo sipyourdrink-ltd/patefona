@@ -90,7 +90,28 @@ describe("Icecast now-playing fallback", () => {
       audioRef.current = deck("/radio-warm.mp3");
       await poll(15_000);
       expect(result.current.now).toMatchObject({ title: warmTitle, scope });
+      audioRef.current = deck("/radio-am");
+      await poll(15_000);
+      expect(result.current.now).toMatchObject({ title: cleanTitle, scope });
+      expect(result.current.error).toBeNull();
     });
+
+  it.each([
+    { reason: "unknown region", scope: undefined, sources: eu },
+    { reason: "wrong region, warm or Kids", scope: "eu", sources: [world, warm, kids] },
+    { reason: "duplicate clean source", scope: "eu", sources: [eu, row("/radio-eu.mp3", "Other")] },
+  ])("does not guess a native AM title with $reason", async ({ scope, sources }) => {
+    const { feed } = station(sources);
+    feed.primary = { title: "Previous recording", scope };
+    const audioRef = { current: deck("/radio-am") };
+    const { result } = renderHook(() => useNowPlaying("radio", "en", undefined, undefined, audioRef));
+    await poll();
+    expect(result.current.now?.title).toBe("Previous recording");
+    feed.primary = null;
+    await poll(15_000);
+    expect(result.current.now).toBeNull();
+    expect(result.current.error).toBeTruthy();
+  });
 
   it.each([{ shape: "singleton", source: warm }, { shape: "list", source: [eu, warm] }])("uses a configured explicit mount before playback with a $shape", async ({ source }) => {
     station(source, "/radio-eu-warm.mp3");

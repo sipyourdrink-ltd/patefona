@@ -71,7 +71,9 @@ function streamPath(value: unknown) {
 }
 
 function icecastMetadata(sources: IcecastSource | IcecastSource[] | undefined, stream: string, channel: "radio" | "kids", region?: Region) {
-  const mount = /^\/radio(?:-(eu|world|kids))?(-warm)?\.mp3$/.exec(streamPath(stream));
+  // Native AM shares the regional clean programme, as in the legacy player.
+  const active = streamPath(stream);
+  const mount = /^\/radio(?:-(eu|world|kids))?(-warm)?\.mp3$/.exec(active === "/radio-am" ? "/radio.mp3" : active);
   if (!mount) return null;
   // Public Radio aliases resolve at the edge. Use the region reported by primary metadata.
   const scope = mount[1] || region;

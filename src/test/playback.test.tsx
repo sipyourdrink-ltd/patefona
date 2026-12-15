@@ -1,4 +1,5 @@
 import { act, renderHook, render, cleanup, fireEvent, within } from "@testing-library/react";
+import { useState } from "react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useRadio } from "../lib/useRadio";
@@ -8,19 +9,27 @@ import { useOscillograph, useGalvoNeedle } from "../lib/useInstruments";
 import type { Channel } from "../lib/usePreferences";
 import { AirView } from "../views/AirView";
 import type { Prefs } from "../lib/usePreferences";
+import { I18N } from "../lib/i18n-full";
+import { makePrefs, renderRoute } from "./helpers";
 
-type Deck = HTMLAudioElement & { progress: number; isPaused: boolean; play: ReturnType<typeof vi.fn> };
+type Deck = HTMLAudioElement & { progress: number; isPaused: boolean; readiness: number; play: ReturnType<typeof vi.fn> };
 let decks: Deck[];
 function createDeck() {
   const audio = document.createElement("audio") as Deck;
   audio.progress = 0;
   audio.isPaused = true;
+  audio.readiness = audio.HAVE_NOTHING;
   Object.defineProperties(audio, {
     paused: { get: () => audio.isPaused },
+    readyState: { get: () => audio.readiness },
     currentTime: { get: () => audio.progress, set: (v: number) => { audio.progress = v; } },
     ended: { get: () => false },
   });
-  audio.play = vi.fn(async () => { audio.isPaused = false; audio.dispatchEvent(new Event("playing")); });
+  audio.play = vi.fn(async () => {
+    audio.isPaused = false;
+    audio.readiness = audio.HAVE_FUTURE_DATA;
+    audio.dispatchEvent(new Event("playing"));
+  });
   audio.pause = vi.fn(() => { audio.isPaused = true; });
   audio.load = vi.fn();
   decks.push(audio);
@@ -575,5 +584,433 @@ describe("TV1948 native audio renditions", () => {
     expect(result.current.status).toBe("paused");
     expect(result.current.amFallback).toBe(false);
     expect(video.play).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("radio AM without Web Audio", () => {
+  const native = (platform: string, ua: string, touches: number) => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(ua);
+    vi.spyOn(navigator, "platform", "get").mockReturnValue(platform);
+    vi.stubGlobal("navigator", Object.create(navigator, { maxTouchPoints: { value: touches }, onLine: { value: true } }));
+  };
+  it.each([
+    ["MacIntel", "Desktop Safari", 0],
+  ] as const)("swaps the native element to /radio-am and back on %s", async (platform, ua, touches) => {
+    vi.useFakeTimers();
+    native(platform, ua, touches);
+    const { result } = renderHook(() => useRadio("radio"));
+    expect(result.current.dspAvailable).toBe(false);
+    expect(result.current.amAvailable).toBe(true);
+    await act(() => result.current.play());
+    act(() => result.current.toggleMute());
+    act(() => result.current.setTone("am"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    expect(result.current.lamp).toBe("am");
+    const am = decks.at(-1)!;
+    expect(am.getAttribute("src")).toBe("/radio-am");
+    expect(am.muted).toBe(true);
+    expect(result.current.status).toBe("playing");
+    act(() => result.current.setTone("warm"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    expect(decks.at(-1)!.getAttribute("src")).toBe("/radio-warm.mp3");
+    act(() => result.current.setTone("clean"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    expect(decks.at(-1)!.getAttribute("src")).toBe("/radio.mp3");
+  });
+  it("keeps AM after a cancelled Clean tap on desktop Safari when the AM stream errors", async () => {
+    vi.useFakeTimers();
+    native("MacIntel", "Desktop Safari", 0);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    act(() => result.current.setTone("am"));
+    await act(() => vi.advanceTimersByTimeAsync(120));
+    const am = decks.find(deck => deck.getAttribute("src") === "/radio-am")!;
+    expect(result.current.lamp).toBe("am");
+    vi.stubGlobal("Audio", vi.fn(function () {
+      const deck = createDeck();
+      deck.play.mockImplementation(async () => {});
+      return deck;
+    }));
+    act(() => result.current.setTone("clean"));
+    act(() => result.current.setTone("am"));
+    act(() => { am.dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.amFallback).toBe(false);
+  });
+  it("keeps the audible tone without an offline error when a plain standby fails", async () => {
+    vi.useFakeTimers();
+    native("MacIntel", "Desktop Safari", 0);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    expect(result.current.lamp).toBe("warm");
+    vi.stubGlobal("Audio", vi.fn(function () {
+      const deck = createDeck();
+      deck.play.mockImplementation(async () => { deck.dispatchEvent(new Event("error")); });
+      return deck;
+    }));
+    act(() => result.current.setTone("clean"));
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.status).toBe("playing");
+    expect(result.current.error).toBeNull();
+  });
+  it("keeps Valve playing when the native /radio-am standby fails to start", async () => {
+    vi.useFakeTimers();
+    native("MacIntel", "Desktop Safari", 0);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    vi.stubGlobal("Audio", vi.fn(function () {
+      const deck = createDeck();
+      deck.play.mockImplementation(async () => { deck.dispatchEvent(new Event("error")); });
+      return deck;
+    }));
+    act(() => result.current.setTone("am"));
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    // The default Valve stream keeps playing; no second swap is attempted,
+    // and the radio is not reported as offline.
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.status).toBe("playing");
+    expect(result.current.amFallback).toBe(true);
+    expect(result.current.error).toBeNull();
+    act(() => result.current.setTone("clean"));
+    expect(result.current.amFallback).toBe(false);
+  });
+  it("retunes the single iPhone element to /radio-am and keeps AM through network drops after it has played", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    expect(result.current.amAvailable).toBe(true);
+    await act(() => result.current.play());
+    act(() => result.current.setTone("am"));
+    expect(decks).toHaveLength(1);
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    // AM played, then the network drops: keep AM and retry the same stream.
+    act(() => { decks[0].dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.status).toBe("reconnecting");
+    decks[0].play.mockImplementation(async () => {});
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    // The retry fails while still offline, then the network returns: still AM.
+    act(() => { decks[0].dispatchEvent(new Event("error")); });
+    act(() => { window.dispatchEvent(new Event("online")); });
+    await act(() => vi.advanceTimersByTimeAsync(200));
+    expect(result.current.lamp).toBe("am");
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    expect(result.current.amFallback).toBe(false);
+  });
+  it("keeps the listener's plain tone when /radio-am never starts on iPhone", async () => {
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    act(() => result.current.setTone("clean"));
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    act(() => { decks[0].dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("clean");
+    expect(result.current.amFallback).toBe(true);
+  });
+  it("retries, then falls back from an iPhone /radio-am that ends before its first frame", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    act(() => { decks[0].dispatchEvent(new Event("ended")); });
+    // One early end can be the listener's connection: AM is retried once.
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.amFallback).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    act(() => { decks[0].dispatchEvent(new Event("ended")); });
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+  });
+  it("falls back from an iPhone /radio-am that connects but never advances", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    await act(() => vi.advanceTimersByTimeAsync(12_500));
+    // The first silent start is retried on AM.
+    expect(result.current.lamp).toBe("am");
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    await act(() => vi.advanceTimersByTimeAsync(12_500));
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+  });
+  it("retires the timed-out AM retry so late audio cannot cancel the return to Valve", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    const [deck] = decks;
+    const playing = deck.play.getMockImplementation()!;
+    deck.play.mockImplementation(async () => {
+      deck.isPaused = false;
+      deck.readiness = deck.HAVE_NOTHING;
+    });
+    act(() => result.current.setTone("am"));
+    // Both AM loads time out. The plain stream is due after the retry delay.
+    await act(() => vi.advanceTimersByTimeAsync(22_000));
+    expect(result.current.amFallback).toBe(true);
+    expect(result.current.lamp).toBe("warm");
+    deck.play.mockImplementation(playing);
+    act(() => {
+      deck.readiness = deck.HAVE_ENOUGH_DATA;
+      deck.dispatchEvent(new Event("playing"));
+    });
+    expect(result.current.status).toBe("reconnecting");
+    expect(deck.paused).toBe(true);
+    expect(deck.hasAttribute("src")).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(1_500));
+    expect(decks).toHaveLength(1);
+    expect(new URL(deck.src).pathname).toBe("/radio-warm.mp3");
+    expect(result.current.status).toBe("playing");
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+  });
+  it("keeps AM when a flaky network stalls the first /radio-am start and the retry plays", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    const playing = decks[0].play.getMockImplementation()!;
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    // Wi-Fi without internet: navigator.onLine stays true, the start stalls.
+    await act(() => vi.advanceTimersByTimeAsync(10_500));
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.status).toBe("reconnecting");
+    decks[0].play.mockImplementation(playing);
+    await act(() => vi.advanceTimersByTimeAsync(1_000));
+    expect(decks[0].getAttribute("src")).toBe("/radio-am");
+    expect(result.current.status).toBe("playing");
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.amFallback).toBe(false);
+  });
+  it.each(["tv", "tv1948"] as const)("clears the AM notice across a paused round trip through %s", async channel => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result, rerender } = renderHook(({ channel }: { channel: Channel }) =>
+      useRadio(channel, channel === "radio"), { initialProps: { channel: "radio" as Channel } });
+    await act(() => result.current.play());
+    act(() => result.current.setTone("clean"));
+    decks[0].play.mockRejectedValueOnce(new DOMException("AM unavailable", "NotSupportedError"));
+    await act(async () => result.current.setTone("am"));
+    await act(() => vi.advanceTimersByTimeAsync(600));
+    expect(result.current).toMatchObject({ status: "playing", lamp: "clean", amFallback: true });
+    rerender({ channel });
+    rerender({ channel: "radio" });
+    expect(result.current).toMatchObject({ status: "paused", lamp: "clean", amFallback: false });
+    expect(decks[0].hasAttribute("src")).toBe(false);
+    await act(() => result.current.play());
+    expect(result.current).toMatchObject({ status: "playing", lamp: "clean", amFallback: false });
+    expect(decks[0].getAttribute("src")).toBe("/radio.mp3");
+  });
+  it("announces recovery from an AM failure and alerts if the plain stream also runs out of retries", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new Error("No metadata"))));
+    const s = I18N.ru;
+    const { container } = renderRoute(<AirView prefs={makePrefs({ lang: "ru" })} />, "/air");
+    const card = within(container.querySelector<HTMLElement>(".onair--card")!);
+    const controls = within(container.querySelector<HTMLElement>(".system-audio")!);
+    await act(async () => { fireEvent.click(card.getByRole("button", { name: s.tuneIn })); });
+    const deck = decks[0];
+    deck.play.mockRejectedValueOnce(new DOMException("AM unavailable", "NotSupportedError"));
+    deck.play.mockImplementation(async () => {
+      Object.defineProperty(deck, "error", { configurable: true, value: { code: 2, message: "Network failure" } });
+      deck.dispatchEvent(new Event("error"));
+    });
+    const am = controls.getByRole("radio", { name: s.lamp_am });
+    am.focus();
+    await act(async () => { fireEvent.click(am); });
+    expect(am).toHaveFocus();
+    expect(controls.getByRole("status")).toHaveTextContent(s.radioAmFallback);
+    expect(card.queryByRole("alert")).toBeNull();
+    expect(card.getByText("Подключаемся снова…")).toHaveAttribute("role", "status");
+    expect(card.getByText(s.netError)).toHaveAttribute("role", "status");
+    expect(card.getByRole("button", { name: s.pause })).toHaveAttribute("aria-busy", "true");
+    for (const delay of [600, 1_500, 3_000, 6_000, 10_000, 15_000]) {
+      await act(() => vi.advanceTimersByTimeAsync(delay - 1));
+      expect(card.queryByRole("alert")).toBeNull();
+      await act(() => vi.advanceTimersByTimeAsync(1));
+    }
+    expect(deck.play).toHaveBeenCalledTimes(8);
+    expect(card.getByRole("alert")).toHaveTextContent(s.radioOff);
+    expect(card.getByRole("button", { name: s.tuneIn })).toHaveAttribute("aria-busy", "false");
+    expect(controls.queryByRole("status")).toBeNull();
+  });
+  it("ignores a late native AM playing event while Kids is still buffering", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    vi.stubGlobal("fetch", vi.fn(() => json({})));
+    localStorage.setItem("patefona:volume:radio", "63");
+    localStorage.setItem("patefona:volume:kids", "27");
+    const volumeWrites = vi.spyOn(HTMLMediaElement.prototype, "volume", "set");
+    const prefs: Omit<Prefs, "channel" | "setChannel"> = {
+      lang: "en", theme: "light", variant: "atelier", skin: "plain",
+      setLang: vi.fn(), setTheme: vi.fn(), setVariant: vi.fn(), setSkin: vi.fn(),
+    };
+    function Receiver() {
+      const [channel, setChannel] = useState<Channel>("radio");
+      return <MemoryRouter initialEntries={["/air"]}><AirView prefs={{ ...prefs, channel, setChannel }} /></MemoryRouter>;
+    }
+    const { container } = render(<Receiver />);
+    const card = within(container.querySelector<HTMLElement>(".onair--card")!);
+    const controls = within(container.querySelector<HTMLElement>(".system-audio")!);
+    const status = () => container.querySelector(".set")!.getAttribute("data-status");
+    const choose = async (name: string) => {
+      await act(async () => { fireEvent.click(card.getByRole("radio", { name })); });
+    };
+    await act(async () => { fireEvent.click(card.getByRole("button", { name: "Tune in" })); });
+    fireEvent.click(controls.getByRole("button", { name: "Mute" }));
+    const deck = decks.find(audio => audio.getAttribute("src") === "/radio-warm.mp3")!;
+    const loads: { source: string | null; resolve: () => void; reject: (reason: unknown) => void }[] = [];
+    deck.play.mockImplementation(() => {
+      deck.readiness = deck.HAVE_NOTHING;
+      deck.isPaused = false;
+      return new Promise<void>((resolve, reject) => loads.push({ source: deck.getAttribute("src"), resolve, reject }));
+    });
+    const trace = (step: string) => {
+      if (process.env.PATEFONA_TRACE_AM_HANDOFF) {
+        const channel = card.getAllByRole("radio").find(radio => radio.getAttribute("aria-checked") === "true")?.textContent;
+        const tone = controls.getAllByRole("radio").find(radio => radio.getAttribute("aria-checked") === "true")?.textContent;
+        console.info(step, { channel, tone, status: status(), source: deck.getAttribute("src"), readyState: deck.readyState, muted: deck.muted,
+          radioLevel: localStorage.getItem("patefona:volume:radio"), kidsLevel: localStorage.getItem("patefona:volume:kids") });
+      }
+    };
+    const startCurrentLoad = async () => {
+      await act(async () => {
+        deck.readiness = deck.HAVE_FUTURE_DATA;
+        deck.dispatchEvent(new Event("playing"));
+        loads.at(-1)!.resolve();
+      });
+    };
+
+    trace("Radio muted");
+    fireEvent.click(controls.getByRole("radio", { name: "AM 1926" }));
+    expect(loads[0].source).toBe("/radio-am");
+    act(() => { deck.dispatchEvent(new Event("ended")); });
+    expect(status()).toBe("reconnecting");
+    expect(card.queryByRole("alert")).toBeNull();
+    expect(card.getByText("Reconnecting…")).toHaveAttribute("role", "status");
+    trace("AM ended before the first frame");
+    await act(() => vi.advanceTimersByTimeAsync(600));
+    expect(loads.map(load => load.source)).toEqual(["/radio-am", "/radio-am"]);
+    expect(deck.muted).toBe(true);
+    await act(async () => { loads[0].reject(new DOMException("Retry replaced the first load", "AbortError")); });
+    trace("Bare AM retry pending");
+
+    await choose("Music Box 0+");
+    expect(card.getByRole("radio", { name: "Music Box 0+" })).toHaveAttribute("aria-checked", "true");
+    expect(controls.queryByRole("radio", { name: "AM 1926" })).toBeNull();
+    expect(controls.getByRole("radio", { name: "Valve" })).toHaveAttribute("aria-checked", "true");
+    expect(loads[2].source).toBe("/radio-kids-warm.mp3");
+    expect(deck.muted).toBe(false);
+    expect(status()).toBe("loading");
+    trace("Kids buffering");
+
+    act(() => { deck.dispatchEvent(new Event("playing")); });
+    trace("Late AM playing event");
+    expect(status(), "Kids has not received a frame yet").toBe("loading");
+    await act(async () => { loads[1].reject(new DOMException("Retired AM load failed", "NotSupportedError")); });
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    expect(status()).toBe("loading");
+    expect(loads).toHaveLength(3);
+    trace("Late AM play rejection did not schedule another load");
+    await startCurrentLoad();
+    expect(status()).toBe("playing");
+    trace("Kids plays after its own first frames");
+
+    await choose("Radio");
+    expect(card.getByRole("radio", { name: "Radio" })).toHaveAttribute("aria-checked", "true");
+    expect(loads[3].source).toBe("/radio-warm.mp3");
+    expect(deck.muted).toBe(true);
+    await startCurrentLoad();
+    expect(status()).toBe("playing");
+    trace("Radio restored muted");
+    fireEvent.click(controls.getByRole("button", { name: "Unmute" }));
+    expect(deck.muted).toBe(false);
+    expect(localStorage.getItem("patefona:volume:radio")).toBe("63");
+    expect(localStorage.getItem("patefona:volume:kids")).toBe("27");
+    expect(volumeWrites).not.toHaveBeenCalled();
+    trace("Radio saved level restored without writing system volume");
+  });
+  it("treats a network error on the first /radio-am start as soft and a decode error as final", async () => {
+    vi.useFakeTimers();
+    native("iPhone", "iPhone Safari", 1);
+    const { result } = renderHook(() => useRadio("radio"));
+    await act(() => result.current.play());
+    decks[0].play.mockImplementation(async () => {});
+    const fail = (code: number) => {
+      Object.defineProperty(decks[0], "error", { value: { code, message: "" }, configurable: true });
+      act(() => { decks[0].dispatchEvent(new Event("error")); });
+    };
+    act(() => result.current.setTone("am"));
+    fail(2);
+    expect(result.current.lamp).toBe("am");
+    expect(result.current.amFallback).toBe(false);
+    await act(() => vi.advanceTimersByTimeAsync(700));
+    fail(4);
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+  });
+  it("returns to the tone actually on and clears the AM notice on a channel switch", async () => {
+    native("iPhone", "iPhone Safari", 1);
+    const { result, rerender } = renderHook(({ channel }) => useRadio(channel), { initialProps: { channel: "radio" as Channel } });
+    await act(() => result.current.play());
+    act(() => result.current.setTone("clean"));
+    act(() => result.current.setTone("am"));
+    rerender({ channel: "kids" });
+    expect(result.current.lamp).toBe("warm");
+    rerender({ channel: "radio" });
+    decks[0].play.mockImplementation(async () => {});
+    act(() => result.current.setTone("am"));
+    act(() => { decks[0].dispatchEvent(new Event("error")); });
+    expect(result.current.lamp).toBe("warm");
+    expect(result.current.amFallback).toBe(true);
+    rerender({ channel: "kids" });
+    expect(result.current.amFallback).toBe(false);
+  });
+  it("has no AM for Kids and drops the lamp when switching to Kids", async () => {
+    native("MacIntel", "Desktop Safari", 0);
+    const { result, rerender } = renderHook(({ channel }) => useRadio(channel), { initialProps: { channel: "kids" as Channel } });
+    expect(result.current.amAvailable).toBe(false);
+    act(() => result.current.setTone("am"));
+    expect(result.current.lamp).not.toBe("am");
+    rerender({ channel: "radio" });
+    act(() => result.current.setTone("am"));
+    expect(result.current.lamp).toBe("am");
+    rerender({ channel: "kids" });
+    expect(result.current.lamp).toBe("warm");
+  });
+  it("keeps the in-graph DSP AM on Web Audio devices and never requests /radio-am", async () => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 Chrome/120 Safari/537.36");
+    vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux x86_64");
+    const node = (): Record<string, unknown> => ({
+      connect: vi.fn(), disconnect: vi.fn(), start: vi.fn(), frequency: {}, Q: {}, curve: null,
+      gain: { value: 0, setTargetAtTime: vi.fn(), cancelScheduledValues: vi.fn(), setValueAtTime: vi.fn() },
+    });
+    vi.stubGlobal("AudioContext", vi.fn(function () {
+      const base: Record<string, unknown> = {
+        sampleRate: 8000, currentTime: 0, state: "running", destination: node(),
+        resume: async () => {}, suspend: async () => {}, close: async () => {},
+        createBuffer: () => ({ getChannelData: () => new Float32Array(8000 * 9) }),
+      };
+      return new Proxy(base, { get: (target, key: string) => key in target ? target[key] : node });
+    }));
+    const { result } = renderHook(() => useRadio("radio"));
+    expect(result.current.dspAvailable).toBe(true);
+    await act(() => result.current.play());
+    act(() => result.current.setTone("am"));
+    expect(result.current.lamp).toBe("am");
+    expect(decks.map(deck => deck.getAttribute("src"))).not.toContain("/radio-am");
+    expect(decks[0].getAttribute("src")).toBe("/radio.mp3");
   });
 });

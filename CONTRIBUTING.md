@@ -1,6 +1,8 @@
 # Contributing to Patefona Broadcast Kit
 
 For code changes, start with the [offline schedule and test instructions](README.md#quickstart-offline-5-track-public-domain-fixture).
+Write repository documentation in English. Keep original work titles, on-air material, and localized interface labels in their original languages where they are relevant.
+
 The media guidelines below apply to [patefona.com](https://patefona.com), the independent, non-commercial reference station curated by Alex Chernysh.
 
 - **Optional community contributions:** Self-contained 15–20 s spoken guest station bumpers or verified public-domain pre-1926 78 rpm transfers may be shared via GitHub Issues, Pull Requests, or [studio@patefona.com](mailto:studio@patefona.com).

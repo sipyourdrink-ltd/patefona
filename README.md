@@ -8,7 +8,7 @@ Listeners can tune in with a web receiver. Model Context Protocol (MCP) clients 
 **[Build your first schedule offline](#quickstart-offline-5-track-public-domain-fixture)** with Python 3.12+.
 The [five-track example](examples/README.md) uses metadata only. It needs no audio files or network access.
 
-[Radio setup](app/radio/README.md) · [TV setup (in Russian)](app/tv/README.md) · [Web receiver](#react-receiver) · [MCP](docs/mcp.md) · [Kit releases](docs/kit-release.md) · [Changelog](CHANGELOG.md)
+[Radio setup](app/radio/README.md) · [TV setup](app/tv/README.md) · [Web receiver](#react-receiver) · [MCP](docs/mcp.md) · [Kit releases](docs/kit-release.md) · [Changelog](CHANGELOG.md)
 
 <div align="center">
 <picture>
@@ -149,7 +149,7 @@ Run [`node scripts/sync-editorial-copy.mjs`](scripts/sync-editorial-copy.mjs) to
 |---|---|
 | `app/rotator/` | Deterministic hash-chained schedule compiler, `qsin` crossfade planner, nocturnal guards, and listener-overlap auditor. |
 | [`app/radio/`](app/radio/README.md) | Continuous `f32le` Icecast playout engine, `-17 LUFS` / valve DSP filter graph, Kids 0+ curator, cue/LUFS analyzer, shellac declicker, synthetic `:00`/`:30` time-mark generator, and silence monitor. |
-| [`app/tv/` (in Russian)](app/tv/README.md) | 24/7 late-1940s KVN-49 kinescope HLS & optional RTMP playout supervisor, offline FFmpeg renderer, systemd units, and nginx origin config. |
+| [`app/tv/`](app/tv/README.md) | 24/7 late-1940s KVN-49 kinescope HLS & optional RTMP playout supervisor, offline FFmpeg renderer, systemd units, and nginx origin config. |
 | `app/mixer/` | Stateless Streamable HTTP MCP server (`POST /mcp`), quota-guarded `/api/mix` server, and Resend HMAC-SHA256 double opt-in handler. |
 | `src/` | React 18 and TypeScript receiver, routes, radio and HLS playback, service worker and Vitest tests. |
 | `public/` | Static catalogue data, icons, the install manifest and the `PT Serif` / `PT Sans Narrow` fonts under `OFL-1.1`, copied into the React build. |

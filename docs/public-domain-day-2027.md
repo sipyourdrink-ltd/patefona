@@ -1,7 +1,5 @@
 # Public Domain Day 2027 — Community Edition Brief (`2027-01-01`)
 
-## День общественного достояния 2027 — памятка открытого выпуска «Патефоны»
-
 Each **1 January**, statutory copyright terms roll forward by one calendar year according to each jurisdiction's own rules (never across all jurisdictions at once). On **1 January 2027**, updating Patefona's reference year from `2026` to `2027` expands eligibility on specific streams as follows:
 
 | Stream / Scope | 2026 Cutoff | **2027-01-01 Cutoff** | Examples (with exact scope) |

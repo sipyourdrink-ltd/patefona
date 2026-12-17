@@ -30,6 +30,7 @@ MAX_ARCHIVE = 32 * 1024**2
 MAX_UNPACKED = 64 * 1024**2
 SHA = re.compile(r"[a-f0-9]{40}")
 ASSET = re.compile(r"assets/[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(?:js|css)(?:\.map)?")
+HOMES = frozenset(("hi/index.html", "zh-hans/index.html"))
 MUTABLE = frozenset((
     "index.html", "404.html", "sw.js", "sw.js.map", "manifest.webmanifest", "robots.txt",
     "fonts/OFL.txt", "fonts/PT_Sans-Narrow-Web-Bold.woff2", "fonts/PT_Sans-Narrow-Web-Regular.woff2",
@@ -45,11 +46,12 @@ def require(condition, message):
 
 
 def allowed_path(name):
-    return isinstance(name, str) and len(name) < 220 and (name in MUTABLE or bool(ASSET.fullmatch(name)))
+    return isinstance(name, str) and len(name) < 220 and (name in MUTABLE or name in HOMES or bool(ASSET.fullmatch(name)))
 
 
 def validate_inventory(files):
     require(isinstance(files, dict) and MUTABLE <= files.keys(), "incomplete frontend")
+    require(not HOMES.intersection(files) or HOMES <= files.keys(), "incomplete language pair")
     for name, digest in files.items():
         require(allowed_path(name), "unexpected path in frontend")
         require(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest), "bad file digest")
@@ -124,7 +126,8 @@ def unpack(stream):
     meta = manifest(entries.pop("release.json"))
     files = {n[5:]: data for n, data in entries.items()}
     require(meta["files"] == {n: digest(data) for n, data in files.items()}, "archive inventory mismatch")
-    validate_shell(files["index.html"], files["sw.js"], meta["files"])
+    for name in {"index.html"} | HOMES.intersection(files):
+        validate_shell(files[name], files["sw.js"], meta["files"])
     return meta, files
 
 
@@ -157,7 +160,9 @@ def read_release(site, sha):
         path = folder / "dist" / name
         directory(path.parent)
         require(digest(read_file(path)) == expected, "changed release file: " + name)
-    validate_shell(read_file(folder / "dist/index.html"), read_file(folder / "dist/sw.js"), meta["files"])
+    worker = read_file(folder / "dist/sw.js")
+    for name in {"index.html"} | HOMES.intersection(meta["files"]):
+        validate_shell(read_file(folder / "dist" / name), worker, meta["files"])
     return meta
 
 
@@ -211,8 +216,9 @@ def edge_link(name):
 
 
 def verify_links(site, meta):
-    for name in MUTABLE:
+    for name in MUTABLE | HOMES.intersection(meta["files"]):
         path = site / name
+        directory(path.parent)
         require(path.is_symlink() and os.readlink(path) == edge_link(name), "unmanaged site file: " + name)
     for name, expected in meta["files"].items():
         if ASSET.fullmatch(name):
@@ -231,6 +237,12 @@ def bootstrap(site, sha):
             require(meta["previous"] is None, "already in service")
         else:
             files = {n: read_file(site / n) for n in MUTABLE}
+            for name in HOMES:
+                path = site / name
+                if os.path.lexists(path.parent):
+                    directory(path.parent)
+                    if os.path.lexists(path):
+                        files[name] = read_file(path)
             for path in (site / "assets").iterdir():
                 if ASSET.fullmatch("assets/" + path.name):
                     files["assets/" + path.name] = read_file(path)
@@ -239,8 +251,9 @@ def bootstrap(site, sha):
             validate_shell(files["index.html"], files["sw.js"], meta["files"])
             stage(site, meta, files)
             point(site, sha)
-        for name in sorted(MUTABLE):
+        for name in sorted(MUTABLE | HOMES.intersection(meta["files"])):
             path = site / name
+            directory(path.parent)
             if not path.is_symlink():
                 require(digest(read_file(path)) == meta["files"][name], "bootstrap bytes drifted")
                 atomic_link(path, edge_link(name))
@@ -270,6 +283,8 @@ def canary(site, meta):
     names = shell_entries((site / "index.html").read_bytes(), files)
     probes = {"/" + n: files[n] for n in ["index.html", "sw.js", "manifest.webmanifest", *names]}
     probes.update({route: files["index.html"] for route in ("/", "/air", "/studio")})
+    for name in HOMES.intersection(files):
+        probes["/" + name.removesuffix("index.html")] = files[name]
     probes["/assets/__pf_missing__.js"] = None
     for attempt in range(3):
         try:
@@ -283,6 +298,15 @@ def canary(site, meta):
 
 
 def switch(site, old, new):
+    verify_links(site, old)
+    # Older releases have no localized entries. Only introduce links at empty
+    # destinations. Never replace an existing operator file or follow a parent link.
+    for name in sorted(HOMES.intersection(new["files"]) - old["files"].keys()):
+        path = site / name
+        path.parent.mkdir(exist_ok=True)
+        directory(path.parent)
+        if not os.path.lexists(path):
+            path.symlink_to(edge_link(name))
     verify_links(site, new)
     require(current_sha(site) == old["sha"], "active release changed during staging")
     try:

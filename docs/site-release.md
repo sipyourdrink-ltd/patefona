@@ -8,6 +8,14 @@ React frontend. Radio, schedules, catalogs, TV, hosted media, nginx and Docker
 are outside its release tree. For live sampling use the separate [public
 receiver workflow](../ops/streams/README.md).
 
+## Language routes
+
+Update the host receiver before sending the first multilingual archive. The
+receiver validates and probes both `/hi/` and `/zh-hans/` against the release
+manifest. A legacy snapshot can omit both pages. On rollback the same relative
+links point into the older snapshot, so newer pages cannot leak into that
+release. The sitemap remains host-managed and must be verified separately.
+
 ## Release procedure
 
 1. Get the full active SHA from the last verified operator receipt. Confirm

@@ -18,7 +18,7 @@ def build(root, sha, previous):
     for path in sorted(root.rglob("*")):
         receiver.require(not path.is_symlink(), "symlink in build output")
         name = path.relative_to(root).as_posix()
-        if path.is_dir() or name.startswith("data/"):
+        if path.is_dir() or name == "sitemap.xml" or name.startswith("data/"):
             continue
         receiver.require(receiver.allowed_path(name), f"unexpected output: {name}")
         # Source maps can vary by checkout path for the same content-hashed asset.

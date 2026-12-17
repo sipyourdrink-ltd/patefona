@@ -91,6 +91,7 @@ def test_reproducible_package_excludes_data_and_path_dependent_sourcemaps(tmp_pa
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(body)
     archive = pack.build(tmp_path, NEW, OLD)
+    (tmp_path / "sitemap.xml").write_text("host-managed sitemap")
     (tmp_path / "data").mkdir()
     (tmp_path / "data/catalog.json").write_text("hosted input")
     (tmp_path / "assets/main-a_bcdef2.js.map").write_bytes(b"source paths")

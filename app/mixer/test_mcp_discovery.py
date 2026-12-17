@@ -28,6 +28,7 @@ class TestMcpDiscovery(unittest.TestCase):
                 )
         remote = next(item for item in card["remotes"] if item["url"] == CLIENT_URL)
         self.assertCountEqual(remote["supportedProtocolVersions"], mcp_server.SUPPORTED_PROTOCOLS)
+        self.assertLessEqual(len(card["description"]), 100)
 
     def test_client_guides_use_the_dedicated_url(self):
         for document in ("SKILL.md", "llms.txt"):

@@ -6,7 +6,23 @@ We recommend Claude Code for local setup. Other Streamable HTTP clients can use 
 Для локальной настройки рекомендуем Claude Code. Другие клиенты с поддержкой Streamable HTTP могут использовать тот же адрес.
 
 The [setup guide](https://mcp.patefona.com/) has client examples.
-Check the connection with `initialize` and `tools/list` before requesting any content.
+The server supports MCP revision `2026-07-28` and legacy clients through
+`2025-11-25`. Modern clients can call `server/discover` or `tools/list` directly;
+legacy clients start with `initialize`. Both use the same endpoint.
+
+Modern requests include `MCP-Protocol-Version: 2026-07-28`, `Mcp-Method`, and
+`params._meta` fields `io.modelcontextprotocol/protocolVersion` and
+`io.modelcontextprotocol/clientCapabilities`. Calls to tools, resources and prompts
+also mirror the name or URI into `Mcp-Name`. Successful modern responses include
+`resultType: "complete"`; discovery, listings and resource reads carry conservative
+`ttlMs: 0` and `cacheScope: "private"` hints. Legacy responses retain their original
+shape. No session ID or experimental extension is required.
+
+The HTTP service validates browser origins. Its defaults include the Patefona,
+ChatGPT, Claude and Gemini web origins; native clients without `Origin` remain
+supported. Set the comma-separated `MCP_ALLOWED_ORIGINS` environment variable when
+hosting an additional browser client. Same-origin loopback access is supported for
+local development.
 
 ## Why does the registry show a different address?
 

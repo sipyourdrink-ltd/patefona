@@ -4,7 +4,7 @@
   "title": "Patefona Literary Broadcasting",
   "description": "Archival radio, literary and 1948 kinescope TV, Music Box 0+, and smart-speaker setup.",
   "websiteUrl": "https://patefona.com",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",

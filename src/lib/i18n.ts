@@ -4,6 +4,8 @@ import type { Lang } from "./usePreferences";
 export const UI_STATES = {
   ru: { loading: "Загрузка…", copyFailed: "Не удалось скопировать." },
   en: { loading: "Loading…", copyFailed: "Could not copy." },
+  "zh-Hans": { loading: "正在加载…", copyFailed: "无法复制。" },
+  hi: { loading: "लोड हो रहा है…", copyFailed: "कॉपी नहीं हो सका।" },
 } as const;
 
 type Strings = {

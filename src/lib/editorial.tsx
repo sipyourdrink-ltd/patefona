@@ -91,7 +91,7 @@ export function EditorialContent({ html, lang }: { html: string; lang: Lang }) {
   function download(id: string) {
     const item = streams.find((stream) => stream.id === id);
     if (!item) return;
-    const url = URL.createObjectURL(new Blob([`#EXTM3U\n#EXTINF:-1,Patefona — ${item[lang].title}\n${item.url}\n`], { type: "audio/x-mpegurl;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob([`#EXTM3U\n#EXTINF:-1,Patefona — ${item[lang === "ru" ? "ru" : "en"].title}\n${item.url}\n`], { type: "audio/x-mpegurl;charset=utf-8" }));
     const link = window.document.createElement("a"); link.href = url; link.download = `patefona-${item.id}.m3u`; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 240);
   }

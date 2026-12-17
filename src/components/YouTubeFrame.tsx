@@ -87,17 +87,27 @@ export function YouTubeFrame({
   onReady,
   onStateChange,
   onError,
+  title = "YouTube video player",
+  errorLabel,
 }: {
   videoId: string;
   onReady?: (player: YouTubePlayer) => void;
   onStateChange?: (state: number) => void;
   onError?: (message: string) => void;
+  title?: string;
+  errorLabel?: string;
 }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const onReadyRef = useRef(onReady);
   const stateRef = useRef(onStateChange);
   const errorRef = useRef(onError);
   const [error, setError] = useState<string | null>(null);
+  const titleRef = useRef(title);
+
+  useEffect(() => {
+    titleRef.current = title;
+    mountRef.current?.querySelector("iframe")?.setAttribute("title", title);
+  }, [title]);
 
   useEffect(() => {
     onReadyRef.current = onReady;
@@ -127,7 +137,7 @@ export function YouTubeFrame({
 
       // Keep the API-owned iframe inside a persistent React-owned mount.
       iframe = document.createElement("iframe");
-      iframe.title = "YouTube video player";
+      iframe.title = titleRef.current;
       iframe.src = url.href;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
       iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
@@ -172,7 +182,7 @@ export function YouTubeFrame({
   // Mount only in the front-facing cabinet, with the entire iframe visible.
   return (
     <div className="youtube-frame" style={{ width: "100%", height: "100%", minWidth: 200, minHeight: 200 }}>
-      {error && <div className="notice notice--error" role="alert">{error}</div>}
+      {error && <div className="notice notice--error" role="alert">{errorLabel || error}</div>}
       <div ref={mountRef} style={{ width: "100%", height: "100%", minHeight: 200 }} />
     </div>
   );

@@ -49,8 +49,8 @@ const DATASET_URL = "/data/book-music-cc0.json";
 const EMPTY_ITEMS: ShowcaseItem[] = [];
 
 function mediaSources(item: ShowcaseItem, lang: Lang, base: string, kind: "audio" | "video") {
-  const path = item[`${kind}_${lang}`];
-  const key = item[`r2_key_${lang}`];
+  const path = item[`${kind}_${lang === "ru" ? "ru" : "en"}`];
+  const key = item[`r2_key_${lang === "ru" ? "ru" : "en"}`];
   const local = path ? `/${path.replace(/^\/+/, "")}` : "";
   const remote = key ? `${base.replace(/\/+$/, "")}/${key.replace(/^\/+/, "")}` : "";
   return { local, remote: remote !== local ? remote : "" };
@@ -149,7 +149,7 @@ function ShowcaseCard({ item, lang, base, t }: { item: ShowcaseItem; lang: Lang;
   const key = `showcaseKind_${item.kind}` as keyof Copy;
   const kind = typeof t[key] === "string" ? t[key] : item.kind;
   const meridian = [item.tzid, item.historic_offset].filter(Boolean).join(" ");
-  const title = item[`title_${lang}`] || (item.tzid && item.historic_offset ? `${item.tzid} (${item.historic_offset})` : meridian || kind);
+  const title = item[`title_${lang === "ru" ? "ru" : "en"}`] || (item.tzid && item.historic_offset ? `${item.tzid} (${item.historic_offset})` : meridian || kind);
   const details = [
     item.title_ru && meridian,
     item.era,

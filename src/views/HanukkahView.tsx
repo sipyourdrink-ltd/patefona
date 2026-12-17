@@ -115,7 +115,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
 
   const label = (en: string, ru: string) => lang === "ru" ? ru : en;
   const exhibit = EXHIBITS[active];
-  const [title, story, action, firstResult, secondResult] = exhibit[lang];
+  const [title, story, action, firstResult, secondResult] = exhibit[lang === "ru" ? "ru" : "en"];
   const tabId = `exhibit-tab-${exhibit.id}`;
   const galleryHref = "#gallery";
   const nextLang = lang === "ru" ? "en" : "ru";
@@ -263,7 +263,7 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
                 id={`exhibit-tab-${item.id}`}
                 type="button"
                 role="tab"
-                aria-label={`${number} · ${item[lang][0]}`}
+                aria-label={`${number} · ${item[lang === "ru" ? "ru" : "en"][0]}`}
                 aria-controls="exhibit-scene"
                 aria-selected={active === index}
                 tabIndex={active === index ? 0 : -1}

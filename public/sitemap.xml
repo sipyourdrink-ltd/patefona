@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://patefona.com/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://patefona.com/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://patefona.com/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/" />
+  </url>
+  <url>
+    <loc>https://patefona.com/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/about?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/about?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/about" />
+  </url>
+  <url>
+    <loc>https://patefona.com/streams</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/streams?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/streams?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/streams" />
+  </url>
+  <url>
+    <loc>https://patefona.com/credits</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/credits?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/credits?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/credits" />
+  </url>
+  <url>
+    <loc>https://patefona.com/privacy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/privacy?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/privacy?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/privacy" />
+  </url>
+  <url>
+    <loc>https://patefona.com/terms</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/terms?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/terms?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/terms" />
+  </url>
+  <url>
+    <loc>https://patefona.com/tavrem/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/tavrem/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/tavrem/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/tavrem/" />
+  </url>
+  <url>
+    <loc>https://patefona.com/tavrem/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/tavrem/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/tavrem/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/tavrem/" />
+  </url>
+  <url>
+    <loc>https://patefona.com/press/</loc>
+  </url>
+  <url>
+    <loc>https://patefona.com/?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://patefona.com/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://patefona.com/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/" />
+  </url>
+  <url>
+    <loc>https://patefona.com/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://patefona.com/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://patefona.com/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/" />
+  </url>
+  <url>
+    <loc>https://patefona.com/zh-hans/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://patefona.com/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://patefona.com/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/" />
+  </url>
+  <url>
+    <loc>https://patefona.com/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://patefona.com/zh-hans/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://patefona.com/hi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/" />
+  </url>
+  <url>
+    <loc>https://patefona.com/about?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/about?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/about?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/about" />
+  </url>
+  <url>
+    <loc>https://patefona.com/about?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/about?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/about?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/about" />
+  </url>
+  <url>
+    <loc>https://patefona.com/streams?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/streams?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/streams?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/streams" />
+  </url>
+  <url>
+    <loc>https://patefona.com/streams?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/streams?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/streams?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/streams" />
+  </url>
+  <url>
+    <loc>https://patefona.com/credits?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/credits?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/credits?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/credits" />
+  </url>
+  <url>
+    <loc>https://patefona.com/credits?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/credits?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/credits?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/credits" />
+  </url>
+  <url>
+    <loc>https://patefona.com/privacy?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/privacy?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/privacy?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/privacy" />
+  </url>
+  <url>
+    <loc>https://patefona.com/privacy?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/privacy?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/privacy?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/privacy" />
+  </url>
+  <url>
+    <loc>https://patefona.com/terms?lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/terms?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/terms?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/terms" />
+  </url>
+  <url>
+    <loc>https://patefona.com/terms?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://patefona.com/terms?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://patefona.com/terms?lang=en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://patefona.com/terms" />
+  </url>
+</urlset>

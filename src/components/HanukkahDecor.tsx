@@ -33,7 +33,7 @@ const copy = {
 export function Dreidel({ lang }: { lang: Lang }) {
   const [face, setFace] = useState<number>();
   return <>
-    <button type="button" className="hn-spin" aria-label={copy[lang].spin} onClick={(event) => {
+    <button type="button" className="hn-spin" aria-label={copy[lang === "ru" ? "ru" : "en"].spin} onClick={(event) => {
       setFace(Math.floor(Math.random() * 4));
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         event.currentTarget.animate?.([
@@ -41,6 +41,6 @@ export function Dreidel({ lang }: { lang: Lang }) {
         ], { duration: 460, easing: "ease-out" });
       }
     }}>{["נ", "ג", "ה", "פ"][face ?? 3]}</button>
-    <span aria-live="polite">{face === undefined ? "" : copy[lang].messages[face]}</span>
+    <span aria-live="polite">{face === undefined ? "" : copy[lang === "ru" ? "ru" : "en"].messages[face]}</span>
   </>;
 }

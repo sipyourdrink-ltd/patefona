@@ -58,7 +58,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
         <div className="set__screen">
           <div className="set__tube" ref={tubeRef}>
             {prefs.channel === "tv1948" && <video ref={tv.videoRef} className="hls-video" playsInline preload="none" aria-label={s.tv1948} hidden={!videoShown} />}
-            {prefs.channel === "tv" && videoVisible && now?.videoId && <div className="player"><YouTubeFrame videoId={now.videoId} onReady={playback.onYoutubeReady} onStateChange={playback.onYoutubeState} onError={playback.onYoutubeError} /></div>}
+            {prefs.channel === "tv" && videoVisible && now?.videoId && <div className="player"><YouTubeFrame videoId={now.videoId} title={"youtubePlayer" in s ? s.youtubePlayer : undefined} errorLabel={"tvPlaybackError" in s ? s.tvPlaybackError : undefined} onReady={playback.onYoutubeReady} onStateChange={playback.onYoutubeState} onError={playback.onYoutubeError} /></div>}
             {playback.interstitial.active && cue?.video && <video ref={playback.interstitial.videoRef} className="ident-video" playsInline preload="none" aria-label={s.jingle} hidden={!identShowing} />}
             {!videoShown && <div className="screen-card" id="screenCard">
               <div className="ident">
@@ -73,7 +73,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           </div>
           {canFullscreen && <button className="btn btn--ghost hls-fullscreen" type="button" onClick={enterFullscreen}>{s.tvFullscreen}</button>}
           {canFullscreen && fullscreenError && <p role="status">{s.tvFullscreenFailed}</p>}
-          {identShowing && cue?.disclosure && <p className="ident-credit">{cue.disclosure}</p>}
+          {identShowing && (prefs.lang === "zh-Hans" || prefs.lang === "hi" || cue?.disclosure) && <p className="ident-credit">{prefs.lang === "zh-Hans" || prefs.lang === "hi" ? s.aiLabel : cue?.disclosure}</p>}
         </div>
         <div className="set__meters" aria-label={s.metersIdle}>
           <div className="scope"><div className="scope__glass"><canvas ref={canvasRef} data-testid="oscillograph" width={320} height={78} aria-label={s.scope} /></div><div className="ctl__label">{s.scope}</div></div>

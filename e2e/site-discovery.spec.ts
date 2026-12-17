@@ -131,7 +131,7 @@ test("language alternatives stay reciprocal on public articles and disappear on 
   for (const path of ["/", "/terms", "/privacy", "/about", "/streams", "/credits"]) {
     for (const lang of ["ru", "en"]) {
       await page.goto(`${path}?lang=${lang}`);
-      await expect(alternatives).toHaveCount(3);
+      await expect(alternatives).toHaveCount(path === "/" ? 5 : 3);
       for (const code of ["ru", "en", "x-default"]) {
         const link = page.locator(`head link[rel="alternate"][hreflang="${code}"]`);
         await expect(link).toHaveAttribute("href", apex + path + (code === "x-default" ? "" : "?lang=" + code));

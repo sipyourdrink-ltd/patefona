@@ -70,6 +70,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, "index.html"),
+        chinese: path.resolve(__dirname, "zh-hans/index.html"),
+        hindi: path.resolve(__dirname, "hi/index.html"),
       },
     },
   },

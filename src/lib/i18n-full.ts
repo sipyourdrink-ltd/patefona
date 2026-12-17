@@ -1,5 +1,6 @@
 // Every UI string in Russian and English. 1:1 key parity enforced by test_i18n.mjs.
 // Plain wording: no promotional adjectives; clear verbs on every button.
+import { ZH_HOME, HI_HOME } from "./i18n-home";
 
 export function plural<T>(n: number, one: T, few: T, many: T): T {
   const m10 = n % 10, m100 = n % 100;
@@ -8,7 +9,7 @@ export function plural<T>(n: number, one: T, few: T, many: T): T {
   return many;
 }
 
-export const I18N = {
+const ORIGINAL_I18N = {
   ru: {
     docTitle: "Патефона — музыка, которая звучит в книгах",
     docDesc: "Музыка, которую слышат герои книг: сцена, глава и запись. Эфир по расписанию: ТВ и радио.",
@@ -846,6 +847,14 @@ export const I18N = {
       close: "Close",
     },
   },
+} as const;
+
+// Catalogue, legal and technical pages retain their existing Russian/English copy.
+// Native homepages override the shared receiver shell and controls only.
+export const I18N = {
+  ...ORIGINAL_I18N,
+  "zh-Hans": { ...ORIGINAL_I18N.en, ...ZH_HOME },
+  hi: { ...ORIGINAL_I18N.en, ...HI_HOME },
 } as const;
 
 export const PROGRAMS = {

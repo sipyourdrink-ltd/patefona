@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type Lang = "ru" | "en";
+export type Lang = "ru" | "en" | "zh-Hans" | "hi";
 export type Theme = "light" | "dark" | "system";
 export type Variant = "atelier" | "console" | "editorial";
 export type Skin = "tr1948" | "ap1926" | "plain";
@@ -24,7 +24,7 @@ export interface Prefs extends Values {
 
 const KEY = "patefona:prefs";
 const allowed = {
-  lang: ["ru", "en"],
+  lang: ["ru", "en", "zh-Hans", "hi"],
   theme: ["light", "dark", "system"],
   variant: ["atelier", "console", "editorial"],
   skin: ["tr1948", "ap1926", "plain"],
@@ -53,7 +53,8 @@ export function initialPreferences(): Values {
   const values = { ...defaults };
   for (const key of Object.keys(defaults) as (keyof Values)[]) {
     // Query links take precedence; invalid input falls through to a valid saved choice.
-    const choices = [params.get(key), key === "channel" ? legacyChannel : undefined, stored[key], read(`patefona:${key}`), defaults[key]];
+    const nativeLang = /^\/zh-hans\/?$/.test(window.location.pathname) ? "zh-Hans" : /^\/hi\/?$/.test(window.location.pathname) ? "hi" : undefined;
+    const choices = [key === "lang" ? nativeLang : undefined, params.get(key), key === "channel" ? legacyChannel : undefined, stored[key], read(`patefona:${key}`), defaults[key]];
     const value = choices.find((item) => typeof item === "string" && (allowed[key] as readonly string[]).includes(item));
     (values as unknown as Record<string, unknown>)[key] = value;
   }
@@ -69,8 +70,8 @@ export function usePreferences(linkLang?: string | null): Prefs {
   // A legacy hash may introduce a query after the first paint. Keep it passive,
   // including after the listener made a previous explicit choice.
   useEffect(() => {
-    if (linkLang === "ru" || linkLang === "en") {
-      setValues(previous => previous.lang === linkLang ? previous : { ...previous, lang: linkLang });
+    if (allowed.lang.includes(linkLang as Lang)) {
+      setValues(previous => previous.lang === linkLang ? previous : { ...previous, lang: linkLang as Lang });
     }
   }, [linkLang]);
 

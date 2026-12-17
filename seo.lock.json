@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source": "sipyourdrink-ltd/seo",
+  "ref": "aeb061916a7251417e56d29044d1461c4e73ef58",
+  "passportSha256": "8e3270d7c12ec410591180a7e42793fed9ba0da3b04117269a62905ff8708b76",
+  "files": {
+    "src/lib/home-seo.json": "bc1686b7730a6f45d6167afcebb0f4468ddc2fcd7da7bf8be598af1a238e8262",
+    "public/sitemap.xml": "a07aabc40f9bceb8f71ebfe6a0599d3d601bc376aaf4e2b391685c6c920e1430"
+  }
+}

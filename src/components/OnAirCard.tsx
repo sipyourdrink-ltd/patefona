@@ -36,8 +36,8 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
         {now?.licence && <div className="licence">{now.licenceUrl ? <a className="licence-badge" href={now.licenceUrl} target="_blank" rel="noopener noreferrer">{now.licence}</a> : <span className="licence-badge">{now.licence}</span>} <Link to="/credits">{s.credits}</Link></div>}
         {now?.hash && <p className="meta"><code>#{now.hash.slice(0, 12)}</code></p>}
         {(status === "loading" || status === "reconnecting") && <p className="notice is-loading" role="status">{status === "reconnecting" ? s.reconnecting : s.tuning}…</p>}
-        {status !== "reconnecting" && playback.error && <p className="notice is-error" role="alert">{prefs.channel === "tv" ? playback.error : failureCopy}</p>}
-        {metadataError && <p className="notice is-error" role="status">{metadataError}</p>}
+        {status !== "reconnecting" && playback.error && <p className="notice is-error" role="alert">{prefs.channel === "tv" ? ("tvPlaybackError" in s ? s.tvPlaybackError : playback.error) : failureCopy}</p>}
+        {metadataError && <p className="notice is-error" role="status">{"metadataError" in s ? s.metadataError : metadataError}</p>}
       </div>
       <div className="onair__tools">
         <button type="button" className="btn btn--ghost" onClick={onTvLayout}>{s.tvAria}</button>

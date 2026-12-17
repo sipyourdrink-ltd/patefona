@@ -75,7 +75,7 @@ function SignalRow({ name, state, label, children, note }: { name: string; state
 }
 
 export function StudioSignalPath({ lang }: { lang: Lang }) {
-  const t = TEXT[lang];
+  const t = TEXT[lang === "ru" ? "ru" : "en"];
   const [scope, setScope] = useState<Scope>("eu");
   const [flavor, setFlavor] = useState<Flavor>("warm");
   const [revision, setRevision] = useState(0);

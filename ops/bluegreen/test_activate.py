@@ -100,7 +100,7 @@ class ActivationTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.site = Path(temp.name)
+        self.site = Path(temp.name).resolve()
         self.a, self.b = sample("1"), sample("2")
         self.probes = []
         self.corrupt_route = None
@@ -121,6 +121,8 @@ class ActivationTest(unittest.TestCase):
             return release.digest(b"stale")
         name = "index.html" if route in ("/", "/air", "/studio") else route.lstrip("/")
         path = self.site / name
+        if route in ("/hi/", "/zh-hans/"):
+            path = path / "index.html"
         return release.digest(path.read_bytes()) if path.is_file() else None
 
     def check_tree(self, sha, files):
@@ -134,6 +136,50 @@ class ActivationTest(unittest.TestCase):
         for name, data in self.hosted.items():
             self.assertEqual((self.site / name).read_bytes(), data)
             self.assertEqual((self.site / name).stat().st_ino, self.host_inodes[name])
+
+    def test_localized_pair_and_pre_language_rollback(self):
+        release.bootstrap(self.site, OLD)
+        self.b["hi/index.html"] = self.b["index.html"]
+        with self.assertRaisesRegex(ValueError, "language pair"):
+            release.receive(self.site, bundle(self.b))
+        self.b["zh-hans/index.html"] = b"missing entry"
+        with self.assertRaisesRegex(ValueError, "React root"):
+            release.receive(self.site, bundle(self.b))
+        self.b["zh-hans/index.html"] = self.b["index.html"]
+        release.receive(self.site, bundle(self.b))
+        self.check_tree(NEW, self.b)
+        for route in ("/hi/", "/zh-hans/"):
+            self.assertIn((NEW, route), self.probes)
+        release.rollback(self.site, NEW)
+        self.check_tree(OLD, self.a)
+        for name in release.HOMES:
+            self.assertFalse((self.site / name).exists())
+        release.receive(self.site, bundle(self.b))
+        self.check_tree(NEW, self.b)
+
+    def test_localized_bootstrap(self):
+        for name in release.HOMES:
+            path = self.site / name
+            path.parent.mkdir()
+            path.write_bytes(self.a["index.html"])
+        release.bootstrap(self.site, OLD)
+        for name in release.HOMES:
+            self.assertTrue((self.site / name).is_symlink())
+            self.assertEqual((self.site / name).read_bytes(), self.a["index.html"])
+
+    def test_refuse_unmanaged_locale_paths(self):
+        release.bootstrap(self.site, OLD)
+        self.b.update({name: self.b["index.html"] for name in release.HOMES})
+        (self.site / "hi").symlink_to("press")
+        with self.assertRaisesRegex(ValueError, "directory"):
+            release.receive(self.site, bundle(self.b))
+        (self.site / "hi").unlink()
+        (self.site / "hi").mkdir()
+        (self.site / "hi/index.html").write_bytes(b"reserved")
+        with self.assertRaisesRegex(ValueError, "unmanaged"):
+            release.receive(self.site, bundle(self.b))
+        self.assertEqual((self.site / "hi/index.html").read_bytes(), b"reserved")
+        self.check_tree(OLD, self.a)
 
     def test_bootstrap_promote_and_manual_rollback_keep_both_asset_sets(self):
         with self.assertRaises(ValueError):

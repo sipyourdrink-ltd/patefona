@@ -13,7 +13,7 @@ import SydIcon from "../components/SydIcon";
 export function AboutView({ prefs, initialTab = "about" }: { prefs: Prefs; initialTab?: string }) {
   const key = ["about", "mcp", "streams"].includes(initialTab) && prefs.channel === "kids" ? `${initialTab}Kids` : initialTab;
   if (key === "credits") return <CreditsList prefs={prefs} />;
-  const documents = editorial[prefs.lang];
+  const documents = editorial[prefs.lang === "ru" ? "ru" : "en"];
   const html = documents[key as keyof typeof documents] || documents.about;
   return <div className="page editorial-page"><EditorialContent key={`${key}-${prefs.lang}`} html={html} lang={prefs.lang} /></div>;
 }
@@ -60,7 +60,7 @@ function CreditsList({ prefs }: { prefs: Prefs }) {
           const grade = !scene || scene.grade === "adaptation" ? null : credit.association === true || scene.grade === "named" ? "assoc" : scene.grade === "likely" ? "likely" : scene.grade === "association" ? "sceneAssoc" : null;
           const book = grade && scene ? localizeBook(scene.book, scene.en?.book, prefs.lang) : "";
           const licence = safeUrl(credit.licence_url); const source = safeUrl(credit.page);
-          return <li className="credit" key={`${credit.id}-${index}`}><div><p className="credit__what">{decode(credit.display_title?.[prefs.lang] || credit.music || credit.file)}{grade && <span className="muted"> · {t.radioAssocLabels[grade]}</span>}</p><p className="credit__where">{[book, credit.work_year].filter(Boolean).join(" · ")}</p></div>
+          return <li className="credit" key={`${credit.id}-${index}`}><div><p className="credit__what">{decode(credit.display_title?.[prefs.lang === "ru" ? "ru" : "en"] || credit.music || credit.file)}{grade && <span className="muted"> · {t.radioAssocLabels[grade]}</span>}</p><p className="credit__where">{[book, credit.work_year].filter(Boolean).join(" · ")}</p></div>
             <dl className="facts"><div><dt>{t.artistL}</dt><dd>{decode(credit.artist?.split("\n")[0]) || "—"}</dd></div><div><dt>{t.licence}</dt><dd>{licence ? <a href={licence} rel="noopener noreferrer">{credit.licence}</a> : credit.licence || "—"}</dd></div><div><dt>{t.source}</dt><dd>{source ? <a href={source} rel="noopener noreferrer">{t.source}</a> : "—"}</dd></div>{credit.file && <div><dt>{t.fileL}</dt><dd className="mono">{credit.file}</dd></div>}</dl>
           </li>;
         })}</ul> : <p className="empty" role="status">{t.creditsEmpty}</p>}

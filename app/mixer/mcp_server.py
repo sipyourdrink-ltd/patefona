@@ -3,10 +3,11 @@
 Stdlib only, zero session state, zero open SSE sockets, zero auth required.
 Follows the stateless Streamable HTTP MCP pattern (`sessionIdGenerator: undefined`,
 `enableJsonResponse: true`, per-IP rate limit, 32 KB max body, `Cache-Control: no-store`, CORS `*`)
-and SEP-1649 Server Card v1 (`/.well-known/mcp.json`).
+and a SEP-2127 Server Card v1 (`/.well-known/mcp.json`).
 
 Supported JSON-RPC 2.0 methods:
-  - initialize               (protocol versions 2025-06-18, 2025-03-26, 2024-11-05)
+  - server/discover          (2026-07-28, with per-request metadata)
+  - initialize               (legacy protocol versions through 2025-11-25)
   - notifications/initialized (returns 202 Accepted empty body per Streamable HTTP spec)
   - ping
   - tools/list, tools/call   (8 tools: now_playing, list_streams, setup_device, search_archive, get_schedule, curate_for_activity, get_broadcast_receipt, verify_day_receipt)
@@ -20,6 +21,7 @@ import datetime
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import threading
@@ -43,8 +45,15 @@ BERNSTEIN_VERIFIER_ORIGIN = "https://mcp.bernstein.run"
 
 SERVER_NAME = "com.patefona/mcp"
 SERVER_TITLE = "Patefona Literary Broadcasting MCP"
-SERVER_VERSION = "1.0.0"
-SUPPORTED_PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
+SERVER_VERSION = "1.0.1"
+MODERN_PROTOCOL = "2026-07-28"
+LEGACY_PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
+SUPPORTED_PROTOCOLS = [MODERN_PROTOCOL, *LEGACY_PROTOCOLS]
+META_PREFIX = "io.modelcontextprotocol/"
+CACHEABLE_METHODS = {
+    "server/discover", "tools/list", "resources/list", "resources/templates/list",
+    "resources/read", "prompts/list",
+}
 MCP_MAX_BODY = 32 * 1024
 
 PROGRAMS = {
@@ -1516,48 +1525,103 @@ def _rpc_ok(req_id, result: dict) -> dict:
     return {"jsonrpc": "2.0", "id": req_id, "result": result}
 
 
-def _rpc_err(req_id, code: int, message: str) -> dict:
-    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": code, "message": message}}
+def _rpc_err(req_id, code: int, message: str, data=None) -> dict:
+    error = {"code": code, "message": message}
+    if data is not None:
+        error["data"] = data
+    return {"jsonrpc": "2.0", "id": req_id, "error": error}
 
 
-def _handle_one(msg: dict, fetcher=_fetch_json) -> dict | None:
+def _server_info() -> dict:
+    return {"name": SERVER_NAME, "title": SERVER_TITLE, "version": SERVER_VERSION}
+
+
+def _capabilities() -> dict:
+    return {
+        "tools": {"listChanged": False},
+        "resources": {"subscribe": False, "listChanged": False},
+        "prompts": {"listChanged": False},
+    }
+
+
+def _instructions() -> str:
+    return (
+        "Patefona is a 24/7 non-commercial radio & late-1940s KVN-49 television station (https://patefona.com). "
+        "Use `setup_device` to configure playback on a user's TV, Sonos/AirPlay/Cast speaker, Home Assistant, or computer; "
+        "`now_playing` to inspect live tracks & book quotes; and `search_archive` / `curate_for_activity` to explore admitted recordings and 720 book scenes."
+    )
+
+
+def _tool_arguments_error(spec: dict, arguments: dict) -> str | None:
+    """Validate the flat primitive schemas declared by this server's tools."""
+    schema = spec["inputSchema"]
+    properties = schema.get("properties", {})
+    for key in schema.get("required", []):
+        if key not in arguments:
+            return f"Missing required argument: {key}."
+    if schema.get("additionalProperties") is False and any(key not in properties for key in arguments):
+        return "Unexpected tool argument."
+    for key, value in arguments.items():
+        rule = properties.get(key)
+        if rule is None:
+            continue
+        kind = rule.get("type")
+        number = type(value) is int or (type(value) is float and math.isfinite(value))
+        valid = (
+            (kind == "string" and isinstance(value, str))
+            or (kind == "number" and number)
+            or (kind == "integer" and number and value == int(value))
+            or (kind == "boolean" and type(value) is bool)
+        )
+        if not valid:
+            return f"Argument {key} must be a {kind}."
+        if "enum" in rule and value not in rule["enum"]:
+            return f"Argument {key} must be one of: {', '.join(map(str, rule['enum']))}."
+        if number and (("minimum" in rule and value < rule["minimum"]) or ("maximum" in rule and value > rule["maximum"])):
+            return f"Argument {key} is outside the supported range."
+    return None
+
+
+def _handle_one(msg: dict, fetcher=_fetch_json, *, protocol_version="2025-03-26") -> dict | None:
     if not isinstance(msg, dict) or msg.get("jsonrpc") != "2.0":
         return _rpc_err(msg.get("id") if isinstance(msg, dict) else None, -32600, "Invalid Request: expected JSON-RPC 2.0 object.")
 
     method = msg.get("method")
     req_id = msg.get("id")
     is_notification = "id" not in msg
-    params = msg.get("params") if isinstance(msg.get("params"), dict) else {}
+    if "id" in msg and (type(req_id) not in (str, int)):
+        return _rpc_err(None, -32600, "Invalid Request: id must be a string or integer.")
+    if "params" in msg and not isinstance(msg["params"], dict):
+        return None if is_notification else _rpc_err(req_id, -32602, "Invalid params: expected an object.")
+    params = msg.get("params", {})
 
     if not isinstance(method, str) or not method:
         return None if is_notification else _rpc_err(req_id, -32600, "Invalid Request: missing method.")
 
     # Notifications (e.g. notifications/initialized, notifications/cancelled) produce no JSON-RPC response object
-    if is_notification or method.startswith("notifications/"):
+    if is_notification:
         return None
 
+    if method == "server/discover" and protocol_version == MODERN_PROTOCOL:
+        return _rpc_ok(req_id, {
+            "supportedVersions": SUPPORTED_PROTOCOLS,
+            "capabilities": _capabilities(),
+            "instructions": _instructions(),
+        })
+
+    if protocol_version == MODERN_PROTOCOL and method in {"initialize", "ping"}:
+        return _rpc_err(req_id, -32601, f"Method not found in {MODERN_PROTOCOL}: {method}")
+
     if method == "initialize":
-        client_proto = str(params.get("protocolVersion") or SUPPORTED_PROTOCOLS[0])
-        negotiated = client_proto if client_proto in SUPPORTED_PROTOCOLS else SUPPORTED_PROTOCOLS[0]
+        client_proto = str(params.get("protocolVersion") or LEGACY_PROTOCOLS[0])
+        negotiated = client_proto if client_proto in LEGACY_PROTOCOLS else LEGACY_PROTOCOLS[0]
         return _rpc_ok(
             req_id,
             {
                 "protocolVersion": negotiated,
-                "capabilities": {
-                    "tools": {"listChanged": False},
-                    "resources": {"subscribe": False, "listChanged": False},
-                    "prompts": {"listChanged": False},
-                },
-                "serverInfo": {
-                    "name": SERVER_NAME,
-                    "title": SERVER_TITLE,
-                    "version": SERVER_VERSION,
-                },
-                "instructions": (
-                    "Patefona is a 24/7 non-commercial radio & late-1940s KVN-49 television station (https://patefona.com). "
-                    "Use `setup_device` to configure playback on a user's TV, Sonos/AirPlay/Cast speaker, Home Assistant, or computer; "
-                    "`now_playing` to inspect live tracks & book quotes; and `search_archive` / `curate_for_activity` to explore admitted recordings and 720 book scenes."
-                ),
+                "capabilities": _capabilities(),
+                "serverInfo": _server_info(),
+                "instructions": _instructions(),
             },
         )
 
@@ -1569,25 +1633,33 @@ def _handle_one(msg: dict, fetcher=_fetch_json) -> dict | None:
 
     if method == "tools/call":
         name = params.get("name")
-        arguments = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
+        if not isinstance(name, str) or not name:
+            return _rpc_err(req_id, -32602, "Invalid params: tool name must be a non-empty string.")
+        if "arguments" in params and not isinstance(params["arguments"], dict):
+            return _rpc_err(req_id, -32602, "Invalid params: tool arguments must be an object.")
+        arguments = params.get("arguments", {})
+        spec = next((tool for tool in TOOLS_SPEC if tool["name"] == name), None)
+        if spec is None:
+            return _rpc_err(req_id, -32602, f"Unknown tool: {name}")
+        argument_error = _tool_arguments_error(spec, arguments) if protocol_version == MODERN_PROTOCOL else None
+        if argument_error:
+            return _rpc_ok(req_id, {"content": [{"type": "text", "text": argument_error}], "isError": True})
+        if protocol_version != MODERN_PROTOCOL:
+            required = {"setup_device": "device", "search_archive": "query", "curate_for_activity": "activity_or_mood"}.get(name)
+            if required and (required not in arguments or (required != "query" and not arguments[required])):
+                return _rpc_err(req_id, -32602, f"Missing required argument: '{required}'.")
         try:
             if name == "now_playing":
                 payload = tool_now_playing(arguments, fetcher=fetcher)
             elif name == "list_streams":
                 payload = tool_list_streams()
             elif name == "setup_device":
-                if not arguments.get("device"):
-                    return _rpc_err(req_id, -32602, "Missing required argument: 'device'.")
                 payload = tool_setup_device(arguments)
             elif name == "search_archive":
-                if "query" not in arguments:
-                    return _rpc_err(req_id, -32602, "Missing required argument: 'query'.")
                 payload = tool_search_archive(arguments)
             elif name == "get_schedule":
                 payload = tool_get_schedule(arguments)
             elif name == "curate_for_activity":
-                if not arguments.get("activity_or_mood"):
-                    return _rpc_err(req_id, -32602, "Missing required argument: 'activity_or_mood'.")
                 payload = tool_curate_for_activity(arguments)
             elif name == "get_broadcast_receipt":
                 payload = tool_get_broadcast_receipt(arguments, verify_local=False)
@@ -1629,6 +1701,11 @@ def _handle_one(msg: dict, fetcher=_fetch_json) -> dict | None:
     if method == "prompts/get":
         pname = str(params.get("name") or "")
         pargs = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
+        if protocol_version == MODERN_PROTOCOL:
+            prompt_spec = next((prompt for prompt in PROMPTS_SPEC if prompt["name"] == pname), {})
+            for argument in prompt_spec.get("arguments", []):
+                if argument.get("required") and argument["name"] not in pargs:
+                    return _rpc_err(req_id, -32602, f"Missing required prompt argument: {argument['name']}.")
         if pname == "tune_my_device":
             dev = str(pargs.get("device") or "macos")
             mood = str(pargs.get("mood") or "")
@@ -1665,29 +1742,155 @@ def _handle_one(msg: dict, fetcher=_fetch_json) -> dict | None:
     return _rpc_err(req_id, -32601, f"Method not found: {method}")
 
 
-def handle_mcp_post(raw_body: bytes, fetcher=_fetch_json) -> tuple[int, dict | list | None]:
-    """Processes a raw HTTP POST body for `/mcp`. Returns `(http_status, json_obj_or_None_for_202)`."""
-    if len(raw_body) > MCP_MAX_BODY:
-        return 413, _rpc_err(None, -32600, "Request body too large (max 32 KB).")
-    try:
-        parsed = json.loads(raw_body.decode("utf-8"))
-    except (UnicodeDecodeError, ValueError):
-        return 400, _rpc_err(None, -32700, "Parse error: invalid JSON.")
+def _decode_mcp_header(value: str | None) -> str | None:
+    """Decode SEP-2243 names before comparing the HTTP and JSON representations."""
+    if value is None or value != value.strip() or any(ord(c) > 126 or (ord(c) < 32 and c != "\t") for c in value):
+        return None
+    if value.startswith("=?base64?") and value.endswith("?="):
+        try:
+            return base64.b64decode(value[9:-2], validate=True).decode("utf-8")
+        except (ValueError, UnicodeDecodeError):
+            return None
+    return value
 
+
+def _invalid_json_constant(value):
+    raise ValueError(f"Invalid JSON number: {value}")
+
+
+def _accepts_mcp_responses(value: str) -> bool:
+    accepted = set()
+    for item in value.split(","):
+        media_type, *parameters = item.strip().split(";")
+        quality = 1.0
+        for parameter in parameters:
+            key, _, raw = parameter.strip().partition("=")
+            if key.lower() == "q":
+                try:
+                    quality = float(raw)
+                except ValueError:
+                    return False
+        if 0 < quality <= 1:
+            accepted.add(media_type.strip().lower())
+    return {"application/json", "text/event-stream"} <= accepted
+
+
+def handle_mcp_post(raw_body: bytes, fetcher=_fetch_json, *, headers=None) -> tuple[int, dict | list | None]:
+    """Processes a raw HTTP POST body for `/mcp`. Returns `(http_status, json_obj_or_None_for_202)`."""
+    header_map = {key.lower(): value for key, value in (headers.items() if headers is not None else [])}
+    header_version = header_map.get("mcp-protocol-version")
+    modern = header_version is not None and header_version not in LEGACY_PROTOCOLS
+
+    def rpc_error(req_id, code, message, data=None):
+        response = _rpc_err(req_id, code, message, data)
+        if modern and req_id is None:
+            response.pop("id")
+        return response
+
+    if len(raw_body) > MCP_MAX_BODY:
+        return 413, rpc_error(None, -32600, "Request body too large (max 32 KB).")
+    try:
+        parsed = json.loads(raw_body.decode("utf-8"), parse_constant=_invalid_json_constant)
+    except (UnicodeDecodeError, ValueError, RecursionError):
+        return 400, rpc_error(None, -32700, "Parse error: invalid JSON.")
+
+    def claims_modern(item):
+        params = item.get("params") if isinstance(item, dict) else None
+        meta = params.get("_meta") if isinstance(params, dict) else None
+        return isinstance(meta, dict) and any(
+            META_PREFIX + key in meta for key in ("protocolVersion", "clientCapabilities", "clientInfo")
+        )
+
+    modern = modern or (any(claims_modern(item) for item in parsed) if isinstance(parsed, list) else claims_modern(parsed))
     if isinstance(parsed, list):
+        # Batching was removed in 2025-06-18; keep only the older transport's behavior.
+        if header_version not in (None, "2025-03-26", "2024-11-05") or any(
+            isinstance(item, dict) and isinstance(item.get("params"), dict)
+            and isinstance(item["params"].get("_meta"), dict)
+            and META_PREFIX + "protocolVersion" in item["params"]["_meta"]
+            for item in parsed
+        ):
+            return 400, rpc_error(None, -32600, "A single JSON-RPC message is required.")
         if not parsed or len(parsed) > 16:
-            return 400, _rpc_err(None, -32600, "Invalid batch length.")
+            return 400, rpc_error(None, -32600, "Invalid batch length.")
         responses = [r for r in (_handle_one(item, fetcher=fetcher) for item in parsed) if r is not None]
         if not responses:
             return 202, None
         return 200, responses
 
     if not isinstance(parsed, dict):
-        return 400, _rpc_err(None, -32600, "Invalid Request.")
+        return 400, rpc_error(None, -32600, "Invalid Request.")
 
-    resp = _handle_one(parsed, fetcher=fetcher)
+    req_id = parsed.get("id")
+    if type(req_id) not in (str, int):
+        req_id = None
+    if parsed.get("jsonrpc") != "2.0" or not isinstance(parsed.get("method"), str) or not parsed["method"]:
+        return 400, rpc_error(req_id, -32600, "Invalid Request: expected a JSON-RPC request or notification.")
+    params = parsed.get("params", {})
+    if not isinstance(params, dict):
+        return 400, rpc_error(req_id, -32602, "Invalid params: expected an object.")
+    if "id" in parsed and req_id is None:
+        return 400, rpc_error(None, -32600, "Invalid Request: id must be a string or integer.")
+
+    meta = params.get("_meta", {})
+    if not isinstance(meta, dict):
+        return 400, rpc_error(req_id, -32602, "Invalid params: _meta must be an object.")
+    protocol_version = header_version or "2025-03-26"
+
+    # Modern HTTP notification headers are deliberately not specified by MCP.
+    # Accepted notifications never produce a JSON-RPC response.
+    if "id" not in parsed:
+        return 202, None
+
+    if modern:
+        if header_map.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
+            return 415, rpc_error(req_id, -32600, "Content-Type must be application/json.")
+        if not _accepts_mcp_responses(header_map.get("accept", "")):
+            return 406, rpc_error(req_id, -32600, "Accept must include application/json and text/event-stream.")
+        body_version = meta.get(META_PREFIX + "protocolVersion")
+        if not isinstance(body_version, str):
+            return 400, rpc_error(req_id, -32602, "Missing per-request protocolVersion metadata.")
+        if not header_version or header_version != body_version or header_map.get("mcp-method") != parsed["method"]:
+            return 400, rpc_error(req_id, -32020, "Required protocol or method header is missing or does not match the body.")
+        if body_version != MODERN_PROTOCOL:
+            return 400, rpc_error(req_id, -32022, "Unsupported protocol version.", {
+                "supported": SUPPORTED_PROTOCOLS, "requested": body_version,
+            })
+        if not isinstance(meta.get(META_PREFIX + "clientCapabilities"), dict):
+            return 400, rpc_error(req_id, -32602, "Missing per-request clientCapabilities metadata.")
+        client_info = meta.get(META_PREFIX + "clientInfo")
+        if META_PREFIX + "clientInfo" in meta and (
+            not isinstance(client_info, dict)
+            or not isinstance(client_info.get("name"), str)
+            or not isinstance(client_info.get("version"), str)
+        ):
+            return 400, rpc_error(req_id, -32602, "Invalid per-request clientInfo metadata.")
+        name_key = {"tools/call": "name", "prompts/get": "name", "resources/read": "uri"}.get(parsed["method"])
+        if name_key:
+            if not isinstance(params.get(name_key), str) or not params[name_key]:
+                return 400, rpc_error(req_id, -32602, f"Invalid params: {name_key} must be a non-empty string.")
+            if _decode_mcp_header(header_map.get("mcp-name")) != params[name_key]:
+                return 400, rpc_error(req_id, -32020, "Mcp-Name is missing, malformed, or does not match the body.")
+        if parsed["method"] in {"tools/list", "resources/list", "resources/templates/list", "prompts/list"} and "cursor" in params:
+            return 400, rpc_error(req_id, -32602, "Invalid cursor: this server returns complete lists without pagination.")
+        if parsed["method"] == "prompts/get" and "arguments" in params and (
+            not isinstance(params["arguments"], dict) or any(not isinstance(value, str) for value in params["arguments"].values())
+        ):
+            return 400, rpc_error(req_id, -32602, "Prompt arguments must be an object of strings.")
+        protocol_version = body_version
+    resp = _handle_one(parsed, fetcher=fetcher, protocol_version=protocol_version)
     if resp is None:
         return 202, None
+    if modern:
+        if "result" in resp:
+            result = resp["result"]
+            result["resultType"] = "complete"
+            result["_meta"] = {META_PREFIX + "serverInfo": _server_info()}
+            if parsed["method"] in CACHEABLE_METHODS:
+                result.update(ttlMs=0, cacheScope="private")
+        else:
+            error_code = resp["error"]["code"]
+            return {-32700: 400, -32600: 400, -32602: 400, -32601: 404}.get(error_code, 500), resp
     return 200, resp
 
 

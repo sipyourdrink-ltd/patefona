@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from limits import Cache, Limits, Rejected, SingleFlight, client_key, message  # noqa: E402
 from llm_client import Busy  # noqa: E402
-from mcp_server import MCP_MAX_BODY, McpLimiter, handle_mcp_post, render_mcp_landing_html, read_skill_markdown  # noqa: E402
+from mcp_server import LEGACY_PROTOCOLS, MCP_MAX_BODY, McpLimiter, handle_mcp_post, render_mcp_landing_html, read_skill_markdown  # noqa: E402
 from mixer import Mixer  # noqa: E402
 from subscribe import SubscribeLimiter, confirm_subscription, request_double_opt_in, unsubscribe_contact  # noqa: E402
 
@@ -39,6 +39,13 @@ DAILY_CAP = int(os.environ.get("MIXER_DAILY_CAP", "900"))
 MINUTE = int(os.environ.get("MIXER_MINUTE", "5"))
 DAY = int(os.environ.get("MIXER_DAY", "30"))
 ORIGIN = os.environ.get("MIXER_ORIGIN", "*")
+MCP_ALLOWED_ORIGINS = frozenset(filter(None, (
+    origin.strip() for origin in os.environ.get(
+        "MCP_ALLOWED_ORIGINS",
+        "https://patefona.com,https://mcp.patefona.com,https://chatgpt.com,"
+        "https://chat.openai.com,https://claude.ai,https://gemini.google.com",
+    ).split(",")
+)))
 TRUST_CF = os.environ.get("MIXER_TRUST_CF", "0") == "1"
 MAX_HANDLERS = 32     # concurrent request threads (192 MB container); the 33rd connection gets a bare 503
 SOCKET_TIMEOUT = 10   # seconds a client may stall on any single socket read
@@ -141,10 +148,13 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def send_mcp(self, code, obj=None, retry_after=None):
+        version = self.headers.get("MCP-Protocol-Version")
+        if version is not None and version not in LEGACY_PROTOCOLS and isinstance(obj, dict) and obj.get("id") is None:
+            obj = {key: value for key, value in obj.items() if key != "id"}
         body = b"" if obj is None else json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept, MCP-Protocol-Version, Mcp-Session-Id")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Mcp-Session-Id")
         self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
         self.send_header("Cache-Control", "no-store")
         if retry_after is not None:
@@ -174,15 +184,39 @@ class Handler(BaseHTTPRequestHandler):
     def is_mcp_path(self, path):
         return path in ("/mcp", "/mcp/", "/api/mcp", "/api/mcp/")
 
+    def accept_mcp_origin(self):
+        origin = self.headers.get("Origin")
+        if origin is None or origin in MCP_ALLOWED_ORIGINS:
+            return True
+        # A local development server permits its own loopback origin only.
+        host = self.headers.get("Host", "")
+        try:
+            origin_url = urllib.parse.urlsplit(origin)
+            if (
+                origin_url.scheme in ("http", "https")
+                and origin_url.hostname in ("localhost", "127.0.0.1", "::1")
+                and origin_url.netloc == host
+                and not (origin_url.username or origin_url.password or origin_url.path or origin_url.query or origin_url.fragment)
+            ):
+                return True
+        except ValueError:
+            pass
+        self.send_mcp(403, {"jsonrpc": "2.0", "id": None, "error": {"code": -32000, "message": "Origin is not allowed."}})
+        return False
+
     def do_OPTIONS(self):
         parsed = urllib.parse.urlsplit(self.path)
         if self.is_mcp_path(parsed.path):
+            if not self.accept_mcp_origin():
+                return
             return self.send_mcp(204)
         self.send(204)
 
     def do_DELETE(self):
         parsed = urllib.parse.urlsplit(self.path)
         if self.is_mcp_path(parsed.path):
+            if not self.accept_mcp_origin():
+                return
             return self.send_mcp(405, {"jsonrpc": "2.0", "id": None, "error": {"code": -32000, "message": "Method not allowed. This endpoint is stateless: use POST."}})
         self.send(405, {"error": "method not allowed"})
 
@@ -196,6 +230,8 @@ class Handler(BaseHTTPRequestHandler):
         elif parsed.path == "/SKILL.md":
             self.send_text(200, read_skill_markdown(), "text/markdown; charset=utf-8")
         elif self.is_mcp_path(parsed.path):
+            if not self.accept_mcp_origin():
+                return
             self.send_mcp(405, {"jsonrpc": "2.0", "id": None, "error": {"code": -32000, "message": "Method not allowed. This endpoint is stateless: use POST."}})
         elif parsed.path in ("/api/subscribe/confirm", "/api/mix/subscribe/confirm"):
             code, page = confirm_subscription(parsed.query)
@@ -251,13 +287,15 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urllib.parse.urlsplit(self.path)
         host = (self.headers.get("Host") or "").split(":", 1)[0].lower()
         if self.is_mcp_path(parsed.path) or (parsed.path == "/" and host.startswith("mcp.")):
+            if not self.accept_mcp_origin():
+                return
             ok, retry = State.mcp_limits.check(self.client_ip())
             if not ok:
                 return self.send_mcp(429, {"jsonrpc": "2.0", "id": None, "error": {"code": -32000, "message": f"Too many requests; retry in {retry}s."}}, retry_after=retry)
             raw = self.read_body(max_bytes=MCP_MAX_BODY, is_mcp=True)
             if raw is None:
                 return
-            code, out = handle_mcp_post(raw)
+            code, out = handle_mcp_post(raw, headers=self.headers)
             return self.send_mcp(code, out)
         if parsed.path in ("/api/subscribe/unsubscribe", "/api/mix/subscribe/unsubscribe"):
             code, obj = unsubscribe_contact(parsed.query, one_click_post=True)

@@ -3,7 +3,7 @@
   "name": "com.patefona/mcp",
   "title": "Patefona Literary Broadcasting MCP Server",
   "version": "1.0.1",
-  "description": "Archival literary radio, 1948 television, broadcast receipts, and smart-speaker setup.",
+  "description": "24/7 radio with music tied to scenes in novels, 1948 television, receipts and speaker setup.",
   "websiteUrl": "https://patefona.com",
   "remotes": [
     {

@@ -17,7 +17,10 @@ def modern_request(method, params=None, version=mcp.MODERN_PROTOCOL):
         mcp.META_PREFIX + "clientCapabilities": {},
         mcp.META_PREFIX + "clientInfo": {"name": "patefona-contract-test", "version": "1.0"},
     }
-    headers = {"MCP-Protocol-Version": version, "Mcp-Method": method}
+    headers = {
+        "MCP-Protocol-Version": version, "Mcp-Method": method,
+        "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+    }
     name = params.get("name") if method in ("tools/call", "prompts/get") else params.get("uri")
     if name is not None:
         headers["Mcp-Name"] = name
@@ -140,6 +143,30 @@ class TestModernProtocol(unittest.TestCase):
         status, reply = dispatch(body, headers)
         self.assertEqual((status, reply["error"]["code"]), (400, -32602))
 
+    def test_null_client_info_is_not_an_implementation_object(self):
+        body, headers = modern_request("tools/list")
+        body["params"]["_meta"][mcp.META_PREFIX + "clientInfo"] = None
+        status, reply = dispatch(body, headers)
+        self.assertEqual((status, reply["error"]["code"]), (400, -32602))
+
+    def test_modern_method_errors_use_the_matching_http_status(self):
+        for method, params in (
+            ("tools/call", {"name": "unknown"}), ("prompts/get", {"name": "unknown"}),
+            ("resources/read", {"uri": "patefona://unknown"}),
+            ("prompts/get", {"name": "tune_my_device"}),
+            ("prompts/get", {"name": "what_is_playing", "arguments": {"device": 1}}),
+        ):
+            status, reply = dispatch(*modern_request(method, params))
+            self.assertEqual((status, reply["error"]["code"]), (400, -32602))
+        status, reply = dispatch({"jsonrpc": "2.0", "id": 1, "method": "resources/read", "params": {"uri": "unknown"}})
+        self.assertEqual((status, reply["error"]["code"]), (200, -32602))
+
+    def test_lists_reject_cursors_the_server_never_issued(self):
+        for method in ("tools/list", "resources/list", "resources/templates/list", "prompts/list"):
+            for cursor in ("unknown", "", None):
+                status, reply = dispatch(*modern_request(method, {"cursor": cursor}))
+                self.assertEqual((status, reply["error"]["code"]), (400, -32602))
+
     def test_modern_and_recent_legacy_batches_are_rejected(self):
         body, headers = modern_request("tools/list")
         for request_headers in (headers, {"MCP-Protocol-Version": "2025-11-25"}):
@@ -208,6 +235,17 @@ class TestModernHttpTransport(unittest.TestCase):
         self.assertEqual((status, raw), (204, b""))
         for name in ("Mcp-Method", "Mcp-Name", "MCP-Protocol-Version"):
             self.assertIn(name, headers["Access-Control-Allow-Headers"])
+
+    def test_modern_http_requires_json_and_both_response_media_types(self):
+        body, headers = modern_request("server/discover")
+        for key, value, expected in (
+            ("Content-Type", "text/plain", 415), ("Accept", "", 406),
+            ("Accept", "application/json", 406), ("Accept", "application/json, text/event-stream;q=0", 406),
+            ("Accept", "application/json; q=1, text/event-stream; q=0.5", 200),
+        ):
+            with self.subTest(key=key, value=value):
+                status, _, _ = self.request("POST", body, {**headers, key: value})
+                self.assertEqual(status, expected)
 
     def test_origin_validation_applies_to_browser_mcp_requests(self):
         body, headers = modern_request("server/discover")

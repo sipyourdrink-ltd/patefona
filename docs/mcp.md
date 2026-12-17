@@ -10,7 +10,9 @@ The server supports MCP revision `2026-07-28` and legacy clients through
 `2025-11-25`. Modern clients can call `server/discover` or `tools/list` directly;
 legacy clients start with `initialize`. Both use the same endpoint.
 
-Modern requests include `MCP-Protocol-Version: 2026-07-28`, `Mcp-Method`, and
+Modern requests use `Content-Type: application/json` and
+`Accept: application/json, text/event-stream`. They include
+`MCP-Protocol-Version: 2026-07-28`, `Mcp-Method`, and
 `params._meta` fields `io.modelcontextprotocol/protocolVersion` and
 `io.modelcontextprotocol/clientCapabilities`. Calls to tools, resources and prompts
 also mirror the name or URI into `Mcp-Name`. Successful modern responses include

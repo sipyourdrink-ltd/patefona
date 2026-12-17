@@ -1641,9 +1641,13 @@ def _handle_one(msg: dict, fetcher=_fetch_json, *, protocol_version="2025-03-26"
         spec = next((tool for tool in TOOLS_SPEC if tool["name"] == name), None)
         if spec is None:
             return _rpc_err(req_id, -32602, f"Unknown tool: {name}")
-        argument_error = _tool_arguments_error(spec, arguments)
+        argument_error = _tool_arguments_error(spec, arguments) if protocol_version == MODERN_PROTOCOL else None
         if argument_error:
             return _rpc_ok(req_id, {"content": [{"type": "text", "text": argument_error}], "isError": True})
+        if protocol_version != MODERN_PROTOCOL:
+            required = {"setup_device": "device", "search_archive": "query", "curate_for_activity": "activity_or_mood"}.get(name)
+            if required and (required not in arguments or (required != "query" and not arguments[required])):
+                return _rpc_err(req_id, -32602, f"Missing required argument: '{required}'.")
         try:
             if name == "now_playing":
                 payload = tool_now_playing(arguments, fetcher=fetcher)
@@ -1697,6 +1701,11 @@ def _handle_one(msg: dict, fetcher=_fetch_json, *, protocol_version="2025-03-26"
     if method == "prompts/get":
         pname = str(params.get("name") or "")
         pargs = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
+        if protocol_version == MODERN_PROTOCOL:
+            prompt_spec = next((prompt for prompt in PROMPTS_SPEC if prompt["name"] == pname), {})
+            for argument in prompt_spec.get("arguments", []):
+                if argument.get("required") and argument["name"] not in pargs:
+                    return _rpc_err(req_id, -32602, f"Missing required prompt argument: {argument['name']}.")
         if pname == "tune_my_device":
             dev = str(pargs.get("device") or "macos")
             mood = str(pargs.get("mood") or "")
@@ -1747,6 +1756,23 @@ def _decode_mcp_header(value: str | None) -> str | None:
 
 def _invalid_json_constant(value):
     raise ValueError(f"Invalid JSON number: {value}")
+
+
+def _accepts_mcp_responses(value: str) -> bool:
+    accepted = set()
+    for item in value.split(","):
+        media_type, *parameters = item.strip().split(";")
+        quality = 1.0
+        for parameter in parameters:
+            key, _, raw = parameter.strip().partition("=")
+            if key.lower() == "q":
+                try:
+                    quality = float(raw)
+                except ValueError:
+                    return False
+        if 0 < quality <= 1:
+            accepted.add(media_type.strip().lower())
+    return {"application/json", "text/event-stream"} <= accepted
 
 
 def handle_mcp_post(raw_body: bytes, fetcher=_fetch_json, *, headers=None) -> tuple[int, dict | list | None]:
@@ -1817,6 +1843,10 @@ def handle_mcp_post(raw_body: bytes, fetcher=_fetch_json, *, headers=None) -> tu
         return 202, None
 
     if modern:
+        if header_map.get("content-type", "").split(";", 1)[0].strip().lower() != "application/json":
+            return 415, rpc_error(req_id, -32600, "Content-Type must be application/json.")
+        if not _accepts_mcp_responses(header_map.get("accept", "")):
+            return 406, rpc_error(req_id, -32600, "Accept must include application/json and text/event-stream.")
         body_version = meta.get(META_PREFIX + "protocolVersion")
         if not isinstance(body_version, str):
             return 400, rpc_error(req_id, -32602, "Missing per-request protocolVersion metadata.")
@@ -1829,7 +1859,7 @@ def handle_mcp_post(raw_body: bytes, fetcher=_fetch_json, *, headers=None) -> tu
         if not isinstance(meta.get(META_PREFIX + "clientCapabilities"), dict):
             return 400, rpc_error(req_id, -32602, "Missing per-request clientCapabilities metadata.")
         client_info = meta.get(META_PREFIX + "clientInfo")
-        if client_info is not None and (
+        if META_PREFIX + "clientInfo" in meta and (
             not isinstance(client_info, dict)
             or not isinstance(client_info.get("name"), str)
             or not isinstance(client_info.get("version"), str)
@@ -1841,6 +1871,12 @@ def handle_mcp_post(raw_body: bytes, fetcher=_fetch_json, *, headers=None) -> tu
                 return 400, rpc_error(req_id, -32602, f"Invalid params: {name_key} must be a non-empty string.")
             if _decode_mcp_header(header_map.get("mcp-name")) != params[name_key]:
                 return 400, rpc_error(req_id, -32020, "Mcp-Name is missing, malformed, or does not match the body.")
+        if parsed["method"] in {"tools/list", "resources/list", "resources/templates/list", "prompts/list"} and "cursor" in params:
+            return 400, rpc_error(req_id, -32602, "Invalid cursor: this server returns complete lists without pagination.")
+        if parsed["method"] == "prompts/get" and "arguments" in params and (
+            not isinstance(params["arguments"], dict) or any(not isinstance(value, str) for value in params["arguments"].values())
+        ):
+            return 400, rpc_error(req_id, -32602, "Prompt arguments must be an object of strings.")
         protocol_version = body_version
     resp = _handle_one(parsed, fetcher=fetcher, protocol_version=protocol_version)
     if resp is None:
@@ -1852,8 +1888,9 @@ def handle_mcp_post(raw_body: bytes, fetcher=_fetch_json, *, headers=None) -> tu
             result["_meta"] = {META_PREFIX + "serverInfo": _server_info()}
             if parsed["method"] in CACHEABLE_METHODS:
                 result.update(ttlMs=0, cacheScope="private")
-        elif resp["error"]["code"] == -32601:
-            return 404, resp
+        else:
+            error_code = resp["error"]["code"]
+            return {-32700: 400, -32600: 400, -32602: 400, -32601: 404}.get(error_code, 500), resp
     return 200, resp
 
 

@@ -948,7 +948,7 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
         <div class="stream-card__head">
           <div>
             <h2 class="stream-card__title">Промпт в один клик</h2>
-            <p class="stream-card__note">Скопируйте и отправьте своему агенту — он прочитает <code>SKILL.md</code> или подключится к <code>mcp.patefona.com</code> и всё настроит.</p>
+            <p class="stream-card__note">Для настройки устройств в локальной сети рекомендуем Claude Code. Промпт можно отправить и другому ассистенту, который может подключиться к <code>mcp.patefona.com</code> или прочитать <code>SKILL.md</code>.</p>
           </div>
           <span class="licence-badge">Zero Auth</span>
         </div>
@@ -964,6 +964,7 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
         <div class="stream-card__head">
           <div>
             <h2 class="stream-card__title">Подключение MCP-сервера</h2>
+            <p class="stream-card__note">В Claude Code используйте команду ниже. Для другого совместимого MCP-клиента можно скопировать JSON.</p>
             <p class="stream-card__note">Stateless JSON-RPC 2.0 по адресу <code>${esc(mcpEndpoint)}</code> (протоколы <code>2025-06-18</code>, <code>2025-03-26</code>).</p>
           </div>
           <span class="licence-badge">HTTP POST</span>
@@ -1005,7 +1006,7 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
       <div class="stream-card__head">
         <div>
           <h2 class="stream-card__title">1-Click Prompt for Your AI Agent</h2>
-          <p class="stream-card__note">Paste this into any coding or desktop agent — it will attach to <code>mcp.patefona.com</code> or read <code>SKILL.md</code> and configure your device.</p>
+          <p class="stream-card__note">We recommend Claude Code for local device setup. You can also paste this prompt into another assistant that can connect to <code>mcp.patefona.com</code> or read <code>SKILL.md</code>.</p>
         </div>
         <span class="licence-badge">Zero Auth</span>
       </div>
@@ -1021,6 +1022,7 @@ export function renderMcpHtml(lang, t, { isKids = false } = {}) {
       <div class="stream-card__head">
         <div>
           <h2 class="stream-card__title">Attach MCP Server Directly</h2>
+          <p class="stream-card__note">Use the command below in Claude Code, or copy the JSON for another compatible MCP client.</p>
           <p class="stream-card__note">Stateless Streamable HTTP JSON-RPC 2.0 at <code>${esc(mcpEndpoint)}</code> (supports <code>2025-06-18</code> &amp; <code>2025-03-26</code>).</p>
         </div>
         <span class="licence-badge">HTTP POST</span>

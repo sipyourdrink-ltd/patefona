@@ -10,7 +10,7 @@
 
 import { rank, norm, decadeOf } from "./rank.js?v=2026-12-04d";
 import config from "./config.js?v=2026-12-04d";
-import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-10a";
+import { I18N, PROGRAMS, GRADE_LEVEL } from "./js/i18n.js?v=2026-12-17a";
 import { localizeAuthor, localizeBook, localizePlaylist, localizeChapter, hasCyrillic, CONDUCTORS_DIR, DECADES_DIR, CREDIT_FIXUPS } from "./js/i18n-catalog.js?v=2026-12-04d";
 import { load, save, remove, markEngaged, isReturningEngagedSession, isAnalyticsOff, isDoNotTrackSignal, params, isPreview, SKINS, VARIANTS, THEMES, CHANNELS, BG_MODES, isIOS, canAirPlay, lowPerf, isTvUa, reducedMotion } from "./js/prefs.js?v=2026-12-04d";
 import { slider, radiogroup } from "./js/controls.js?v=2026-12-04d";
@@ -23,7 +23,7 @@ import { attachWebglCrt } from "./js/crt-webgl.js?v=2026-12-04d";
 import { drawStation } from "./js/screenfx.js?v=2026-12-04d";
 import { resolveBroadcastReceiptLinks } from "./js/receipt-links.js?v=2026-12-04d";
 import * as card from "./js/cards.js?v=2026-12-04d";
-import { radioGrade, radioGradeLabel, RADIO_GRADE_LEVEL } from "./js/radio-assoc.js?v=2026-12-10a";
+import { radioGrade, radioGradeLabel, RADIO_GRADE_LEVEL } from "./js/radio-assoc.js?v=2026-12-17a";
 import {
   bindSubscribeForm,
   bindStreamsActions,
@@ -40,7 +40,7 @@ import {
   renderPrivacyHtml,
   renderNotFoundHtml,
   renderSharedFooter,
-} from "./js/pages.js?v=2026-12-14a";
+} from "./js/pages.js?v=2026-12-17a";
 import {
   renderSceneLinksHtml,
   sceneGlossaryKeys,
@@ -51,7 +51,7 @@ import {
   renderShowcaseHtml,
   bindShowcaseActions,
 } from "./js/cabinet-extras-adult-am-06d2eebc7f5e.js";
-import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-10b";
+import { renderStudioHtml, bindStudioActions } from "./js/studio.js?v=2026-12-17a";
 
 const { esc, icon } = card;
 const $ = (s, r = document) => r.querySelector(s);

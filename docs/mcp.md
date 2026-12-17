@@ -1,6 +1,10 @@
 # Connect to Patefona over MCP
 
 For a new connection, select Streamable HTTP and use `https://mcp.patefona.com/mcp`.
+We recommend Claude Code for local setup. Other Streamable HTTP clients can use the same endpoint.
+
+Для локальной настройки рекомендуем Claude Code. Другие клиенты с поддержкой Streamable HTTP могут использовать тот же адрес.
+
 The [setup guide](https://mcp.patefona.com/) has client examples.
 Check the connection with `initialize` and `tools/list` before requesting any content.
 

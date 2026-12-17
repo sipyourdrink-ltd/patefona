@@ -1744,6 +1744,8 @@ def render_mcp_landing_html() -> str:
 
   <section class="card">
     <h2>1-Click Setup for Your AI Agent</h2>
+    <p>We recommend Claude Code for local device setup. You can also paste the prompt into another compatible assistant.</p>
+    <p lang="ru">Для настройки устройств в локальной сети рекомендуем Claude Code. Промпт можно отправить и другому совместимому ассистенту.</p>
     <pre id="agentPrompt">{html.escape(prompt_en)}</pre>
     <div class="btns">
       <button class="btn btn--primary" type="button" data-copy="{html.escape(prompt_en, quote=True)}">Copy prompt for your AI agent</button>
@@ -1755,6 +1757,8 @@ def render_mcp_landing_html() -> str:
 
   <section class="card">
     <h2>Claude Code / CLI &amp; MCP Client Config</h2>
+    <p>Use the command in Claude Code, or use the JSON configuration with another compatible MCP client.</p>
+    <p lang="ru">В Claude Code используйте команду ниже. Для другого совместимого MCP-клиента подойдёт конфигурация JSON.</p>
     <pre>claude mcp add --transport http patefona https://mcp.patefona.com/mcp</pre>
     <div class="btns">
       <button class="btn" type="button" data-copy="claude mcp add --transport http patefona https://mcp.patefona.com/mcp">Copy Claude CLI command</button>

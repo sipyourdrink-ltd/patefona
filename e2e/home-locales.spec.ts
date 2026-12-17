@@ -25,16 +25,18 @@ for (const lang of ["ru", "en", "zh-Hans", "hi"] as const) {
     await expect(page.getByRole("radiogroup", { name: copy.themeAria })).toBeVisible();
     await expect(page.getByRole("radiogroup", { name: copy.lamp, exact: true })).toBeVisible();
     await expect(page.locator(".site-footer")).toContainText(copy.footerBefore.trim());
-    await page.locator(".report-trigger").click();
-    await expect(page.locator(".report-pop")).toContainText(copy.reportPublicHint);
-    await page.getByRole("button", { name: copy.reportCloseAria }).click();
-    await expect(page.locator(".report-pop")).toBeHidden();
     await page.locator(".set__body .rack-flip").focus();
     await expect(page.locator(".set__body .rack-flip")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("button", { name: copy.rearCalAria })).toBeVisible();
+    await expect(page.locator('.rear-chassis [role="radio"][aria-checked="true"]')).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(page.locator(".set__body .rack-flip")).toBeFocused();
+    await page.locator(".report-trigger").click();
+    await expect(page.locator(".report-pop")).toContainText(copy.reportPublicHint);
+    await page.getByRole("button", { name: copy.reportCloseAria }).click();
+    await expect(page.locator(".report-pop")).toBeHidden();
+    await expect(page.locator(".report-trigger")).toBeFocused();
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang} ${width}`).toBe(true);

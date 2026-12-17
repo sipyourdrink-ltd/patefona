@@ -24,6 +24,20 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("React shell and calm-UI contracts", () => {
+  it.each([["/zh-hans/", "zh-Hans"], ["/hi/", "hi"]])("serves %s over conflicting saved and query language without persisting a visit", async (path, lang) => {
+    const saved = JSON.stringify({ lang: "en", theme: "dark", variant: "console", skin: "ap1926", channel: "kids" });
+    localStorage.setItem("patefona:prefs", saved);
+    const write = vi.spyOn(Storage.prototype, "setItem");
+    window.history.replaceState({}, "", `${path}?lang=ru`);
+    renderApp();
+    expect(document.documentElement).toHaveAttribute("lang", lang);
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(screen.getByTestId("broadcast")).toHaveAttribute("data-channel", "kids");
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute("href", `https://patefona.com${path}`);
+    expect(document.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(5);
+    expect(write).not.toHaveBeenCalled();
+    expect(localStorage.getItem("patefona:prefs")).toBe(saved);
+  });
   it("provides a labelled brand, main landmark, footer and six permanent route links", () => {
     renderApp();
     expect(screen.getByRole("link", { name: "Patefona" })).toBeInTheDocument();

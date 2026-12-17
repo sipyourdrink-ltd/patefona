@@ -40,7 +40,7 @@ function vibrate(pattern: number | number[]) {
 }
 
 export function StudioTestBench({ lang }: { lang: Lang }) {
-  const t = COPY[lang];
+  const t = COPY[lang === "ru" ? "ru" : "en"];
   const id = useId();
   const [open, setOpen] = useState(false);
   const [sound, setSound] = useState(false);

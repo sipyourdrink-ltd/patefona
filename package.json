@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "prebuild": "node scripts/home-documents.mjs --check && node scripts/home-seo.mjs --check",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

@@ -1,0 +1,12 @@
+{
+  "ref": "aeb061916a7251417e56d29044d1461c4e73ef58",
+  "passportSha256": "8e3270d7c12ec410591180a7e42793fed9ba0da3b04117269a62905ff8708b76",
+  "origin": "https://patefona.com",
+  "localePaths": {
+    "ru": "/?lang=ru",
+    "en": "/?lang=en",
+    "x-default": "/",
+    "zh-Hans": "/zh-hans/",
+    "hi": "/hi/"
+  }
+}

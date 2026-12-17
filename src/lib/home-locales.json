@@ -1,0 +1,38 @@
+{
+  "ru": {
+    "href": "/?lang=ru", "label": "Русский", "ogLocale": "ru_RU",
+    "title": "Патефона — музыка, которая звучит в книгах",
+    "description": "Музыка, которую слышат герои книг: сцена, глава и запись. Эфир по расписанию: ТВ и радио.",
+    "languages": "Язык главной страницы",
+    "boundary": "Записи, названия книг и материалы каталога остаются на языке оригинала. Другие разделы доступны на русском и английском.",
+    "noscript": "Станции нужен JavaScript для работы расписания и полки.",
+    "iconAlt": "Значок Патефоны"
+  },
+  "en": {
+    "href": "/?lang=en", "label": "English", "ogLocale": "en_US",
+    "title": "Patefona — Music Heard Inside Books",
+    "description": "The music characters hear in literature: chapter, scene and recording. Scheduled 24/7 TV and public-domain radio.",
+    "languages": "Homepage language",
+    "boundary": "Recordings, book titles and catalogue material retain their original language. Other sections are available in Russian and English.",
+    "noscript": "Patefona requires JavaScript to run the broadcast clock and shelf.",
+    "iconAlt": "Patefona icon"
+  },
+  "zh-Hans": {
+    "href": "/zh-hans/", "label": "简体中文", "ogLocale": "zh_CN",
+    "title": "Patefona — 书中响起的音乐",
+    "description": "书中人物听到的音乐：场景、章节与录音。按节目表播放的电视与广播。",
+    "languages": "主页语言",
+    "boundary": "录音、书名与曲目资料保留原文。其他页面提供俄语和英语版本。",
+    "noscript": "Patefona 需要 JavaScript 才能显示广播节目表和书架。",
+    "iconAlt": "Patefona 图标"
+  },
+  "hi": {
+    "href": "/hi/", "label": "हिन्दी", "ogLocale": "hi_IN",
+    "title": "Patefona — किताबों में सुनाई देने वाला संगीत",
+    "description": "वह संगीत जिसे किताबों के पात्र सुनते हैं: दृश्य, अध्याय और रिकॉर्डिंग। तय कार्यक्रम पर टीवी और रेडियो।",
+    "languages": "मुखपृष्ठ की भाषा",
+    "boundary": "रिकॉर्डिंग, किताबों के शीर्षक और कैटलॉग सामग्री मूल भाषा में रहते हैं। दूसरे अनुभाग रूसी और अंग्रेज़ी में उपलब्ध हैं।",
+    "noscript": "प्रसारण की समय-सारणी और शेल्फ़ चलाने के लिए Patefona को JavaScript चाहिए।",
+    "iconAlt": "Patefona का चिह्न"
+  }
+}

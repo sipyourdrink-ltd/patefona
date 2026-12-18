@@ -1,10 +1,10 @@
 """Programmatic air-quality monitor + 7-day 32 kbps Opus archiver -> VictoriaMetrics push (`patefona-aircheck`).
 
-Monitors all 4 live Icecast mounts (`/radio-eu.mp3`, `/radio-eu-warm.mp3`, `/radio-world.mp3`, `/radio-world-warm.mp3`):
-1. Runs `ffmpeg -af silencedetect=n=-50dB:d=2` continuously on each mount; logs structured JSON events (with the
-   active `nowplaying` track/program/slot) to `/archive/silences.jsonl`.
-2. Simultaneously records hourly 32 kbps VBR Opus aircheck segments (`/archive/YYYY-MM-DD/HH-{eu,world}.opus`) plus
-   track-change cue sheets (`/archive/YYYY-MM-DD/tracks-{eu,world}.jsonl`), pruning files older than 7 days.
+Monitors clean and warm Icecast mounts for EU, World and Kids.
+1. Runs `ffmpeg -af silencedetect=n=-50dB:d=2` on each mount and logs events to `/archive/silences.jsonl`.
+   When the programme's metadata is unavailable, the event has `nowplaying: {}` and no new track cue is logged.
+2. Records hourly 32 kbps VBR Opus segments from warm mounts (`/archive/YYYY-MM-DD/HH-{eu,world,kids}.opus`) plus
+   track-change cue sheets (`/archive/YYYY-MM-DD/tracks-{eu,world,kids}.jsonl`), pruning files older than 7 days.
 3. Every 15 s, polls Icecast `/status-json.xsl` and pushes Prometheus exposition lines to VictoriaMetrics
    (`POST http://observability-victoriametrics:8428/api/v1/import/prometheus`):
    - `patefona_stream_silence_active{mount="..."}`
@@ -78,7 +78,11 @@ class StreamState:
 
 
 def read_nowplaying(data_dir: Path, filename: str) -> dict:
-    for candidate in (data_dir / filename, data_dir / "nowplaying.json"):
+    candidates = [data_dir / filename]
+    # In deploy/compose.yaml only EU playout writes the legacy copy.
+    if filename == "nowplaying-eu.json":
+        candidates.append(data_dir / "nowplaying.json")
+    for candidate in candidates:
         try:
             if candidate.is_file():
                 return json.loads(candidate.read_text())

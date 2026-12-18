@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { StudioSignalPath } from "../components/StudioSignalPath";
 import { StudioTestBench } from "../components/StudioTestBench";
+import { StudioBroadcastCode } from "../components/StudioBroadcastCode";
 import { CLOCKWHEEL_24H, REPO_URL, verifyRunReceiptPayload } from "../../app/site/js/studio.js";
 import { stationDayparts, utcClock } from "../lib/stationClock";
 import { cn } from "../lib/cn";
@@ -289,6 +290,7 @@ export function StudioView({ prefs }: { prefs: Prefs }) {
 
       <StudioSignalPath lang={lang} />
       <StudioTestBench lang={lang} />
+      {prefs.channel === "radio" && <StudioBroadcastCode lang={lang} />}
       <Clockwheel lang={lang} t={t} />
       <ReceiptVerifier t={t} />
 

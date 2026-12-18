@@ -4,6 +4,13 @@ The site's code is the station's own, except for the pieces listed here. All sta
 
 ## Code
 
+### ggwave 0.4.0 — MIT
+
+- Source: https://github.com/ggerganov/ggwave. The React receiver pins the published npm package to 0.4.0; its integrity hash is in pnpm-lock.yaml.
+- Used only by the optional Studio radio-code sender. The codec is loaded after an explicit sound action and is excluded from the service-worker precache.
+- The full ggwave notice (Georgi Gerganov) and bundled Reed-Solomon notice (Mike Lubinets) are maintained in [licenses/ggwave.txt](../../licenses/ggwave.txt). Production builds preserve both notices in the generated `assets/ggwave-*.js` codec chunk, so they are distributed with the optional code itself.
+- The separate ntsc-rs CLI is not bundled. Its optional offline use and GPL-3.0 CLI / permissive core license split are documented in [docs/tv-analog.md](../../docs/tv-analog.md).
+
 ### crt-tv-player — MIT
 - Source: https://github.com/arleycn/crt-tv-player, `src/styles/tv.css` at commit `ba12b725ef0b5afcb9794efd5d34eff73cb67f97`.
 - Used in `style.css`: the keyframes `tv-power-on` (a bright line that opens into the picture) and `tv-roll` (a slow roll bar), copied as is. The durations and the elements they run on are ours.
@@ -93,6 +100,8 @@ SOFTWARE.
 ```
 
 ### Ideas only, no code copied
+- Responsive oscilloscope sizing takes the general high-DPI canvas idea from [cadillac-radio](https://github.com/paplessix/cadillac-radio/tree/fb9cd305999268d7f2e1f32db85bfcd6b6677927). The inspected upstream has no license; no source, assets or DSP were copied.
+- The radio sleep timer was independently implemented after reviewing [Old Time Radio](https://github.com/codebox/old-time-radio/tree/b763ff2c2f2590d6cf3c2e854090aee5c9c6bce3) (MIT). Its deadline-based behavior works with Patefona's existing continuous streams; no archive recordings or advertisements were imported.
 - `js/film.js` (the standby projector's film) follows the common old-film recipe: sepia, grain, vertical scratches, lamp flicker and vignette. That recipe is also behind `OldFilmFilter` in pixijs/filters (MIT). It is written from scratch on Canvas 2D; no shader or other code was taken.
 - `js/background-eq.js` implements a standard 6-stage psychoacoustic externalization & distance simulation chain (Mid/Side matrix, ITD + head-shadow crossfeed, air-absorption shelf, early reflections, velvet-noise room IR convolution, gentle bus compression) using native Web Audio API nodes.
 

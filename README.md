@@ -127,6 +127,16 @@ For your own TV channel, set `TV_HLS_URL`, `TV_AM_HLS_URL` and `TV_NOW_URL` in
 [src/lib/useNowPlaying.ts](src/lib/useNowPlaying.ts) before building the receiver.
 
 The other main views are `/shelf`, `/find`, `/studio`, `/showcase` and `/about`. Individual shelves use `/shelf/:id`.
+Radio and Music Box offer a 15/30/60-minute sleep timer. It follows the listening session
+while browsing shelves; an active timer can also be cancelled from the listening bar.
+The deadline is checked again when a suspended tab wakes. Reloading the page or switching
+to television clears the timer.
+
+Studio includes an optional [programme code by sound](docs/broadcast-code.md): send a short
+public radio ID to a second phone. The codec loads only after the sound button is pressed.
+For separately prepared TV clips, the [ntsc-rs workflow](docs/tv-analog.md) adds a controlled
+VHS look offline and preserves the existing playout format.
+
 Existing links to the archived exhibition at `/hanukkah` still work.
 The About view also has client routes for `/credits`, `/privacy`, `/terms`, `/pricing` and `/streams`.
 The router accepts older links such as `/#shelf` and `/#tv1948`.

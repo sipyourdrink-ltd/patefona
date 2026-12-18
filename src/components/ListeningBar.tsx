@@ -5,8 +5,10 @@ import type { Prefs } from "../lib/usePreferences";
 import type { Playback } from "../views/AirView";
 import "../styles/listening-bar.css";
 import SydIcon from "./SydIcon";
+import { SleepTimer } from "./SleepTimer";
+import type { SleepTimerState } from "../lib/useSleepTimer";
 
-export function ListeningBar({ prefs, playback, onAir }: { prefs: Prefs; playback: Playback; onAir: boolean }) {
+export function ListeningBar({ prefs, playback, onAir, sleepTimer }: { prefs: Prefs; playback: Playback; onAir: boolean; sleepTimer: SleepTimerState }) {
   const { channel, lang } = prefs;
   const { engaged, status, radio, broadcast } = playback;
   const s = I18N[lang];
@@ -42,6 +44,7 @@ export function ListeningBar({ prefs, playback, onAir }: { prefs: Prefs; playbac
         ) : <SydIcon className="icon" size={18} name={audible ? "pause-fill" : "play-fill"} />}
         {action}
       </button>
+      {sleepTimer.running && <SleepTimer timer={sleepTimer} lang={lang} />}
     </section>
   );
 }

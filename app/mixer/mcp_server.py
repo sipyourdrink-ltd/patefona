@@ -996,6 +996,10 @@ def _build_verification_guide(receipt_url: str, receipt_sha256: str, jwks_url: s
     }
 
 
+class _ReceiptDateError(ValueError):
+    """A caller-supplied date needs correction before receipt storage is read."""
+
+
 def _validate_iso_date(val: str) -> str:
     if not isinstance(val, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", val):
         raise ValueError("date must be ASCII YYYY-MM-DD")
@@ -1184,7 +1188,10 @@ def tool_get_broadcast_receipt(args: dict, *, verify_local: bool = False) -> dic
         scope = "eu"
     req_date = str(args.get("date") or "").strip()
     if req_date:
-        req_date = _validate_iso_date(req_date)
+        try:
+            req_date = _validate_iso_date(req_date)
+        except ValueError:
+            raise _ReceiptDateError from None
 
     rec_dir, jwks_path = _resolve_receipts_paths()
     rec_dir_resolved = rec_dir.resolve()
@@ -1667,6 +1674,14 @@ def _handle_one(msg: dict, fetcher=_fetch_json, *, protocol_version="2025-03-26"
                 payload = tool_get_broadcast_receipt(arguments, verify_local=True)
             else:
                 return _rpc_err(req_id, -32602, f"Unknown tool: {name}")
+        except _ReceiptDateError:
+            return _rpc_ok(
+                req_id,
+                {
+                    "content": [{"type": "text", "text": "Use a valid calendar date in YYYY-MM-DD format, or omit date for the latest published receipt."}],
+                    "isError": True,
+                },
+            )
         except Exception as exc:
             return _rpc_ok(
                 req_id,

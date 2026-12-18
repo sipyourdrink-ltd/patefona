@@ -2,6 +2,29 @@ import { expect, test } from "@playwright/test";
 
 test.use({ serviceWorkers: "allow" });
 
+test("a listener with an old shell can select the 1998 receiver and reopen it offline", async ({ page, context }) => {
+  await page.route("**/legacy.html", route => route.fulfill({ contentType: "text/html", body: "<title>Legacy</title>" }));
+  await page.goto("/legacy.html");
+  await page.evaluate(async () => {
+    const old = await caches.open("patefona-shell-v1");
+    await old.put("/index.html", new Response("Legacy"));
+    localStorage.setItem("patefona:prefs", JSON.stringify({ skin: "ap1926", lang: "en" }));
+  });
+  await page.goto("/air");
+  await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller?.state)).toBe("activated");
+  await expect.poll(() => page.evaluate(() => caches.has("patefona-shell-v1"))).toBe(false);
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "ap1926");
+  await page.getByRole("radio", { name: "Digital deck 1998" }).click();
+  await expect(page.locator(".classic-clock")).toBeVisible();
+  await context.setOffline(true);
+  await page.goto("/air");
+  await expect(page.locator(".classic-clock")).toBeVisible();
+  await page.goto("/air?skin=plain");
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "plain");
+  await page.goto("/air?skin=classic");
+  await expect(page.locator(".classic-clock")).toBeVisible();
+});
+
 test("the installed worker caches the app and refreshes data without storing live responses", async ({ context, page }) => {
   const dataPath = "/data/pwa-test.json";
   const livePaths = ["/radio-pwa.mp3", "/nowplaying-pwa.json", "/api/pwa.json", "/tv-proxy/pwa.json"];

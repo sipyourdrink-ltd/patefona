@@ -6,6 +6,15 @@ beforeEach(() => { localStorage.clear(); window.history.replaceState({}, "", "/a
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("preferences preserve legacy privacy and tolerate malformed storage", () => {
+  it("recalls the digital deck and still honours links to every earlier era", () => {
+    localStorage.setItem("patefona:prefs", JSON.stringify({ skin: "classic", channel: "radio" }));
+    expect(initialPreferences().skin).toBe("classic");
+    for (const skin of ["plain", "tr1948", "ap1926"]) {
+      window.history.replaceState({}, "", "/air?skin=" + skin);
+      expect(initialPreferences().skin).toBe(skin);
+    }
+  });
+
   it.each(["null", "[]", "invalid JSON", '"string"', '{"lang":"xx","channel":"unknown","theme":{}}'])("uses valid defaults for %s", (stored) => {
     localStorage.setItem("patefona:prefs", stored);
     expect(initialPreferences()).toEqual({ lang: "ru", theme: "light", variant: "atelier", skin: "tr1948", channel: "radio" });

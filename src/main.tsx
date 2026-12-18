@@ -6,6 +6,7 @@ import { App } from "./App";
 import "./styles/tokens.css";
 import "./styles/legacy.css";
 import "./styles/tv-era.css";
+import "./styles/classic.css";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {

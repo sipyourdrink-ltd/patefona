@@ -5,7 +5,7 @@
      · Shadows (3): --sh-1, --sh-2, --sh-inset (0 chromatic glows >= 20px, 0 gradients on buttons/cards)
      · Motion durations (4): 160ms, 240ms, 420ms
    Variants: [data-variant="atelier" | "console" | "editorial"]
-   Skins:    [data-skin="tr1948" | "ap1926" | "plain"] — instant CSS switch, #yt DOM never moves
+   Skins:    [data-skin="tr1948" | "ap1926" | "classic" | "plain"] — instant switch, #yt DOM never moves
    Device:   [data-device="tv"] — 10-foot layout, D-pad focus
    Perf:     [data-perf="low"] — static effects for low-power TV boxes
 */
@@ -696,7 +696,7 @@
 .airplay:hover { border-color: var(--ink); }
 .airplay[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-/* ============================================================ 8. THREE RESTRAINED VARIANTS × THREE ERA SKINS */
+/* ============================================================ 8. CABINET VARIANTS AND ERA SKINS */
 
 /* --- VARIANT A (DEFAULT & RECOMMENDED): ATELIER (Dieter Rams / Braun SK 4 & Studio Ebonite) --- */
 [data-variant="atelier"] .set__body {

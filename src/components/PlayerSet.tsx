@@ -8,6 +8,8 @@ import { useOscillograph, useGalvoNeedle } from "../lib/useInstruments";
 import type { Playback } from "../views/AirView";
 import { YouTubeFrame } from "./YouTubeFrame";
 import { RearPanel } from "./RearPanel";
+import { ClassicMeters } from "./ClassicMeters";
+import SydIcon from "./SydIcon";
 import { radioButtonProps } from "./radioButtonProps";
 
 type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
@@ -42,8 +44,10 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
       else video.webkitEnterFullscreen?.();
     } catch { setFullscreenError(true); }
   }
-  useOscillograph(signal.analyserRef, canvasRef, active && !isRearFlipped && (audioChannel || hlsChannel));
-  useGalvoNeedle(signal.analyserRef, needleRef, active && !isRearFlipped && (audioChannel || hlsChannel));
+  const classic = prefs.skin === "classic";
+  const analogMeters = !classic && active && !isRearFlipped && (audioChannel || hlsChannel);
+  useOscillograph(signal.analyserRef, canvasRef, analogMeters);
+  useGalvoNeedle(signal.analyserRef, needleRef, analogMeters);
   const flip = useCallback(() => {
     if (!isRearFlipped && prefs.channel === "tv") playback.stopYoutube();
     setRearFlipped(!isRearFlipped);
@@ -51,16 +55,27 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
   const idle = prefs.channel === "kids" ? s.kidsIdle : prefs.channel === "tv1948" ? s.tv1948Idle : prefs.channel === "tv" ? s.scheduleGone : s.radioIdle;
   const radioProgram = prefs.channel === "radio" ? now?.programme || s.radio : undefined;
   const dial = schedule.slice(0, 5);
+  const connecting = status === "loading" || status === "reconnecting";
+  const failed = status === "error" || status === "off";
+  const stateLabel = status === "playing" ? s.playing : status === "paused" ? s.paused
+    : status === "reconnecting" ? s.reconnecting : status === "loading" ? s.tuning
+    : failed ? s.retry : s.now;
 
   return (
     <section ref={cabinetRef} className="set" data-side={isRearFlipped ? "rear" : "front"} data-channel={prefs.channel} data-status={status} data-state={status} data-screen={videoShown ? "video" : "card"} data-ident={identShowing ? "on" : "off"} data-hls={videoShown && prefs.channel === "tv1948" ? "on" : "off"} data-lamp={audioChannel || hlsChannel ? signal.lamp : undefined} data-bg={audioChannel || hlsChannel ? signal.bgMode : undefined} aria-label={s.playerAria}>
       <div className="set__body" hidden={isRearFlipped} style={isRearFlipped ? { display: "none" } : undefined}>
+        {classic && <div className="classic-bar"><b>Patefona</b><span>1998</span></div>}
         <div className="set__screen">
           <div className="set__tube" ref={tubeRef}>
             {prefs.channel === "tv1948" && <video ref={tv.videoRef} className="hls-video" playsInline preload="none" aria-label={s.tv1948} hidden={!videoShown} />}
             {prefs.channel === "tv" && videoVisible && now?.videoId && <div className="player"><YouTubeFrame videoId={now.videoId} title={"youtubePlayer" in s ? s.youtubePlayer : undefined} errorLabel={"tvPlaybackError" in s ? s.tvPlaybackError : undefined} onReady={playback.onYoutubeReady} onStateChange={playback.onYoutubeState} onError={playback.onYoutubeError} /></div>}
             {playback.interstitial.active && cue?.video && <video ref={playback.interstitial.videoRef} className="ident-video" playsInline preload="none" aria-label={s.jingle} hidden={!identShowing} />}
-            {!videoShown && <div className="screen-card" id="screenCard">
+            {classic && !videoShown && <div className="classic-readout">
+              <div className="classic-source"><b>{s[prefs.channel]}</b><span>{stateLabel}</span></div>
+              <div className="classic-track">{now?.title || (playback.broadcast.loading ? s.tuning : idle)}</div>
+              <div className="classic-artist">{now?.artist ? playback.artistCaption : now?.programme}</div>
+            </div>}
+            {!classic && !videoShown && <div className="screen-card" id="screenCard">
               <div className="ident">
                 <div className="ident__disc" aria-hidden="true" />
                 <div className="ident__plate">
@@ -75,10 +90,12 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           {canFullscreen && fullscreenError && <p role="status">{s.tvFullscreenFailed}</p>}
           {identShowing && (prefs.lang === "zh-Hans" || prefs.lang === "hi" || cue?.disclosure) && <p className="ident-credit">{prefs.lang === "zh-Hans" || prefs.lang === "hi" ? s.aiLabel : cue?.disclosure}</p>}
         </div>
+        {classic ? <ClassicMeters lang={prefs.lang} analyserRef={signal.analyserRef}
+          active={active && !isRearFlipped} playing={status === "playing" && (audioChannel || hlsChannel)} /> :
         <div className="set__meters" aria-label={s.metersIdle}>
           <div className="scope"><div className="scope__glass"><canvas ref={canvasRef} data-testid="oscillograph" width={320} height={78} aria-label={s.scope} /></div><div className="ctl__label">{s.scope}</div></div>
           <div className="galvo"><div className="galvo__face"><div ref={needleRef} className="galvo__needle" /><div className="galvo__pivot" /></div><div className="ctl__label">{s.galvo}</div></div>
-        </div>
+        </div>}
         <div className="set__deck">
           {playback.hardware ? <SystemAudioControls prefs={prefs} playback={playback} /> : <>
           <div className="ctl"><div className="ctl__label">{s.lamp}</div><div className="lamp__opts" role="radiogroup" aria-label={s.lamp}>
@@ -96,7 +113,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
             <Slider.Root className="slider" value={[Math.round(radio.volume * 100)]} onValueChange={([value]) => radio.setVolume(value / 100)} max={100} step={1} title={s.volume}>
               <Slider.Track className="slider__track"><Slider.Range className="slider__fill" /></Slider.Track><Slider.Thumb className="slider__thumb" aria-label={s.volume} />
             </Slider.Root>
-            <button type="button" className="vol-readout" onClick={radio.toggleMute} aria-pressed={radio.muted} aria-label={s.volume} title={s.volume}>{radio.muted ? "M" : `${Math.round(radio.volume * 100)}%`}</button>
+            <button type="button" className="vol-readout" onClick={radio.toggleMute} aria-pressed={radio.muted} aria-label={classic ? s.muteAudio : s.volume} title={classic ? (radio.muted ? s.unmuteAudio : s.muteAudio) : s.volume}>{radio.muted ? "M" : `${Math.round(radio.volume * 100)}%`}</button>
           </div>
           </>}
         </div>
@@ -104,7 +121,10 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
           {dial.map((slot, i) => <div key={`${slot.time}-${slot.program}`} className={cn("dial__mark", slot.active && "dial__mark--now")} style={{ left: `${i * 20 + 10}%`, maxWidth: "calc(20% - 4px)" }}><i>{slot.title || slot.program}</i><b>{slot.time}</b></div>)}<div className="dial__ptr" style={{ left: "10%" }} />
         </div></div>
         <div className="set__caption"><div className="set__track"><b>{now?.title || "—"}</b>{now?.artist && ` · ${now.artist}`}</div>
-          <button type="button" className={cn("btn", engaged ? "btn--ghost" : "btn--primary")} onClick={playback.toggle} aria-busy={status === "loading" || status === "reconnecting"} disabled={prefs.channel === "tv" && !now?.videoId && !cue}>{engaged ? s.pause : s.tuneIn}</button>
+          <button type="button" className={cn("btn", engaged ? "btn--ghost" : "btn--primary")} onClick={playback.toggle} aria-busy={connecting} disabled={prefs.channel === "tv" && !now?.videoId && !cue}>
+            {classic && <SydIcon className="icon" size={18} name={engaged ? "pause-fill" : "play-fill"} />}
+            {playback.toggleLabel}
+          </button>
           <button ref={flipButtonRef} type="button" className="rack-flip" aria-pressed={isRearFlipped} onClick={flip}>{s.flipRearBtn}<kbd className="rack-flip__kbd">Tab</kbd></button>
         </div>
       </div>

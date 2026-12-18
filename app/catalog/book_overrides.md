@@ -37,3 +37,16 @@ Already applied results are accepted without another mutation or digest change. 
 - `git diff --check` passed. Original public JSON indentation and unaffected key order were preserved.
 
 The original private sheet export is not present in this workspace, so the live 720-scene catalogue was updated through the same guarded helper; complete builder behavior was exercised with focused sheet and extra fixtures. No network publish, GitHub mutation or deployment was performed.
+
+## Follow-up: seven truncated English titles
+
+The same-Russian-work comparison found four `Suddenly` titles (1292–1295), one unfinished Orwell title with a Russian film suffix (1146), and two unfinished Dick titles with a Russian film suffix (1250–1251). The repairs restore the full Keret title and match the existing complete titles of the same Orwell and Dick works. Quotation, publication-year and original-language variants elsewhere are outside this correction.
+
+All seven exact preimages were independently read from the private `app/catalog/extra.json` on 2026-12-18; no private file was changed. That file is not in the public repository and `scenes_en.json` is absent, so the reviewed corrections live in the existing versioned override file. Optional `from_book` and `from_book_en` values extend its existing guard; for these seven rows the Russian author and book are identical before and after. A missing, empty or different English title fails review instead of being overwritten. An already corrected title is accepted idempotently.
+
+The Keret author playlist above explicitly associates the collection with the four additional songs. The two other title receipts are the publishers' own pages, retrieved and read on 2026-12-18:
+
+- https://www.penguin.co.uk/books/57013/nineteen-eighty-four-by-george-orwell/9780141187761
+- https://www.penguinrandomhouse.com/books/40617/do-androids-dream-of-electric-sheep-by-philip-k-dick/
+
+Follow-up validation: **22 focused pytest checks passed**, including sheet and extra rebuilds for all three newly repaired works, exact English-preimage rejection, byte-identical repeat builds, withdrawals and unchanged flags. Executing the real `localizeBook` TypeScript function confirmed all seven final titles. The complete public-catalogue comparison changed only `en.book` in the seven target scenes and the effective input digest; all 720 scenes, 682 videos and 31 playlists retain their membership, grades and other fields. No publication or deployment was performed by this change.

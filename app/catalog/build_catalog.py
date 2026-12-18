@@ -57,12 +57,14 @@ def apply_book_overrides(scenes: list[dict], overrides: list[dict], source_diges
         if len(matches) != 1:
             raise ValueError(f"Book override {item['id']}: duplicate scene id")
         scene = matches[0]
-        before = (item["from_author"], "")
+        before = (item["from_author"], item.get("from_book", ""))
         after = (item["author"], item["book"])
         current = (scene.get("author"), scene.get("book"))
         en = scene.get("en") or {}
+        allowed_en = ((item["from_book_en"], item["book_en"]) if "from_book_en" in item
+                      else (None, "", item["book_en"]))
         if (scene.get("scene") != item["scene"] or current not in (before, after)
-                or en.get("book") not in (None, "", item["book_en"])):
+                or en.get("book") not in allowed_en):
             raise ValueError(f"Book override {item['id']}: preimage changed; review the source again")
         if current != after or en.get("book") != item["book_en"]:
             changes.append((scene, item))

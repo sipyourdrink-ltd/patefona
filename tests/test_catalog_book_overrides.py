@@ -16,10 +16,11 @@ OVERRIDES = REVIEWED["overrides"]
 
 
 def source_scene(item):
-    return {"id": item["id"], "author": item["from_author"], "book": "", "scene": item["scene"],
+    return {"id": item["id"], "author": item["from_author"], "book": item.get("from_book", ""), "scene": item["scene"],
             "grade": "association", "music": "unchanged music", "vid": None, "lost": True,
             "hold": True, "tombstone": True, "year": None, "chapter": "unchanged chapter",
-            "en": {"scene": "unchanged scene", "music": "unchanged music"}}
+            "en": {"scene": "unchanged scene", "music": "unchanged music",
+                   **({"book": item["from_book_en"]} if "from_book_en" in item else {})}}
 
 
 def test_all_reviewed_repairs_change_only_display_fields_and_are_idempotent():
@@ -57,9 +58,21 @@ def test_duplicate_ids_are_rejected():
         build_catalog.apply_book_overrides([scene], [OVERRIDES[0], OVERRIDES[0]], "source-digest")
 
 
+@pytest.mark.parametrize("old_title", [None, "", "A newer reviewed title"])
+def test_translation_repair_requires_the_exact_reviewed_english_preimage(old_title):
+    item = next(row for row in OVERRIDES if row["id"] == 1292)
+    scene = source_scene(item)
+    scene["en"]["book"] = old_title
+    original = copy.deepcopy(scene)
+    with pytest.raises(ValueError, match="preimage changed"):
+        build_catalog.apply_book_overrides([scene], OVERRIDES, "source-digest")
+    assert scene == original
+
+
 @pytest.mark.parametrize("from_extra", [False, True])
-def test_rebuild_keeps_titles_translations_withdrawals_and_playlists(tmp_path, monkeypatch, from_extra):
-    item = next(row for row in OVERRIDES if row["id"] == 132)
+@pytest.mark.parametrize("scene_id", [132, 1292, 1146, 1250])
+def test_rebuild_keeps_titles_translations_withdrawals_and_playlists(tmp_path, monkeypatch, from_extra, scene_id):
+    item = next(row for row in OVERRIDES if row["id"] == scene_id)
     withdrawn, blocked = "IlSKZAXVtsE", "blocked-test"
     monkeypatch.setattr(build_catalog, "APP", tmp_path)
     out = tmp_path / "data/catalog.json"
@@ -67,7 +80,9 @@ def test_rebuild_keeps_titles_translations_withdrawals_and_playlists(tmp_path, m
     directory = tmp_path / "catalog"
     directory.mkdir()
     (directory / "book_overrides.json").write_text(json.dumps(REVIEWED))
-    (directory / "scenes_en.json").write_text(json.dumps({"132": {"scene": "kept scene", "music": "kept music"}}))
+    translation = {"scene": "kept scene", "music": "kept music",
+                   **({"book": item["from_book_en"]} if "from_book_en" in item else {})}
+    (directory / "scenes_en.json").write_text(json.dumps({str(scene_id): translation}))
     (directory / "embed_probe.json").write_text(json.dumps({withdrawn: {"ok": True}, blocked: {"ok": False}}))
     (tmp_path / "launch_state.json").write_text("{}")
     (tmp_path / "playlists_src.py").write_text(f"OST = [(1, 'test', '', 2, '', '{withdrawn},{blocked}')]\nMIX = []\n")
@@ -75,11 +90,11 @@ def test_rebuild_keeps_titles_translations_withdrawals_and_playlists(tmp_path, m
         vid: {"embeddable": True, "duration": "PT12S"} for vid in (withdrawn, blocked)}))
     rows = [[]]
     if from_extra:
-        scene = source_scene(item) | {"vid": withdrawn, "lost": False,
-                                     "en": {"scene": "kept scene", "music": "kept music"}}
+        scene = source_scene(item) | {"vid": withdrawn, "lost": False, "en": translation}
         (directory / "extra.json").write_text(json.dumps({"videos": {}, "scenes": [scene], "playlists": []}))
     else:
-        rows.append([2, [item["id"], item["from_author"], item["scene"], "kept music", "ассоциация", f"https://youtu.be/{withdrawn}"]])
+        book_cell = item["from_author"] + (" — " + item["from_book"] if item.get("from_book") else "")
+        rows.append([2, [item["id"], book_cell, item["scene"], "kept music", "ассоциация", f"https://youtu.be/{withdrawn}"]])
     (tmp_path / "soundtracks.json").write_text(json.dumps(rows))
 
     build_catalog.main()
@@ -101,7 +116,7 @@ def test_rebuild_keeps_titles_translations_withdrawals_and_playlists(tmp_path, m
 def test_published_catalog_has_all_titles_and_existing_author_localization_keys():
     data = json.loads((ROOT / "public/data/catalog.json").read_text())
     scenes = {scene["id"]: scene for scene in data["scenes"]}
-    assert len(OVERRIDES) == 36
+    assert len(OVERRIDES) == 43
     assert all(scene.get("book") for scene in data["scenes"])
     localization = (ROOT / "src/lib/i18nCatalog.ts").read_text().split("export const AUTHORS_EN:", 1)[1].split("export const BOOKS_EN:", 1)[0]
     author_keys = set(re.findall(r'^  "([^"\n]+)":', localization, re.M))

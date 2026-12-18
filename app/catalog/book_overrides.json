@@ -12,7 +12,19 @@
       "title": "Book Notes - Etgar Keret - Suddenly, a Knock on the Door",
       "published": "2012-03-28",
       "retrieved": "2026-12-18",
-      "claim": "Keret’s own playlist for this collection explicitly lists Pixies: Where Is My Mind?, Charlie Chaplin: Smile, and Johnny Cash: One. This is an author playlist connection, not a claim that the three songs occur in the stories."
+      "claim": "Keret’s own playlist for this collection explicitly lists Pixies: Where Is My Mind?, Charlie Chaplin: Smile, and Johnny Cash: One. This is an author playlist connection, not a claim that the three songs occur in the stories. The same playlist names Brel: Ne me quitte pas, Cash: Hurt, Cohen: First We Take Manhattan, and Newman: Simon Smith and the Amazing Dancing Bear, matching scenes 1292–1295."
+    },
+    "orwell-english-title": {
+      "url": "https://www.penguin.co.uk/books/57013/nineteen-eighty-four-by-george-orwell/9780141187761",
+      "title": "Nineteen Eighty-Four — Penguin Modern Classics",
+      "retrieved": "2026-12-18",
+      "claim": "Publisher identifies George Orwell’s novel as Nineteen Eighty-Four (1949). The film relationship remains in the existing scene text and adaptation grade."
+    },
+    "dick-english-title": {
+      "url": "https://www.penguinrandomhouse.com/books/40617/do-androids-dream-of-electric-sheep-by-philip-k-dick/",
+      "title": "Do Androids Dream of Electric Sheep? — Penguin Random House",
+      "retrieved": "2026-12-18",
+      "claim": "Publisher identifies the full English novel title and its relationship to Blade Runner. This corrects the display title only; existing scene details, dates and adaptation grade remain."
     }
   },
   "overrides": [
@@ -335,6 +347,83 @@
       "id": 175,
       "scene": "Плейлист Керета. …там же",
       "from_author": "Тул · Сондерс · Керет",
+      "author": "Керет",
+      "book": "«Внезапно в дверь стучат»",
+      "book_en": "“Suddenly, a Knock on the Door”",
+      "source": "keret-playlist-2012"
+    },
+    {
+      "id": 1146,
+      "scene": "Экранизация 1984 года: Virgin заменила оркестровые темы Малдауни песнями Eurythmics, и «Julia» звучит целиком в финальных титрах.",
+      "from_author": "Оруэлл",
+      "from_book": "«1984»",
+      "from_book_en": "Nineteen Eighty-Four (1949; фильм М. Рэдфорда",
+      "author": "Оруэлл",
+      "book": "«1984»",
+      "book_en": "Nineteen Eighty-Four (1949)",
+      "source": "orwell-english-title"
+    },
+    {
+      "id": 1250,
+      "scene": "Экранизация романа открывается панорамой Лос-Анджелеса 2019 года под синтезаторную тему Вангелиса.",
+      "from_author": "Дик",
+      "from_book": "«Мечтают ли андроиды об электроовцах?»",
+      "from_book_en": "Do Androids Dream of Electric Sheep? (1968; фильм «Бегущий по лезвию»",
+      "author": "Дик",
+      "book": "«Мечтают ли андроиды об электроовцах?»",
+      "book_en": "Do Androids Dream of Electric Sheep? (1968)",
+      "source": "dick-english-title"
+    },
+    {
+      "id": 1251,
+      "scene": "В финале экранизации умирающий репликант Рой Батти произносит монолог «как слёзы под дождём» под музыку Вангелиса.",
+      "from_author": "Дик",
+      "from_book": "«Мечтают ли андроиды об электроовцах?»",
+      "from_book_en": "Do Androids Dream of Electric Sheep? (1968; фильм «Бегущий по лезвию»",
+      "author": "Дик",
+      "book": "«Мечтают ли андроиды об электроовцах?»",
+      "book_en": "Do Androids Dream of Electric Sheep? (1968)",
+      "source": "dick-english-title"
+    },
+    {
+      "id": 1292,
+      "scene": "(плейлист автора, Book Notes). Керет выбирает музыку к сборнику: мама в детстве ставила ему Бреля, «если бы ты понимал по-французски, ты бы тоже плакал».",
+      "from_author": "Керет",
+      "from_book": "«Внезапно в дверь стучат»",
+      "from_book_en": "Suddenly",
+      "author": "Керет",
+      "book": "«Внезапно в дверь стучат»",
+      "book_en": "“Suddenly, a Knock on the Door”",
+      "source": "keret-playlist-2012"
+    },
+    {
+      "id": 1293,
+      "scene": "(плейлист автора, Book Notes). Керет шутит, что слушать одного Джонни Кэша — как есть один арахис: «Hurt» идёт следом за «One».",
+      "from_author": "Керет",
+      "from_book": "«Внезапно в дверь стучат»",
+      "from_book_en": "Suddenly",
+      "author": "Керет",
+      "book": "«Внезапно в дверь стучат»",
+      "book_en": "“Suddenly, a Knock on the Door”",
+      "source": "keret-playlist-2012"
+    },
+    {
+      "id": 1294,
+      "scene": "(плейлист автора, Book Notes). «Мы возьмём сперва Берлин, для удобства» — Керет ссылается на «план Коэна».",
+      "from_author": "Керет",
+      "from_book": "«Внезапно в дверь стучат»",
+      "from_book_en": "Suddenly",
+      "author": "Керет",
+      "book": "«Внезапно в дверь стучат»",
+      "book_en": "“Suddenly, a Knock on the Door”",
+      "source": "keret-playlist-2012"
+    },
+    {
+      "id": 1295,
+      "scene": "(плейлист автора, Book Notes). Для Керета Рэнди Ньюман — пример того, как писать добрых героев, а не только отвратительных: «Simon Smith and the Amazing Dancing Bear».",
+      "from_author": "Керет",
+      "from_book": "«Внезапно в дверь стучат»",
+      "from_book_en": "Suddenly",
       "author": "Керет",
       "book": "«Внезапно в дверь стучат»",
       "book_en": "“Suddenly, a Knock on the Door”",

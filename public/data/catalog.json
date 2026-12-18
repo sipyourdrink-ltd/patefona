@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "04e8efad7c64259731638725a343ebbb937b7ed85b720dc00bd763d106f60e94",
+ "inputs_sha256": "8f7994e51f6a069f600465e7c21b1bec6b1a9a077adc33ae0ded87b1cca17190",
  "playlists": [
   {
    "about": "«Двенадцать стульев»",
@@ -5846,7 +5846,7 @@
    "book": "«1984»",
    "chapter": "",
    "en": {
-    "book": "Nineteen Eighty-Four (1949; фильм М. Рэдфорда"
+    "book": "Nineteen Eighty-Four (1949)"
    },
    "grade": "adaptation",
    "id": 1146,
@@ -7346,7 +7346,7 @@
    "book": "«Мечтают ли андроиды об электроовцах?»",
    "chapter": "",
    "en": {
-    "book": "Do Androids Dream of Electric Sheep? (1968; фильм «Бегущий по лезвию»"
+    "book": "Do Androids Dream of Electric Sheep? (1968)"
    },
    "grade": "adaptation",
    "id": 1250,
@@ -7361,7 +7361,7 @@
    "book": "«Мечтают ли андроиды об электроовцах?»",
    "chapter": "",
    "en": {
-    "book": "Do Androids Dream of Electric Sheep? (1968; фильм «Бегущий по лезвию»"
+    "book": "Do Androids Dream of Electric Sheep? (1968)"
    },
    "grade": "adaptation",
    "id": 1251,
@@ -7916,7 +7916,7 @@
    "book": "«Внезапно в дверь стучат»",
    "chapter": "(плейлист автора, Book Notes)",
    "en": {
-    "book": "Suddenly"
+    "book": "“Suddenly, a Knock on the Door”"
    },
    "grade": "association",
    "id": 1292,
@@ -7931,7 +7931,7 @@
    "book": "«Внезапно в дверь стучат»",
    "chapter": "(плейлист автора, Book Notes)",
    "en": {
-    "book": "Suddenly"
+    "book": "“Suddenly, a Knock on the Door”"
    },
    "grade": "association",
    "id": 1293,
@@ -7946,7 +7946,7 @@
    "book": "«Внезапно в дверь стучат»",
    "chapter": "(плейлист автора, Book Notes)",
    "en": {
-    "book": "Suddenly"
+    "book": "“Suddenly, a Knock on the Door”"
    },
    "grade": "association",
    "id": 1294,
@@ -7961,7 +7961,7 @@
    "book": "«Внезапно в дверь стучат»",
    "chapter": "(плейлист автора, Book Notes)",
    "en": {
-    "book": "Suddenly"
+    "book": "“Suddenly, a Knock on the Door”"
    },
    "grade": "association",
    "id": 1295,

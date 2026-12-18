@@ -3,6 +3,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useLocation, useNavigate } from "react-router-dom";
 import { SKINS, type Prefs } from "../lib/usePreferences";
 import { ListeningBar } from "../components/ListeningBar";
+import { SleepTimer } from "../components/SleepTimer";
+import { useSleepTimer } from "../lib/useSleepTimer";
 import { SystemAudioControls } from "../components/VolumeControl";
 import { applyMediaLevel, usesSystemVolume } from "../lib/audioCapabilities";
 import { PlayerSet } from "../components/PlayerSet";
@@ -392,6 +394,8 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
   }, [location.pathname, location.search, location.key, location.state, active, prefs.channel, prefs.setChannel]);
   const onNextVideo = useCallback((video: string) => { setSelectedVideo(video); setSelectedOffset(0); }, []);
   const playback = useBroadcastPlayback(prefs, active, selectedVideo, playlistKey, selectedOffset, playRequest, onNextVideo);
+  const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
+  const sleepTimer = useSleepTimer(() => { if (audioChannel) playback.pause(); }, audioChannel);
   const { now, schedule } = playback.broadcast;
   const receiver = (
     <div className={tvLayout ? "air tv" : "air"} id="view-air" hidden={!active} style={active ? undefined : { display: "none" }}>
@@ -401,6 +405,7 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
       </div>
       <div className="col col--info">
         <OnAirCard prefs={prefs} playback={playback} onTvLayout={() => setTvLayout(true)} />
+        {audioChannel && !tvLayout && <SleepTimer timer={sleepTimer} lang={prefs.lang} />}
         <ProgrammeGrid prefs={prefs} broadcast={playback.broadcast} />
       </div>
       {tvLayout && <>
@@ -429,7 +434,7 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
   return (
     <>
       {(prefs.channel === "radio" || prefs.channel === "kids") &&
-        <ListeningBar key={prefs.channel} prefs={prefs} playback={playback} onAir={active} />}
+        <ListeningBar key={prefs.channel} prefs={prefs} playback={playback} onAir={active} sleepTimer={sleepTimer} />}
       {receiver}
     </>
   );

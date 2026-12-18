@@ -1,0 +1,21 @@
+.broadcast-code__heading { margin: 0; }
+.broadcast-code__drawer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  width: 100%;
+  padding: 1rem 0;
+  border: 0;
+  border-block: 1px solid currentColor;
+  color: inherit;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+}
+.broadcast-code__drawer > span:last-child { font: 0.75rem var(--mono); }
+.broadcast-code__body { padding-block: 1rem; }
+.broadcast-code__snapshot { padding: 1rem; border: 1px solid currentColor; }
+.broadcast-code__snapshot code { display: block; overflow-wrap: anywhere; font: 0.9rem var(--mono); }

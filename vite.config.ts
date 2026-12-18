@@ -54,6 +54,8 @@ export default defineConfig({
       swDest: "sw.js",
       globDirectory: "dist",
       globPatterns: ["**/*.{js,css,html,woff2,svg,png}", "robots.txt", "manifest.webmanifest"],
+      // The optional acoustic-code codec is fetched only when the listener sends a code.
+      globIgnores: ["assets/ggwave-*.js"],
       rollupFormat: "iife",
     }),
   ],

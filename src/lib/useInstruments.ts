@@ -5,16 +5,32 @@ import type { RefObject } from "react";
 export function useOscillograph(analyserRef: RefObject<AnalyserNode | null>, canvasRef: RefObject<HTMLCanvasElement | null>, active = true) {
   useEffect(() => {
     const canvas = canvasRef.current;
-    const g = canvas?.getContext("2d");
-    if (!canvas || !g || !active) return;
+    if (!canvas || !active) return;
+    const g = canvas.getContext("2d");
+    if (!g) return;
     let raf = 0, previous = 0;
     let samples = new Uint8Array(0);
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let width = canvas.clientWidth, height = canvas.clientHeight;
+    const measure = () => { width = canvas.clientWidth; height = canvas.clientHeight; };
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    observer?.observe(canvas);
+    if (!observer) window.addEventListener("resize", measure);
     function draw(time = 0) {
       if (!canvas || !g) return;
-      if (!document.hidden && time - previous >= (reduced ? 160 : 32)) {
+      if (!document.hidden && width > 0 && height > 0 && time - previous >= (reduced ? 160 : 32)) {
         previous = time;
-        const { width, height } = canvas;
+        // Recheck density while drawing: moving between displays can change it
+        // without changing the observed CSS size. Limit backing-store memory.
+        const density = window.devicePixelRatio;
+        const ratio = Number.isFinite(density) && density > 0 ? Math.min(density, 3) : 1;
+        const pixelsWide = Math.max(1, Math.round(width * ratio));
+        const pixelsHigh = Math.max(1, Math.round(height * ratio));
+        if (canvas.width !== pixelsWide) canvas.width = pixelsWide;
+        if (canvas.height !== pixelsHigh) canvas.height = pixelsHigh;
+        // Keep waveform geometry and stroke width in CSS pixels, including
+        // fractional-density rounding at either edge of the backing store.
+        g.setTransform(pixelsWide / width, 0, 0, pixelsHigh / height, 0, 0);
         g.fillStyle = "#080C09";
         g.fillRect(0, 0, width, height);
         g.strokeStyle = "#7CF0A6";
@@ -35,7 +51,11 @@ export function useOscillograph(analyserRef: RefObject<AnalyserNode | null>, can
       raf = requestAnimationFrame(draw);
     }
     draw(160);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer?.disconnect();
+      if (!observer) window.removeEventListener("resize", measure);
+    };
   }, [analyserRef, canvasRef, active]);
 }
 

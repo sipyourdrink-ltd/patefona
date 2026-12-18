@@ -28,6 +28,18 @@ LOOK = "1948-lift1-bug1"  # deep-shadow lift + KVN-49 corner bug (Variant A + 1-
 EXPECT = {"h264": (960, 720), "aac": (48000, 2)}
 
 
+def item_look(item):
+    """An optional explicit revision invalidates a prepared clip's cached segment."""
+    if item.get("source") != "prerendered":
+        return LOOK
+    revision = item.get("render_revision")
+    if revision is None:
+        return "baked"
+    if not isinstance(revision, str) or not revision.strip():
+        raise ValueError("prerendered render_revision must be a non-empty string")
+    return "baked:" + revision
+
+
 def log(msg):
     print(time.strftime("%Y-%m-%dT%H:%M:%S"), msg, flush=True)
 
@@ -103,7 +115,7 @@ def render(item):
         return False
     dur = float(info["format"]["duration"])
     meta = {"id": iid, "title": item.get("title", iid), "duration": dur,
-            "look": "baked" if item.get("source") == "prerendered" else LOOK,
+            "look": item_look(item),
             "bit_rate": int(info["format"].get("bit_rate", 0)), "render_s": round(took, 1),
             "speed_x": round(dur / took, 2) if took else None,
             "rendered": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "item": item}
@@ -134,7 +146,7 @@ def main():
             return "failed"
         if not os.path.exists(os.path.join(SEG, i["id"] + ".mp4")):
             return "missing"
-        want = "baked" if i.get("source") == "prerendered" else LOOK
+        want = item_look(i)
         try:
             have = json.load(open(os.path.join(SEG, i["id"] + ".json"))).get("look")
         except (OSError, ValueError):

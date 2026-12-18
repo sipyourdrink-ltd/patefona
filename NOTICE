@@ -4,3 +4,8 @@ Copyright 2026 Alex Chernysh
 Third-party notices for bundled client-side fonts (PT Serif / PT Sans Narrow,
 SIL Open Font License 1.1), Phosphor Icons v2 (MIT License, Copyright (c) 2020
 Phosphor Icons), and HLS / CRT code are listed in app/site/THIRD_PARTY.md.
+
+The optional acoustic programme-code feature uses ggwave 0.4.0 (MIT,
+Copyright (c) 2020 Georgi Gerganov), including its Reed-Solomon implementation
+(MIT, Copyright (c) 2015 Mike Lubinets). Both notices ship in
+public/licenses/ggwave.txt and are served at /licenses/ggwave.txt.

@@ -2,7 +2,7 @@
  "station": "patefona-radio-kids",
  "tz": "UTC",
  "epoch": "2026-11-29",
- "jingles": "none.json",
+ "jingles": "jingles/kids.json",
  "rules": {
   "video_rest_min": 120,
   "book_rest_slots": 1,

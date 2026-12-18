@@ -160,6 +160,14 @@ def test_staging_requires_the_collectors_32_byte_range(staging_observation):
         report.evaluate(json.dumps(staging_observation).encode(), RATE)
 
 
+@pytest.mark.parametrize("ms", [5299, 7001, 8000])
+def test_staging_requires_a_second_before_each_playlist_poll(staging_observation, ms):
+    rows = staging_observation["requests"]
+    rows.insert(5, dict(rows[0], ms=ms))
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(staging_observation).encode(), RATE)
+
+
 def test_staging_checks_only_the_first_playlist_with_a_fresh_segment(staging_observation):
     rows = staging_observation["requests"]
     rows.insert(5, dict(rows[5], ms=7000))
@@ -171,7 +179,9 @@ def test_staging_checks_only_the_first_playlist_with_a_fresh_segment(staging_obs
 def test_staging_rejects_observations_beyond_capture_limits(staging_observation, violation):
     rows = staging_observation["requests"]
     if violation == "attempts":
-        rows[5:5] = [dict(rows[0], ms=5000)] * 8
+        rows[5:5] = [dict(rows[0], ms=5300 + i * 1000) for i in range(8)]
+        for i, row in enumerate(rows[-3:]):
+            row["ms"] = 13300 + i * 100
     elif violation == "duration":
         rows[-1]["ms"] = 60001
     elif violation == "playlist":
@@ -188,7 +198,9 @@ def test_staging_accepts_the_capture_limits(staging_observation):
     rows = staging_observation["requests"]
     rows[0]["bytes"] = report.PLAYLIST_LIMIT
     rows[3]["bytes"] = report.MEDIA_LIMIT
-    rows[5:5] = [dict(rows[0], ms=5000)] * 7
+    rows[5:5] = [dict(rows[0], ms=5300 + i * 1000) for i in range(7)]
+    rows[-3]["ms"] = 12300
+    rows[-2]["ms"] = 12400
     rows[-1].update(ms=60000, bytes=report.MEDIA_LIMIT)
     result = report.evaluate(json.dumps(staging_observation).encode(), RATE)
     assert result["requests"] == 15

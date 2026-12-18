@@ -85,6 +85,11 @@ def check_staging(requests):
             "expected staging edge 503 and retry followed by edge 503 and direct-origin recovery")
     require(all(row["via"] == "edge" and row["kind"] == "playlist" for row in refreshes),
             "expected edge playlist refreshes between recovery steps")
+    # The collector waits min(target duration, 2) seconds before each poll.
+    previous_ms = retry["ms"]
+    for row in refreshes:
+        require(row["ms"] - previous_ms >= 1000, "staging playlist refresh occurred too early")
+        previous_ms = row["ms"]
     initial_end = initial["last"]
     require(startup["seq"] == probe["seq"] == initial_end - 1 and probe["bytes"] == 32,
             "expected the startup segment and its 32-byte range")

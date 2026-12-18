@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { HomeLanguages } from "./components/HomeLanguages";
 import { TopBar } from "./components/TopBar";
 import { AirView } from "./views/AirView";
 import { SiteFooter } from "./components/SiteFooter";
@@ -150,7 +151,9 @@ export function App() {
   return (
     <>
       <a className="skip" href="#main">{copy.skip}</a>
-      {!tvLayout && <TopBar prefs={prefs} studioAvailable={studioAvailable} />}
+      {!tvLayout && (tvDevice
+        ? <div className="tv-language"><HomeLanguages prefs={prefs} /></div>
+        : <TopBar prefs={prefs} studioAvailable={studioAvailable} />)}
       {airActive && <div className="home-languages"><p>{HOME_LOCALES[prefs.lang].boundary}</p></div>}
       <main id="main" className="pf-main" tabIndex={-1}>
         <AirView prefs={prefs} active={airActive} tvLayout={tvLayout} dedicatedTv={dedicatedTv} />

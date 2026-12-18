@@ -2,6 +2,7 @@
 
 Inputs (read-only): the supplied export directory (soundtracks.json, video_meta.json, playlists_src.py, launch_state.json)
 Optional: catalog/scenes_en.json (machine translation of scene/music text, keyed by scene id).
+Reviewed title repairs: catalog/book_overrides.json (exact scene/id guards, no evidence-grade changes).
 Output is deterministic: same inputs -> byte-identical file (sorted keys, no timestamps).
 
     python3 -I catalog/build_catalog.py --src /path/to/sheet-export [--out site/data/catalog.json]
@@ -40,6 +41,41 @@ def apply_withdrawals(videos: dict, source_digest: str) -> str:
     for vid in withdrawn:
         videos[vid]["playable"] = False
     effective = {"inputs_sha256": source_digest, "withdrawn_video_ids": withdrawn}
+    return hashlib.sha256(json.dumps(effective, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def apply_book_overrides(scenes: list[dict], overrides: list[dict], source_digest: str) -> str:
+    """Repair reviewed display fields; reject changed preimages and preserve every other field."""
+    ids = [item["id"] for item in overrides]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate reviewed book override id")
+    changes = []
+    for item in overrides:
+        matches = [scene for scene in scenes if scene["id"] == item["id"]]
+        if not matches:
+            continue  # A partial export need not contain every reviewed scene.
+        if len(matches) != 1:
+            raise ValueError(f"Book override {item['id']}: duplicate scene id")
+        scene = matches[0]
+        before = (item["from_author"], "")
+        after = (item["author"], item["book"])
+        current = (scene.get("author"), scene.get("book"))
+        en = scene.get("en") or {}
+        if (scene.get("scene") != item["scene"] or current not in (before, after)
+                or en.get("book") not in (None, "", item["book_en"])):
+            raise ValueError(f"Book override {item['id']}: preimage changed; review the source again")
+        if current != after or en.get("book") != item["book_en"]:
+            changes.append((scene, item))
+    # Validate every target before mutating any of them.
+    for scene, item in changes:
+        scene["author"], scene["book"] = item["author"], item["book"]
+        scene["en"] = {**(scene.get("en") or {}), "book": item["book_en"]}
+    if not changes:
+        return source_digest
+    effective = {"inputs_sha256": source_digest, "book_overrides": [
+        {key: item[key] for key in ("id", "author", "book", "book_en")}
+        for _, item in sorted(changes, key=lambda pair: pair[1]["id"])
+    ]}
     return hashlib.sha256(json.dumps(effective, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -118,6 +154,8 @@ def main() -> None:
 
     probe_path = APP / "catalog/embed_probe.json"
     probe = json.loads(probe_path.read_text()) if probe_path.exists() else {}
+    books_path = APP / "catalog/book_overrides.json"
+    books = json.loads(books_path.read_text())["overrides"] if books_path.exists() else []
 
     videos = {}
     for vid, m in sorted(meta.items()):
@@ -196,9 +234,11 @@ def main() -> None:
     if probe:
         inputs.update(json.dumps({k: v["ok"] for k, v in probe.items() if k != "_meta"}, sort_keys=True).encode())
 
+    source_digest = apply_withdrawals(videos, inputs.hexdigest())
+    source_digest = apply_book_overrides(scenes, books, source_digest)
     catalog = {
         "schema": "readaudiotistia.catalog/1",
-        "inputs_sha256": apply_withdrawals(videos, inputs.hexdigest()),
+        "inputs_sha256": source_digest,
         "playlists": playlists,
         "scenes": scenes,
         "videos": videos,

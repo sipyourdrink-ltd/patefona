@@ -396,6 +396,7 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
   const playback = useBroadcastPlayback(prefs, active, selectedVideo, playlistKey, selectedOffset, playRequest, onNextVideo);
   const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
   const sleepTimer = useSleepTimer(() => { if (audioChannel) playback.pause(); }, audioChannel);
+  useEffect(() => { playback.radio.setSleepDeadline(sleepTimer.deadline); }, [sleepTimer.deadline, playback.radio.setSleepDeadline]);
   const { now, schedule } = playback.broadcast;
   const receiver = (
     <div className={tvLayout ? "air tv" : "air"} id="view-air" hidden={!active} style={active ? undefined : { display: "none" }}>
@@ -405,7 +406,7 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
       </div>
       <div className="col col--info">
         <OnAirCard prefs={prefs} playback={playback} onTvLayout={() => setTvLayout(true)} />
-        {audioChannel && !tvLayout && <SleepTimer timer={sleepTimer} lang={prefs.lang} />}
+        {audioChannel && !tvLayout && <SleepTimer timer={sleepTimer} lang={prefs.lang} mode={playback.radio.sleepMode} />}
         <ProgrammeGrid prefs={prefs} broadcast={playback.broadcast} />
       </div>
       {tvLayout && <>

@@ -56,7 +56,7 @@ export function useSleepTimer(onExpire: () => void, enabled = true) {
     };
   }, [deadline, enabled, cancel]);
 
-  return { minutes, remainingMinutes, running: enabled && deadline !== null, start, cancel };
+  return { minutes, remainingMinutes, deadline: enabled ? deadline : null, running: enabled && deadline !== null, start, cancel };
 }
 
 export type SleepTimerState = ReturnType<typeof useSleepTimer>;

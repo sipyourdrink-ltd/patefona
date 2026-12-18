@@ -44,7 +44,7 @@ export function ListeningBar({ prefs, playback, onAir, sleepTimer }: { prefs: Pr
         ) : <SydIcon className="icon" size={18} name={audible ? "pause-fill" : "play-fill"} />}
         {action}
       </button>
-      {sleepTimer.running && <SleepTimer timer={sleepTimer} lang={lang} />}
+      {sleepTimer.running && <SleepTimer timer={sleepTimer} lang={lang} mode={playback.radio.sleepMode} />}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { prefersNativeAudio, usesSystemVolume, applyMediaLevel } from "./audioCapabilities";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BackgroundModeGraph } from "../../app/site/js/background-eq.js";
+import { SLEEP_FADE_MS, SLEEP_RESTORE_MS, SleepTransitionGraph, sleepEnvelopeAt, type SleepTransitionMode } from "./sleepTransition";
 import type { Channel } from "./usePreferences";
 
 export type AudioStatus = "idle" | "loading" | "playing" | "paused" | "off" | "error" | "reconnecting";
@@ -85,7 +86,7 @@ function releaseAudio(audio: HTMLAudioElement) {
   audio.load();
 }
 
-function makeGraph(ctx: AudioContext, audio: HTMLAudioElement, state: RadioState) {
+function makeGraph(ctx: AudioContext, audio: HTMLAudioElement, state: RadioState, sleepDeadline: number | null) {
   const lowPerf = lowPerformance();
   const gain = (value: number) => {
     const node = ctx.createGain();
@@ -167,14 +168,16 @@ function makeGraph(ctx: AudioContext, audio: HTMLAudioElement, state: RadioState
 
   const background = new BackgroundModeGraph(ctx, { lowPerf });
   background.setMode(BACKGROUND_PRESETS[state.bgMode]);
+  const sleep = new SleepTransitionGraph(ctx, sleepDeadline);
   const output = gain(state.muted ? 0 : state.volume);
   const analyser = ctx.createAnalyser();
   analyser.fftSize = 1024;
   analyser.smoothingTimeConstant = 0.55;
   mix.connect(background.input);
-  chain(background.output, output, analyser, ctx.destination);
+  chain(background.output, sleep.input);
+  chain(sleep.output, output, analyser, ctx.destination);
   ctx.createMediaElementSource(audio).connect(input);
-  return { ctx, tones, hissGain, crackleGain, background, output, analyser };
+  return { ctx, tones, hissGain, crackleGain, background, sleep, output, analyser };
 }
 
 interface Standby {
@@ -209,6 +212,10 @@ class RadioController {
   private lastProgress = 0;
   private lastTime = 0;
   private hasPlayed = false;
+  private sleepDeadline: number | null = null;
+  private sleepLevel = 1;
+  private sleepRestore: { at: number; from: number } | null = null;
+  private sleepTick?: number;
 
   constructor(
     private readonly audioRef: AudioRef,
@@ -218,6 +225,9 @@ class RadioController {
     this.audio = this.createAudio();
     this.bindPrimary(this.audio);
     window.addEventListener("online", this.onOnline);
+    window.addEventListener("focus", this.refreshSleep);
+    window.addEventListener("pageshow", this.refreshSleep);
+    document.addEventListener("visibilitychange", this.refreshSleep);
   }
 
   private update(patch: Partial<RadioState>) {
@@ -266,10 +276,15 @@ class RadioController {
     };
     const onEnded = () => this.scheduleReconnect("The live stream ended.", undefined, this.hasPlayed ? false : "soft");
     const onWireless = () => {
-      if (!audio.webkitCurrentPlaybackTargetIsWireless) return;
+      if (!audio.webkitCurrentPlaybackTargetIsWireless) {
+        this.refreshSleep();
+        this.update({});
+        return;
+      }
       const keepAm = this.state.lamp === "am" && this.urls.am && !this.graph;
       this.update({ lamp: this.state.lamp === "am" && !keepAm ? "warm" : this.state.lamp, bgMode: "off" });
       this.route();
+      this.refreshSleep();
     };
     const listeners = {
       playing: onPlaying,
@@ -302,8 +317,11 @@ class RadioController {
     let ctx: AudioContext | undefined;
     try {
       ctx = new AudioContext();
-      this.graph = makeGraph(ctx, this.audio, this.state);
+      this.graph = makeGraph(ctx, this.audio, this.state, this.sleepDeadline);
       this.analyserRef.current = this.graph.analyser;
+      window.clearTimeout(this.sleepTick);
+      this.sleepLevel = 1;
+      this.sleepRestore = null;
       this.applyVolume();
       return true;
     } catch {
@@ -315,8 +333,55 @@ class RadioController {
 
   private resumeGraph() {
     window.clearTimeout(this.suspend);
+    this.refreshSleep();
     void this.graph?.ctx.resume().catch(() => {});
   }
+
+  get sleepMode(): SleepTransitionMode {
+    if (usesSystemVolume() || this.audio.webkitCurrentPlaybackTargetIsWireless) return "pause";
+    return this.canUseGraph() ? "soften" : "fade";
+  }
+
+  setSleepDeadline(deadline: number | null) {
+    if (deadline !== null && !Number.isFinite(deadline)) return;
+    if (deadline === this.sleepDeadline) return;
+    this.sleepDeadline = deadline;
+    this.sleepRestore = this.sleepLevel < 1 && (deadline === null || deadline - Date.now() >= SLEEP_FADE_MS)
+      ? { at: Date.now(), from: this.sleepLevel } : null;
+    this.graph?.sleep.setDeadline(deadline);
+    this.refreshNativeSleep();
+  }
+
+  private refreshSleep = () => {
+    this.graph?.sleep.refresh();
+    this.refreshNativeSleep();
+  };
+
+  private refreshNativeSleep = () => {
+    window.clearTimeout(this.sleepTick);
+    this.sleepTick = undefined;
+    if (this.graph || this.sleepMode === "pause") {
+      const changed = this.sleepLevel !== 1;
+      this.sleepLevel = 1;
+      this.sleepRestore = null;
+      if (changed) this.applyVolume();
+      return;
+    }
+    const now = Date.now();
+    const release = this.sleepRestore;
+    const fraction = release ? Math.max(0, Math.min(1, (now - release.at) / SLEEP_RESTORE_MS)) : 1;
+    const level = release ? release.from + (1 - release.from) * fraction : sleepEnvelopeAt(this.sleepDeadline, now).gain;
+    if (release && fraction === 1) this.sleepRestore = null;
+    if (level !== this.sleepLevel) { this.sleepLevel = level; this.applyVolume(); }
+    if (this.sleepRestore) this.sleepTick = window.setTimeout(this.refreshNativeSleep, 100);
+    else if (this.sleepDeadline !== null && this.sleepDeadline > now) {
+      // Native volume cannot use AudioParams. Keep it dormant until the final minute,
+      // then use the absolute deadline even if a background tab throttles these ticks.
+      const untilFade = this.sleepDeadline - now - SLEEP_FADE_MS;
+      this.sleepTick = window.setTimeout(this.refreshNativeSleep,
+        untilFade > 0 ? untilFade : Math.min(100, this.sleepDeadline - now));
+    }
+  };
 
   private route() {
     const graph = this.graph;
@@ -348,10 +413,10 @@ class RadioController {
       if (ctx.state === "running") output.gain.setTargetAtTime(target, ctx.currentTime, 0.02);
       else output.gain.value = target;
     } else if (!usesSystemVolume()) {
-      this.audio.volume = volume * (this.fade?.fraction ?? 1);
+      this.audio.volume = volume * this.sleepLevel * (this.fade?.fraction ?? 1);
     }
     if (this.fade) {
-      this.fade.outgoing.volume = volume * (1 - this.fade.fraction);
+      this.fade.outgoing.volume = volume * this.sleepLevel * (1 - this.fade.fraction);
       this.fade.outgoing.muted = quiet;
     }
   }
@@ -690,7 +755,11 @@ class RadioController {
     this.clearRetry();
     window.clearInterval(this.watchdog);
     window.clearTimeout(this.suspend);
+    window.clearTimeout(this.sleepTick);
     window.removeEventListener("online", this.onOnline);
+    window.removeEventListener("focus", this.refreshSleep);
+    window.removeEventListener("pageshow", this.refreshSleep);
+    document.removeEventListener("visibilitychange", this.refreshSleep);
     this.abortStandby();
     this.finishFade();
     this.unbindPrimary();
@@ -699,6 +768,7 @@ class RadioController {
     this.analyserRef.current = null;
     if (this.graph) {
       window.clearTimeout(this.graph.background._discTimer);
+      this.graph.sleep.dispose();
       void this.graph.ctx.close().catch(() => {});
       this.graph = null;
     }
@@ -778,9 +848,11 @@ export function useRadio(channel: Channel, enabled = true) {
   }, [channel, setVolume]);
   const setTone = useCallback((lamp: ToneLamp) => controller.current?.setTone(lamp), []);
   const setBackgroundMode = useCallback((mode: BgMode) => controller.current?.setBackgroundMode(mode), []);
+  const setSleepDeadline = useCallback((deadline: number | null) => controller.current?.setSleepDeadline(deadline), []);
 
   const dspAvailable = !prefersNativeAudio() && Boolean(window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
   // AM: in-graph DSP where Web Audio works, otherwise the server-rendered stream if this channel has one.
   const amAvailable = dspAvailable || Boolean(STREAMS[channel].am);
-  return { ...state, play, pause, setVolume, setMuted, toggleMute, setTone, setBackgroundMode, audioRef, analyserRef, dspAvailable, amAvailable };
+  const sleepMode: SleepTransitionMode = controller.current?.sleepMode ?? (usesSystemVolume() ? "pause" : dspAvailable ? "soften" : "fade");
+  return { ...state, play, pause, setVolume, setMuted, toggleMute, setTone, setBackgroundMode, setSleepDeadline, sleepMode, audioRef, analyserRef, dspAvailable, amAvailable };
 }

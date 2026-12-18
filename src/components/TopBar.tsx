@@ -1,3 +1,4 @@
+import { HomeLanguages } from "./HomeLanguages";
 import { Link, useLocation } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
 import { I18N } from "../lib/i18n-full.ts";
@@ -23,7 +24,7 @@ export function TopBar({ prefs, studioAvailable }: { prefs: Prefs; studioAvailab
       <svg className="wordmark__a" viewBox="60 56 880 888" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M500 70.8A148 148 0 1 1 499.9 70.8ZM500 166.8A52 52 0 1 0 500.1 166.8ZM412 320L84 916L217.3 872.9L500 359.2L782.7 872.9L916 916L588 320L500 348.8Z" /><path fill="none" stroke="currentColor" strokeWidth="96" strokeLinecap="butt" strokeLinejoin="miter" strokeMiterlimit="6" d="M242 648Q330 694 408 682L500 770L592 682Q670 694 758 648" /></svg>
     </Link>
     <nav className="nav" aria-label={t.sections}>{nav.map(([to, label]) => <Link key={to} to={to} aria-current={to === home && isHomePath(loc.pathname) || loc.pathname === to || loc.pathname.startsWith(`${to}/`) ? "page" : undefined}>{label}</Link>)}</nav>
-    <div className="top__end"><ThemeSwitch prefs={prefs} /><button type="button" className="lang" onClick={() => prefs.setLang(prefs.lang === "ru" ? "en" : "ru")} aria-label={t.langAria}>{t.langBtn}</button></div>
+    <div className="top__end"><ThemeSwitch prefs={prefs} /><HomeLanguages prefs={prefs} /></div>
     <div className="top__appearance"><VariantSwitch prefs={prefs} /></div>
   </header>;
 }

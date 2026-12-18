@@ -71,7 +71,8 @@ test("archive links preserve the selected broadcast and language without seasona
   await expect(page.locator(".hn-toggle, .hn-garland, .hn-exhibit-lamp, .hn-object, .hn-exhibit-decorations, .hn-memo, .hn-footer")).toHaveCount(0);
   await expect(page.locator('a[href*="miracles-with-receipts"]')).toHaveCount(0);
   await page.getByRole("tab").last().click();
-  await page.locator("#exhibit-language").click();
+  await expect(page.locator("#exhibit-language")).toHaveCount(0);
+  await page.locator(".top__end select.lang").selectOption("en");
   await expect(page).toHaveURL(/\/hanukkah\?lang=en#end$/);
   await page.reload();
   await expect(page.getByRole("heading", { name: "After the end" })).toBeVisible();

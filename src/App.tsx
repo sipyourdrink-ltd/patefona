@@ -1,9 +1,9 @@
 import React, { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { HomeLanguages } from "./components/HomeLanguages";
 import { TopBar } from "./components/TopBar";
 import { AirView } from "./views/AirView";
 import { SiteFooter } from "./components/SiteFooter";
-import { HomeLanguages } from "./components/HomeLanguages";
 import { HOME_LOCALES, HOME_ALTERNATES, homeLanguageTarget, isHomePath, nativeHomeLanguage } from "./lib/home-locales";
 import { usePreferences, type Lang } from "./lib/usePreferences";
 import { I18N } from "./lib/i18n-full";
@@ -59,7 +59,8 @@ export function App() {
       // A manual language switch must survive reloading an explicit locale URL.
       const next = new URLSearchParams(location.search);
       next.set("lang", lang);
-      navigate({ search: next.toString(), hash: location.hash }, { replace: true });
+      // A just-selected exhibit can update history before the router renders.
+      navigate({ search: next.toString(), hash: window.location.hash }, { replace: true });
     },
   };
   // The legacy setup URL uses the presence of ?tv; its value is optional.
@@ -151,8 +152,10 @@ export function App() {
   return (
     <>
       <a className="skip" href="#main">{copy.skip}</a>
-      <TopBar prefs={prefs} studioAvailable={studioAvailable} />
-      {airActive && <HomeLanguages prefs={prefs} />}
+      {!tvLayout && (tvDevice
+        ? <div className="tv-language"><HomeLanguages prefs={prefs} /></div>
+        : <TopBar prefs={prefs} studioAvailable={studioAvailable} />)}
+      {airActive && <div className="home-languages"><p>{HOME_LOCALES[prefs.lang].boundary}</p></div>}
       <main id="main" className="pf-main" tabIndex={-1}>
         <AirView prefs={prefs} active={airActive} tvLayout={tvLayout} dedicatedTv={dedicatedTv} />
         {!airActive && prefs.lang !== "ru" && prefs.lang !== "en" && <p className="home-language-boundary">{HOME_LOCALES[prefs.lang].boundary}</p>}

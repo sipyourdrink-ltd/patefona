@@ -62,6 +62,7 @@ test("dedicated TV excludes Studio even after leaving the temporary TV layout", 
   await expect(page.locator("html")).toHaveAttribute("data-device", "tv");
   await expect(page).toHaveURL(/\/air$/);
   await expect(page.locator(`${header}, ${footer}`)).toHaveCount(0);
+  await expect(page.locator(".tv-language select.lang")).toBeVisible();
   await page.goto("/air?channel=radio&layout=tv");
   await expect(page.locator(".tv-ctl")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -85,6 +86,8 @@ test("a runtime TV marker also revokes an already open Studio route", async ({ p
   await page.evaluate(() => { document.documentElement.dataset.device = "tv"; });
   await expect(page).toHaveURL(/\/air$/);
   await expect(page.locator(`${header}, ${footer}`)).toHaveCount(0);
+  await expect(page.locator(".tv-language select.lang")).toBeVisible();
+  await expect(page.locator("select.lang")).toHaveCount(1);
   await page.evaluate(() => { delete document.documentElement.dataset.device; });
   await expectStudioLinks(page, "Control Room");
 });

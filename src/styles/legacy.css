@@ -1603,10 +1603,9 @@
 
 /* Home language links use the receiver's existing colors and keyboard focus. */
 .home-languages { width: min(100% - 32px, 1440px); margin: 10px auto 16px; }
-.home-languages nav { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.home-languages a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 10px; color: inherit; border-radius: var(--r-sm, 4px); }
-.home-languages a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
-.home-languages a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.tv-language { display: flex; justify-content: flex-end; padding-inline: 16px; }
+.tv-language select.lang, .tv-rail select.lang { align-self: flex-end; color: var(--room-ink); background: var(--room-2); }
+.top__end select.lang { color: inherit; max-width: 7rem; padding-inline: 4px; letter-spacing: normal; }
 .home-languages p, .home-language-boundary { margin: 4px 0 0; font-size: 14px; line-height: 1.55; }
 html:lang(zh-Hans), html:lang(hi) { overflow-wrap: anywhere; }
 html:lang(zh-Hans) .why__fact dd a, html:lang(hi) .why__fact dd a { text-decoration: underline; text-underline-offset: .16em; }

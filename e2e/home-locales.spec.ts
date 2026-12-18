@@ -59,7 +59,8 @@ test("language links keep one playing receiver and all explicit settings", async
   let media = 0;
   page.on("request", request => { if (request.resourceType() === "media") media++; });
   for (const lang of ["zh-Hans", "hi", "ru", "en"] as const) {
-    await page.locator(`.home-languages a[lang="${lang}"]`).click();
+    await expect(page.locator(".home-languages nav")).toHaveCount(0);
+    await page.locator(".top__end select.lang").selectOption(lang);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
     await expect(page.locator(".set")).toHaveAttribute("data-status", "playing");
     expect(await page.locator(".set").evaluate(element => element === (window as unknown as { receiver: Element }).receiver)).toBe(true);
@@ -102,4 +103,15 @@ test.describe("native documents with the installed worker", () => {
       await expect(page.locator(".home-languages p")).toHaveText(HOME_LOCALES[lang].boundary);
     }
   });
+});
+
+test("TV mode keeps one visible language selector in its rail", async ({ page }) => {
+  await page.goto("/air?tv=1&channel=radio&lang=en");
+  await expect(page.locator("select.lang")).toHaveCount(1);
+  const selector = page.locator(".tv-rail select.lang");
+  await expect(selector).toBeVisible();
+  await selector.selectOption("hi");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(selector).toBeVisible();
+  await expect(page).toHaveURL(/tv=1/);
 });

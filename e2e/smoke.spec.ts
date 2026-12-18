@@ -170,10 +170,10 @@ test("Hanukkah gallery has ten keyboard-controlled exhibits and correctly ordere
 
 test("RU/EN toggle changes the current page and document language", async ({ page }) => {
   await page.goto("/studio");
-  await page.locator(".lang").click();
+  await page.locator(".lang").selectOption("ru");
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
   await expect(page.locator("#h-studio")).toHaveText("Открытая аппаратная");
-  await page.locator(".lang").click();
+  await page.locator(".lang").selectOption("en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 

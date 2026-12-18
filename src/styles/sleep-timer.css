@@ -1,0 +1,23 @@
+.sleep-timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line-2);
+  font: 400 var(--fs-s)/1.4 var(--sans);
+}
+.sleep-timer label { font-weight: 700; }
+.sleep-timer select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-s);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+}
+.sleep-timer__note { color: var(--ink-2); }
+.listening-bar:has(.sleep-timer) { flex-wrap: wrap; }
+.listening-bar .sleep-timer { flex: 1 0 100%; padding-bottom: 0; }

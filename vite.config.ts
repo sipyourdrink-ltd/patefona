@@ -3,10 +3,12 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { serwist } from "@serwist/vite";
 import path from "node:path";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Agent as HttpsAgent } from "node:https";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ggwaveLicense = readFileSync(path.resolve(__dirname, "licenses/ggwave.txt"), "utf8");
 
 // These are public, generated resources, not files to copy into or overwrite in git.
 // The proxy exists only in Vite dev/preview; a production build keeps same-origin URLs.
@@ -54,6 +56,8 @@ export default defineConfig({
       swDest: "sw.js",
       globDirectory: "dist",
       globPatterns: ["**/*.{js,css,html,woff2,svg,png}", "robots.txt", "manifest.webmanifest"],
+      // The optional acoustic-code codec is fetched only when the listener sends a code.
+      globIgnores: ["assets/ggwave-*.js"],
       rollupFormat: "iife",
     }),
   ],
@@ -68,6 +72,20 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: true,
     rollupOptions: {
+      output: {
+        plugins: [{
+          name: "ggwave-license-notice",
+          renderChunk: {
+            order: "post",
+            handler(code, chunk) {
+              if (chunk.name !== "ggwave") return null;
+              // Vite strips legal comments during minification. Append afterward, before hashing,
+              // without moving mapped code or adding a path to the release asset contract.
+              return { code: `${code}\n/*!\n${ggwaveLicense}*/`, map: null };
+            },
+          },
+        }],
+      },
       input: {
         main: path.resolve(__dirname, "index.html"),
         chinese: path.resolve(__dirname, "zh-hans/index.html"),

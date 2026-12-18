@@ -23,6 +23,7 @@ class ResizeObserverMock {
 (window as any).ResizeObserver = ResizeObserverMock;
 
 HTMLCanvasElement.prototype.getContext = vi.fn(() => ({
+  setTransform: vi.fn(),
   fillRect: vi.fn(),
   beginPath: vi.fn(),
   moveTo: vi.fn(),

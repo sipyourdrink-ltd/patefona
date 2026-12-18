@@ -17,6 +17,10 @@ Rule (EU composition rule; Icecast only): every composer, lyricist and credited 
 | 8. icecast | `python3 -I radio/run_icecast.py` | local server, 127.0.0.1:8000, passwords in `/private/tmp/ra-icecast/secrets.json` |
 | 9. playout | `python3 -I radio/playout.py --icecast` | `http://127.0.0.1:8000/radio.mp3` + `radio/data/nowplaying.json` |
 
+Commons can replace a recording under the same filename. `fetch` compares the candidate SHA-1 with the digest in `fetched.json` before reusing a file. It verifies a new download before replacing the old file. Existing skip records still suppress downloads.
+
+`catalog` omits Commons recordings with stale or missing digests from playback and credits. It uses the probed duration alone when the local file's size or modification time differs from the cached analysis, or when the file is unavailable. Run `analyze.py` after a refresh to update cues and loudness. These checks do not rehash the library or change host-measured archival sides.
+
 Deploy: `deploy/sync.sh` (library → catalog → code → schedule → library cleanup; `--data-only-site` skips the page code). On the host the `scheduler` container (`deploy/schedule_keeper.py`) keeps both schedules ≥ 14 days ahead. It only appends days: it refuses when the jingle manifest is missing or a rebuild would change an already deployed day (inputs changed without a sync).
 
 Radio-only settings (`dsp`, `xfade`, per-program `wide` and `max_track_s`) live in `radio/station.overlay.json`, a JSON Merge Patch (RFC 7396: `null` deletes a key). `catalog` rebuilds `radio/station.json` and lays the overlay on top: edit the overlay, not station.json. A program widened to `"*"` (own pools under 12 h) drops `wide` (empty over a `"*"` core) and gets it back once its own pools grow. `test_sources.StationOverlay` checks that the rebuild matches the committed station.json byte for byte.

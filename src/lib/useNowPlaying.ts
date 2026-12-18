@@ -3,13 +3,14 @@ import type { Channel, Lang } from "./usePreferences";
 import { radioProgrammeBlocks, type ProgrammeBlock } from "./stationClock";
 import { I18N, PROGRAMS } from "./i18n-full.ts";
 import { localizeAuthor, localizeBook, localizeChapter } from "./i18nCatalog.ts";
+import { literaryText, parseLiteraryReference, type LiteraryReference } from "./literary";
 
 export const TV_HLS_URL = "https://tv.patefona.com/tv/live.m3u8";
 export const TV_AM_HLS_URL = "https://patefona.com/tv/am/master.m3u8";
 export const TV_NOW_URL = "https://tv.patefona.com/tv/now.json";
 interface Scene { id: number; vid?: string; music?: string; author?: string; book?: string; chapter?: string; scene?: string; grade?: string; en?: { music?: string; book?: string; chapter?: string; scene?: string } }
 interface Catalog { scenes: Scene[]; playlists?: { key: string; ids: string[] }[]; videos: Record<string, { title?: string; channel?: string; dur?: number; playable?: boolean; embeddable?: boolean }> }
-interface Credit { id: string; artist?: string; composer?: string; licence?: string; licence_url?: string; page?: string; source?: string; label?: string; catalog_no?: string; matrix?: string; year?: string | number; scene?: number; book?: string }
+interface Credit { id: string; artist?: string; composer?: string; licence?: string; licence_url?: string; page?: string; source?: string; label?: string; catalog_no?: string; matrix?: string; year?: string | number; scene?: number; book?: string; association?: boolean }
 interface ScheduleItem { t: number; d: number; p: string; ref: string; k: string; s?: number; h?: string }
 interface Day { start: number; end: number; items: ScheduleItem[] }
 interface ScheduleIndex { days: { date: string; start: number; end: number }[] }
@@ -17,6 +18,7 @@ export interface NowPlaying {
   title: string; artist?: string; composer?: string; album?: string; licence?: string; licenceUrl?: string; source?: string; sourceUrl?: string;
   programme?: string; program?: string; time?: string; until?: string; startsAt?: number; duration?: number; videoId?: string; ref?: string; hash?: string; scope?: string;
   book?: string; author?: string; chapter?: string; scene?: string; grade?: string; isPressing?: boolean; selected?: boolean; musicTitle?: string;
+  literary?: LiteraryReference; literaryStatus?: string;
 }
 export interface ScheduleSlot { time: string; program: string; title?: string; artist?: string; active?: boolean; startsAt?: number; scheduled?: boolean }
 export interface TvInterstitial { key: string; ref: string; startsAt: number; endsAt: number; video?: string; audio?: string; videoOffset?: number; videoDuration?: number; disclosure?: string; synthetic: boolean }
@@ -180,8 +182,8 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           if (!expired) setState({ channel, now, schedule, loading: false, error: null });
           return;
         }
-        const catalogPromise = json<Catalog>("/data/catalog.json", true).catch(() => null);
         if (channel === "tv") {
+          const catalogPromise = json<Catalog>("/data/catalog.json", true).catch(() => null);
           let timetableUnavailable = false;
           const [catalog, aired] = await Promise.all([catalogPromise, selectedVideo ? null : timeline(time).catch(() => {
             timetableUnavailable = true;
@@ -210,25 +212,27 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         schedule = blockSlots(radioProgrammeBlocks(time, scheduleLimit + 1, channel === "kids"), time, lang);
         const creditsPromise = json<{ credits: Credit[] }>("/data/radio-credits.json", true).catch(() => ({ credits: [] }));
         const config: { status?: string; stream?: string } = channel === "radio" ? await json<{ status?: string; stream?: string }>("/data/radio.json", true).catch(() => ({})) : {};
+        const configured = channel === "kids" ? "/radio-kids.mp3" : config.stream || "/radio.mp3";
+        const audio = activeAudio?.current;
+        const stream = audio?.currentSrc || audio?.getAttribute("src") || configured;
+        const explicitRegion = /^\/radio-(eu|world)(?:-warm)?\.mp3$/.exec(streamPath(stream))?.[1];
         let data: Record<string, unknown>;
         try {
           data = await json<Record<string, unknown>>(channel === "kids" ? "/nowplaying-kids.json" : "/nowplaying.json");
           if (typeof data.title !== "string" || !data.title.trim()) throw new Error("Missing live title");
+          if (channel === "radio" && ((explicitRegion && data.scope !== explicitRegion) || data.scope === "kids")) throw new Error("Metadata belongs to another stream");
+          if (channel === "kids" && data.scope !== undefined && data.scope !== "kids") throw new Error("Metadata belongs to another stream");
           region = data.scope === "eu" || data.scope === "world" ? data.scope : undefined;
         } catch {
           const statusPath = typeof config.status === "string" && /^\/(?!\/)/.test(config.status) ? config.status : "/status-json.xsl";
           const status = await json<{ icestats?: { source?: IcecastSource | IcecastSource[] } }>(statusPath);
-          const configured = channel === "kids" ? "/radio-kids.mp3" : config.stream || "/radio.mp3";
-          const audio = activeAudio?.current;
-          const stream = audio?.currentSrc || audio?.getAttribute("src") || configured;
           const match = icecastMetadata(status?.icestats?.source, stream, channel, region);
           if (!match) throw new Error("No current metadata for the selected mount");
           data = match;
         }
-        const [catalog, credits] = await Promise.all([catalogPromise, creditsPromise]);
+        const credits = await creditsPromise;
         const ref = typeof data.ref === "string" ? data.ref : undefined;
         const credit = credits.credits.find((item) => item.id === ref);
-        const scene = catalog?.scenes.find((item) => item.id === credit?.scene);
         const program = typeof data.p === "string" ? data.p : channel === "kids" ? schedule[0]?.program || "" : "";
         if (program && schedule[0]?.program !== program) {
           // A recording can finish after a nominal daypart boundary. The live
@@ -238,7 +242,22 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           schedule = [{ time: t.onairNow, program, title: programName(program, lang), active: true }, ...planned];
         }
         schedule = schedule.slice(0, scheduleLimit);
-        const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ...sceneMetadata(scene, lang), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
+        const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
+        if (channel === "radio" && data.k !== "jingle" && data.k !== "lost") {
+          // Only the live playout can attest that this reference still belongs
+          // to the current recording. A static ID match cannot do that.
+          const reference = ref && data.literary_status === "matched" ? parseLiteraryReference(data.literary, ref) : undefined;
+          now.literaryStatus = reference ? "matched" : data.literary_status === "matched" ? "invalid"
+            : typeof data.literary_status === "string" ? data.literary_status : "unreviewed";
+          if (typeof data.recording_title === "string" && data.recording_title.trim()) now.title = data.recording_title;
+          if (reference) {
+            now.literary = reference;
+            now.book = literaryText(reference.book, lang);
+            now.author = literaryText(reference.author, lang);
+            now.chapter = literaryText(reference.chapter, lang);
+            now.grade = reference.kind;
+          } else now.grade = "unknown";
+        }
         if (channel === "kids" && ref === "gcbcac23163" && now.title === "Franz Drdla — Serenade No. 1 in A major · Erika Morini (violin) & Sándor Vas (1923)") now.title = "Enrico Toselli — Serenade (Rimpianto), Op. 6 No. 1 · Erika Morini (violin) & Sándor Vas (1923)";
         if (!expired) setState({ channel, now, schedule, loading: false, error: null });
       } catch {

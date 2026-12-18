@@ -30,6 +30,7 @@ PUNCT = str.maketrans({"«": '"', "»": '"', "—": "-", "–": "-", "…": "...
                        "’": "'", "“": '"', "”": '"', "∅": "[missing]"})
 SEP = " | "
 ASSOCIATION = "ассоциация / association"
+CREDITS = "credits / attribution"
 
 
 def _romanize(match: re.Match) -> str:
@@ -77,7 +78,11 @@ def format_title(title: str, profile: str, *, kids: bool = False, max_bytes: int
         return ""
     parts = [p.strip() for p in title.split(" · ") if p.strip()]
     credit = ""
-    if not kids and ASSOCIATION in parts:
+    if not kids and CREDITS in parts:
+        pos = parts.index(CREDITS)
+        credit = SEP + SEP.join(map(_ascii, parts[pos+1:])) if parts[pos+1:] else ""
+        parts = parts[:pos]
+    elif not kids and ASSOCIATION in parts:
         pos = parts.index(ASSOCIATION)
         credit = SEP + SEP.join(["association", *map(_ascii, parts[pos+1:])])
         parts = parts[:pos]

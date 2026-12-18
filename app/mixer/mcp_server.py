@@ -421,6 +421,42 @@ def _stream_url_for(stream_key: str) -> dict:
     return by_key.get(stream_key, STREAMS[0])
 
 
+def _radio_literary_reference(now: dict) -> dict | None:
+    """Pass reviewed recording-bound evidence through without inventing a quote."""
+    value = now.get("literary")
+    kinds = {"work_named", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"}
+    if now.get("k") not in {None, "music"} or now.get("literary_status") != "matched" or not isinstance(value, dict):
+        return None
+    if not isinstance(now.get("ref"), str) or value.get("recording_id") != now["ref"] or value.get("kind") not in kinds:
+        return None
+    kind = value["kind"]
+    status = "unresolved" if kind == "unknown" else "editorial" if kind.startswith("editorial_") else "verified"
+    if value.get("evidence_status") != status:
+        return None
+    payload = {"kind": kind, "evidenceStatus": status, "recordingId": now["ref"]}
+    for name, field in (("book", "book_title"), ("author", "author"), ("chapter", "chapter"),
+                        ("basis", "basis"), ("editorialNote", "editorial"), ("uncertainty", "uncertainty")):
+        pair = {lang: value.get(f"{field}_{lang}") for lang in ("ru", "en")}
+        if any(not isinstance(text, str) or len(text) > 900 for text in pair.values()):
+            return None
+        payload[name] = pair
+    sources = value.get("sources")
+    if not isinstance(sources, list) or not 1 <= len(sources) <= 12:
+        return None
+    payload["sources"] = []
+    for source in sources:
+        if not isinstance(source, dict) or not isinstance(source.get("url"), str) or not isinstance(source.get("title"), str):
+            return None
+        try:
+            url = urllib.parse.urlsplit(source["url"])
+            if url.scheme != "https" or not url.netloc or url.username or url.password:
+                return None
+        except ValueError:
+            return None
+        payload["sources"].append({"url": source["url"], "title": source["title"]})
+    return payload
+
+
 def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = None) -> dict:
     STORE.ensure()
     region = "world" if str(args.get("region", "")).lower() == "world" else "eu"
@@ -467,6 +503,7 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
     if isinstance(np_js, dict) and np_js.get("title") and np_js.get("scope", region) == region:
         radio_title = str(np_js["title"])
     else:
+        np_js = {}  # A different region's JSON must not supply a book or recording ID.
         ice_js = fetcher(ice_url)
         sources = (ice_js or {}).get("icestats", {}).get("source") or []
         if isinstance(sources, dict):
@@ -477,9 +514,9 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
                 radio_title = str(picked["title"])
                 break
 
-    rec_part, _, book_part = radio_title.partition(" · ")
-    cred = STORE.credit_by_norm.get(STORE.norm_rec(rec_part)) if rec_part else None
-    linked_scene = STORE.scene_by_id.get(cred["scene"]) if cred and isinstance(cred.get("scene"), int) else None
+    rec_part = radio_title.partition(" · ")[0]
+    live_ref = np_js.get("ref") if isinstance(np_js, dict) else None
+    cred = next((row for row in STORE.credits if row.get("id") == live_ref), None) if isinstance(live_ref, str) else STORE.credit_by_norm.get(STORE.norm_rec(rec_part)) if rec_part else None
     radio_payload = {
         "region": region,
         "streamUrl": f"https://patefona.com/radio-{region}-warm.mp3",
@@ -490,10 +527,19 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
         "year": cred.get("work_year") if cred else None,
         "licence": cred.get("licence") if cred else "Public domain / CC",
         "sourceUrl": cred.get("page") if cred else None,
-        "book": (cred.get("book") if cred else book_part) or None,
-        "chapter": linked_scene.get("chapter") if linked_scene else None,
-        "quote": (linked_scene.get("en", {}).get("scene") or linked_scene.get("scene")) if linked_scene else None,
+        "book": None,
+        "chapter": None,
+        "quote": None,
     }
+    reference = _radio_literary_reference(np_js)
+    if reference:
+        radio_payload.update({"book": reference["book"]["en"], "author": reference["author"]["en"],
+                              "chapter": reference["chapter"]["en"] or None, "quote": None,
+                              "grade": reference["kind"], "literaryReference": reference})
+    else:
+        status = np_js.get("literary_status")
+        radio_payload.update({"grade": "unknown",
+                              "literaryStatus": "invalid" if status == "matched" else str(status or "unreviewed")})
 
     # 3. Live EMPTY-V: 1948 video and audio (`tv.patefona.com/tv/now.json`)
     tv_now_url = os.environ.get("PATEFONA_TV_NOW_URL", "https://tv.patefona.com/tv/now.json")

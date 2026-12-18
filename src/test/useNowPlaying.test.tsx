@@ -149,7 +149,7 @@ describe("Icecast now-playing fallback", () => {
   ] as const)("refreshes the $channel UTC grid and clears the track after a boundary with statusAvailable=$statusAvailable", async ({ channel, statusAvailable, previous, active, limit }) => {
     vi.setSystemTime(new Date("2026-12-10T07:59:55Z"));
     const { feed } = station(world, "/radio-eu.mp3");
-    feed.primary = { title: "Previous recording", p: previous };
+    feed.primary = { title: "Previous recording", p: previous, scope: channel === "kids" ? "kids" : "eu" };
     const { result } = renderHook(() => useNowPlaying(channel, "en"));
     await poll();
     expect(result.current.now?.title).toBe("Previous recording");

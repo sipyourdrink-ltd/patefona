@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import importlib.util
 import json
 import os
 import select
@@ -44,6 +45,10 @@ STATION = RADIO / "station.json"
 SCHEDULE = RADIO / "data/schedule"
 CATALOG = RADIO / "data/catalog.json"
 NOWPLAYING = RADIO / "data/nowplaying.json"
+_literary_spec = importlib.util.spec_from_file_location("radio_literary", RADIO / "literary.py")
+literary = importlib.util.module_from_spec(_literary_spec)
+_literary_spec.loader.exec_module(literary)
+LITERARY = literary.ReferenceIndex(RADIO / "data/literary.json")
 SECRETS = Path("/private/tmp/ra-icecast/secrets.json")
 RATE, CH, BPS = 44100, 2, 8            # f32le stereo -> 8 bytes per frame: float headroom until the bus limiter
 PCM = "f32le"                           # gain can exceed 0 dBFS per item; only the bus limiter may stop it
@@ -272,11 +277,25 @@ def decoder_cmd(it: dict, off: float, dur: float, catalog: dict, jingles: dict, 
     return base + ["-f", "lavfi", "-i", g] + out
 
 
-def title_of(it: dict, catalog: dict) -> str:
+def literary_of(it: dict, catalog: dict) -> tuple[dict | None, str | None]:
+    if catalog.get("station_mode") == "kids" or it["k"] != "music":
+        return None, None
+    recording = catalog["videos"].get(it["ref"])
+    if not recording or recording.get("kids_display"):
+        return None, None
+    return LITERARY.resolve(it["ref"], recording)
+
+
+def title_of(it: dict, catalog: dict, reference: dict | None = None, reference_status: str | None = None) -> str:
     if it["k"] == "music" and it["ref"] in catalog["videos"]:
         a = catalog["videos"][it["ref"]]
         if a.get("kids_display"):
             return str(a["kids_display"])[:240]
+        if reference is not None or reference_status is not None:
+            try:
+                return literary.attributed_title(a, reference or {"kind": "unknown", "book_title_en": "Reference pending"})
+            except ValueError as error:
+                print(f"  literary title retained legacy attribution: {error}", file=sys.stderr)
         # the actual recording (file name on the source), not the scene text, which may name another version
         sc = next((s for s in catalog["scenes"] if s.get("vid") == it["ref"]), {})
         name = Path(a["title"]).stem.replace("_", " ").strip()
@@ -577,12 +596,19 @@ def main(argv=None) -> None:
                     print("  catalog reloaded", file=sys.stderr)
             except (OSError, ValueError) as e:
                 print(f"  catalog reload failed, keeping the old one: {e}", file=sys.stderr)
-            song = title_of(it, catalog)
+            reference, reference_status = literary_of(it, catalog)
+            song = title_of(it, catalog, reference, reference_status)
             xs = f" x{xin:.2f}/{xout:.2f}" if xin or xout else ""
             print(f"{datetime.fromtimestamp(it['t'], timezone.utc):%H:%M:%S} {it['k']:<6} +{off:.0f}s {dur:.0f}s{xs} "
                   f"{song[:80]}", file=sys.stderr)
-            write_nowplaying({"t": it["t"], "d": it["d"], "k": it["k"], "p": it.get("p"),
-                              "ref": it["ref"], "title": song, "h": it["h"]}, extra_path=also_np)
+            metadata = {"t": it["t"], "d": it["d"], "k": it["k"], "p": it.get("p"),
+                        "ref": it["ref"], "title": song, "h": it["h"]}
+            if reference_status is not None:
+                metadata["literary_status"] = reference_status
+                metadata["recording_title"] = Path(catalog["videos"][it["ref"]]["title"]).stem.replace("_", " ").strip()
+            if reference is not None:
+                metadata["literary"] = reference
+            write_nowplaying(metadata, extra_path=also_np)
             if cfg:
                 push_metadata(cfg, song)
             need = (f_cut - cursor) * BPS       # written now

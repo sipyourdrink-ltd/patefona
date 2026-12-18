@@ -1,0 +1,23 @@
+{
+  "group_id": "w-0123456789abcdef",
+  "recording_ids": ["gfixture001"],
+  "work_title": "Example aria",
+  "kind": "adaptation",
+  "book_title_ru": "Пример пьесы",
+  "book_title_en": "Example Play",
+  "author_ru": "Автор примера",
+  "author_en": "Example Author",
+  "chapter_ru": "",
+  "chapter_en": "",
+  "basis_ru": "Тестовая опера основана на тестовой пьесе. Это связь произведений, а не упоминание данной записи.",
+  "basis_en": "The fixture opera adapts the fixture play. This links the works, not this particular recording.",
+  "editorial_ru": "На собрание пришёл один тенор. Кворум потребовал второй акт.",
+  "editorial_en": "One tenor attended the meeting. The quorum required a second act.",
+  "confidence": "high",
+  "evidence_status": "verified",
+  "scope": "composition",
+  "scene_ids": [],
+  "sources": [{"url":"https://example.org/fixture-play","title":"Fixture evidence","kind":"primary","claim":"Synthetic test fixture, not research evidence","retrieved":"2026-12-18"}],
+  "uncertainty_ru": "",
+  "uncertainty_en": ""
+}

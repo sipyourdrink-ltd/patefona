@@ -1,0 +1,86 @@
+# Reviewed radio references
+
+Each adult radio recording needs a particular literary work and an explicit
+degree of connection. These references are independent of the audio catalogue's
+playability, restoration, scheduling and rights decisions.
+
+## Evidence and editorial voice
+
+Reviewed batch files use schema version 1. A row has one stable group ID, exact
+recording IDs, bilingual book/author/chapter fields, a factual basis, an original
+Patefona note, sources and any remaining uncertainty. The validator lives in
+`app/radio/literary.py`; the small synthetic example is
+`tests/fixtures/literary-reference.json`.
+
+| Kind | What it establishes |
+| --- | --- |
+| `work_named` | The musical composition is named in the literary text. |
+| `text_setting` | The literary text supplies words set to music, including an instrumental arrangement of that setting. |
+| `adaptation` | A documented literary source for an opera, incidental music or other instrumental work. The basis states the actual relationship. |
+| `literary_response` | A later literary text responds to or accompanies the music. The basis states this direction and chronology. |
+| `composer` / `performer` | The named person occurs in the text; this does not identify a particular composition or pressing. |
+| `editorial_scene` / `editorial_theme` | Patefona pairs this music with a specific scene or theme in a named work. This is explicitly an editorial choice. |
+| `unknown` | Research remains incomplete. A complete release cannot contain this kind for a playable recording. |
+
+The factual basis and original editorial note are separate fields. Neither is
+rendered as a quotation from the book. Poems, plays, essays and published librettos
+are literary works too; their form must be identified accurately. A source URL
+must support the associated claim. A homepage, a plausible title match or a
+programme-wide mood is insufficient evidence.
+
+Research batches require an independent factual and editorial review before
+integration. Keep correction proposals, research notes and unreviewed work out
+of the `batches` directory. Catalogue identity corrections are a separate,
+guarded operation; this compiler never edits the catalogue.
+
+At integration, each batch receives a `recording_identities` map containing the
+fingerprint of every exact member in the catalogue snapshot used for that review.
+Keep that approved map in Git with the batch. The compiler compares it with the
+current catalogue and rejects a changed identity, including in preview mode.
+It never regenerates an approval from its current input. A corrected identity
+requires an explicit new evidence review and a versioned fingerprint update.
+
+## Build and release
+
+Use the current adult radio catalogue, including complete attribution suffixes:
+
+```sh
+python3 tools/compile_radio_literary.py \
+  --catalog /srv/patefona/radio/data/catalog.json \
+  --batches data/radio-literary/batches \
+  --output /tmp/patefona-literary-build
+```
+
+The normal build fails on missing playable IDs, unresolved references, duplicate
+membership, malformed evidence or a title that cannot retain its attribution
+within the ICY budget. `--allow-incomplete` is for a review preview; its coverage
+receipt says that it is incomplete. It is not a complete catalogue release.
+
+The output includes a runtime `radio/literary.json`, a compact site search index,
+64 on-demand site shards and a receipt with exact generated file hashes. The
+same content revision binds the runtime index and every public shard. Do not
+ship unrelated files from an output directory.
+
+Record identity includes the exact ID, source page, title, musical-work field,
+writers, artist and work year. Playout resolves the index between tracks. If a
+record's identity changes, it emits an explicit unverified state until its
+reviewed index is rebuilt. An invalid replacement retains the last valid index;
+metadata failure does not stop audio. Kids and interstitials do not consult the
+adult literary index.
+
+For a release, stage and verify the complete metadata revision first, then
+activate the frontend and the narrowly reviewed runtime changes. Production
+radio and mixer directories may contain private operational changes: compare
+preimages and preserve those changes. The site deployment helper intentionally
+does not replace the live data directory; metadata publication needs its own
+manifest and rollback. Confirm the book and degree on live now-playing JSON,
+the web view, MCP and an ICY metadata block, while checking audio continuity.
+
+Compact receivers get the degree and English book before the recording title.
+Required recording credits retain a separate marker and are reserved before
+truncation. The browser displays the selected language's factual basis, original
+note and source links. Live radio requires a matching reference from playout;
+legacy JSON and Icecast-only fallbacks retain the recording title but expose an
+unverified literary state. Static shards serve the catalogue, not evidence for
+whatever recording currently happens to reuse an ID. An explicit regional deck
+also rejects another region's primary metadata before reading its reference.

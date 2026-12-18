@@ -1,0 +1,16 @@
+/* Only the station's native video receives this optional picture layer. */
+.set__tube > .tv-vhs-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; background: #000; pointer-events: none; z-index: 2;
+}
+.tv-vhs-canvas[hidden] { display: none !important; }
+.tv-vhs-control { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: 100%; margin: 8px 8px 0 0; }
+.tv-vhs-toggle {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--room-ink-2); border-radius: var(--r-s);
+  font: 700 var(--fs-s)/1.3 var(--sans); background: var(--room-2); color: var(--room-ink); cursor: pointer;
+}
+.tv-vhs-toggle span { font-weight: 400; }
+.tv-vhs-toggle[aria-pressed="true"] { background: var(--room-ink); color: var(--room); }
+.tv-vhs-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.tv-vhs-control p { flex-basis: 100%; margin: 0; font-size: var(--fs-s); color: var(--room-ink); }

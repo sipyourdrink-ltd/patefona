@@ -17,6 +17,16 @@ Increase the major version for incompatible changes, the minor version for compa
 | [Receiver package](../package.json) | Private frontend build metadata for `patefona-site`. |
 | [MCP server](../server.json) and [discovery card](../app/site/.well-known/mcp.json) | The server has its own version. The [receipt verifier](../app/mixer/mcp_server.py) checks the broadcast receipt schema independently. |
 
+## Upgrading to 1.1.0
+
+Keep [station-kids.json](../app/radio/station-kids.json) with its [cue manifest](../app/radio/jingles/kids.json).
+The 0.85-second signals now occupy one second each. Changing the inputs changes the schedule hash chain.
+Keep a copy of the published days and their original inputs. Build and verify future days in a separate
+output directory before switching at a day boundary. Do not overwrite a day already on air.
+
+For a self-hosted receiver, check the [language routes and stream paths](../README.md#react-receiver).
+For browser MCP clients, check the [allowed origins](mcp.md) before switching servers.
+
 ## Publish a source release
 
 1. Update the kit version and the newest entry in the [changelog](../CHANGELOG.md) together. Run `python3 -m pytest -q tests/test_kit_version.py` to check them.

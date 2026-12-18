@@ -2,6 +2,14 @@
 
 Each entry describes the [source kit](docs/kit-release.md). See [GitHub Releases](https://github.com/sipyourdrink-ltd/patefona/releases) for published tags and downloads.
 
+## 1.1.0
+
+- **Receiver.** Switch between Russian, English, Simplified Chinese and Hindi on the home screen without interrupting playback. Keep the same channel when switching. The catalogue and recordings keep their original languages.
+- **Playback.** Support native AM audio on iOS, use the regional stream for AM titles and move keyboard focus into the rear panel when it opens. Wait for connectivity before retrying an offline radio stream. Pause cancels automatic recovery.
+- **Music Box 0+.** Schedule short synthetic station cues in one-second slots. See the [upgrade notes](docs/kit-release.md#upgrading-to-110) before generating new days.
+- **MCP.** Support direct discovery and requests using the 2026-07-28 protocol alongside older clients. The server version is 1.0.1.
+- **HLS diagnostics.** Check the staging capture sequence, recovery routes, polling intervals and request limits before reporting results. The [staging trial](ops/streams/README.md#audio-hls-staging-measurements) requires a separate capture.
+
 ## 1.0.5
 
 - **TV catalogue.** Withdraw the specific Mariinsky Theatre recording of «Левша» from automatic playback. Keep its archive entry and published schedule history; the catalogue builder preserves the exclusion after fresh availability checks.

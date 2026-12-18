@@ -93,10 +93,16 @@ class ExamplesFixtureTests(unittest.TestCase):
                 "--out",
                 str(out_dir),
             ]
-            subprocess.run([*cmd_base, "build", "--days", "2", "--from", "2026-12-01"], check=True, capture_output=True)
+            subprocess.run([*cmd_base, "build", "--days", "3", "--from", "2026-12-01"], check=True, capture_output=True)
             res = subprocess.run([*cmd_base, "verify"], check=True, capture_output=True, text=True)
-            self.assertEqual(res.returncode, 0)
-            self.assertEqual(len(list(out_dir.glob("2026-12-*.json"))), 2)
+            self.assertIn("verified 3 files", res.stdout)
+            self.assertEqual(len(list(out_dir.glob("2026-12-*.json"))), 3)
+            slot = subprocess.run(
+                [*cmd_base, "now", "--at", "2026-12-01T19:30:00Z"], check=True, capture_output=True, text=True
+            )
+            self.assertIn("BWV 1007", slot.stdout)
+            audit = subprocess.run([*cmd_base, "audit"], check=True, capture_output=True, text=True)
+            self.assertIn("5 distinct tracks", audit.stdout)
 
     def test_dsp_filter_and_kids_classifier_on_fixture_tracks(self) -> None:
         cat = json.loads((EXAMPLES / "catalog.json").read_text(encoding="utf-8"))

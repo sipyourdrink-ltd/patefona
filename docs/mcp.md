@@ -22,14 +22,17 @@ shape. No session ID or experimental extension is required.
 
 The HTTP service validates browser origins. Its defaults include the Patefona,
 ChatGPT, Claude and Gemini web origins; native clients without `Origin` remain
-supported. Set the comma-separated `MCP_ALLOWED_ORIGINS` environment variable when
-hosting an additional browser client. Same-origin loopback access is supported for
+supported. To add a browser client, set `MCP_ALLOWED_ORIGINS` to the full comma-separated
+list of allowed origins. This setting replaces the defaults. Include any existing
+origins that should retain access. Same-origin loopback access is supported for
 local development.
 
 ## Why does the registry show a different address?
 
 The [registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/com.patefona%2Fmcp/versions/latest)
-for `com.patefona/mcp` version 1.0.0 uses `https://patefona.com/mcp`.
+for `com.patefona/mcp` uses `https://patefona.com/mcp`.
+The registry and the running server can update at different times. Use
+`server/discover` to check the deployed version and supported protocols.
 Keep that address if a client already uses it. Both routes lead to the same
 [stateless handler](../app/mixer/mcp_server.py) in the [deployment configuration](../app/deploy/patefona.caddy).
 Configure only one connection per client.

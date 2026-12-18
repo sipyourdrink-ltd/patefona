@@ -9,8 +9,10 @@ from pathlib import Path
 
 RADIO = Path(__file__).resolve().parent
 sys.path.insert(0, str(RADIO))
+sys.path.insert(0, str(RADIO.parent / "rotator"))
 import kids  # noqa: E402
 import playout  # noqa: E402
+import rotator  # noqa: E402
 
 
 class KidsStationTests(unittest.TestCase):
@@ -20,6 +22,16 @@ class KidsStationTests(unittest.TestCase):
         self.assertEqual([row["from"] for row in station["grid"]], ["00:00", "08:00", "14:00", "20:00"])
         generated = json.dumps(station, ensure_ascii=False, indent=1) + "\n"
         self.assertEqual(generated, kids.STATION_OUT.read_text())
+
+    def test_kids_chimes_fit_one_second_slots(self) -> None:
+        catalog = RADIO.parents[1] / "examples/catalog.json"
+        inputs = rotator.load_inputs(kids.STATION_OUT, catalog)
+        for kind in ("station_id", "sweeper", "liner", "program_intro"):
+            with self.subTest(kind=kind):
+                cue = rotator.pick_jingle(inputs, {"last": {}}, kind, "morning_tales", 0, "kids")
+                ref = "station_id" if kind == "program_intro" else kind
+                self.assertEqual(cue["ref"], f"synthetic:{ref}")
+                self.assertEqual(cue["d"], 1)
 
 
 class KidsWhitelistTests(unittest.TestCase):

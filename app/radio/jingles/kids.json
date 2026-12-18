@@ -1,0 +1,7 @@
+{
+  "jingles": [
+    {"id": "synthetic:station_id", "kind": "station_id", "dur": 0.85},
+    {"id": "synthetic:sweeper", "kind": "sweeper", "dur": 0.85},
+    {"id": "synthetic:liner", "kind": "liner", "dur": 0.85}
+  ]
+}

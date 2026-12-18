@@ -8,7 +8,7 @@ Generates:
   Bach *Cello Suite No. 1* / *Goldberg Aria* / major *WTC* preludes, marimba/bells/lullabies), with every `title`,
   `music`, `artist`, and `kids_display` human-normalized (zero `.ogg`/`.flac`/`.mp3`, zero `IMSLP`/`PMLP` codes,
   zero `ассоциация / association` tags, full CC attribution preserved).
-- `app/radio/station-kids.json`: `-18.0 LUFS` gentle bus, soft sine-chime jingles `none.json`, quiet time bells,
+- `app/radio/station-kids.json`: `-18.0 LUFS` gentle bus, short built-in chimes, quiet time bells,
   and 3 age-calibrated dayparts (`morning_tales` 07-13, `music_box` 13-20, `bedtime` 20-07).
 
 The Kids schedule produced here is an input to the external receipt publisher.
@@ -524,7 +524,7 @@ def build_kids_station() -> dict:
         "station": "patefona-radio-kids",
         "tz": "UTC",
         "epoch": "2026-11-29",
-        "jingles": "none.json",  # soft built-in two-tone sine chime only; zero adult voice/literary liners
+        "jingles": "jingles/kids.json",
         "rules": {
             "video_rest_min": 120,
             "book_rest_slots": 1,

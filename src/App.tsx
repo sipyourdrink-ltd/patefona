@@ -3,7 +3,6 @@ import { Routes, Route, Navigate, useLocation, useNavigate } from "react-router-
 import { TopBar } from "./components/TopBar";
 import { AirView } from "./views/AirView";
 import { SiteFooter } from "./components/SiteFooter";
-import { HomeLanguages } from "./components/HomeLanguages";
 import { HOME_LOCALES, HOME_ALTERNATES, homeLanguageTarget, isHomePath, nativeHomeLanguage } from "./lib/home-locales";
 import { usePreferences, type Lang } from "./lib/usePreferences";
 import { I18N } from "./lib/i18n-full";
@@ -152,7 +151,7 @@ export function App() {
     <>
       <a className="skip" href="#main">{copy.skip}</a>
       <TopBar prefs={prefs} studioAvailable={studioAvailable} />
-      {airActive && <HomeLanguages prefs={prefs} />}
+      {airActive && <div className="home-languages"><p>{HOME_LOCALES[prefs.lang].boundary}</p></div>}
       <main id="main" className="pf-main" tabIndex={-1}>
         <AirView prefs={prefs} active={airActive} tvLayout={tvLayout} dedicatedTv={dedicatedTv} />
         {!airActive && prefs.lang !== "ru" && prefs.lang !== "en" && <p className="home-language-boundary">{HOME_LOCALES[prefs.lang].boundary}</p>}

@@ -140,7 +140,7 @@ test("language alternatives stay reciprocal on public articles and disappear on 
     }
   }
   await page.goto("/about?lang=en&channel=radio");
-  await page.locator("button.lang").click();
+  await page.locator(".lang").selectOption("ru");
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
   await expect(canonical).toHaveAttribute("href", apex + "/about?lang=ru");
   await expect(page).toHaveURL(/\/about\?lang=ru&channel=radio$/);

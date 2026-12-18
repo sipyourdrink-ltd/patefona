@@ -59,7 +59,8 @@ test("language links keep one playing receiver and all explicit settings", async
   let media = 0;
   page.on("request", request => { if (request.resourceType() === "media") media++; });
   for (const lang of ["zh-Hans", "hi", "ru", "en"] as const) {
-    await page.locator(`.home-languages a[lang="${lang}"]`).click();
+    await expect(page.locator(".home-languages nav")).toHaveCount(0);
+    await page.locator(".top__end select.lang").selectOption(lang);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
     await expect(page.locator(".set")).toHaveAttribute("data-status", "playing");
     expect(await page.locator(".set").evaluate(element => element === (window as unknown as { receiver: Element }).receiver)).toBe(true);

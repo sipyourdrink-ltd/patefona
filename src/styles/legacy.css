@@ -1522,8 +1522,8 @@
 .theme-switch .theme-icon { stroke: currentColor; fill: none; }
 .lang { min-height: 44px; }
 .nav a { min-height: 52px; }
-.pf-main > .prose { width: calc(100% - var(--gutter) * 2); max-width: 1120px; margin: var(--s-6) auto var(--s-7); }
-.pf-main > .studio-page { max-width: 1120px; }
+.pf-route-content > .prose { width: calc(100% - var(--gutter) * 2); max-width: 1120px; margin: var(--s-6) auto var(--s-7); }
+.pf-route-content > .studio-page { max-width: 1120px; }
 .page__lead { max-width: 52ch; color: var(--ink-2); font: 400 var(--fs-m)/var(--lh-body) var(--serif); }
 .page__head .eyebrow { margin-bottom: var(--s-2); }
 .shelf-skeleton { aspect-ratio: 1; }
@@ -1581,7 +1581,7 @@
   .sc-list { grid-template-columns: minmax(0, 1fr); }
   .cost-ledger div { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   .cost-ledger dd { white-space: normal; overflow-wrap: anywhere; }
-  .pf-main > .prose { margin-top: var(--s-5); }
+  .pf-route-content > .prose { margin-top: var(--s-5); }
   .find-result { grid-template-columns: 28px minmax(0, 1fr) auto; }
   .track__where { opacity: 1; transform: none; }
 }

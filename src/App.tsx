@@ -174,7 +174,7 @@ export function App() {
       <main id="main" className="pf-main" tabIndex={-1}>
         <AirView prefs={prefs} active={airActive} tvLayout={tvLayout} dedicatedTv={dedicatedTv} />
         {!airActive && prefs.lang !== "ru" && prefs.lang !== "en" && <p className="home-language-boundary">{HOME_LOCALES[prefs.lang].boundary}</p>}
-        <div lang={secondaryLang}>
+        <div className="pf-route-content" lang={secondaryLang}>
         <Suspense fallback={<div className="page skeleton" role="status" aria-busy="true">{UI_STATES[prefs.lang].loading}</div>}>
         <Routes>
           <Route path="/" element={<Navigate to={`/air${location.search}${location.hash}`} replace />} />

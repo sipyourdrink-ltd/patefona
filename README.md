@@ -105,7 +105,7 @@ The station’s recordings, films and live schedules are managed separately.
 | **Now-playing metadata** | `app/radio/playout.py`, `app/radio/test_metadata.py` | Icecast and the now-playing JSON share the recording title. Playout appends the linked book or author when available and reserves room for association credits before shortening a long recording name. |
 | **6-Stage Background Mode** | `src/lib/useRadio.ts`, `app/site/js/background-eq.js` | Client-side Web Audio API externalization chain for reading/work: Mid/Side matrix, ITD + head-shadow crossfeed, air-absorption high shelf, early reflections, velvet-noise room IR convolution, and gentle bus compression. |
 | **KVN-49 HLS Television** | `app/tv/vps2/bin/`, `src/lib/useTvHls.ts`, `app/site/js/crt-webgl.js`, `app/site/js/tv-hls.js` | Effects are baked offline (`H.264 High@4.0`, closed 2 s GOP, `AAC-LC 128k`) so `ffmpeg -re -c copy` can stream without re-encoding. The supervisor tracks the current clip in `<out>.resume.json` and marks restarts with `#EXT-X-DISCONTINUITY`. |
-| **Stateless MCP Server** | `app/mixer/mcp_server.py`, `server.json`, `app/site/.well-known/mcp.json` | Python stdlib JSON-RPC 2.0 handler (`2025-06-18` / `2025-03-26` / `2024-11-05`) plus `cryptography` for local Ed25519 receipt verification, exposing 8 tools (`now_playing`, `list_streams`, `setup_device`, `search_archive`, `get_schedule`, `curate_for_activity`, `get_broadcast_receipt`, `verify_day_receipt`), 2 resources, and 2 prompts. |
+| **Stateless MCP Server** | `app/mixer/mcp_server.py`, `server.json`, `app/site/.well-known/mcp.json` | Python stdlib JSON-RPC 2.0 handler ([2026-07-28 and legacy protocols](docs/mcp.md)) plus `cryptography` for local Ed25519 receipt verification, exposing 8 tools (`now_playing`, `list_streams`, `setup_device`, `search_archive`, `get_schedule`, `curate_for_activity`, `get_broadcast_receipt`, `verify_day_receipt`), 2 resources, and 2 prompts. |
 
 ## React receiver
 
@@ -118,13 +118,21 @@ pnpm dev
 
 `/` opens `/air`. Select **Tune in** (**Включить эфир**) to start playback.
 Live streams and hosted media require a network connection.
+Vite proxies the [listed radio and media paths](vite.config.ts) to `https://patefona.com` by default.
+To preview your own radio station, set `PATEFONA_PREVIEW_ORIGIN` to its origin before starting Vite.
+Production radio requests use same-origin paths. Native AM radio needs a separate `/radio-am` stream.
+
+TV streams and programme metadata use absolute URLs, independent of the Vite proxy.
+For your own TV channel, set `TV_HLS_URL`, `TV_AM_HLS_URL` and `TV_NOW_URL` in
+[src/lib/useNowPlaying.ts](src/lib/useNowPlaying.ts) before building the receiver.
 
 The other main views are `/shelf`, `/find`, `/studio`, `/showcase` and `/about`. Individual shelves use `/shelf/:id`.
 Existing links to the archived exhibition at `/hanukkah` still work.
 The About view also has client routes for `/credits`, `/privacy`, `/terms`, `/pricing` and `/streams`.
 The router accepts older links such as `/#shelf` and `/#tv1948`.
 
-A static host needs to serve `index.html` for direct visits to receiver views and keep streams and assets on their own paths.
+Serve the [localized home pages](docs/home-locales.md) at `/zh-hans/` and `/hi/` from their own directories before applying the `index.html` fallback for receiver views.
+Keep streams and assets on their own paths.
 The [Caddy configuration](app/deploy/patefona.caddy) forwards direct `/mcp` requests to the protocol server.
 The receiver’s MCP guide is at `/about?tab=mcp`. Existing `/#mcp` bookmarks open the same guide.
 

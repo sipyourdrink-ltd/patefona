@@ -84,10 +84,13 @@ def read_nowplaying(data_dir: Path, filename: str) -> dict:
         candidates.append(data_dir / "nowplaying.json")
     for candidate in candidates:
         try:
-            if candidate.is_file():
-                return json.loads(candidate.read_text())
+            if not candidate.is_file():
+                continue
+            payload = json.loads(candidate.read_text())
         except (OSError, ValueError):
             continue
+        if isinstance(payload, dict):
+            return payload
     return {}
 
 

@@ -29,6 +29,15 @@ class AircheckTests(unittest.TestCase):
                     (data / name).write_text(json.dumps({"ref": region}))
                     self.assertEqual(ac.read_nowplaying(data, name), {"ref": region})
 
+    def test_non_object_nowplaying_is_unavailable_to_the_cue_logger(self):
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td)
+            for payload in ("[]", "null", '"invalid"', "42", "false"):
+                with self.subTest(payload=payload):
+                    (data / "nowplaying-eu.json").write_text(payload)
+                    (data / "nowplaying.json").write_text(payload)
+                    self.assertEqual(ac.read_nowplaying(data, "nowplaying-eu.json"), {})
+
     def test_silence_log_waits_for_its_own_stream_metadata(self):
         with tempfile.TemporaryDirectory() as td:
             data = Path(td)

@@ -1,6 +1,9 @@
 """Offline tests for radio/sources.py: parsing and admission rules (no network)."""
+import hashlib
 import importlib.util
+import json
 import sys
+import tempfile
 import unittest
 from io import BytesIO
 from pathlib import Path
@@ -335,6 +338,88 @@ class RetryAfter(unittest.TestCase):
             with self.subTest(value=value), patch.object(src.time, "time", return_value=self.now):
                 err = HTTPError(self.url, 429, "Busy", {"Retry-After": value}, None)
                 self.assertEqual(src.backoff(err, 1), expected)
+
+
+class FetchRevisions(unittest.TestCase):
+    def setUp(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        direct = {"id": "a", "file": "a.ogg", "url": "https://example.invalid/a", "match": "wikidata-p51"}
+        related = {"id": "b", "file": "b.ogg", "url": "https://example.invalid/b", "match": "association",
+                   "sources": [{"name": "Composer", "scenes": [1]}]}
+        self.enterContext(patch.multiple(
+            src, RADIO=root, LIBRARY=root / "library", FETCHED=root / "fetched.json",
+            SITE_CATALOG=root / "site.json", SHELLAC78=root / "none.json", _AUDIO={},
+            accepted=lambda: {"1": direct}, accepted_associations=lambda: [related],
+            ffprobe_dur=lambda _: 90, radio_station=lambda *_: {},
+        ))
+        self.enterContext(patch.object(src.time, "sleep"))
+        src.SITE_CATALOG.write_text(json.dumps({"scenes": [{"id": 1}], "playlists": []}))
+        direct["sha1"] = related["sha1"] = hashlib.sha1(b"old").hexdigest()
+        with patch.object(src, "download", return_value=b"old"):
+            src.main(["fetch"])
+        direct["sha1"] = related["sha1"] = hashlib.sha1(b"new").hexdigest()
+        self.stage = root / "stage"
+
+    def catalog(self):
+        src.main(["catalog", "--stage", str(self.stage)])
+        return json.loads((self.stage / "catalog.json").read_text())["videos"]
+
+    def test_same_filenames_new_revision_fetches_once(self):
+        with patch.object(src, "download", return_value=b"new") as download:
+            src.main(["fetch"])
+            src.main(["fetch"])
+        self.assertEqual(download.call_count, 2)
+        self.assertEqual(set(self.catalog()), {"a", "b"})
+        for cid, entry in json.loads(src.FETCHED.read_text()).items():
+            self.assertEqual((src.RADIO / entry["path"]).read_bytes(), b"new", cid)
+            self.assertEqual(entry["sha1"], hashlib.sha1(b"new").hexdigest())
+
+    def test_failed_refresh_keeps_old_files_and_excludes_them_from_new_credits(self):
+        previous = src.FETCHED.read_bytes()
+        with patch.object(src, "download", side_effect=[None, b"wrong"]):
+            src.main(["fetch"])
+        self.assertEqual(src.FETCHED.read_bytes(), previous)
+        for name in ("a.ogg", "b.ogg"):
+            self.assertEqual((src.LIBRARY / name).read_bytes(), b"old")
+        self.assertEqual(self.catalog(), {})
+        self.assertEqual(json.loads((self.stage / "radio-credits.json").read_text())["credits"], [])
+
+    def test_refused_replacement_preserves_previous_file_and_cleans_staging(self):
+        previous = src.FETCHED.read_bytes()
+        with (
+            patch.object(src, "download", return_value=b"new"),
+            patch.object(Path, "replace", side_effect=OSError("cannot publish")),
+            self.assertRaisesRegex(OSError, "cannot publish"),
+        ):
+            src.main(["fetch"])
+        self.assertEqual(src.FETCHED.read_bytes(), previous)
+        self.assertEqual({p.name: p.read_bytes() for p in src.LIBRARY.iterdir()}, {"a.ogg": b"old", "b.ogg": b"old"})
+
+    def test_catalog_waits_for_current_analysis_after_same_size_refresh(self):
+        with patch.object(src, "download", return_value=b"new"):
+            src.main(["fetch"])
+        path = src.LIBRARY / "a.ogg"
+        st = path.stat()
+        analysis = {"ok": True, "size": st.st_size, "mtime": st.st_mtime_ns - 1, "cue_in": 5, "cue_out": 84,
+                    "I": -18, "TP": -2, "layout": "mono"}
+        src._AUDIO["library/a.ogg"] = analysis
+        stale = self.catalog()["a"]
+        self.assertEqual(stale["dur"], 90)
+        self.assertNotIn("lufs", stale)
+        self.assertNotIn("cue_in", stale)
+
+        analysis["mtime"] = st.st_mtime_ns
+        measured = self.catalog()["a"]
+        self.assertEqual((measured["dur"], measured["lufs"], measured["cue_in"]), (79, -18, 5))
+        entry = json.loads(src.FETCHED.read_text())["a"]
+        path.write_bytes(b"longer")
+        analysis["mtime"] = path.stat().st_mtime_ns
+        self.assertEqual(src.timing(entry), {"dur": 90})
+        path.unlink()
+        self.assertEqual(src.timing(entry), {"dur": 90})
+        # Archival sides are measured on the host, outside this local library.
+        src._AUDIO["host/side.mp3"] = analysis
+        self.assertEqual(src.timing({"path": "host/side.mp3", "dur": 90})["dur"], 79)
 
 
 class StationOverlay(unittest.TestCase):

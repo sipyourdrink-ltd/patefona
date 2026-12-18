@@ -31,6 +31,7 @@ import math
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -891,6 +892,11 @@ def ffprobe_dur(p: Path) -> float | None:
         return None
 
 
+def _same_revision(c: dict, record: dict) -> bool:
+    # Candidate IDs come from filenames. A new Commons upload can keep the same name.
+    return bool(c.get("sha1")) and c["sha1"] == record.get("sha1")
+
+
 def cmd_fetch(a) -> None:
     LIBRARY.mkdir(parents=True, exist_ok=True)
     fetched = json.loads(FETCHED.read_text()) if FETCHED.exists() else {}
@@ -901,7 +907,8 @@ def cmd_fetch(a) -> None:
     for n, (sid, c) in enumerate(todo):
         ext = Path(c["file"]).suffix.lower()
         dst = LIBRARY / f"{c['id']}{ext}"
-        if c["id"] in fetched and (dst.exists() or fetched[c["id"]].get("skip")):
+        cached = fetched.get(c["id"], {})
+        if cached.get("skip") or (_same_revision(c, cached) and dst.exists()):
             continue
         if (c.get("size") or 0) > a.max_mb * 1_000_000:
             print(f"skip #{sid} {c['file']}: {c['size'] / 1e6:.0f} MB > {a.max_mb} MB", file=sys.stderr)
@@ -915,13 +922,16 @@ def cmd_fetch(a) -> None:
         if got != c["sha1"]:
             print(f"sha1 mismatch #{sid} {c['file']}: {got} != {c['sha1']}", file=sys.stderr)
             continue
-        dst.write_bytes(body)
-        dur = ffprobe_dur(dst)
-        if c.get("match") == "association" and not (MIN_TRACK_S <= (dur or 0) <= MAX_TRACK_S):
-            dst.unlink()  # the rotator only plays min_track_s..max_track_s; do not keep dead weight
-            fetched[c["id"]] = {"scene": sid, "skip": f"duration {dur and round(dur)} s outside {MIN_TRACK_S}-{MAX_TRACK_S} s"}
-            print(f"skip #{sid} {c['file']}: duration {dur and round(dur)} s", file=sys.stderr)
-            continue
+        # Keep the previous recording intact until its replacement is ready.
+        with tempfile.TemporaryDirectory(dir=LIBRARY) as staging:
+            pending = Path(staging) / dst.name
+            pending.write_bytes(body)
+            dur = ffprobe_dur(pending)
+            if c.get("match") == "association" and not (MIN_TRACK_S <= (dur or 0) <= MAX_TRACK_S):
+                fetched[c["id"]] = {"scene": sid, "skip": f"duration {dur and round(dur)} s outside {MIN_TRACK_S}-{MAX_TRACK_S} s"}
+                print(f"skip #{sid} {c['file']}: duration {dur and round(dur)} s", file=sys.stderr)
+                continue
+            pending.replace(dst)
         fetched[c["id"]] = {"scene": sid, "path": str(dst.relative_to(RADIO)), "dur": dur, "sha1": got}
         print(f"[{n + 1}/{len(todo)}] #{sid} {dst.name} {dur and round(dur)} s", file=sys.stderr)
         if n % 20 == 0:
@@ -965,8 +975,16 @@ def timing(f: dict) -> dict:
             if p.exists():
                 _AUDIO.update(json.loads(p.read_text()))
     a = _AUDIO.get(f["path"]) or {}
+    fallback = {"dur": int(round(f["dur"]))}
     if not a.get("ok") or a.get("cue_out") is None:
-        return {"dur": int(round(f["dur"]))}
+        return fallback
+    if f.get("sha1"):  # Local Commons files use analyze.py's cache key. Archival sides live on the host.
+        try:
+            st = (RADIO / f["path"]).stat()
+        except OSError:
+            return fallback
+        if a.get("size") != st.st_size or a.get("mtime") != st.st_mtime_ns:
+            return fallback
     out = {"dur": max(1, int(round(a["cue_out"] - a["cue_in"]))), "cue_in": a["cue_in"],
            "lufs": a["I"], "tp": a["TP"], "lra": a.get("LRA"), "layout": a["layout"], "ch": a.get("ch")}
     if a.get("outro_type"):
@@ -1070,7 +1088,7 @@ def cmd_catalog(a) -> None:
     audio, scene_audio = {}, {}
     for sid, c in acc.items():
         f = fetched.get(c["id"])
-        if not f or not f.get("dur"):
+        if not f or not f.get("dur") or not _same_revision(c, f):
             continue
         audio[c["id"]] = {
             **timing(f), "playable": True, "src": f["path"], "title": c["file"],
@@ -1087,7 +1105,7 @@ def cmd_catalog(a) -> None:
     book_load: dict = {}
     for c in sorted(accepted_associations(), key=lambda c: c["id"]):
         f = fetched.get(c["id"])
-        if not f or not f.get("dur") or c["id"] in audio:
+        if not f or not f.get("dur") or not _same_revision(c, f) or c["id"] in audio:
             continue
         linked = sorted({sc for src in c["sources"] for sc in src["scenes"] if sc in site_by_id})
         if not linked:

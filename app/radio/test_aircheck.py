@@ -14,6 +14,33 @@ spec.loader.exec_module(ac)
 
 
 class AircheckTests(unittest.TestCase):
+    def test_only_eu_can_use_the_legacy_nowplaying_copy(self):
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td)
+            mirror = data / "nowplaying.json"
+            mirror.write_text('{"ref": "eu-copy"}')
+            for region in ("eu", "world", "kids"):
+                with self.subTest(region=region):
+                    name = f"nowplaying-{region}.json"
+                    fallback = {"ref": "eu-copy"} if region == "eu" else {}
+                    self.assertEqual(ac.read_nowplaying(data, name), fallback)
+                    (data / name).write_text("{")
+                    self.assertEqual(ac.read_nowplaying(data, name), fallback)
+                    (data / name).write_text(json.dumps({"ref": region}))
+                    self.assertEqual(ac.read_nowplaying(data, name), {"ref": region})
+
+    def test_silence_log_waits_for_its_own_stream_metadata(self):
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td)
+            archive = data / "archive"
+            (data / "nowplaying.json").write_text('{"ref": "eu-copy"}')
+            st = ac.StreamState(*next(row for row in ac.STREAMS if row[0] == "world_warm"))
+            ac.parse_silence_line("silence_start: 12", st, 12, 100, archive, data)
+            (data / st.np_file).write_text('{"ref": "world-track"}')
+            ac.parse_silence_line("silence_end: 16 | silence_duration: 4", st, 16, 104, archive, data)
+            rows = [json.loads(line) for line in (archive / "silences.jsonl").read_text().splitlines()]
+            self.assertEqual([row["nowplaying"] for row in rows], [{}, {"ref": "world-track"}])
+
     def test_silencedetect_lifecycle_and_jsonl(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)

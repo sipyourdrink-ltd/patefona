@@ -39,6 +39,9 @@ const ORIGINAL_I18N = {
     // era looks
     skinsAria: "Эпоха плеера", skin_tr1948: "Телерадиола 1948", skin_ap1926: "Аппаратная 1926", skin_plain: "Обычный плеер",
     skinShort_tr1948: "1948", skinShort_ap1926: "1926", skinShort_plain: "Обычный",
+    skin_classic: "Цифровая дека 1998", skinShort_classic: "1998", skinSub_classic: "цифровая дека",
+    skinNote_classic: "Пиксельные часы, индикатор спектра и кнопки с подсветкой",
+    deckTime: "Местное время", deckSpectrum: "Спектр звука",
     skinSub_tr1948: "телерадиола", skinSub_ap1926: "аппаратная", skinSub_plain: "",
     skinNote_tr1948: "Тёмный орех, шкала передач, мягкий кинескоп", skinNote_ap1926: "Эбонитовая панель, гальванометр и осциллограф", skinNote_plain: "Чистый кадр без приборов",
     // on air card
@@ -463,6 +466,9 @@ const ORIGINAL_I18N = {
     variantNote_editorial: "Paper monograph frame with zero dark cabinet chrome",
     skinsAria: "Player era", skin_tr1948: "TV-radiogram 1948", skin_ap1926: "Control room 1926", skin_plain: "Plain player",
     skinShort_tr1948: "1948", skinShort_ap1926: "1926", skinShort_plain: "Plain",
+    skin_classic: "Digital deck 1998", skinShort_classic: "1998", skinSub_classic: "digital deck",
+    skinNote_classic: "Pixel clock, spectrum analyser and illuminated keys",
+    deckTime: "Local time", deckSpectrum: "Audio spectrum",
     skinSub_tr1948: "radiogram", skinSub_ap1926: "control room", skinSub_plain: "",
     skinNote_tr1948: "Dark walnut matte, programme dial, kinescope frame", skinNote_ap1926: "Ebonite instrument deck, galvanometer & oscillograph", skinNote_plain: "Clean frame, maximum picture",
     onairNow: "On air now", live: "On air", now: "Scheduled", paused: "Paused", playing: "Playing",

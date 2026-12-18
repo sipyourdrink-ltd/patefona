@@ -1,15 +1,16 @@
-import type { Prefs, Variant, Skin } from "../lib/usePreferences";
+import { SKINS, type Prefs, type Variant } from "../lib/usePreferences";
 import { I18N } from "../lib/i18n-full.ts";
 
 const VARIANTS: Variant[] = ["atelier", "console", "editorial"];
-const SKINS: Skin[] = ["tr1948", "ap1926", "plain"];
 
 export function VariantSwitch({ prefs }: { prefs: Prefs }) {
   const t = I18N[prefs.lang];
-  function move<T>(event: React.KeyboardEvent, values: T[], index: number, change: (value: T) => void) {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  function move<T>(event: React.KeyboardEvent, values: readonly T[], index: number, change: (value: T) => void) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.nativeEvent.isComposing) return;
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const next = event.key === "Home" ? 0 : event.key === "End" ? values.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + values.length) % values.length;
+    const forward = event.key === "ArrowRight" || event.key === "ArrowDown";
+    const next = event.key === "Home" ? 0 : event.key === "End" ? values.length - 1 : (index + (forward ? 1 : -1) + values.length) % values.length;
     change(values[next]);
     (event.currentTarget.parentElement?.children[next] as HTMLButtonElement)?.focus();
   }

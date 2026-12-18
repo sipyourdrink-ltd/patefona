@@ -22,7 +22,7 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
       <h1 className="onair__program" id="onair-program">{now?.programme || s[prefs.channel]}</h1>
       <div className="onair__actions">
         <button type="button" className="btn btn--primary btn--xl" onClick={playback.toggle} aria-busy={status === "loading" || status === "reconnecting"} disabled={prefs.channel === "tv" && !now?.videoId && !playback.broadcast.interstitial}>
-          <SydIcon className="icon" size={18} name={engaged ? "pause-fill" : "play-fill"} /> {engaged ? s.pause : s.tuneIn}
+          <SydIcon className="icon" size={18} name={engaged ? "pause-fill" : "play-fill"} /> {playback.toggleLabel}
         </button>
         <div className="seg seg--lg" role="radiogroup" aria-label={s.channelAria}>
           {(["tv", "tv1948", "radio", "kids"] as const).map((channel) => <button type="button" key={channel} {...radioButtonProps(prefs.channel === channel)} onClick={() => prefs.setChannel(channel)}>{s[channel]}</button>)}
@@ -31,7 +31,7 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
       <div className="onair__now" aria-live="polite" aria-atomic="true">
         <div className="meta">{playbackCopy}</div>
         <div className={cn("onair__music", loading && "is-loading")}>{now?.title || (loading ? s.tuning : "—")}</div>
-        {now?.artist && <div className="performer">{now.artist}</div>}
+        {playback.artistCaption && <div className="performer">{playback.artistCaption}</div>}
         {now?.book && <p className="scene__book">{now.book}</p>}
         {now?.licence && <div className="licence">{now.licenceUrl ? <a className="licence-badge" href={now.licenceUrl} target="_blank" rel="noopener noreferrer">{now.licence}</a> : <span className="licence-badge">{now.licence}</span>} <Link to="/credits">{s.credits}</Link></div>}
         {now?.hash && <p className="meta"><code>#{now.hash.slice(0, 12)}</code></p>}

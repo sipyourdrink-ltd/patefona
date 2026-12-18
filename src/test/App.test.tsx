@@ -24,6 +24,21 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("React shell and calm-UI contracts", () => {
+  it("opens a digital deck link passively and saves the selected era without losing the channel or anchor", () => {
+    window.history.replaceState({}, "", "/air?lang=en&skin=classic&channel=kids#main");
+    renderApp();
+    expect(document.documentElement).toHaveAttribute("data-skin", "classic");
+    const deck = screen.getByRole("radio", { name: "Digital deck 1998" });
+    expect(deck).toHaveAttribute("aria-checked", "true");
+    expect(localStorage.getItem("patefona:prefs")).toBeNull();
+    act(() => screen.getByRole("radio", { name: "Plain player" }).click());
+    expect(new URLSearchParams(location.search).get("skin")).toBe("plain");
+    act(() => deck.click());
+    expect(JSON.parse(localStorage.getItem("patefona:prefs")!)).toMatchObject({ channel: "kids", skin: "classic" });
+    expect(location.hash).toBe("#main");
+    expect(new URLSearchParams(location.search).get("channel")).toBe("kids");
+  });
+
   it.each([["/zh-hans/", "zh-Hans"], ["/hi/", "hi"]])("serves %s over conflicting saved and query language without persisting a visit", async (path, lang) => {
     const saved = JSON.stringify({ lang: "en", theme: "dark", variant: "console", skin: "ap1926", channel: "kids" });
     localStorage.setItem("patefona:prefs", saved);

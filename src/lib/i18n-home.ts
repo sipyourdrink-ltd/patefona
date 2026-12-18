@@ -1,5 +1,7 @@
 // Receiver controls are translated; recordings, book titles and catalogue material keep their original language.
 export const ZH_HOME = {
+  skin_classic: '1998 年数字播放器', skinSub_classic: '数字播放器', skinNote_classic: '像素时钟、频谱分析仪和背光按键',
+  deckTime: '本地时间', deckSpectrum: '音频频谱',
   lamp_clean: '原声', lamp_warm: '电子管', lamp_am: 'AM 1926',
   bg_off: '关闭', bg_room: '房间', bg_living: '客厅', bg_cafe: '咖啡馆',
   identTag: '电台台标', jingle: '电台呼号',
@@ -65,6 +67,8 @@ export const ZH_HOME = {
 };
 
 export const HI_HOME = {
+  skin_classic: '1998 का डिजिटल डेक', skinSub_classic: 'डिजिटल डेक', skinNote_classic: 'पिक्सेल घड़ी, स्पेक्ट्रम विश्लेषक और रोशनी वाले बटन',
+  deckTime: 'स्थानीय समय', deckSpectrum: 'ऑडियो स्पेक्ट्रम',
   lamp_clean: 'साफ़', lamp_warm: 'वाल्व', lamp_am: 'AM 1926',
   bg_off: 'बंद', bg_room: 'मेरा कमरा', bg_living: 'बैठक', bg_cafe: 'कैफ़े',
   identTag: 'स्टेशन की पहचान', jingle: 'स्टेशन का संकेत',

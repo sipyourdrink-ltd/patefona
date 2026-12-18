@@ -81,6 +81,10 @@ test("TV eras change the decoded picture, retain the entire film and preserve pl
     expect.soft(amber[i].warmth, "warm nitrate print").toBeGreaterThan(20);
   }
   await expect(tube.locator("video")).toHaveCSS("object-fit", "contain");
+  await era.getByRole("radio", { name: "Digital deck 1998" }).click();
+  await expect(tube.locator("video")).toHaveCSS("filter", "none");
+  await expect(tube.locator("video")).toHaveCSS("object-fit", "contain");
+  await checkContinuity();
   await era.getByRole("radio", { name: "Plain player" }).click();
   await expect(tube.locator("video")).toHaveCSS("filter", "none");
   await checkContinuity();
@@ -124,7 +128,7 @@ test("TV mode at 390px keeps all controls accessible outside the picture in ever
   await page.getByRole("button", { name: "TV mode", exact: true }).click();
   const selector = page.locator(".tv-ctl select.tv-era");
   await expect(selector).toBeVisible();
-  for (const skin of ["tr1948", "ap1926", "plain"]) {
+  for (const skin of ["tr1948", "ap1926", "classic", "plain"]) {
     await selector.selectOption(skin);
     await expect(selector).toHaveValue(skin);
     await expect(page.locator(".tv-ctl > *")).toHaveCount(4);
@@ -181,7 +185,7 @@ test("YouTube eras change the surround without covering, filtering or replacing 
   await expect(frame.contentFrame().getByText("Fixture")).toBeVisible();
   const original = await frame.elementHandle();
   const surrounds = new Set<string>();
-  for (const name of ["TV-radiogram 1948", "Control room 1926", "Plain player"]) {
+  for (const name of ["TV-radiogram 1948", "Control room 1926", "Digital deck 1998", "Plain player"]) {
     await page.getByRole("radio", { name }).click();
     await frame.scrollIntoViewIfNeeded();
     const result = await frame.evaluate((iframe, first) => {
@@ -204,6 +208,6 @@ test("YouTube eras change the surround without covering, filtering or replacing 
     expect(result).toMatchObject({ same: true, violations: [], effects: 0, overlays: ["none", "none"], reachable: true });
     surrounds.add(result.shadow);
   }
-  expect(surrounds.size).toBe(3);
+  expect(surrounds.size).toBe(4);
   expect(loads).toBe(1);
 });

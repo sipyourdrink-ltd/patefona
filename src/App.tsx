@@ -47,9 +47,24 @@ export function App() {
   const tvDevice = React.useSyncExternalStore(subscribeToDevice, isTvDevice);
   const query = new URLSearchParams(location.search);
   const guideTabSelected = query.get("tab") === "mcp";
-  const preferences = usePreferences(nativeHomeLanguage(path) || query.get("lang"));
+  const preferences = usePreferences(nativeHomeLanguage(path) || query.get("lang"), airActive ? query.get("skin") : null);
+  // Keep explicit receiver links in sync without adding history entries.
+  function replaceReceiverQuery(key: "skin" | "channel", value: string) {
+    if (!airActive || query.get(key) === value) return;
+    const next = new URLSearchParams(location.search);
+    next.set(key, value);
+    navigate({ search: next.toString(), hash: location.hash }, { replace: true, state: { receiverFrom: location.key } });
+  }
   const prefs = {
     ...preferences,
+    setSkin(skin: typeof preferences.skin) {
+      preferences.setSkin(skin);
+      if (skin === "classic" || query.has("skin")) replaceReceiverQuery("skin", skin);
+    },
+    setChannel(channel: typeof preferences.channel) {
+      preferences.setChannel(channel);
+      if (query.has("channel")) replaceReceiverQuery("channel", channel);
+    },
     setLang(lang: Lang) {
       preferences.setLang(lang);
       if (airActive) {

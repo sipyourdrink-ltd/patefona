@@ -1,7 +1,7 @@
 import { HomeLanguages } from "../components/HomeLanguages";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import type { Prefs } from "../lib/usePreferences";
+import { SKINS, type Prefs } from "../lib/usePreferences";
 import { ListeningBar } from "../components/ListeningBar";
 import { SystemAudioControls } from "../components/VolumeControl";
 import { applyMediaLevel, usesSystemVolume } from "../lib/audioCapabilities";
@@ -310,6 +310,12 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
   const status = audioChannel ? radio.status : prefs.channel === "tv1948" ? tv.status : interstitial.active ? interstitial.status : youtubeStatus;
   const error = audioChannel ? radio.error : prefs.channel === "tv1948" ? tv.error : interstitial.active ? null : youtubeError;
   const engaged = status === "playing" || status === "loading" || status === "reconnecting";
+  const s = I18N[prefs.lang];
+  const classic = prefs.skin === "classic";
+  const artist = broadcast.now?.artist;
+  const artistCaption = classic && artist && broadcast.now?.title?.trimEnd().endsWith(`: ${artist}`) ? undefined : artist;
+  const toggleLabel = classic && (status === "loading" || status === "reconnecting") ? s.cancelConnection
+    : classic && (status === "error" || status === "off") ? s.retry : engaged ? s.pause : s.tuneIn;
   const play = () => {
     if (audioChannel) void radio.play();
     else if (prefs.channel === "tv1948") void tv.play();
@@ -331,7 +337,7 @@ function useBroadcastPlayback(prefs: Prefs, active: boolean, selectedVideo: stri
     else if (broadcast.interstitial) stopYoutube();
     else { clearTimeout(youtubeStartTimer.current); youtubeIntent.current = false; youtube.current?.pauseVideo(); setYoutubeStatus("paused"); }
   };
-  return { broadcast, radio, tv, interstitial, hardware, iframeMuted, toggleSound, status, error, engaged, play, pause, toggle: engaged ? pause : play, youtubeRequested, onYoutubeReady, onYoutubeState, onYoutubeError, stopYoutube };
+  return { broadcast, radio, tv, interstitial, hardware, iframeMuted, toggleSound, status, error, engaged, play, pause, artistCaption, toggleLabel, toggle: engaged ? pause : play, youtubeRequested, onYoutubeReady, onYoutubeState, onYoutubeError, stopYoutube };
 }
 export type Playback = ReturnType<typeof useBroadcastPlayback>;
 
@@ -371,7 +377,10 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
   useEffect(() => {
     if (!active || !["/", "/air"].includes(location.pathname)) return;
     if (appliedLocation.current === location.key) return;
+    // Updating controls must not rewind an already advancing playlist.
+    const previous = appliedLocation.current;
     appliedLocation.current = location.key;
+    if (previous && location.state?.receiverFrom === previous) return;
     const params = new URLSearchParams(location.search);
     const channel = params.get("channel");
     if (channel !== prefs.channel && ["radio", "kids", "tv", "tv1948"].includes(channel || "")) prefs.setChannel(channel as Prefs["channel"]);
@@ -400,16 +409,16 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
           <HomeLanguages prefs={prefs} />
           <p className="tv-rail__program">{now?.programme || s[prefs.channel]}</p>
           <p className="tv-rail__now">{now?.title || "—"}</p>
-          {now?.artist && <p className="tv-rail__book">{now.artist}</p>}
+          {playback.artistCaption && <p className="tv-rail__book">{playback.artistCaption}</p>}
           {schedule.length > 0 && <div className="tv-rail__next">{schedule.slice(0, 2).map((slot) => <p key={`${slot.time}-${slot.program}`}><time>{slot.time}</time>{slot.title || slot.program}</p>)}</div>}
         </aside>
         <div className="tv-ctl" aria-label={s.playerAria}>
-          <button type="button" className="tv-btn" onClick={playback.toggle} disabled={prefs.channel === "tv" && !now?.videoId && !playback.broadcast.interstitial}>{playback.engaged ? s.pause : s.tuneIn}</button>
+          <button type="button" className="tv-btn" onClick={playback.toggle} disabled={prefs.channel === "tv" && !now?.videoId && !playback.broadcast.interstitial}>{playback.toggleLabel}</button>
           <select className="tv-btn" value={prefs.channel} aria-label={s.channelAria} onChange={(event) => prefs.setChannel(event.target.value as Prefs["channel"])}>
             {(["radio", "kids", "tv", "tv1948"] as const).map((channel) => <option value={channel} key={channel}>{s[channel]}</option>)}
           </select>
           <select className="tv-btn tv-era" value={prefs.skin} aria-label={s.skinsAria} onChange={(event) => prefs.setSkin(event.target.value as Prefs["skin"])}>
-            {(["tr1948", "ap1926", "plain"] as const).map((skin) => <option value={skin} key={skin}>{s[`skin_${skin}`]}</option>)}
+            {SKINS.map((skin) => <option value={skin} key={skin}>{s[`skin_${skin}`]}</option>)}
           </select>
           {playback.hardware ? <SystemAudioControls prefs={prefs} playback={playback} compact /> :
             <input type="range" min="0" max="100" value={Math.round(playback.radio.volume * 100)} aria-label={s.volume} onChange={(event) => playback.radio.setVolume(event.target.valueAsNumber / 100)} />}

@@ -3,7 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export type Lang = "ru" | "en" | "zh-Hans" | "hi";
 export type Theme = "light" | "dark" | "system";
 export type Variant = "atelier" | "console" | "editorial";
-export type Skin = "tr1948" | "ap1926" | "plain";
+export const SKINS = ["tr1948", "ap1926", "classic", "plain"] as const;
+export type Skin = (typeof SKINS)[number];
 export type Channel = "radio" | "kids" | "tv" | "tv1948";
 
 interface Values {
@@ -27,7 +28,7 @@ const allowed = {
   lang: ["ru", "en", "zh-Hans", "hi"],
   theme: ["light", "dark", "system"],
   variant: ["atelier", "console", "editorial"],
-  skin: ["tr1948", "ap1926", "plain"],
+  skin: SKINS,
   channel: ["radio", "kids", "tv", "tv1948"],
 } as const;
 const defaults: Values = { lang: "ru", theme: "light", variant: "atelier", skin: "tr1948", channel: "radio" };
@@ -61,7 +62,7 @@ export function initialPreferences(): Values {
   return values;
 }
 
-export function usePreferences(linkLang?: string | null): Prefs {
+export function usePreferences(linkLang?: string | null, linkSkin?: string | null): Prefs {
   const [values, setValues] = useState(initialPreferences);
   const pendingChoice = useRef(false);
   const current = useRef(values);
@@ -74,6 +75,11 @@ export function usePreferences(linkLang?: string | null): Prefs {
       setValues(previous => previous.lang === linkLang ? previous : { ...previous, lang: linkLang as Lang });
     }
   }, [linkLang]);
+
+  useEffect(() => {
+    const skin = SKINS.find(value => value === linkSkin);
+    if (skin) setValues(previous => previous.skin === skin ? previous : { ...previous, skin });
+  }, [linkSkin]);
 
   useEffect(() => {
     // Match the legacy privacy contract: a passive visit does not write storage.

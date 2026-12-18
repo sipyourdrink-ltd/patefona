@@ -5,6 +5,9 @@ import http.client
 import json
 import threading
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import mcp_server as mcp
 import server
@@ -79,6 +82,45 @@ class TestModernProtocol(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertTrue(reply["result"]["isError"])
                 self.assertEqual(reply["result"]["resultType"], "complete")
+
+    def receipt_call(self, name, arguments, modern):
+        params = {"name": name, "arguments": arguments}
+        if modern:
+            return dispatch(*modern_request("tools/call", params))
+        return dispatch({"jsonrpc": "2.0", "id": "receipt-test", "method": "tools/call", "params": params})
+
+    def test_receipt_dates_are_correctable_before_any_storage_read(self):
+        for modern in (False, True):
+            for name in ("get_broadcast_receipt", "verify_day_receipt"):
+                for value in ("2026-02-30", "18/12/2026", "２０２６-１２-１８"):
+                    with self.subTest(modern=modern, name=name, date=value), patch.object(mcp, "_resolve_receipts_paths") as resolve:
+                        status, reply = self.receipt_call(name, {"date": value}, modern)
+                        self.assertEqual(status, 200)
+                        self.assertIs(reply["result"]["isError"], True)
+                        self.assertEqual(reply["result"]["content"], [{"type": "text", "text": "Use a valid calendar date in YYYY-MM-DD format, or omit date for the latest published receipt."}])
+                        self.assertNotIn("structuredContent", reply["result"])
+                        resolve.assert_not_called()
+
+    def test_valid_and_omitted_dates_keep_unavailable_receipt_results(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            for modern in (False, True):
+                for name in ("get_broadcast_receipt", "verify_day_receipt"):
+                    for arguments in ({"date": "2026-12-18"}, {"date": " 2026-12-18 "}, {}, {"date": " "}):
+                        with self.subTest(modern=modern, name=name, arguments=arguments), patch.object(mcp, "_resolve_receipts_paths", return_value=(root, root / "keys.json")):
+                            status, reply = self.receipt_call(name, arguments, modern)
+                            self.assertEqual(status, 200)
+                            self.assertIs(reply["result"]["isError"], False)
+                            self.assertIs(reply["result"]["structuredContent"]["available"], False)
+
+    def test_non_input_receipt_failures_keep_generic_error_boundary(self):
+        for modern in (False, True):
+            for name in ("get_broadcast_receipt", "verify_day_receipt"):
+                with self.subTest(modern=modern, name=name), patch.object(mcp, "_resolve_receipts_paths", side_effect=ValueError("private storage detail")):
+                    status, reply = self.receipt_call(name, {"date": "2026-12-18"}, modern)
+                    self.assertEqual(status, 200)
+                    self.assertIs(reply["result"]["isError"], True)
+                    self.assertEqual(reply["result"]["content"], [{"type": "text", "text": "Tool error: ValueError"}])
 
     def test_modern_results_do_not_leak_into_a_later_legacy_request(self):
         body, headers = modern_request("tools/list")

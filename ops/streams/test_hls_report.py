@@ -102,8 +102,108 @@ def test_no_ambiguous_or_unverified_approval():
         report.evaluate(b'{"source":"bunny-staging",' + EXAMPLE[1:], RATE)
     with pytest.raises(ValueError):
         report.evaluate(EXAMPLE.replace(b'simulation', b'production'), RATE)
-    result = report.evaluate(EXAMPLE.replace(b'simulation', b'bunny-staging'), RATE)
+
+
+@pytest.fixture
+def staging_observation():
+    return {"source": "bunny-staging", "requests": [
+        dict(ms=10, via="edge", kind="playlist", status=200, bytes=200, cors=True, first=1, last=2),
+        dict(ms=120, via="edge", kind="segment", status=200, bytes=64000, cors=True, seq=1, peak=3400),
+        dict(ms=130, via="edge", kind="range", status=206, bytes=32, cors=True, seq=1,
+             content_range="bytes 0-31/64000"),
+        dict(ms=4100, via="edge", kind="segment", status=503, bytes=60, seq=2),
+        dict(ms=4300, via="edge", kind="segment", status=200, bytes=64000, cors=True, seq=2, peak=3421),
+        dict(ms=8000, via="edge", kind="playlist", status=200, bytes=201, cors=True, first=2, last=3),
+        dict(ms=8100, via="edge", kind="segment", status=503, bytes=82, seq=3),
+        dict(ms=8250, via="origin", kind="segment", status=200, bytes=64000, cors=True, seq=3, peak=3410),
+    ]}
+
+
+def test_staging_reports_the_bounded_collector_observation(staging_observation):
+    result = report.evaluate(json.dumps(staging_observation).encode(), RATE)
     assert result["result"] == "consistent_observations_only"
+    assert result["requests"] == 8
+    assert result["body_bytes"] == 192575
+    assert result["startup_ms"] == 120
+    assert result["reconnect_ms"] == [200]
+    assert result["direct_origin_ms"] == [150]
+
+
+@pytest.mark.parametrize("status", [0, 502, 504])
+@pytest.mark.parametrize("index", [3, 6])
+def test_staging_requires_503_on_both_fault_attempts(staging_observation, index, status):
+    staging_observation["requests"][index].update(status=status, bytes=0 if status == 0 else 60)
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(staging_observation).encode(), RATE)
+
+
+def test_staging_requires_edge_retry_before_origin_fallback(staging_observation):
+    rows = staging_observation["requests"]
+    rows[4]["via"] = "origin"
+    rows[7]["via"] = "edge"
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(staging_observation).encode(), RATE)
+
+
+@pytest.mark.parametrize("interleaving", ["playlist", "third fault"])
+def test_staging_requires_immediate_recovery(staging_observation, interleaving):
+    rows = staging_observation["requests"]
+    row = rows[0] if interleaving == "playlist" else rows[3]
+    rows.insert(4, dict(row, ms=4200))
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(staging_observation).encode(), RATE)
+
+
+def test_staging_requires_the_collectors_32_byte_range(staging_observation):
+    staging_observation["requests"][2].update(bytes=31, content_range="bytes 0-30/64000")
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(staging_observation).encode(), RATE)
+
+
+@pytest.mark.parametrize("ms", [5299, 7001, 8000])
+def test_staging_requires_a_second_before_each_playlist_poll(staging_observation, ms):
+    rows = staging_observation["requests"]
+    rows.insert(5, dict(rows[0], ms=ms))
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(staging_observation).encode(), RATE)
+
+
+def test_staging_checks_only_the_first_playlist_with_a_fresh_segment(staging_observation):
+    rows = staging_observation["requests"]
+    rows.insert(5, dict(rows[5], ms=7000))
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(staging_observation).encode(), RATE)
+
+
+@pytest.mark.parametrize("violation", ["attempts", "duration", "playlist", "media", "error body"])
+def test_staging_rejects_observations_beyond_capture_limits(staging_observation, violation):
+    rows = staging_observation["requests"]
+    if violation == "attempts":
+        rows[5:5] = [dict(rows[0], ms=5300 + i * 1000) for i in range(8)]
+        for i, row in enumerate(rows[-3:]):
+            row["ms"] = 13300 + i * 100
+    elif violation == "duration":
+        rows[-1]["ms"] = 60001
+    elif violation == "playlist":
+        rows[0]["bytes"] = report.PLAYLIST_LIMIT + 1
+    elif violation == "media":
+        rows[-1]["bytes"] = report.MEDIA_LIMIT + 1
+    else:
+        rows[3]["bytes"] = report.MEDIA_LIMIT + 1
+    with pytest.raises(ValueError):
+        report.evaluate(json.dumps(staging_observation).encode(), RATE)
+
+
+def test_staging_accepts_the_capture_limits(staging_observation):
+    rows = staging_observation["requests"]
+    rows[0]["bytes"] = report.PLAYLIST_LIMIT
+    rows[3]["bytes"] = report.MEDIA_LIMIT
+    rows[5:5] = [dict(rows[0], ms=5300 + i * 1000) for i in range(7)]
+    rows[-3]["ms"] = 12300
+    rows[-2]["ms"] = 12400
+    rows[-1].update(ms=60000, bytes=report.MEDIA_LIMIT)
+    result = report.evaluate(json.dumps(staging_observation).encode(), RATE)
+    assert result["requests"] == 15
 
 
 def test_cli_reports_measured_inputs_only(monkeypatch, capsys):

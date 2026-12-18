@@ -7,5 +7,6 @@ Phosphor Icons), and HLS / CRT code are listed in app/site/THIRD_PARTY.md.
 
 The optional acoustic programme-code feature uses ggwave 0.4.0 (MIT,
 Copyright (c) 2020 Georgi Gerganov), including its Reed-Solomon implementation
-(MIT, Copyright (c) 2015 Mike Lubinets). Both notices ship in
-public/licenses/ggwave.txt and are served at /licenses/ggwave.txt.
+(MIT, Copyright (c) 2015 Mike Lubinets). Both full notices are maintained in
+licenses/ggwave.txt and preserved in the generated assets/ggwave-*.js codec
+chunk. They are distributed with that optional chunk, not as a separate URL.

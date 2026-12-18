@@ -8,7 +8,7 @@ The site's code is the station's own, except for the pieces listed here. All sta
 
 - Source: https://github.com/ggerganov/ggwave. The React receiver pins the published npm package to 0.4.0; its integrity hash is in pnpm-lock.yaml.
 - Used only by the optional Studio radio-code sender. The codec is loaded after an explicit sound action and is excluded from the service-worker precache.
-- The ggwave notice (Georgi Gerganov) and bundled Reed-Solomon notice (Mike Lubinets) are included in [public/licenses/ggwave.txt](../../public/licenses/ggwave.txt), served at `/licenses/ggwave.txt`.
+- The full ggwave notice (Georgi Gerganov) and bundled Reed-Solomon notice (Mike Lubinets) are maintained in [licenses/ggwave.txt](../../licenses/ggwave.txt). Production builds preserve both notices in the generated `assets/ggwave-*.js` codec chunk, so they are distributed with the optional code itself.
 - The separate ntsc-rs CLI is not bundled. Its optional offline use and GPL-3.0 CLI / permissive core license split are documented in [docs/tv-analog.md](../../docs/tv-analog.md).
 
 ### crt-tv-player — MIT

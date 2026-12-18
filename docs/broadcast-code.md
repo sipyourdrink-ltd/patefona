@@ -57,5 +57,8 @@ changes its volume.
 - Meaningful automated validation: actual ggwave encode/decode with default
   framing, payload validation, and UI cancellation/resource-lifetime tests.
 
-The main library and its bundled Reed–Solomon code retain their MIT attribution
-in the third-party notices. No upstream receiver code is copied into Patefona.
+The main library and its bundled Reed–Solomon code retain their complete MIT
+notices in [licenses/ggwave.txt](../licenses/ggwave.txt). The production build
+preserves that text as a license comment in the optional `assets/ggwave-*.js`
+codec chunk; no separate license URL is deployed. The chunk remains excluded
+from service-worker precaching. No upstream receiver code is copied into Patefona.

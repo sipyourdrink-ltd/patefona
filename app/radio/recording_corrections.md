@@ -1,0 +1,32 @@
+# Exact recording corrections
+
+The literary audit found five recording identities with misleading imported metadata.
+`recording_corrections.json` records the old values, corrected values and primary evidence.
+
+| Recording | Correction | Playback treatment |
+| --- | --- | --- |
+| `g6432a5a471`, `g6fff7a9e5a` | *Wild and Wooly*: Adrian Schubert, rather than Franz Schubert. The contemporary publisher advertisement names Adrian. | Hold for rights review: Franz's death date cannot establish the composition's status. No replacement death date is guessed. |
+| `ge95cfba15e` | The imported audio is Brahms's *Three Waltzes from Op. 39*, performed by Andor Földes. The former title and composer list described the whole *Encore!* album. The original file checksum/size and label identify this side. | Preserve the existing EU scope and all existing withdrawal flags. |
+| `g0304f24e02` | *Au clair de la lune*: BnF identifies the anonymous song and rejects the Lully attribution. The recording itself calls it an old French folk song. Keep the historical label credit separately. | Preserve the existing region and eligibility. No arranger is invented or newly admitted. |
+| `g8097ea2e7f` | The importer placed the opera title in the performer field. Library of Congress identifies Edison 82076 as Anna Case. | Preserve year, region and eligibility. Do not copy the inconsistent voice-type caption. |
+
+The correction runs once at the catalogue boundary, before catalogue and credits are emitted.
+The original importer manifest remains a source preimage; it is not rewritten and then
+corrected a second time. The Python helper validates every present target before changing
+any row, preserves shared row identities, rejects changed preimages and is idempotent.
+An unapproved manifest cannot run. Missing IDs in a partial catalogue are permitted.
+
+Audio paths, bytes, timings, programmes and IDs stay unchanged. The helper never enables
+playback. It removes only the exact false rescue provenance recorded in the manifest;
+different or later review provenance causes a failure requiring review.
+
+Deployment must patch the five live rows and matching public credits, preserve unrelated
+private catalogue entries, install the helper before the builder hook, and keep durable
+backups. It must check original audio checksums and inspect actual scheduled items for
+the held recordings: a catalogue hold alone cannot retract an already generated item.
+The running playout reads catalogue changes at the next track boundary.
+
+Independent review checked all nine cited source URLs, including the publisher
+advertisement and both record-label images, and ran the eleven focused regression tests.
+The tests exercise a real staged catalogue/credits rebuild as well as drift rejection,
+idempotence, preservation of audio fields and existing withdrawals.

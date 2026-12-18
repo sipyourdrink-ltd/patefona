@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-19",
+  "review_status": "approved",
+  "scope": "Five exact recording identities, corrected at the catalogue boundary; importer preimages remain evidence. No audio, timing, region expansion or re-admission. Two Adrian Schubert records require rights review; all five remain in the original literary coverage baseline.",
+  "corrections": [
+    {
+      "id": "g6432a5a471",
+      "mode": "rights_review",
+      "reason": "The 1920 publisher credits Adrian Schubert. Franz Schubert death year 1828 cannot establish rights for this composition; keep out of rotation pending a separate composer/rights review.",
+      "sources": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/The_Billboard_1920-02-07-_Vol_32_Iss_6_%28IA_sim_billboard_1920-02-07_32_6%29.pdf#page=32",
+          "claim": "Publisher advertisement names Adrian Schubert as composer of Wild and Wooly and lists the Pathe recording."
+        },
+        {
+          "url": "https://archive.org/metadata/78_wild-and-wooly_master-saxophone-sextet-schubert_gbia0006542a",
+          "claim": "Exact Great 78 item credits Schubert; catalogue number 22203. The surname alone does not identify Franz Schubert."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g6432a5a471.mp3",
+          "page": "https://archive.org/details/78_wild-and-wooly_master-saxophone-sextet-schubert_gbia0006542a",
+          "artist": "Master Saxophone Sextet",
+          "work_year": 1920
+        },
+        "before": {
+          "writers": "Franz Schubert",
+          "max_writer_died": 1828,
+          "traditional": false,
+          "licence": "Public domain",
+          "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Franz Schubert d.1828",
+          "rights_scope": "world"
+        },
+        "after": {
+          "writers": "Adrian Schubert",
+          "max_writer_died": null,
+          "traditional": false,
+          "licence": "Review required",
+          "licence_url": "",
+          "licence_basis": "Review required: Adrian Schubert, not Franz Schubert; composer death year unverified.",
+          "rights_scope": "review"
+        },
+        "remove": {
+          "rescue": {
+            "canonical_name": "Franz Schubert",
+            "death_year": 1828,
+            "list": "canonical-rescue-20261210",
+            "surname": "schubert"
+          }
+        }
+      },
+      "manifest": {
+        "guards": {
+          "id": "g6432a5a471",
+          "ia": "78_wild-and-wooly_master-saxophone-sextet-schubert_gbia0006542a",
+          "src": "library78/g6432a5a471.mp3",
+          "page": "https://archive.org/details/78_wild-and-wooly_master-saxophone-sextet-schubert_gbia0006542a",
+          "sha1": "d758eb70879f29091a875abf0f7056b4b89b2cd1",
+          "size": 5512192,
+          "year": 1920,
+          "performer": "Master Saxophone Sextet"
+        },
+        "before": {
+          "writers": "Franz Schubert",
+          "composition_basis": "writers Franz Schubert d.1828",
+          "licence": "Public domain",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Franz Schubert d.1828",
+          "rights_scope": "world"
+        },
+        "after": {
+          "writers": "Adrian Schubert",
+          "composition_basis": "Review required: Adrian Schubert, not Franz Schubert; composer death year unverified.",
+          "licence": "Review required",
+          "licence_basis": "Review required: Adrian Schubert, not Franz Schubert; composer death year unverified.",
+          "rights_scope": "review"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g6fff7a9e5a",
+      "mode": "rights_review",
+      "reason": "The 1920 publisher credits Adrian Schubert. Franz Schubert death year 1828 cannot establish rights for this composition; keep out of rotation pending a separate composer/rights review.",
+      "sources": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/The_Billboard_1920-02-07-_Vol_32_Iss_6_%28IA_sim_billboard_1920-02-07_32_6%29.pdf#page=32",
+          "claim": "Publisher advertisement names Adrian Schubert as composer of Wild and Wooly and lists the Pathe recording."
+        },
+        {
+          "url": "https://archive.org/metadata/78_wild-and-wooly_master-saxaphone-sextet-schubert_gbia0431138a",
+          "claim": "Exact Great 78 item credits Schubert; catalogue number 22203. The surname alone does not identify Franz Schubert."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g6fff7a9e5a.mp3",
+          "page": "https://archive.org/details/78_wild-and-wooly_master-saxaphone-sextet-schubert_gbia0431138a",
+          "artist": "MASTER SAXAPHONE SEXTET",
+          "work_year": 1920
+        },
+        "before": {
+          "writers": "Franz Schubert",
+          "max_writer_died": 1828,
+          "traditional": false,
+          "licence": "Public domain",
+          "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Franz Schubert d.1828",
+          "rights_scope": "world"
+        },
+        "after": {
+          "writers": "Adrian Schubert",
+          "max_writer_died": null,
+          "traditional": false,
+          "licence": "Review required",
+          "licence_url": "",
+          "licence_basis": "Review required: Adrian Schubert, not Franz Schubert; composer death year unverified.",
+          "rights_scope": "review"
+        },
+        "remove": {
+          "rescue": {
+            "canonical_name": "Franz Schubert",
+            "death_year": 1828,
+            "list": "canonical-rescue-20261210",
+            "surname": "schubert"
+          }
+        }
+      },
+      "manifest": {
+        "guards": {
+          "id": "g6fff7a9e5a",
+          "ia": "78_wild-and-wooly_master-saxaphone-sextet-schubert_gbia0431138a",
+          "src": "library78/g6fff7a9e5a.mp3",
+          "page": "https://archive.org/details/78_wild-and-wooly_master-saxaphone-sextet-schubert_gbia0431138a",
+          "sha1": "37c4e44be92095321d5967e1d99efd2baa4cf1ab",
+          "size": 3534391,
+          "year": 1920,
+          "performer": "MASTER SAXAPHONE SEXTET"
+        },
+        "before": {
+          "writers": "Franz Schubert",
+          "composition_basis": "writers Franz Schubert d.1828",
+          "licence": "Public domain",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Franz Schubert d.1828",
+          "rights_scope": "world"
+        },
+        "after": {
+          "writers": "Adrian Schubert",
+          "composition_basis": "Review required: Adrian Schubert, not Franz Schubert; composer death year unverified.",
+          "licence": "Review required",
+          "licence_basis": "Review required: Adrian Schubert, not Franz Schubert; composer death year unverified.",
+          "rights_scope": "review"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "ge95cfba15e",
+      "mode": "metadata",
+      "reason": "Exact original MP3 checksum and size identify the Brahms side; the album heading and mixed album composers describe other sides.",
+      "sources": [
+        {
+          "url": "https://archive.org/metadata/78_the-maiden-with-the-flaxen-hair_andor-fldes-frederic-chopin_gbia8005249",
+          "claim": "Original MP3 01 - THREE WALTZES from Op. 39 - ANDOR FÖLDES.mp3 has SHA1 a3abd1b415b12dead34fa2cd217f23ba7fe3e048 and 3953855 bytes, matching the importer receipt."
+        },
+        {
+          "url": "https://archive.org/download/78_the-maiden-with-the-flaxen-hair_andor-fldes-frederic-chopin_gbia8005249/78_the-maiden-with-the-flaxen-hair_andor-fldes-frederic-chopin_gbia8005249.jpg",
+          "claim": "Inspected label names Brahms Three Waltzes from Op.39, Andor Foldes, C-5031-A, S-3269."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/ge95cfba15e.mp3",
+          "page": "https://archive.org/details/78_the-maiden-with-the-flaxen-hair_andor-fldes-frederic-chopin_gbia8005249",
+          "artist": "ANDOR FÖLDES",
+          "work_year": 1944
+        },
+        "before": {
+          "writers": "J. Brahms; Ferenc Liszt; Claude Debussy; Friedrich Chopin",
+          "credit": "Johannes Brahms; Franz Liszt; Claude Achille Debussy; Frederic Chopin",
+          "title": "ANDOR FÖLDES - ENCORE! (1944).mp3",
+          "music": "ENCORE!",
+          "matrix": "3266",
+          "max_writer_died": 1918,
+          "licence_basis": "EU-PD recording: published 1944 <= 1962; composition: writers J. Brahms d.1897, Ferenc Liszt d.1886, Claude Debussy d.1918, Friedrich Chopin d.1849"
+        },
+        "after": {
+          "writers": "Johannes Brahms",
+          "credit": "Johannes Brahms",
+          "title": "ANDOR FÖLDES - Three Waltzes from Op. 39 (1944).mp3",
+          "music": "Three Waltzes from Op. 39",
+          "matrix": "S-3269",
+          "max_writer_died": 1897,
+          "licence_basis": "EU-PD recording: published 1944 <= 1962; composition: writers Johannes Brahms d.1897"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "ge95cfba15e",
+          "ia": "78_the-maiden-with-the-flaxen-hair_andor-fldes-frederic-chopin_gbia8005249",
+          "src": "library78/ge95cfba15e.mp3",
+          "page": "https://archive.org/details/78_the-maiden-with-the-flaxen-hair_andor-fldes-frederic-chopin_gbia8005249",
+          "sha1": "a3abd1b415b12dead34fa2cd217f23ba7fe3e048",
+          "size": 3953855,
+          "year": 1944,
+          "performer": "ANDOR FÖLDES"
+        },
+        "before": {
+          "writers": "J. Brahms; Ferenc Liszt; Claude Debussy; Friedrich Chopin",
+          "writers_credit": "Johannes Brahms; Franz Liszt; Claude Achille Debussy; Frederic Chopin",
+          "title": "ENCORE! (1944)",
+          "work_title": "ENCORE!",
+          "matrix": "3266",
+          "composition_basis": "writers J. Brahms d.1897, Ferenc Liszt d.1886, Claude Debussy d.1918, Friedrich Chopin d.1849",
+          "licence_basis": "EU-PD recording: published 1944 <= 1962; composition: writers J. Brahms d.1897, Ferenc Liszt d.1886, Claude Debussy d.1918, Friedrich Chopin d.1849"
+        },
+        "after": {
+          "writers": "Johannes Brahms",
+          "writers_credit": "Johannes Brahms",
+          "title": "Three Waltzes from Op. 39 (1944)",
+          "work_title": "Three Waltzes from Op. 39",
+          "matrix": "S-3269",
+          "composition_basis": "writers Johannes Brahms d.1897",
+          "licence_basis": "EU-PD recording: published 1944 <= 1962; composition: writers Johannes Brahms d.1897"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g0304f24e02",
+      "mode": "metadata",
+      "reason": "BnF rejects the Lully attribution. Preserve the historic label credit separately; use the explicitly credited old folk-song basis, not any Lully death year. No unidentified arranger is invented.",
+      "sources": [
+        {
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb169720474",
+          "claim": "Composer unidentified; circa 1780; wrongly attributed to Lully."
+        },
+        {
+          "url": "https://archive.org/metadata/78_au-clair-de-la-lune-in-the-moonlight_geraldine-farrar-edmond-clement-lully-rosari_gbia0051645a",
+          "claim": "Exact 1913 recording description calls the work Old French Folk Song and records the historic Lully writer credit."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g0304f24e02.mp3",
+          "page": "https://archive.org/details/78_au-clair-de-la-lune-in-the-moonlight_geraldine-farrar-edmond-clement-lully-rosari_gbia0051645a",
+          "artist": "Geraldine Farrar; Edmond Clement; Rosario Bourdon",
+          "work_year": 1913
+        },
+        "before": {
+          "writers": "Jean-Baptiste Lully",
+          "max_writer_died": 1743,
+          "traditional": false,
+          "licence_basis": "PD: published 1913 <= 1925; composition: writers Jean-Baptiste Lully d.1743"
+        },
+        "after": {
+          "writers": "Traditional (composer unidentified)",
+          "max_writer_died": null,
+          "traditional": true,
+          "licence_basis": "PD recording: published 1913; composition: traditional (Old French Folk Song on the record; BnF dates the anonymous song circa 1780 and rejects the Lully attribution)."
+        },
+        "remove": {
+          "rescue": {
+            "canonical_name": "Jean-Baptiste Lully",
+            "death_year": 1687,
+            "list": "canonical-rescue-20261210",
+            "surname": "lully"
+          }
+        }
+      },
+      "manifest": {
+        "guards": {
+          "id": "g0304f24e02",
+          "ia": "78_au-clair-de-la-lune-in-the-moonlight_geraldine-farrar-edmond-clement-lully-rosari_gbia0051645a",
+          "src": "library78/g0304f24e02.mp3",
+          "page": "https://archive.org/details/78_au-clair-de-la-lune-in-the-moonlight_geraldine-farrar-edmond-clement-lully-rosari_gbia0051645a",
+          "sha1": "a3684fd1c8b8001e8eb9846f99ac1e7c7ed99f59",
+          "size": 4511705,
+          "year": 1913,
+          "performer": "Geraldine Farrar; Edmond Clement; Rosario Bourdon"
+        },
+        "before": {
+          "writers": "Jean-Baptiste Lully",
+          "composition_basis": "writers Jean-Baptiste Lully d.1743",
+          "licence_basis": "PD: published 1913 <= 1925; composition: writers Jean-Baptiste Lully d.1743"
+        },
+        "after": {
+          "writers": "Traditional (composer unidentified)",
+          "composition_basis": "traditional (credited Old French Folk Song; BnF circa 1780, Lully attribution rejected)",
+          "licence_basis": "PD recording: published 1913; composition: traditional (Old French Folk Song on the record; BnF dates the anonymous song circa 1780 and rejects the Lully attribution)."
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g8097ea2e7f",
+      "mode": "metadata",
+      "reason": "The imported performer field contains the opera title. Library of Congress identifies this Edison82076 catalogue issue as Anna Case; preserve the supplied year, audio and eligibility.",
+      "sources": [
+        {
+          "url": "https://blogs.loc.gov/now-see-hear/2015/05/is-it-live-or-is-it-edison/",
+          "claim": "The embedded recording metadata identifies La sonnambula / Ah! non credia mirarti, Anna Case, 1915, Edison Diamond Disc 82076. Used only for artist/catalogue concordance; its voice-type caption is not adopted."
+        },
+        {
+          "url": "https://archive.org/download/78_ah-non-credea-mirarti_la-sonnambula-bellini_gbia0176814a/78_ah-non-credea-mirarti_la-sonnambula-bellini_gbia0176814a_itemimage.jpg",
+          "claim": "Viewed label reads La Sonnambula (Bellini), soprano solo in Italian, orchestra accompaniment. La Sonnambula is the opera title; no singer name is printed on the viewed face."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g8097ea2e7f.mp3",
+          "page": "https://archive.org/details/78_ah-non-credea-mirarti_la-sonnambula-bellini_gbia0176814a",
+          "work_year": 1915,
+          "catalog_no": "82076",
+          "matrix": "3173-B-2-10"
+        },
+        "before": {
+          "artist": "La Sonnambula",
+          "title": "La Sonnambula - \"Ah! non credea mirarti\" (1915).mp3"
+        },
+        "after": {
+          "artist": "Anna Case",
+          "title": "Anna Case - \"Ah! non credea mirarti\" (1915).mp3"
+        },
+        "remove": {}
+      },
+      "importer_identity": {
+        "id": "g8097ea2e7f",
+        "ia": "78_ah-non-credea-mirarti_la-sonnambula-bellini_gbia0176814a",
+        "sha1": "5b05aa1f6865cfd3ccf6ada3d94acff7b584d9be",
+        "size": 5177299,
+        "catalog_no": "82076",
+        "matrix": "3173-B-2-10",
+        "performer": "La Sonnambula"
+      }
+    }
+  ]
+}

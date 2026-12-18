@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 import re
@@ -1166,6 +1167,12 @@ def cmd_catalog(a) -> None:
     # radio_station); "shelf" sides fall through to the shelf below. Their files live on the host only.
     s78 = shellac78_audio()
     audio.update(s78)
+    # Apply exact, source-backed identity corrections before catalogue and credits are emitted.
+    correction_path = Path(__file__).with_name("recording_corrections.py")
+    correction_spec = importlib.util.spec_from_file_location("radio_recording_corrections", correction_path)
+    corrections = importlib.util.module_from_spec(correction_spec)
+    correction_spec.loader.exec_module(corrections)
+    corrections.apply(audio)
     by_prog: dict = {}
     for gid, v in sorted(s78.items()):
         if v["program"] != "shelf":

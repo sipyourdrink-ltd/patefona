@@ -1,3 +1,4 @@
+import { HomeLanguages } from "../components/HomeLanguages";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Prefs } from "../lib/usePreferences";
@@ -396,6 +397,7 @@ export function AirView({ prefs, active = true, tvLayout = false, dedicatedTv = 
       {tvLayout && <>
         <aside className="tv-rail" aria-label={s.onairNow}>
           <div className="tv-rail__top"><span className="tv-rail__station">{s.stationName}</span>{!dedicatedTv && <button type="button" className="tv-btn" onClick={() => setTvLayout(false)}>{s.tvExit}</button>}</div>
+          <HomeLanguages prefs={prefs} />
           <p className="tv-rail__program">{now?.programme || s[prefs.channel]}</p>
           <p className="tv-rail__now">{now?.title || "—"}</p>
           {now?.artist && <p className="tv-rail__book">{now.artist}</p>}

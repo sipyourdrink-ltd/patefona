@@ -118,7 +118,6 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
   const [title, story, action, firstResult, secondResult] = exhibit[lang === "ru" ? "ru" : "en"];
   const tabId = `exhibit-tab-${exhibit.id}`;
   const galleryHref = "#gallery";
-  const nextLang = lang === "ru" ? "en" : "ru";
 
   useEffect(() => {
     const previous = document.title;
@@ -183,15 +182,6 @@ export function HanukkahView({ prefs }: { prefs: Prefs }) {
       <div className="hn-demo" lang={lang}>
         <header className="hn-exhibit-header">
           <a href="/air"><SydIcon name="arrow-left" size={14} /> {label("Patefona", "Патефона")}</a>
-          <button
-            type="button"
-            id="exhibit-language"
-            lang={nextLang}
-            aria-label={label("Русский", "English")}
-            onClick={() => prefs.setLang(nextLang)}
-          >
-            {nextLang.toUpperCase()}
-          </button>
         </header>
 
         <section className="hn-intro" id="gallery" aria-labelledby="hn-gallery-title">

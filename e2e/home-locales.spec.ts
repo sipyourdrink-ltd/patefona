@@ -104,3 +104,14 @@ test.describe("native documents with the installed worker", () => {
     }
   });
 });
+
+test("TV mode keeps one visible language selector in its rail", async ({ page }) => {
+  await page.goto("/air?tv=1&channel=radio&lang=en");
+  await expect(page.locator("select.lang")).toHaveCount(1);
+  const selector = page.locator(".tv-rail select.lang");
+  await expect(selector).toBeVisible();
+  await selector.selectOption("hi");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(selector).toBeVisible();
+  await expect(page).toHaveURL(/tv=1/);
+});

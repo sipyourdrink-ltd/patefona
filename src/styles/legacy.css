@@ -1603,6 +1603,7 @@
 
 /* Home language links use the receiver's existing colors and keyboard focus. */
 .home-languages { width: min(100% - 32px, 1440px); margin: 10px auto 16px; }
+.tv-rail select.lang { align-self: flex-end; color: var(--room-ink); background: var(--room-2); }
 .top__end select.lang { color: inherit; max-width: 7rem; padding-inline: 4px; letter-spacing: normal; }
 .home-languages p, .home-language-boundary { margin: 4px 0 0; font-size: 14px; line-height: 1.55; }
 html:lang(zh-Hans), html:lang(hi) { overflow-wrap: anywhere; }

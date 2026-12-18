@@ -13,6 +13,10 @@ separate interrupted segments. Decode through a fresh sequence beyond the
 initial edge playlist. Status 0 means transport failure with no response.
 For a simulated HTTP 200 cutoff, bytes counts only the received prefix and
 declared_bytes records Content-Length. Only the complete retry has a peak.
+For Bunny staging, record the collector's startup read and 32-byte range,
+the HTTP 503 and edge retry at the end of the initial window, and the HTTP
+503 and direct-origin recovery on the first segment beyond that window.
+The staging receipt follows the collector's request, time and body limits.
 
 Example (illustrative numbers only):
 {"source":"simulation","requests":[
@@ -42,6 +46,8 @@ import sys
 
 MEDIA_LIMIT = 1024 * 1024
 PLAYLIST_LIMIT = 32 * 1024
+REQUEST_LIMIT = 15
+DURATION_LIMIT_MS = 60_000
 
 
 def require(condition, message):
@@ -61,19 +67,50 @@ def number(row, name, minimum=0):
     return value
 
 
+def check_staging(requests):
+    """Verify the request order emitted by the collector in Bunny staging."""
+    require(len(requests) >= 8, "missing staging attempts")
+    initial, startup, probe, retry_fault, retry, *refreshes, origin_fault, recovered = requests
+    attempts = (initial, startup, probe, retry_fault, retry, origin_fault, recovered)
+    expected = (
+        ("edge", "playlist", 200),
+        ("edge", "segment", 200),
+        ("edge", "range", 206),
+        ("edge", "segment", 503),
+        ("edge", "segment", 200),
+        ("edge", "segment", 503),
+        ("origin", "segment", 200),
+    )
+    require(tuple((row["via"], row["kind"], row["status"]) for row in attempts) == expected,
+            "expected staging edge 503 and retry followed by edge 503 and direct-origin recovery")
+    require(all(row["via"] == "edge" and row["kind"] == "playlist" for row in refreshes),
+            "expected edge playlist refreshes between recovery steps")
+    initial_end = initial["last"]
+    require(startup["seq"] == probe["seq"] == initial_end - 1 and probe["bytes"] == 32,
+            "expected the startup segment and its 32-byte range")
+    require(retry_fault["seq"] == retry["seq"] == initial_end
+            and origin_fault["seq"] == recovered["seq"] == initial_end + 1,
+            "staging recovery must use the last initial segment and the next segment")
+    require(all(row["last"] == initial_end for row in refreshes[:-1])
+            and refreshes[-1]["last"] > initial_end,
+            "expected direct-origin recovery after the first advancing playlist")
+
+
 def evaluate(body: bytes, rate: Decimal):
     require(rate.is_finite() and rate > 0, "positive finite USD/GB required")
     data = json.loads(body, object_pairs_hook=unique)
     require(isinstance(data, dict) and set(data) == {"source", "requests"}
             and data["source"] in ("simulation", "bunny-staging")
             and isinstance(data["requests"], list), "invalid observation")
+    requests = data["requests"]
+    staging = data["source"] == "bunny-staging"
     counts, sizes = Counter(), Counter()
     partial_edge_bytes = 0
     windows, ranges, decoded = {}, [], {}
     last_ms = last_seq = pending = start = None
     initial_end = None
     recovery = {"edge": [], "origin": []}
-    for row in data["requests"]:
+    for row in requests:
         require(isinstance(row, dict), "invalid request")
         via, kind = row.get("via"), row.get("kind")
         require(via in ("edge", "origin") and kind in ("playlist", "segment", "range"), "invalid route")
@@ -140,15 +177,17 @@ def evaluate(body: bytes, rate: Decimal):
         require(size > 0 and row.get("cors") is True, "missing body or CORS evidence")
 
     require(pending is None and all(recovery.values()), "missing reconnect or fallback")
-    if partial_edge_bytes:
-        require(len(data["requests"]) <= 15 and last_ms <= 60000
+    if staging or partial_edge_bytes:
+        require(len(requests) <= REQUEST_LIMIT and last_ms <= DURATION_LIMIT_MS
                 and all(r["bytes"] <= (PLAYLIST_LIMIT if r["kind"] == "playlist" else MEDIA_LIMIT)
-                        for r in data["requests"]), "short transfer session exceeded capture limits")
+                        for r in requests), "session exceeded capture limits")
     require(initial_end < last_seq <= windows["edge"][1], "missing decoded progress beyond initial edge playlist")
     require(ranges, "missing edge range probe")
     for seq, size, header in ranges:
         total = decoded.get(("edge", seq), 0)
         require(size < total and header == f"bytes 0-{size-1}/{total}", "range does not match decoded segment")
+    if staging:
+        check_staging(requests)
     edge = sum(v for k, v in sizes.items() if k.startswith("edge."))
     return {
         "source": data["source"], "result": "consistent_observations_only",

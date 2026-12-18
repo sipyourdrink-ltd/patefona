@@ -27,13 +27,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import subprocess
 import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import date
+from datetime import UTC, date
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
@@ -89,15 +91,29 @@ def get(api: str, **params) -> dict:
 PACE = 0.2
 
 
-def backoff(err: Exception, attempt: int) -> float:
-    """Seconds to wait after a failed request: Retry-After on HTTP 429/503, else exponential (capped)."""
-    retry = None
-    if getattr(err, "code", None) in (429, 503):
+def _retry_after_seconds(value: str | None) -> float:
+    """Read a delay or HTTP date. Unusable hints leave the local backoff in charge."""
+    if not value:
+        return 0
+    try:
+        seconds = float(value)
+    except ValueError:
         try:
-            retry = float((getattr(err, "headers", None) or {}).get("Retry-After"))
-        except (TypeError, ValueError):
-            retry = None
-        return min(max(retry or 0, 10 * 2 ** attempt), 300)
+            when = parsedate_to_datetime(value)
+            if when.tzinfo is None:  # The asctime HTTP date format omits GMT.
+                when = when.replace(tzinfo=UTC)
+            return when.timestamp() - time.time()
+        except (ValueError, OverflowError):
+            return 0
+    return seconds if math.isfinite(seconds) else 0
+
+
+def backoff(err: Exception, attempt: int) -> float:
+    """On 429/503, combine Retry-After with exponential backoff, capped at five minutes."""
+    if getattr(err, "code", None) in (429, 503):
+        headers = getattr(err, "headers", None) or {}
+        retry = _retry_after_seconds(headers.get("Retry-After"))
+        return min(max(retry, 10 * 2 ** attempt), 300)
     return min(2 * (attempt + 1), 30)
 
 

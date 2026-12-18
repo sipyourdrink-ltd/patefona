@@ -2,7 +2,10 @@
 import importlib.util
 import sys
 import unittest
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import call, patch
+from urllib.error import HTTPError
 
 spec = importlib.util.spec_from_file_location("sources", Path(__file__).with_name("sources.py"))
 src = importlib.util.module_from_spec(spec)
@@ -301,6 +304,37 @@ class Association(unittest.TestCase):
             headers = {"Retry-After": "45"}
         self.assertEqual(src.backoff(E(), 0), 45)
         self.assertLessEqual(src.backoff(E(), 9), 300)
+
+
+class RetryAfter(unittest.TestCase):
+    url = "https://example.invalid/item"
+    now = 1735689600  # 2025-01-01 00:00:00 UTC
+
+    def test_api_and_download_wait_for_http_date(self):
+        headers = {"Retry-After": "Wed, 01 Jan 2025 00:02:30 GMT"}
+        replies = [
+            HTTPError(self.url, 429, "Busy", headers, None), BytesIO(b'{"ok": true}'),
+            HTTPError(self.url, 503, "Busy", headers, None), BytesIO(b"audio"),
+        ]
+        with (
+            patch.object(src.urllib.request, "urlopen", side_effect=replies),
+            patch.object(src.time, "time", return_value=self.now),
+            patch.object(src.time, "sleep") as sleep,
+        ):
+            self.assertEqual(src.get(self.url), {"ok": True})
+            self.assertEqual(src.download(self.url), b"audio")
+        self.assertEqual(sleep.call_args_list, [call(150), call(src.PACE), call(150)])
+
+    def test_retry_after_bounds_and_fallback(self):
+        for value, expected in [
+            ("NaN", 20), ("inf", 20), ("soon", 20), ("2", 20),
+            ("Wed Jan  1 00:02:30 2025", 150),
+            ("Tue, 31 Dec 2024 23:59:00 GMT", 20),
+            ("Wed, 01 Jan 2025 01:00:00 GMT", 300),
+        ]:
+            with self.subTest(value=value), patch.object(src.time, "time", return_value=self.now):
+                err = HTTPError(self.url, 429, "Busy", {"Retry-After": value}, None)
+                self.assertEqual(src.backoff(err, 1), expected)
 
 
 class StationOverlay(unittest.TestCase):

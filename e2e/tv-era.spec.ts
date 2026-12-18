@@ -200,7 +200,7 @@ test("YouTube eras change the surround without covering, filtering or replacing 
       const rect = iframe.getBoundingClientRect();
       return {
         same: iframe === first, violations, shadow: getComputedStyle(tube).boxShadow,
-        effects: tube.querySelectorAll(".screen-fx, .ident-video, .hls-video").length,
+        effects: tube.querySelectorAll(".screen-fx, .ident-video, .hls-video, .tv-vhs-canvas").length,
         overlays: ["::before", "::after"].map(pseudo => getComputedStyle(tube, pseudo).content),
         reachable: document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === iframe,
       };
@@ -210,4 +210,5 @@ test("YouTube eras change the surround without covering, filtering or replacing 
   }
   expect(surrounds.size).toBe(4);
   expect(loads).toBe(1);
+  await expect(page.getByRole("button", { name: "VHS picture" })).toHaveCount(0);
 });

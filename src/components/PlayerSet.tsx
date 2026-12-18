@@ -11,6 +11,7 @@ import { RearPanel } from "./RearPanel";
 import { ClassicMeters } from "./ClassicMeters";
 import SydIcon from "./SydIcon";
 import { radioButtonProps } from "./radioButtonProps";
+import { LiveVhsCanvas, LiveVhsControl } from "./LiveVhs";
 
 type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
@@ -22,6 +23,9 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
   const needleRef = useRef<HTMLDivElement>(null);
   const tubeRef = useRef<HTMLDivElement>(null);
   const [fullscreenError, setFullscreenError] = useState(false);
+  const [vhsEnabled, setVhsEnabled] = useState(false);
+  const [vhsUnavailable, setVhsUnavailable] = useState(false);
+  const onVhsUnavailable = useCallback(() => { setVhsEnabled(false); setVhsUnavailable(true); }, []);
   const cabinetRef = useRef<HTMLElement>(null);
   const flipButtonRef = useRef<HTMLButtonElement>(null);
   const audioChannel = prefs.channel === "radio" || prefs.channel === "kids";
@@ -68,6 +72,7 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
         <div className="set__screen">
           <div className="set__tube" ref={tubeRef}>
             {prefs.channel === "tv1948" && <video ref={tv.videoRef} className="hls-video" playsInline preload="none" aria-label={s.tv1948} hidden={!videoShown} />}
+            {hlsChannel && vhsEnabled && <LiveVhsCanvas videoRef={tv.videoRef} active={videoShown && !identShowing} onUnavailable={onVhsUnavailable} />}
             {prefs.channel === "tv" && videoVisible && now?.videoId && <div className="player"><YouTubeFrame videoId={now.videoId} title={"youtubePlayer" in s ? s.youtubePlayer : undefined} errorLabel={"tvPlaybackError" in s ? s.tvPlaybackError : undefined} onReady={playback.onYoutubeReady} onStateChange={playback.onYoutubeState} onError={playback.onYoutubeError} /></div>}
             {playback.interstitial.active && cue?.video && <video ref={playback.interstitial.videoRef} className="ident-video" playsInline preload="none" aria-label={s.jingle} hidden={!identShowing} />}
             {classic && !videoShown && <div className="classic-readout">
@@ -86,6 +91,8 @@ export function PlayerSet({ prefs, playback, active = true }: { prefs: Prefs; pl
               </div>
             </div>}
           </div>
+          {hlsChannel && videoShown && !identShowing && <LiveVhsControl lang={prefs.lang} enabled={vhsEnabled} unavailable={vhsUnavailable}
+            onToggle={() => { setVhsUnavailable(false); setVhsEnabled(enabled => !enabled); }} />}
           {canFullscreen && <button className="btn btn--ghost hls-fullscreen" type="button" onClick={enterFullscreen}>{s.tvFullscreen}</button>}
           {canFullscreen && fullscreenError && <p role="status">{s.tvFullscreenFailed}</p>}
           {identShowing && (prefs.lang === "zh-Hans" || prefs.lang === "hi" || cue?.disclosure) && <p className="ident-credit">{prefs.lang === "zh-Hans" || prefs.lang === "hi" ? s.aiLabel : cue?.disclosure}</p>}

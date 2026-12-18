@@ -1,15 +1,16 @@
 /* Keep the whole film in frame, including the 4:3 material on wide screens.
    Only station video gets a transfer curve. YouTube uses an external bezel. */
 .set__tube > .hls-video,
-.set__tube > .ident-video {
+.set__tube > .ident-video,
+.set__tube > .tv-vhs-canvas {
   object-fit: contain;
   filter: none;
 }
 
-[data-skin="tr1948"] .set__tube > :is(.hls-video, .ident-video) {
+[data-skin="tr1948"] .set__tube > :is(.hls-video, .ident-video, .tv-vhs-canvas) {
   filter: grayscale(1) sepia(.29) hue-rotate(155deg) saturate(1.4) contrast(1.08);
 }
-[data-skin="ap1926"] .set__tube > :is(.hls-video, .ident-video) {
+[data-skin="ap1926"] .set__tube > :is(.hls-video, .ident-video, .tv-vhs-canvas) {
   filter: grayscale(1) sepia(.93) saturate(1.53) contrast(1.07) brightness(.96);
 }
 
@@ -38,7 +39,7 @@
   box-shadow: 0 0 0 2px #35251c, 0 0 0 3px #bc8451, 0 0 0 6px #4b3021;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .set__tube > :is(.hls-video, .ident-video) { transition: filter 240ms ease-out; }
+  .set__tube > :is(.hls-video, .ident-video, .tv-vhs-canvas) { transition: filter 240ms ease-out; }
 }
 
 /* The TV layout hides the main toolbar. Keep its local controls reachable

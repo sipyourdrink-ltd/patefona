@@ -421,11 +421,19 @@ class RadioController {
     if (!this.intended || this.standby || (this.retry !== undefined && delay === undefined)) return;
     this.clearRetry();
     this.finishFade();
+    // Wait for the online event without spending the retry budget offline.
+    if (navigator.onLine === false) {
+      if (this.state.status !== "reconnecting") {
+        this.update({ status: "reconnecting", error });
+        this.route();
+      }
+      return;
+    }
     if (!this.graph && this.urls.am && this.activeUrl === this.urls.am && this.state.lamp === "am") {
       // Once AM has played it reconnects like any other tone. Only an AM
       // stream that fails to start while online returns to the last plain tone.
       // A soft failure retries AM once before giving it up.
-      if (failure && !this.amPlayed && navigator.onLine !== false &&
+      if (failure && !this.amPlayed &&
           (failure === "hard" || ++this.amSoftFailures >= AM_SOFT_FAILURE_LIMIT)) {
         // Retire AM before the retry delay. Otherwise a late first frame can
         // play under the previous tone's lamp and cancel its pending load.
@@ -440,12 +448,13 @@ class RadioController {
       return;
     }
     const wait = delay ?? RECONNECT_DELAYS[this.attempts];
-    this.attempts++;
     this.update({ status: "reconnecting", error });
     this.route();
     this.retry = window.setTimeout(() => {
       this.retry = undefined;
-      if (this.intended) void this.startStream(true);
+      if (!this.intended || navigator.onLine === false) return;
+      this.attempts++;
+      void this.startStream(true);
     }, wait);
   }
 

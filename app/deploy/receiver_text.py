@@ -82,7 +82,15 @@ def format_title(title: str, profile: str, *, kids: bool = False, max_bytes: int
         credit = SEP + SEP.join(["association", *map(_ascii, parts[pos+1:])])
         parts = parts[:pos]
     # Kids uses the separator for performer information. Never relabel it.
-    if not kids and len(parts) == 2:
+    if kids and len(parts) >= 2:
+        # format_kids_display emits work [· performer] [· licence]. Keep
+        # everything after the work. If the performer is part of the work
+        # itself, we cannot safely shorten that field on a licensed recording.
+        if len(parts) == 2 and parts[-1].upper().startswith("CC BY"):
+            profile = "ascii"
+        credit = SEP + SEP.join(map(_ascii, parts[1:]))
+        parts = parts[:1]
+    elif len(parts) == 2:
         parts.reverse()
     fields = [_ascii(p) or "Patefona" for p in parts] or ["Patefona"]
     budget = min(max_bytes - len(credit), 64 if profile == "compact" else max_bytes)

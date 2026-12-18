@@ -23,7 +23,8 @@ the catalogue's author fallback comes first when there are two fields.
 A recording with no link still shows its own title. Kids keeps the
 performer after the piece. Attribution follows the title. Compact mode
 allows 64 ASCII characters for the main text and reserves additional room
-for credits. It cannot control a receiver's scrolling speed or font.
+for credits. A kids track with its performer embedded in the work and a
+CC BY licence keeps the full line. The relay cannot control a receiver's scrolling speed or font.
 
 ICY has no standard font or screen-size negotiation. The relay uses ASCII
 by default. A verified VLC client identifying itself exactly as

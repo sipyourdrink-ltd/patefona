@@ -377,3 +377,14 @@ def test_isolated_startup_and_health():
                 process.terminate()
             _, stderr = process.communicate(timeout=3)
             assert not stderr, stderr.decode()
+
+
+def test_compact_kids_keeps_performer_and_licence_on_wire(relay):
+    title = "А" * 100 + " · Ирина · CC BY-SA 3.0"
+    raw = b"StreamTitle='" + title.encode() + b"';"
+    with relay(b"1234567" + frame(raw)) as (address, _):
+        for mount in ("/radio-kids.mp3", "/radio-kids-warm.mp3"):
+            status, _, stream = fetch(address, mount + "?display=compact", headers={"Icy-MetaData": "1"})
+            assert status == 200
+            assert unpack(stream) == [(b"1234567", b"StreamTitle='" + b"A" * 61 +
+                                       b"... | Irina | CC BY-SA 3.0';")]

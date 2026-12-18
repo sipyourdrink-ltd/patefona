@@ -57,3 +57,14 @@ def test_stress_marks_and_credit_budget():
     assert len(out) <= 80 and out.startswith("Vals | SH") and out.endswith(" | CC BY 4.0: Ivanov")
     with pytest.raises(ValueError):
         display(title, "ascii", max_bytes=20)
+
+
+def test_kids_credits_are_outside_compact_budget():
+    track = "Nikolai Rimsky-Korsakov — The Lark (Pastorale Miniature)"
+    out = display(track + " · A1 (piano) · CC BY-SA 3.0", "compact", kids=True)
+    assert out == track.replace("—", "-") + " | A1 (piano) | CC BY-SA 3.0"
+    out = display("А" * 140 + " · Ирина · CC BY 4.0", "compact", kids=True)
+    assert out == "A" * 61 + "... | Irina | CC BY 4.0"
+    # The original line may already contain its own performer.
+    out = display("A" * 80 + " / Ana · CC BY 3.0", "compact", kids=True)
+    assert out.endswith(" / Ana | CC BY 3.0")

@@ -8,7 +8,7 @@ Listeners can tune in with a web receiver. Model Context Protocol (MCP) clients 
 **[Build your first schedule offline](#quickstart-offline-5-track-public-domain-fixture)** with Python 3.12+.
 The [five-track example](examples/README.md) uses metadata only. It needs no audio files or network access.
 
-[Radio setup](app/radio/README.md) · [TV setup](app/tv/README.md) · [Web receiver](#react-receiver) · [MCP](docs/mcp.md) · [Kit releases](docs/kit-release.md) · [Changelog](CHANGELOG.md)
+[Radio setup](app/radio/README.md) · [Internet radio displays](docs/standalone.md) · [TV setup](app/tv/README.md) · [Web receiver](#react-receiver) · [MCP](docs/mcp.md) · [Kit releases](docs/kit-release.md) · [Changelog](CHANGELOG.md)
 
 <div align="center">
 <picture>

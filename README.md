@@ -118,9 +118,13 @@ pnpm dev
 
 `/` opens `/air`. Select **Tune in** (**Включить эфир**) to start playback.
 Live streams and hosted media require a network connection.
-Vite proxies public radio and media requests to `https://patefona.com` by default.
-To preview your own station, set `PATEFONA_PREVIEW_ORIGIN` to its origin before starting Vite.
-Production builds use same-origin paths. Native AM playback needs a separate `/radio-am` stream.
+Vite proxies the [listed radio and media paths](vite.config.ts) to `https://patefona.com` by default.
+To preview your own radio station, set `PATEFONA_PREVIEW_ORIGIN` to its origin before starting Vite.
+Production radio requests use same-origin paths. Native AM radio needs a separate `/radio-am` stream.
+
+TV streams and programme metadata use absolute URLs, independent of the Vite proxy.
+For your own TV channel, set `TV_HLS_URL`, `TV_AM_HLS_URL` and `TV_NOW_URL` in
+[src/lib/useNowPlaying.ts](src/lib/useNowPlaying.ts) before building the receiver.
 
 The other main views are `/shelf`, `/find`, `/studio`, `/showcase` and `/about`. Individual shelves use `/shelf/:id`.
 Existing links to the archived exhibition at `/hanukkah` still work.

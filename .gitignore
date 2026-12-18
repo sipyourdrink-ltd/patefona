@@ -41,3 +41,5 @@ dist/
 playwright-report/
 test-results/
 artifacts/
+# Optional, checksum-pinned runtime data for standalone internet radios.
+/app/deploy/anyascii-*.whl

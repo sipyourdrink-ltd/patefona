@@ -1,0 +1,35 @@
+name: patefona-icy
+services:
+  patefona-icy:
+    image: patefona-radio:1
+    pull_policy: never
+    container_name: patefona-icy
+    user: "1001:1001"
+    init: true
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["python3", "-I", "-B", "/receiver/icy_proxy.py"]
+    environment:
+      ICY_PROXY_PORT: "8080"
+      ICY_REQUIRE_TABLES: "1"
+    volumes:
+      - /srv/patefona/receiver:/receiver:ro
+    networks: [edge]
+    mem_limit: 192m
+    pids_limit: 160
+    healthcheck:
+      test: ["CMD", "python3", "-I", "-B", "-c", "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2).status == 200"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "3"
+networks:
+  edge:
+    external: true
+    name: ${PATEFONA_EDGE_NETWORK:-patefona_edge}

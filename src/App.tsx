@@ -59,7 +59,8 @@ export function App() {
       // A manual language switch must survive reloading an explicit locale URL.
       const next = new URLSearchParams(location.search);
       next.set("lang", lang);
-      navigate({ search: next.toString(), hash: location.hash }, { replace: true });
+      // A just-selected exhibit can update history before the router renders.
+      navigate({ search: next.toString(), hash: window.location.hash }, { replace: true });
     },
   };
   // The legacy setup URL uses the presence of ?tv; its value is optional.

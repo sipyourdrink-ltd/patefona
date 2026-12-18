@@ -84,6 +84,7 @@ def relay():
                 self.send_header("Icy-Genre", "Music")
                 self.send_header("Vary", "CF-IPCountry")
                 self.send_header("Cache-Control", "no-store")
+                self.send_header("Location", "/radio-warm.mp3")
                 self.send_header("Set-Cookie", "for-upstream-only=true")
                 self.send_header("X-Patefona-ICY-Proxy", "1")
                 if metaint is not None:
@@ -222,12 +223,13 @@ def test_rejects_non_icy_and_non_mount_requests_without_upstream(relay):
     assert seen.empty()
 
 
-@pytest.mark.parametrize("status", [200, 403, 502])
+@pytest.mark.parametrize("status", [200, 302, 307, 403, 502])
 def test_preserves_unframed_and_denied_upstream_responses(relay, status):
     body = b"plain upstream body\xff\x00"
     with relay(body, status=status, metaint=None) as (address, seen):
         actual_status, headers, audio = fetch(address, "/radio.mp3", headers={"Icy-MetaData": "1"})
     assert actual_status == status
+    assert headers.get("location") == ("/radio-warm.mp3" if 300 <= status < 400 else None)
     assert "icy-metaint" not in headers
     assert "x-patefona-icy-proxy" not in headers
     assert audio == body

@@ -177,7 +177,8 @@ class IcyProxyHandler(BaseHTTPRequestHandler):
                     self.send_response_only(response.status)
                     for name, value in response.getheaders():
                         lower = name.lower()
-                        if lower in RESPONSE_HEADERS or lower.startswith("icy-"):
+                        redirect = lower == "location" and 300 <= response.status < 400
+                        if redirect or lower in RESPONSE_HEADERS or lower.startswith("icy-"):
                             if "\r" not in value and "\n" not in value:
                                 self.send_header(name, value)
                     self.send_header("Connection", "close")

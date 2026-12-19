@@ -1,0 +1,151 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang='en'>
+<head>
+        <title>Welcome to Pandora Records!</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <style type='text/css'>
+                html {
+                        font: 100% "Trebuchet MS", "Bitstream Vera Sans", sans-serif;
+                        background: #033;
+                        color: white;
+                }
+
+                body {
+                        margin-right: 9em;
+                }
+
+                ul#nav {
+                        margin: 0;
+                        padding: 0;
+                    position: absolute;
+                        top: .25em;
+                        right: 0;
+                        width: 8em;
+                }
+
+                ul#nav li {
+                        list-style-type: none;
+                        margin: 0;
+                        padding: 0;
+                }
+                ul#nav ul {
+                        margin: 0;
+                        padding: 0 0 0 .5em;
+                }
+
+                h1 {
+                        margin: 0 0 .25em;
+                }
+
+                h2, h3, h4, h5, h6 {
+                        margin: 1em 0 .25em;
+ }
+
+                p {
+                        margin: .75em 0;
+                        text-align: justify;
+                }
+
+                a:link {
+                        color: #ffa500;
+                }
+
+                a:visited {
+                        color: #cca500;
+                }
+
+                span.book {
+                        font-style: italic;
+                }
+
+                kbd span {
+                        border-bottom: 1px dotted;
+                                            kbd, code, tt, samp {
+                        font-family: "Lucida Console", "Monaco", "Bitstream Vera Sans Mono", monospace;
+                }
+
+                p.skipper {
+                        display: none;
+                }
+        </style>
+</head>
+<body>
+        </p>
+        <h1>Welcome to Pandora Records</h1>
+	<h2 id='introduction'>Introduction</h2>
+	<p>
+        <P>
+   Pandora Records was established in 1973. The business was active for
+   over ten years, finally succumbing when the LP died because of the CD.
+   The master tapes (and LPs when tapes were missing) have been archived;
+   in addition, there is a contrib directory for other items, a small
+   part of the University of Washington's music archives, some music of 
+   Sir James Galway and some archives of the Advent Chamber Orchestra.
+</p>
+<p>
+   Downloads are redirected to a high speed server at "Ibiblio"
+   owned by the University of North Carolina. There is also a 
+   mirror. The archive at hebb.mit.edu no longer exists.
+<p>
+<P>
+   This archive is available for free download subject to an EFF
+   license. 
+<p>
+<a href='http://pan.zipcon.net/EFF/oal.html'>EFF</a>
+<p>
+
+   There is no login or membership requirement, or solicitation for
+   money. Files may be taken one at a time or in bulk. 
+   Each collection has about 10 gigabytes.  The entire archive may be 
+   automatically downloaded or updated by programs such as "wget". 
+   Such downloading should be done  between midnight and 6AM
+   Pacific time. Downloading with non-dns registered (phony) ip 
+   addresses may be blocked.
+<p>
+<a href='http://pan.zipcon.net/wget.html'>wget</a>
+<p>
+   The files are in mp3 and ogg-vorbis format and are usually in 
+   resolution equivalent to mp3 at 256 kilobits per second. To play  
+   ogg-vorbis files see http://www.vorbis.com/setup. The program 
+   "wget" is usually available on the family of unix systems.  
+   It is often obtainable available on other platforms as well.  
+   The mp3 and ogg-vorbis hierarchies follow the same ordering.
+<P>
+   The files are divide into 19 directories, (folders),
+   headed by an instrument name or a musical division such as voice.
+   To find a file below them reqires a number of "clicks" down
+   the hierarchy. 
+<P>
+   Some of our files may be found at various sites on the
+   internet. A few of these, such as in Wikipedia, are completely
+   free in that there are no login restrictions or subscription
+   requirements. Other sites are filled with free content and use
+   advertising for income. A few sites actually state that the files
+   originated here. However, they all benifit us by reducing traffic,
+   and many of them are easier to use for one at time download,
+   being in the form of a list. There is a similar form here
+   under NEWS_X  where X refers to a date. The number of files
+   is too great to make a total list easy to handle. 
+<P>
+  To download ogg-vorbis files from Ibiblio:
+<P>
+<a href='http://music.ibiblio.org/pub/multimedia/pandora/vorbis'>vorbis</a>
+<p> 
+  If Ibiblio is slow the Mirror might be faster
+<P>
+<a href='http://dsl-63-249-19-10.zipcon.net/vorbis/'>vorbis_mirror</a>
+<p>
+  To download mp3 files from Ibiblio
+<P>
+<a href='http://pan.zipcon.net/mp3/'>mp3/</a>
+<p>  
+  To download from the Mirror
+<P>
+<a href='http://dsl-63-249-19-10.zipcon.net/mp3/'>mp3_mirror</a>
+<P>
+<p>
+<a href='http://pan.zipcon.net/Acknowledgements.html'>Acknowledgements/</a>   
+<P>
+<p>
+</BODY>
+</HTML

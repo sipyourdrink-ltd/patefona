@@ -81,3 +81,7 @@ The continuation carries the same institutional CC BY-SA 3.0 permission
 and ensemble, director, recordist and provider credits. The titles identify
 two original preludes, the score-directed Fairies’ Dance reprise and the
 instrumental Echo. Exact donor and selected media hashes remain unchanged.
+
+### 2026-12-19: original Pandora licences and Schubert credit
+
+Nine guarded metadata corrections retain exact source identities and media. Eight Pandora recordings use their original EFF Open Audio License 1.0.1 and publisher credit; later Commons licence relabelling is not relied upon. Their public credits include the direct unchanged original Ogg and the same licence for individual radio renditions. Schubert D. 593 No. 1 retains both Constantin Stephan (piano) and Fish136 (recording author) from the original CC BY 4.0 declaration. The cumulative strict subset becomes 85 only after actual-media verification and reviewed production activation.

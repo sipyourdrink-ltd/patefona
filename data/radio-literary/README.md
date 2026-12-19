@@ -381,3 +381,9 @@ Original donor revisions, concert credits, exact audio hashes and score
 figures support these four settings. The current performance’s physical
 printed edition remains unspecified. The cumulative v5 manifest preserves
 all 72 preceding cards and the unchanged original-grant evidence.
+
+### Pandora originals and Schubert (85 cards)
+
+`releases/oal-schubert-85.json` retains all 76 preceding strict cards and adds eight Pandora publisher originals under the original EFF Open Audio License 1.0.1 plus Schubert D. 593 No. 1 under its original CC BY 4.0 grant. Original licence text, issuer, edition, exact publisher binaries, source credits and score evidence are pinned by SHA-256. The Schubert credit names Constantin Stephan as pianist and Fish136 as the recording author designated in the original grant.
+
+Profile v6 requires the OAL notice, direct original recording link, same-licence offer for individual standard/warm renditions, and the corresponding isolated EU/World future schedule proof. Both adjacent transitions of an OAL performance have zero overlap. Production publication requires the independently replayed schedule suffix to be installed before the new metadata, with the existing day and mixer preserved. The compiler receipt alone does not certify that activation happened. The exact printed editions used by the modern performers remain unclaimed.

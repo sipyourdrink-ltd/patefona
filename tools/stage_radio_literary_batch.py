@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 if __package__:
     from . import compile_radio_literary as compiler
@@ -75,6 +75,12 @@ CC_ATTRIBUTION_URLS = {
 }
 PUBLIC_DOMAIN = "Public domain"
 PUBLIC_DOMAIN_MARK = "https://creativecommons.org/publicdomain/mark/1.0/"
+OAL_1 = "EFF Open Audio License 1.0.1"
+OAL_PANDORA = "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+OAL_PANDORA_AUDIO = "https://www.ibiblio.org/pandora/vorbis/"
+OAL_PANDORA_TERMS = "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+OAL_PANDORA_TERMS_SHA256 = "68e9a6cfeda3b18dabf0a2d0ef340d6ba13789f438fac11bc3267b3fea8f3fd4"
+OAL_RENDITIONS = "Patefona offers its individual standard and warm radio renditions under this licence."
 
 MISSING_ARCHIVE_VALUES = {
     "anonymous", "n/a", "na", "none", "none listed", "not available", "not identified",
@@ -93,16 +99,16 @@ ARCHIVE_EVIDENCE_KINDS = {
 def attributed_original(ref: str, video: dict, work: dict, approval: dict, version: int) -> None:
     """Require the exact source, licence, credited artist and reviewed score."""
     artist = video.get("artist")
-    licence = video["licence"] if version == 5 else BY_SA_4
+    licence = video["licence"] if version >= 5 else BY_SA_4
     canonical_url = CC_ATTRIBUTION_URLS[licence]
-    catalogue_urls = (canonical_url, canonical_url + "/") if version == 5 else (canonical_url,)
+    catalogue_urls = (canonical_url, canonical_url + "/") if version >= 5 else (canonical_url,)
     credit = f"{licence}: {artist}"
     url = video.get("page")
     died = video.get("max_writer_died")
     licence_url = video.get("licence_url")
     # Some original Commons descriptions cite the English deed explicitly.
     # Preserve that exact URI alongside the standard licence and file credit.
-    if version in (3, 4, 5) and licence == BY_SA_4 and licence_url == BY_SA_4_EN:
+    if version >= 3 and licence == BY_SA_4 and licence_url == BY_SA_4_EN:
         if (not any(s["kind"] == "institution" and s["url"] == BY_SA_4_EN for s in work["sources"])
                 or not re.fullmatch(r"[1-9][0-9]{0,15}", str(approval.get("commons_revision", "")))
                 or not re.fullmatch(r"[a-f0-9]{64}", str(approval.get("rights_text_sha256", "")))):
@@ -178,6 +184,78 @@ def require_audio_digest(ref: str, path: Path, expected: str | None) -> None:
             raise ValueError(f"audio SHA-256 mismatch: {ref}")
 
 
+def oal_snapshot(ref: str, work: dict, witness: dict, evidence_dir: Path | None) -> bytes:
+    if (not isinstance(witness, dict) or witness.keys() != {"url", "sha256"}
+            or not any(s["url"] == witness.get("url") and s["kind"] in {"primary", "catalog", "publisher", "institution"}
+                       for s in work["sources"])):
+        raise ValueError(f"missing OAL source witness: {ref}")
+    raw = licence_evidence_path(evidence_dir, witness["sha256"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != witness["sha256"]:
+        raise ValueError(f"OAL source snapshot mismatch: {ref}")
+    return raw
+
+
+def pandora_oal(ref: str, video: dict, work: dict, approval: dict, evidence_dir: Path | None) -> None:
+    grant = approval.get("pandora_oal")
+    if (not isinstance(grant, dict) or grant.keys() != {"declaration", "terms", "issuer", "edition", "score", "copy"}
+            or approval.get("licence_url") != OAL_PANDORA_TERMS or video.get("licence_url") != OAL_PANDORA_TERMS):
+        raise ValueError(f"expected a pinned Pandora OAL grant: {ref}")
+    if grant["terms"] != {"url": OAL_PANDORA_TERMS, "sha256": OAL_PANDORA_TERMS_SHA256}:
+        raise ValueError(f"unexpected Pandora OAL version: {ref}")
+    oal_snapshot(ref, work, grant["terms"], evidence_dir)
+    declaration = oal_snapshot(ref, work, grant["declaration"], evidence_dir)
+    if (grant["declaration"]["url"] != OAL_PANDORA or b"subject to an EFF license" not in b" ".join(declaration.split())
+            or b"http://pan.zipcon.net/EFF/oal.html" not in declaration):
+        raise ValueError(f"missing Pandora declaration or linked version: {ref}")
+    issuer = oal_snapshot(ref, work, grant["issuer"], evidence_dir)
+    if (grant["issuer"]["url"] != "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+            or b"the EFF Open Audio License" not in issuer or b"Al Goldstein" not in issuer):
+        raise ValueError(f"missing original Pandora issuer declaration: {ref}")
+    edition = oal_snapshot(ref, work, grant["edition"], evidence_dir)
+    oal_snapshot(ref, work, grant["score"], evidence_dir)
+    copy = grant["copy"]
+    if (not isinstance(copy, dict) or copy.keys() != {"url", "sha1", "sha256", "bytes"}
+            or not isinstance(copy["url"], str)):
+        raise ValueError(f"missing original Pandora recording copy: {ref}")
+    filename = urlsplit(copy["url"]).path.rsplit("/", 1)[-1]
+    if (not grant["edition"]["url"].startswith(OAL_PANDORA_AUDIO)
+            or not re.fullmatch(r"[A-Za-z0-9_.-]+\.ogg", filename) or filename.startswith(".")
+            or copy["url"] != urljoin(grant["edition"]["url"], filename)
+            or not re.search(rb"href\s*=\s*['\"]" + re.escape(filename.encode("ascii")) + rb"['\"]", edition, re.I)
+            or not re.fullmatch(r"[a-f0-9]{40}", str(copy["sha1"]))
+            or not re.fullmatch(r"[a-f0-9]{64}", str(copy["sha256"]))
+            or type(copy["bytes"]) is not int or copy["bytes"] <= 0
+            or approval.get("audio_sha256") != copy["sha256"]):
+        raise ValueError(f"Pandora original audio does not match its issue listing or approval: {ref}")
+    notice, credit = video.get("oal_notice"), approval.get("credit")
+    died = video.get("max_writer_died")
+    if (not isinstance(credit, str) or not credit.startswith("(O) ") or OAL_1 not in credit
+            or not isinstance(video.get("artist"), str) or not video["artist"].strip() or video["artist"] not in credit
+            or approval.get("arrangement") != "composer_original"
+            or type(died) is not int or not 0 < died <= 1900 or approval.get("last_writer_death") != died
+            or notice != {"original": copy["url"], "credit": credit, "renditions": OAL_RENDITIONS}
+            or not compiler.literary.attributed_title(video, work).endswith(" · credits / attribution · " + credit + " " + OAL_RENDITIONS)):
+        raise ValueError(f"missing original author, score, copy or standard/warm OAL terms: {ref}")
+
+
+def oal_schedule(manifest: dict, candidates: set[str], evidence_dir: Path | None) -> None:
+    digest = manifest.get("oal_schedule_sha256")
+    proof = pinned(licence_evidence_path(evidence_dir, digest), digest)
+    scopes = proof.get("scopes")
+    if (proof.get("schema") != "patefona.oal-schedule/1"
+            or proof.get("catalog_sha256") != manifest["catalog_sha256"]
+            or proof.get("candidate_ids") != sorted(candidates)
+            or not isinstance(scopes, dict) or set(scopes) != {"eu", "world"}):
+        raise ValueError("OAL release lacks the corresponding EU and World schedule evidence")
+    for scope, value in scopes.items():
+        if (not isinstance(value, dict) or value.get("overlaps") != 0
+                or type(value.get("performances")) is not int or value["performances"] <= 0
+                or value.get("candidate_ids_seen") != sorted(candidates)
+                or not re.fullmatch(r"[a-f0-9]{64}", str(value.get("anchor_sha256")))
+                or not re.fullmatch(r"[a-f0-9]{64}", str(value.get("index_sha256")))):
+            raise ValueError(f"OAL schedule evidence is incomplete for {scope}")
+
+
 def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: Path,
                        evidence_dir: Path | None) -> None:
     """Require a reviewed pressing and pin both the source transfer and the selected master."""
@@ -242,8 +320,8 @@ def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: 
 def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
           archive_evidence: Path | None = None, licence_evidence: Path | None = None) -> dict:
     version = manifest.get("schema_version")
-    if type(version) is not int or version not in (1, 2, 3, 4, 5) or manifest.get("mode") != "reviewed_subset":
-        raise ValueError("expected reviewed_subset manifest v1 through v5")
+    if type(version) is not int or version not in (1, 2, 3, 4, 5, 6) or manifest.get("mode") != "reviewed_subset":
+        raise ValueError("expected reviewed_subset manifest v1 through v6")
     allowed = manifest["recordings"]
     if not isinstance(allowed, dict) or not allowed:
         raise ValueError("empty or invalid release allowlist")
@@ -256,7 +334,7 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
     root = radio.resolve(strict=True)
     eligible_licences = ("CC0", BY_SA_4) if version >= 2 else ("CC0",)
     inherited_version, inherited = 4, {}
-    if version == 5:
+    if version >= 5:
         eligible_licences = ("CC0", *CC_ATTRIBUTION_URLS)
         if "previous_manifest_sha256" in manifest:
             digest = manifest["previous_manifest_sha256"]
@@ -265,6 +343,11 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
             if (type(inherited_version) is not int or inherited_version not in (2, 3, 4)
                     or previous.get("mode") != "reviewed_subset" or not isinstance(inherited, dict)):
                 raise ValueError("invalid previously reviewed manifest")
+    if version == 6:
+        eligible_licences += (OAL_1,)
+        oal_candidates = {ref for ref in allowed if catalog["videos"][ref].get("licence") == OAL_1}
+        if oal_candidates:
+            oal_schedule(manifest, oal_candidates, licence_evidence)
     for ref, approval in allowed.items():
         video = catalog["videos"][ref]
         work = index["works"][index["records"][ref]["group_id"]]
@@ -274,12 +357,14 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
                 or not video.get("licence_url") or video.get("kids_display")
                 or approval.get("rights_source") != video.get("page") or video.get("page") not in sources):
             raise ValueError(f"missing or mismatched recording rights: {ref}")
-        if licence == PUBLIC_DOMAIN and version in (4, 5):
+        if licence == PUBLIC_DOMAIN and version >= 4:
             archival_recording(ref, video, work, approval, root, archive_evidence)
             continue
         if licence not in eligible_licences or video.get("rights_scope") != "world":
             raise ValueError(f"missing or mismatched recording rights: {ref}")
-        if version == 5 and licence != "CC0":
+        if licence == OAL_1:
+            pandora_oal(ref, video, work, approval, licence_evidence)
+        elif version >= 5 and licence != "CC0":
             if licence == BY_SA_4 and "original_grant" not in approval and inherited.get(ref) == approval:
                 attributed_original(ref, video, work, approval, inherited_version)
             else:
@@ -290,9 +375,14 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
         selected = compiler.playout.music_src(ref, video, root=root)
         if (selected is None or selected.resolve(strict=True).parent != root / "library"
                 or selected.resolve().stem != ref or selected.is_symlink()
-                or (version == 5 and selected.resolve() != root / video["src"])):
+                or (version >= 5 and selected.resolve() != root / video["src"])):
             raise ValueError(f"expected reviewed original audio: {ref}")
         require_audio_digest(ref, selected, approval.get("audio_sha256"))
+        if licence == OAL_1:
+            original = approval["pandora_oal"]["copy"]
+            with selected.open("rb") as stream:
+                if selected.stat().st_size != original["bytes"] or hashlib.file_digest(stream, "sha1").hexdigest() != original["sha1"]:
+                    raise ValueError(f"Pandora publisher binary does not match the selected audio: {ref}")
     return index
 
 
@@ -317,7 +407,7 @@ def main() -> int:
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--manifest-sha256", required=True)
     parser.add_argument("--archive-evidence", type=Path, help="directory of archive snapshots named by SHA-256")
-    parser.add_argument("--licence-evidence", type=Path, help="directory of v5 licence evidence named by SHA-256")
+    parser.add_argument("--licence-evidence", type=Path, help="directory of licence evidence named by SHA-256")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--dry-run", action="store_true")
     action.add_argument("--output", type=Path, help="a new directory under an existing staging parent")

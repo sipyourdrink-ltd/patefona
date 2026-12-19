@@ -25,12 +25,14 @@ export function sameCredit(row: RadioNote, c: NoteCredit) {
   return row.credit.length === fields.length && fields.every((value, i) => (value ?? null) === row.credit[i]);
 }
 
-export async function liveRadioNote(c: NoteCredit, scope: string, title: string, status: unknown, reference?: LiteraryReference) {
+export async function liveRadioNote(c: NoteCredit, scope: string, title: string, status: unknown, reference?: LiteraryReference, scheduledRef?: unknown) {
   if (!/^[gc][0-9a-f]{10}$/.test(c.id) || (scope !== "world" && scope !== "eu")) return;
   if (status !== "matched" && status !== "unreviewed") return;
   // Playout derives recording_title with Path(title).stem, even for a slash
   // in a descriptive title. The full unsplit credit must still match below.
   if (typeof c.file !== "string") return;
+  // A basename can be shared by different works. Require the scheduler's ID too.
+  if ((c.file.includes("/") || scheduledRef !== undefined) && scheduledRef !== c.id) return;
   const basename = c.file.slice(c.file.lastIndexOf("/") + 1);
   const dot = basename.lastIndexOf(".");
   const stem = dot > 0 && dot < basename.length - 1 ? basename.slice(0, dot) : basename;

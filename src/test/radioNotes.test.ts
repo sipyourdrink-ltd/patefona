@@ -32,12 +32,22 @@ describe("website radio notes", () => {
     });
     expect(bad.map(([id]) => id)).toEqual([]);
   });
-  it("accepts the playout stem for slashes only under an exact full credit match", async () => {
-    const id = "c07cd5312b9", c = credit(id, pages[0][id]);
-    const title = "MuseScore rendering)";
-    expect(await liveRadioNote(c, "world", title, "unreviewed")).toBeDefined();
-    expect(await liveRadioNote({ ...c, file: "Another work / MuseScore rendering)" }, "world", title, "unreviewed")).toBeUndefined();
-    expect(await liveRadioNote(c, "world", "Other title", "unreviewed")).toBeUndefined();
+  it.each([
+    ["c07cd5312b9", "c2131ab42e6", "MuseScore rendering)"],
+    ["cb72db8bf57", "c446560b44d", "Concertgebouw, Columbia L1771)"],
+  ])("checks both IDs across a shared stem transition starting with %s", async (a, b, title) => {
+    const records = [a, b].map(id => credit(id, pages[parseInt(id[1], 16)][id]));
+    const resolve = (c: NoteCredit, scheduled?: string) => liveRadioNote(c, "eu", title, "unreviewed", undefined, scheduled);
+    const first = await resolve(records[0], a);
+    expect(first).toBeDefined();
+    expect(await resolve(records[0])).toBeUndefined();
+    expect(await resolve(records[0], b)).toBeUndefined();
+    expect(await resolve(records[1], a)).toBeUndefined();
+    expect(await resolve(records[1])).toBeUndefined();
+    const next = await resolve(records[1], b);
+    expect(next).toBeDefined();
+    expect(next?.ru[2]).not.toBe(first?.ru[2]);
+    expect(await resolve({ ...records[0], file: "Another work / " + title }, a)).toBeUndefined();
   });
   it("only recommends a reading for the current identity, stream and explicit status", async () => {
     const id = "cb57482ad7f", c = credit(id, pages[11][id]);

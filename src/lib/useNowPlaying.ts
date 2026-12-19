@@ -303,7 +303,7 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         // Render the new title immediately. A delayed reading must never land on the next track.
         if (!expired && now.radioMusic && credit && now.scope && data.recording_title === now.title &&
             !(data.literary_status === "unreviewed" && data.literary != null)) {
-          void liveRadioNote(credit, now.scope, now.title, data.literary_status, now.literary).then((radioNote) => {
+          void liveRadioNote(credit, now.scope, now.title, data.literary_status, now.literary, data.scheduled_ref).then((radioNote) => {
             if (!expired && radioNote && now.startsAt !== undefined && now.duration &&
                 Date.now() / 1000 < now.startsAt + now.duration) {
               setState((previous) => previous.now === now ? { ...previous, now: { ...now, radioNote } } : previous);

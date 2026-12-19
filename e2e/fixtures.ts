@@ -26,9 +26,14 @@ export const test = base.extend({
       }));
     });
     await page.route(/\/nowplaying[^/]*\.json(?:\?.*)?$/, async (route) => {
+      // Match virtual station time. A reload can discard the requesting document.
+      const t = await page.evaluate(() => Math.floor(Date.now() / 1000)).catch((error) => {
+        if (page.isClosed() || String(error).includes("Execution context was destroyed")) return null;
+        throw error;
+      });
+      if (t === null) return route.abort();
       await route.fulfill({ json: {
-        // Match the browser clock, including tests that simulate a station day boundary.
-        t: await page.evaluate(() => Math.floor(Date.now() / 1000)), d: 843, k: "music", p: "jazz", ref: "c44ec9f2303",
+        t, d: 843, k: "music", p: "jazz", ref: "c44ec9f2303",
         title: "Smoke test orchestra — Pictures at an Exhibition", h: "a".repeat(64),
       } });
     });

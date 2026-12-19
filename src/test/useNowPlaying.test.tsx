@@ -149,7 +149,7 @@ describe("Icecast now-playing fallback", () => {
   ] as const)("refreshes the $channel UTC grid and clears the track after a boundary with statusAvailable=$statusAvailable", async ({ channel, statusAvailable, previous, active, limit }) => {
     vi.setSystemTime(new Date("2026-12-10T07:59:55Z"));
     const { feed } = station(world, "/radio-eu.mp3");
-    feed.primary = { title: "Previous recording", p: previous };
+    feed.primary = { title: "Previous recording", p: previous, scope: channel === "kids" ? "kids" : "eu" };
     const { result } = renderHook(() => useNowPlaying(channel, "en"));
     await poll();
     expect(result.current.now?.title).toBe("Previous recording");
@@ -204,4 +204,23 @@ it("keeps an EMPTY-V programme spanning two published days together, clear of it
   expect(result.current.now?.title).toBe("The same recording");
   await poll(15_000);
   expect(result.current.schedule.map(({ startsAt, program, active }) => [startsAt, program, active])).toEqual(slots);
+});
+
+it("drops another region's reading and clears it on an interstitial or an old feed", async () => {
+  const { feed } = station(world, "/radio-world.mp3");
+  const track = { title: "Montauk Trio", ref: "gbc457f2bad", p: "road", k: "music", scope: "world" };
+  feed.primary = { ...track, scope: "eu" };
+  const { result } = renderHook(() => useNowPlaying("radio", "en"));
+  await poll();
+  expect(result.current.now?.title).toBe("World clean");
+  expect(result.current.now?.radioMusic).toBe(false);
+  feed.primary = track;
+  await poll(15_000);
+  expect(result.current.now?.radioMusic).toBe(true);
+  expect(result.current.now?.book).toBeUndefined();
+  for (const patch of [{ k: "ident" }, { k: "lost" }, { scope: undefined }, { replacement_reason: "hold" }]) {
+    feed.primary = { ...track, ...patch };
+    await poll(15_000);
+    expect(result.current.now?.radioMusic).toBe(false);
+  }
 });

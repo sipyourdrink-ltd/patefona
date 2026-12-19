@@ -33,6 +33,7 @@ HOST_OWNED=(
   --exclude=/data/showcase.json
   --exclude=/data/showcase-*.json
   --exclude=/data/schedule/
+  --exclude=/data/literary/
   --exclude=/data/author-pd-meta.json
   --exclude=/data/book-music-cc0.json
   --exclude=/data/book-music-cc0.csv
@@ -68,7 +69,7 @@ grep -qE 'mixerApi: (null|local \? "http://127\.0\.0\.1:8787/api/mix" : "/api/mi
   || { echo "refusing: site/config.js mixerApi is neither null nor the same-origin /api/mix" >&2; exit 1; }
 # key shape: sk-or-v1- + 64 hex (any sk-or-<ver>- + >=32 chars caught); code naming the bare prefix and short test fakes pass
 KEY='sk-or-[a-z0-9]+-[A-Za-z0-9]{32,}'
-if grep -rIlE "$KEY|MIXER_LLM_API_KEY" "$APP/site" "$APP/radio/station.json" "$APP/radio/playout.py" "$APP/radio/data/catalog.json" >/dev/null 2>&1 \
+if grep -rIlE "$KEY|MIXER_LLM_API_KEY" "$APP/site" "$APP/radio/station.json" "$APP/radio/playout.py" "$APP/radio/literary.py" "$APP/radio/data/catalog.json" >/dev/null 2>&1 \
    || grep -rIlE "$KEY" "$APP/mixer" "$APP/prompts" "$APP/deploy" >/dev/null 2>&1; then
   echo "refusing: key-looking string in the shipped tree" >&2; exit 1
 fi
@@ -110,6 +111,9 @@ if [ -d "$APP/radio/restored/files" ]; then
   [ -f "$APP/radio/restored/restore.json" ] && "${P[@]}" "$APP/radio/restored/restore.json" "$HOST:$DEST/radio/restored/restore.json"
 fi
 [ -f "$APP/radio/station-kids.json" ] && "${P[@]}" "$APP/radio/station-kids.json" "$APP/radio/kids.py" "$HOST:$DEST/radio/"
+# Stage the import before its caller. The reviewed index and site shards
+# travel together under the separate data manifest, never in a code sync.
+"${P[@]}" "$APP/radio/literary.py" "$HOST:$DEST/radio/literary.py"
 # -i lists what changed: single-file bind mounts (nginx.conf) and icecast's config are read only at start
 CHANGED=$("${P[@]}" -i "$APP/radio/station.json" "$APP/radio/playout.py" "$APP/radio/aircheck.py" "$APP/radio/icecast.xml.template" "$HOST:$DEST/radio/")
 "${R[@]}" "$APP/radio/data/schedule/" "$HOST:$DEST/radio/data/schedule/"

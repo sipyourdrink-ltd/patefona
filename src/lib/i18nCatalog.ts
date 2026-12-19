@@ -5,7 +5,6 @@ import type { Lang } from "./usePreferences";
 
 interface CreditFixup {
   artist: string;
-  licence_url: string;
   work_year: number;
   music: string;
 }
@@ -13,7 +12,6 @@ interface CreditFixup {
 export const CREDIT_FIXUPS: Readonly<Partial<Record<string, Readonly<CreditFixup>>>> = {
   c6578d3e4cd: {
     artist: "Rosa Ponselle",
-    licence_url: "https://creativecommons.org/publicdomain/zero/1.0/",
     work_year: 1919,
     music: "Дж. Пуччини, «Мадам Баттерфляй» — «Un bel dì vedremo» — Роза Понсель, 1919",
   },

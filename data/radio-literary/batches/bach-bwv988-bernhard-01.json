@@ -1,0 +1,117 @@
+{
+ "schema_version": 1,
+ "batch_id": "bach-bwv988-bernhard-01",
+ "recording_identities": {
+  "cee1178fc70": "a013e389c16fe9231cd30df49d1d11fd04b7d0c5b32ceff93013775bfff03b82",
+  "c2b9feb62d1": "4a204cc34b0c3b52780b196988efc40051b05ec09805a78681fe90b89eca6270",
+  "cbecdeff112": "337fd8b55a64d49e18ad5c4ca911e0e38ae95a0a0289489c9236b21969d101c9",
+  "cd89cc3fa17": "d12ebd696939e74d7c50daa363d240480add4942b6c8ce2fb45c282d6fa06390",
+  "c4d326ea6cc": "5a90f94bb0827e3a47e5722d8ccfa896f48ef1ca2e01d381099078a32a9136a3",
+  "cbf9f39eb0d": "2c051286c3a0ef3453de52532dcce0401ed8af191e2acac0a9f1ab80035f4c2f",
+  "cd63d929e23": "6eec7a00541cd1f53cc080085ed021a529ebeff72c6aa2e17fefa640d3fce5f3"
+ },
+ "results": [
+  {
+   "group_id": "w-ea95a8d8b9a50cad",
+   "recording_ids": [
+    "cee1178fc70",
+    "c2b9feb62d1",
+    "cbecdeff112",
+    "cd89cc3fa17",
+    "c4d326ea6cc",
+    "cbf9f39eb0d",
+    "cd63d929e23"
+   ],
+   "work_title": "J. S. Bach, Goldberg Variations, BWV 988",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "У Баха тридцать вариаций. У рассказчика одна мысль о Гульде, но с ней он управляется не хуже.",
+   "editorial_en": "Bach wrote thirty variations. The narrator manages quite as many with a single thought about Gould.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations 02 Variatio 1 a 1 Clav.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_02_Variatio_1_a_1_Clav.ogg",
+     "claim": "The file page identifies the variation, the pianist and the CC0 dedication for the audio.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations 03 Variatio 2 a 1 Clav.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_03_Variatio_2_a_1_Clav.ogg",
+     "claim": "The file page identifies the variation, the pianist and the CC0 dedication for the audio.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations 04 Variatio 3 a 1 Clav. Canone all'Unisuono.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_04_Variatio_3_a_1_Clav._Canone_all%27Unisuono.ogg",
+     "claim": "The file page identifies the variation, the pianist and the CC0 dedication for the audio.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations 06 Variatio 5 a 1 ovvero 2 Clav.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_06_Variatio_5_a_1_ovvero_2_Clav.ogg",
+     "claim": "The file page identifies the variation, the pianist and the CC0 dedication for the audio.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations 07 Variatio 6 a 1 Clav. Canone alla Seconda.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_07_Variatio_6_a_1_Clav._Canone_alla_Seconda.ogg",
+     "claim": "The file page identifies the variation, the pianist and the CC0 dedication for the audio.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations 08 Variatio 7 a 1 ovvero 2 Clav.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_08_Variatio_7_a_1_ovvero_2_Clav.ogg",
+     "claim": "The file page identifies the variation, the pianist and the CC0 dedication for the audio.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations 09 Variatio 8 a 2 Clav.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_09_Variatio_8_a_2_Clav.ogg",
+     "claim": "The file page identifies the variation, the pianist and the CC0 dedication for the audio.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import { radioReading } from "../lib/radioReading";
 import { Link } from "react-router-dom";
+import { LiteraryReference } from "./LiteraryReference";
 import type { Prefs } from "../lib/usePreferences";
 import { I18N } from "../lib/i18n-full.ts";
 import type { BroadcastData } from "../lib/useNowPlaying";
@@ -14,7 +15,13 @@ export function WhyPlaying({ prefs, broadcast }: { prefs: Prefs; broadcast: Broa
   else if (prefs.channel === "tv") note = (s.whyNote as Record<string, string>)[now?.grade || ""] || "";
   else if (reading) note = reading.note;
   else if (now && !now.book) note = now.isPressing ? s.whyRadioPressing(now.programme) : s.whyRadioArchive(now.programme);
-  else if (now?.book) note = "";
+  else if (now?.book) note = prefs.lang === "ru"
+    ? "Книга указана в каталоге; точное основание этой связи ещё проверяется."
+    : "The catalogue names this book; the precise basis of the connection is still being checked.";
+  if (prefs.channel === "radio" && now?.literary) note = "";
+  else if (!reading && prefs.channel === "radio" && now?.literaryStatus) note = prefs.lang === "ru"
+    ? "Книжная привязка этой записи ещё проверяется. Подтверждённой связи пока нет."
+    : "This recording's literary reference is still being checked. A connection has not yet been verified.";
   return (
     <section className="why" aria-labelledby="why-heading">
       <h2 className="section-title" id="why-heading">{s.why}</h2>
@@ -22,6 +29,7 @@ export function WhyPlaying({ prefs, broadcast }: { prefs: Prefs; broadcast: Broa
       {now?.chapter && <p className="scene__chapter">{now.chapter}</p>}
       {prefs.channel === "tv" && now?.scene && <blockquote className="scene__quote">{now.scene}</blockquote>}
       {note && <p className="why__note">{note}</p>}
+      {prefs.channel === "radio" && now?.literary && <LiteraryReference reference={now.literary} lang={prefs.lang} />}
       <dl className="why__facts">
         {now?.musicTitle && <div className="why__fact"><dt>{s.whyFactMusic}</dt><dd>{now.musicTitle}</dd></div>}
         {now?.composer && <div className="why__fact"><dt>{s.whyFactComposer}</dt><dd>{now.composer}</dd></div>}

@@ -273,10 +273,12 @@ class ArchiveStore:
                 cred = json.loads(cred_p.read_text(encoding="utf-8"))
                 self.credits = cred.get("credits", [])
                 for c in self.credits:
-                    if c.get("id") == "c6578d3e4cd":
+                    # Only the old bundled row mislabels this Columbia pressing as Callas.
+                    if (c.get("id") == "c6578d3e4cd" and c.get("artist") == "" and c.get("work_year") == 1954
+                            and str(c.get("file")).endswith("Columbia-7340-49571.flac")
+                            and str(c.get("music")).endswith("Мария Каллас, 1954")):
                         c.update({
                             "artist": "Rosa Ponselle",
-                            "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
                             "work_year": 1919,
                             "music": "Дж. Пуччини, «Мадам Баттерфляй» — «Un bel dì vedremo» — Роза Понсель, 1919",
                         })
@@ -440,6 +442,63 @@ def _stream_url_for(stream_key: str) -> dict:
     return by_key.get(stream_key, STREAMS[0])
 
 
+def _current_radio_slot(now: dict, clock: float) -> bool:
+    start, duration = now.get("t"), now.get("d")
+    if any(type(x) not in (int, float) or abs(x) > 1e12 or not math.isfinite(x) for x in (start, duration)):
+        return False
+    return duration > 0 and start - 10 <= clock < start + duration + 10
+
+
+def _radio_literary_reference(now: dict, now_ts: float | None = None) -> dict | None:
+    """Pass reviewed recording-bound evidence through without inventing a quote."""
+    if not _current_radio_slot(now, time.time() if now_ts is None else now_ts):
+        return None
+    value = now.get("literary")
+    kinds = {"work_named", "work_heard", "cycle_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"}
+    if now.get("k") != "music" or now.get("scope") not in ("world", "eu") or now.get("replacement_reason"):
+        return None
+    if now.get("literary_status") != "matched" or not isinstance(value, dict):
+        return None
+    if not isinstance(now.get("ref"), str) or value.get("recording_id") != now["ref"] or value.get("kind") not in kinds:
+        return None
+    kind = value["kind"]
+    if kind == "same_recording" and (value.get("scope") != "recording" or value.get("confidence") != "high"):
+        return None
+    if kind in {"work_heard", "cycle_heard", "comparison"} and value.get("scope") != "composition":
+        return None
+    if not re.fullmatch(r"[a-f0-9]{64}", str(value.get("revision", ""))):
+        return None
+    status = "unresolved" if kind == "unknown" else "editorial" if kind.startswith("editorial_") else "verified"
+    if value.get("evidence_status") != status:
+        return None
+    payload = {"kind": kind, "evidenceStatus": status, "recordingId": now["ref"]}
+    for name, field in (("book", "book_title"), ("author", "author"), ("chapter", "chapter"),
+                        ("basis", "basis"), ("editorialNote", "editorial"), ("uncertainty", "uncertainty")):
+        pair = {lang: value.get(f"{field}_{lang}") for lang in ("ru", "en")}
+        if any(not isinstance(text, str) or len(text) > 900 for text in pair.values()):
+            return None
+        payload[name] = pair
+    sources = value.get("sources")
+    if not isinstance(sources, list) or not 1 <= len(sources) <= 12:
+        return None
+    if kind == "same_recording" and not {"primary", "catalog"} <= {
+        s.get("kind") for s in sources if isinstance(s, dict) and isinstance(s.get("kind"), str)
+    }:
+        return None
+    payload["sources"] = []
+    for source in sources:
+        if not isinstance(source, dict) or not isinstance(source.get("url"), str) or not isinstance(source.get("title"), str):
+            return None
+        try:
+            url = urllib.parse.urlsplit(source["url"])
+            if url.scheme != "https" or not url.netloc or url.username or url.password:
+                return None
+        except ValueError:
+            return None
+        payload["sources"].append({"url": source["url"], "title": source["title"]})
+    return payload
+
+
 def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = None) -> dict:
     STORE.ensure()
     region = "world" if str(args.get("region", "")).lower() == "world" else "eu"
@@ -483,22 +542,31 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
     ice_url = os.environ.get("PATEFONA_ICECAST_STATUS_URL", "https://patefona.com/status-json.xsl")
     radio_title = ""
     np_js = fetcher(np_url)
-    if isinstance(np_js, dict) and np_js.get("title") and np_js.get("scope", region) == region:
+    start = np_js.get("t") if isinstance(np_js, dict) else None
+    # Accept a start-only legacy title for two polls, never as evidence.
+    legacy_start = (type(start) in (int, float) and ts - 30 < start <= ts + 10
+                    and not {"d", "literary", "literary_status"}.intersection(np_js))
+    stale = (isinstance(np_js, dict) and not legacy_start
+             and ("t" in np_js or "d" in np_js or np_js.get("literary_status") == "matched")
+             and not _current_radio_slot(np_js, ts))
+    expired_title = np_js.get("title") if stale else None
+    if isinstance(np_js, dict) and not stale and np_js.get("title") and np_js.get("scope", region) == region:
         radio_title = str(np_js["title"])
     else:
+        np_js = {}  # A different region's JSON must not supply a book or recording ID.
         ice_js = fetcher(ice_url)
         sources = (ice_js or {}).get("icestats", {}).get("source") or []
         if isinstance(sources, dict):
             sources = [sources]
         for mount in (f"/radio-{region}.mp3", f"/radio-{region}-warm.mp3"):
-            picked = next((s for s in sources if s.get("title") and str(s.get("listenurl", "")).endswith(mount)), None)
+            picked = next((s for s in sources if s.get("title") and s["title"] != expired_title and str(s.get("listenurl", "")).endswith(mount)), None)
             if picked:
                 radio_title = str(picked["title"])
                 break
 
-    rec_part, _, book_part = radio_title.partition(" · ")
-    cred = STORE.credit_by_norm.get(STORE.norm_rec(rec_part)) if rec_part else None
-    linked_scene = STORE.scene_by_id.get(cred["scene"]) if cred and isinstance(cred.get("scene"), int) else None
+    rec_part = radio_title.partition(" · ")[0]
+    live_ref = np_js.get("ref") if isinstance(np_js, dict) else None
+    cred = next((row for row in STORE.credits if row.get("id") == live_ref), None) if isinstance(live_ref, str) else STORE.credit_by_norm.get(STORE.norm_rec(rec_part)) if rec_part else None
     radio_payload = {
         "region": region,
         "streamUrl": f"https://patefona.com/radio-{region}-warm.mp3",
@@ -509,10 +577,19 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
         "year": cred.get("work_year") if cred else None,
         "licence": cred.get("licence") if cred else "Public domain / CC",
         "sourceUrl": cred.get("page") if cred else None,
-        "book": (cred.get("book") if cred else book_part) or None,
-        "chapter": linked_scene.get("chapter") if linked_scene else None,
-        "quote": (linked_scene.get("en", {}).get("scene") or linked_scene.get("scene")) if linked_scene else None,
+        "book": None,
+        "chapter": None,
+        "quote": None,
     }
+    reference = _radio_literary_reference(np_js, ts)
+    if reference:
+        radio_payload.update({"book": reference["book"]["en"], "author": reference["author"]["en"],
+                              "chapter": reference["chapter"]["en"] or None, "quote": None,
+                              "grade": reference["kind"], "literaryReference": reference})
+    else:
+        status = np_js.get("literary_status")
+        radio_payload.update({"grade": "unknown",
+                              "literaryStatus": "invalid" if status == "matched" else str(status or "unreviewed")})
 
     # 3. Live EMPTY-V: 1948 video and audio (`tv.patefona.com/tv/now.json`)
     tv_now_url = os.environ.get("PATEFONA_TV_NOW_URL", "https://tv.patefona.com/tv/now.json")
@@ -737,6 +814,28 @@ def tool_setup_device(args: dict) -> dict:
     }
 
 
+def _search_references(site: Path) -> dict:
+    try:
+        data = json.loads((site / "data/literary/index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict) or data.get("schema_version") != 1 or not re.fullmatch(r"[a-f0-9]{64}", str(data.get("revision", ""))):
+        return {}
+    if not all(isinstance(data.get(k), dict) for k in ("works", "credits", "records")):
+        return {}
+    return data
+
+
+def _search_work(index: dict, credit: dict) -> dict:
+    ref = credit.get("id")
+    expected = [credit.get(k) for k in ("file", "artist", "page", "work_year", "label", "catalog_no", "matrix", "music", "composer")]
+    if not index or index["credits"].get(ref) != expected:
+        return {}
+    group = index["records"].get(ref)
+    work = index["works"].get(group) if isinstance(group, str) else None
+    return work if isinstance(work, dict) and work.get("group_id") == group else {}
+
+
 def tool_search_archive(args: dict) -> dict:
     STORE.ensure()
     q_raw = str(args.get("query") or "").strip()
@@ -809,6 +908,7 @@ def tool_search_archive(args: dict) -> dict:
         for _, s in scene_hits[:limit]
     ]
 
+    index = _search_references(STORE.site_dir)
     track_hits = []
     for c in STORE.credits if discs is None else discs:
         if prog_scene_ids is not None and c.get("scene") not in prog_scene_ids:
@@ -820,18 +920,24 @@ def tool_search_archive(args: dict) -> dict:
                     continue
             except ValueError:
                 continue
-        blob = " ".join([str(c.get("music", "")), str(c.get("artist", "")), str(c.get("book", "")), str(c.get("file", ""))]).lower().replace("ё", "е")
+        work = _search_work(index, c)
+        fields = [c.get("music"), c.get("artist"), c.get("file")]
+        fields.extend(work.get(k) for k in ("book_title_ru", "book_title_en", "author_ru", "author_en"))
+        blob = " ".join(str(field) for field in fields if field).lower().replace("ё", "е")
         if tokens and not all(tok in blob for tok in tokens):
             continue
         track_hits.append({
             "id": c.get("id"),
             "music": c.get("music"),
             "artist": str(c.get("artist", "")).splitlines()[0] if c.get("artist") else None,
-            "book": c.get("book"),
+            "book": work.get("book_title_en"),
+            "author": work.get("author_en"),
+            "chapter": work.get("chapter_en"),
+            "grade": work.get("kind", "unknown"),
             "year": c.get("work_year"),
             "licence": c.get("licence"),
             "sourceUrl": c.get("page"),
-            "sceneId": c.get("scene") if isinstance(c.get("scene"), int) else None,
+            "sceneId": None,
         })
         if discs is not None:
             track_hits[-1].update(catalogNo=c.get("catalog_no"), matrix=c.get("matrix"),

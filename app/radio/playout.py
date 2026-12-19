@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import importlib.util
 import json
 import os
 import queue
@@ -46,6 +47,10 @@ STATION = RADIO / "station.json"
 SCHEDULE = RADIO / "data/schedule"
 CATALOG = RADIO / "data/catalog.json"
 NOWPLAYING = RADIO / "data/nowplaying.json"
+_literary_spec = importlib.util.spec_from_file_location("radio_literary", RADIO / "literary.py")
+literary = importlib.util.module_from_spec(_literary_spec)
+_literary_spec.loader.exec_module(literary)
+LITERARY = literary.ReferenceIndex(RADIO / "data/literary.json")
 SECRETS = Path("/private/tmp/ra-icecast/secrets.json")
 RATE, CH, BPS = 44100, 2, 8            # f32le stereo -> 8 bytes per frame: float headroom until the bus limiter
 PCM = "f32le"                           # gain can exceed 0 dBFS per item; only the bus limiter may stop it
@@ -395,14 +400,15 @@ def mastered_meta(ref: str) -> dict:
     return _MASTERED_CACHE[2].get(ref, MASTERED_DEFAULT)
 
 
-def music_src(ref: str, a: dict) -> Path | None:
+def music_src(ref: str, a: dict, *, root: Path | None = None) -> Path | None:
     """Prefer offline mastered audio (mastered/<id>.flac|.ogg), then declicked (restored/files/<id>.flac|.ogg), else catalog src."""
+    root = RADIO if root is None else root
     for sub in ("mastered", "restored/files"):
         for ext in ("flac", "ogg"):
-            r = RADIO / sub / f"{ref}.{ext}"
+            r = root / sub / f"{ref}.{ext}"
             if r.is_file():
                 return r
-    src = RADIO / a["src"] if a.get("src") else None
+    src = root / a["src"] if a.get("src") else None
     return src if src and src.is_file() else None
 
 
@@ -471,13 +477,28 @@ def decoder_cmd(it: dict, off: float, dur: float, catalog: dict, jingles: dict, 
     return base + ["-f", "lavfi", "-i", g] + out
 
 
-def title_of(it: dict, catalog: dict) -> str:
+def literary_of(it: dict, catalog: dict) -> tuple[dict | None, str | None]:
+    if catalog.get("station_mode") == "kids" or it["k"] != "music":
+        return None, None
+    recording = catalog["videos"].get(it["ref"])
+    if not recording or recording.get("kids_display"):
+        return None, None
+    return LITERARY.resolve(it["ref"], recording)
+
+
+def title_of(it: dict, catalog: dict, reference: dict | None = None, reference_status: str | None = None) -> str:
     if it.get("replacement_reason"):
         return "Patefona · Surface noise" if it["ref"] == SURFACE_REF else "Patefona · Silence"
     if it["k"] == "music" and it["ref"] in catalog["videos"]:
         a = catalog["videos"][it["ref"]]
         if a.get("kids_display"):
             return str(a["kids_display"])[:240]
+        if reference is not None or reference_status is not None:
+            try:
+                return literary.attributed_title(a, reference or {"kind": "unknown", "book_title_en": "Reference pending"})
+            except ValueError as error:
+                print(f"  literary title omitted, check attribution: {error}", file=sys.stderr)
+                return literary.recording_only(a)
         # the actual recording (file name on the source), not the scene text, which may name another version
         sc = next((s for s in catalog["scenes"] if s.get("vid") == it["ref"]), {})
         name = Path(a["title"]).stem.replace("_", " ").strip()
@@ -906,7 +927,8 @@ def main(argv=None) -> None:
                 print(f"  catalog reload failed, music withheld: {e}", file=sys.stderr)
             overlap_replacements = carry.recheck(catalog, asrun_scope, catalog_available, dsp)
             rendered, src = render_item(it, catalog, asrun_scope, catalog_available)
-            song = title_of(rendered, catalog)
+            reference, reference_status = literary_of(rendered, catalog)
+            song = title_of(rendered, catalog, reference, reference_status)
             xs = f" x{xin:.2f}/{xout:.2f}" if xin or xout else ""
             print(f"{datetime.fromtimestamp(it['t'], timezone.utc):%H:%M:%S} {rendered['k']:<6} +{off:.0f}s {dur:.0f}s{xs} "
                   f"{song[:80]}", file=sys.stderr)
@@ -915,23 +937,36 @@ def main(argv=None) -> None:
                   "scope": asrun_scope, **rendering_fields(it, rendered)}
             if overlap_replacements:
                 np["overlap_replacements"] = overlap_replacements
-            write_nowplaying(np, extra_path=also_np)
-            if cfg:
-                push_metadata(cfg, song)
+            if reference_status is not None:
+                np["literary_status"] = reference_status
+                np["recording_title"] = Path(catalog["videos"][rendered["ref"]]["title"]).stem.replace("_", " ").strip()
+            if reference is not None:
+                np["literary"] = reference
             need = (f_cut - cursor) * BPS       # written now
             keep = (f_dec - f_cut) * BPS        # the tail: mixed into the next item's head
             dec = Decoder(decoder_cmd(rendered, off, dur, catalog, jingles, dsp, xin, xout, xf,
                                       jingle_lufs=jlufs, scope=asrun_scope, resolved_src=src))
             short = 0
             head = min(len(carry), need)
+            # Announce the item only after the decoder supplies its first buffer.
+            first = dec.read(head or min(CHUNK, need))
+            if not first and need:
+                rendered = {**rendered, "k": "lost", "ref": "silence", "replacement_reason": "decoder_failure"}
+                song = title_of(rendered, catalog)
+                for field in ("literary_status", "literary", "recording_title"):
+                    np.pop(field, None)
+                np.update({"k": "lost", "ref": "silence", "title": song, **rendering_fields(it, rendered)})
+            write_nowplaying(np, extra_path=also_np)
+            if cfg:
+                push_metadata(cfg, song)
             if head:
-                buf = dec.read(head)
+                buf = first
                 short += head - len(buf)
                 encoder.stdin.write(mix(buf, carry.peek(head)))
                 carry.consume(head)
             sent = head
             while sent < need:
-                buf = dec.read(min(CHUNK, need - sent))
+                buf = first if not sent else dec.read(min(CHUNK, need - sent))
                 if not buf:
                     break
                 encoder.stdin.write(buf)
@@ -948,14 +983,6 @@ def main(argv=None) -> None:
             dec.close()
             if short:
                 print(f"  short by {short / BPS / RATE:.1f}s, padding", file=sys.stderr)
-            if short >= need + keep:
-                # The decoder emitted no bytes: do not claim music/noise aired when we padded silence.
-                rendered = {**rendered, "k": "lost", "ref": "silence", "replacement_reason": "decoder_failure"}
-                song = title_of(rendered, catalog)
-                np.update({"k": "lost", "ref": "silence", "title": song, **rendering_fields(it, rendered)})
-                write_nowplaying(np, extra_path=also_np)
-                if cfg:
-                    push_metadata(cfg, song)
             if a.icecast and anchor_wall is not None and wall_start is not None:
                 ts_start = round(max(anchor_wall + written, wall_start - pipe_lead_s), 4)
                 ts_end = round(ts_start + (f_cut - item_cursor) / RATE, 6)

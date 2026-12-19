@@ -24,6 +24,8 @@ function station(source: Source, stream = "/radio.mp3") {
       case "/data/radio-credits.json": return Response.json({ credits: [] });
       case "/data/radio.json": return Response.json({ stream: feed.stream, status: "/status-json.xsl" });
       case "/nowplaying.json":
+      case "/nowplaying-world.json":
+      case "/nowplaying-eu.json":
       case "/nowplaying-kids.json":
         return feed.primary ? Response.json(feed.primary) : new Response(null, { status: 503 });
       case "/status-json.xsl": return feed.statusAvailable
@@ -208,7 +210,7 @@ it("keeps an EMPTY-V programme spanning two published days together, clear of it
 
 it("drops another region's reading and clears it on an interstitial or an old feed", async () => {
   const { feed } = station(world, "/radio-world.mp3");
-  const track = { title: "Montauk Trio", ref: "gbc457f2bad", p: "road", k: "music", scope: "world" };
+  const track = { t: Date.now() / 1000, d: 233, title: "Montauk Trio", ref: "gbc457f2bad", p: "road", k: "music", scope: "world" };
   feed.primary = { ...track, scope: "eu" };
   const { result } = renderHook(() => useNowPlaying("radio", "en"));
   await poll();

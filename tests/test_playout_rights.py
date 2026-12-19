@@ -325,7 +325,8 @@ def test_empty_decoder_is_recorded_as_silence_not_music(monkeypatch, tmp_path):
     assert pcm == b"\0"*(2*p.RATE*p.BPS)
     assert rows[0]["kind"] == "lost" and rows[0]["ref"] == "silence"
     assert rows[0]["replacement_reason"] == "decoder_failure" and rows[0]["short_play"]
-    assert np[-1]["ref"] == "silence"
+    assert len(np) == 1 and np[0]["ref"] == "silence"
+    assert not {"literary", "literary_status", "recording_title"}.intersection(np[-1])
 
 
 @pytest.mark.parametrize("consumed,missing", [(0, 1.0), (.25, .75), (.75, .5)])

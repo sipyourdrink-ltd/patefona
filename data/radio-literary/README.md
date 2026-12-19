@@ -346,3 +346,24 @@ The cumulative manifest afs-native-09.json preserves all prior 62 records.
 Matching catalogue and public-credit corrections restore both performers,
 identify each performed version and include the poet’s writer-death date.
 Loreley is excluded until the two late Liszt variants can be distinguished.
+
+### ESMUC original permission, cumulative release 10
+
+The reviewed v5 subset adds seven instrumental numbers from ESMUC’s 7 April 2018
+Fairy Queen concert. Purcell’s semi-opera adapts Shakespeare’s A Midsummer
+Night’s Dream; each card identifies that whole-play relationship and states
+that the excerpt is instrumental. Historical score openings and exact donor
+FLAC hashes support the movements. The physical performance edition is not
+identified. The alleged Act III Hornpipe is excluded: its recorded opening
+disagrees with the historical Hornpipe and requires separate identification.
+
+The original institutional permission is CC BY-SA 3.0 Unported, attached
+by the contributor to these exact files; it predates their UploadWizard 4.0
+label. The original 2017 permission and public VRT record are retained as
+source evidence. No private VRT correspondence is asserted. Full credits
+name the ensemble, Alba Roca, recordist Marc Urrutia and ESMUC.
+
+The manifest esmuc-native-10.json preserves 65 prior cards and pins the
+prior v4 manifest plus the original institutional grant by SHA-256 in
+licence-evidence. Matching catalogue and public credits use the 3.0 terms.
+All selected audio and territory assignments remain exact.

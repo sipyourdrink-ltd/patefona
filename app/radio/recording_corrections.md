@@ -97,3 +97,7 @@ Two guarded corrections identify La Pianista (piano) and Makemi (soprano with lu
 ### 2026-12-19: seven original Pandora recordings
 
 Seven guarded corrections restore the original EFF Open Audio License 1.0.1, named performers, exact work titles and required attribution/rendition notices. The verified original transfers and selected masters stay unchanged. The six WTC entries use Bach’s 1750 death year; one already had that value and retains it. Original score and performance-version evidence is held separately from credit correction.
+
+### 2026-12-19: twelve original Carnival excerpts
+
+Replace the twelve earlier incomplete-credit correction slots with exact superseding stamps, preserving every other registry row. The original Pandora README now establishes Neal and Nancy O’Doan, Seattle Youth Symphony and Vilem Sokol. Keep Intforce’s trim/re-encode notice and the original EFF OAL1.0.1 grant. Preserve source chronology separately from the1886 composition and1922 first complete score publication. Raw imports and the exact currently corrected catalogue are both guarded; application is idempotent. Selected audio and playback runtime code remain unchanged.

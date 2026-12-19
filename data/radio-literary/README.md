@@ -407,3 +407,11 @@ All eight OAL grants and notices are retained and bound to a fresh native future
 The C-major Prelude follows the original 35-bar reading without the Schwencke interpolation. Source scores and actual recorded openings establish the other movements and original forces. Forkel and Terry provide the limited cycle references. No undocumented modern physical printing is claimed. All 15 OAL recordings are covered by a fresh native future-programme proof for both scopes, with the loaded and frozen prefix preserved.
 
 Strict actual-media staging, exact-head review, green CI and coordinated schedule/metadata activation precede publication. The separately source-reviewed Brahms Quartet is deferred because it has no actual occurrence in this future schedule; it is not counted.
+
+### Twelve approved Carnival excerpts (111 cards)
+
+`releases/carnival-excerpts-111.json` retains all99 previous cards and adds twelve mechanically trimmed and Vorbis re-encoded movement excerpts from the original Pandora PAN116e performance of Saint-Saens’s Carnival of the Animals. Neal and Nancy O’Doan, Seattle Youth Symphony, Vilem Sokol, Pandora and Intforce are credited. The full publisher original and original EFF OAL1.0.1 notice remain linked.
+
+Schema8 is an explicit case-bound opt-in: the independently approved certificate binds all12 recording IDs, exact admission/work objects, selected excerpt and complete donor digests, original1922 score identity, primary publisher credits and two independent contiguous-interval proofs. The composer death remains1921. Every selected file is hashed during staging; no blanket relaxation of the existing author-date or original-master path. All27 OAL tracks require a fresh native two-scope future schedule with zero overlaps. Raw24MB donor and18MB score are retained as source-audit artifacts; the repository carries the small byte-bound review evidence.
+
+Fourteen new focused tests and the existing25 grant/correction regressions passed. Actual-media strict build, independent exact-head review, greenCI and coordinated metadata/schedule readback precede publication.

@@ -1,0 +1,70 @@
+{
+  "first_score_publication": 1922,
+  "law_witnesses": {
+    "EU_consolidated_directive": {
+      "sha256": "8ab3a1652397dc251e554ef054cd8e54a7c850a721a36b49115ed15a6f4d99e9",
+      "url": "https://eur-lex.europa.eu/eli/dir/2006/116/2011-10-31/eng"
+    },
+    "FR_posthumous_publication": {
+      "url": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000006278943",
+      "web_verified": "2026-12-19"
+    },
+    "FR_term": {
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278936",
+      "web_verified": "2026-12-19"
+    },
+    "FR_wartime": {
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278951/2026-10-17",
+      "web_verified": "2026-12-19"
+    },
+    "MX_2026": {
+      "sha256": "8f8ce88cd6687d21cac908839e3f3d85a4a8c7067c36781d861a19b77faed34f",
+      "url": "https://www.wipo.int/wipolex/es/legislation/details/23966"
+    },
+    "US_duration": {
+      "sha256": "6ff3c5612e1cd56469b3eb7d35eba7fd3374843d82744c63ab909225f53b7aef",
+      "url": "https://www.copyright.gov/circs/circ15a.pdf"
+    },
+    "US_restoration": {
+      "sha256": "47bd52068ce0b6a8323b87cbeff806ed957125747d600c7d05ff0de4641a3f3e",
+      "url": "https://www.copyright.gov/title17/92chap1.html#104a"
+    }
+  },
+  "original_score_custody": {
+    "BnF": {
+      "sha256": "3cfd5abfe10ce99d122bbff00e24f8ee2545f06bd56db29bc39c17d42819663a",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+    },
+    "Toronto_1922_plate_scan": {
+      "bytes": 18075170,
+      "front_matter_pages": [
+        11,
+        13,
+        15
+      ],
+      "path": "rights13-native/expiry-cohorts/sources/carnival-toronto-1922-complete-score.pdf",
+      "sha256": "ef4f1a35f4ea70929a3c70ffa0b47766c644101fa343da22c3d697960057d5d2",
+      "url": "https://archive.org/download/31761052133014/31761052133014.pdf"
+    },
+    "UNT": {
+      "sha256": "824891f9073566da4cd839426b1b3eb1cd3c27380e8b278b104892ca2251810d",
+      "url": "https://digital.library.unt.edu/ark:/67531/metadc1457800/"
+    }
+  },
+  "proposed_operating_scope": "world under independently reviewed work-specific historical clearance and the original worldwide OAL recording grant",
+  "quoted_music": {
+    "Fossiles": "Durand’s first-issue front matter lists tunes J’ai du bon tabac, Ah! vous dirai-je maman, Danse macabre, Partant pour la Syrie and Rosina’s aria from Rossini’s Il barbiere di Siviglia. All are already embedded in the historic published score. No sung text is asserted.",
+    "L’Éléphant": "Berlioz, La Damnation de Faust, and Mendelssohn, A Midsummer Night’s Dream incidental music, both cited by Durand in 1922. Berlioz died 1869 and Mendelssohn 1847.",
+    "Tortues": "Offenbach, Orphée aux enfers, 1858, Offenbach died 1880."
+  },
+  "score_inference": "The exact underlying published original versions are supported by the selected movement observations. The Pandora notes do not specify the physical printing used or separately designate wind, string, percussion and recording participants within the credited ensemble.",
+  "terms_review": {
+    "EU": "The lifetime and 70-year author term has elapsed. The 1922 posthumous first issue occurred during the ordinary author term, so the later-first-publication right does not arise from this date.",
+    "France": "Code de la propriété intellectuelle L123-1 and L123-4. Even allowing wartime extensions applicable to historic French works, the relevant term is already elapsed.",
+    "Mexico": "Federal Copyright Law article 29. Both the 100-year post-death rule and the alternative 100-year term counted from the 1922 posthumous issue have elapsed by December 2026.",
+    "US": "1922 published score. Even the 95-year publication maximum had elapsed by 2018. URAA restoration, if it applied, does not extend the remaining otherwise available term."
+  },
+  "work": "Le Carnaval des animaux, R 125",
+  "work_by": "Camille Saint-Saëns",
+  "writer_death": 1921
+}

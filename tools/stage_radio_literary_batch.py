@@ -6,6 +6,7 @@ import argparse
 from datetime import date
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -81,6 +82,16 @@ OAL_PANDORA_AUDIO = "https://www.ibiblio.org/pandora/vorbis/"
 OAL_PANDORA_TERMS = "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
 OAL_PANDORA_TERMS_SHA256 = "68e9a6cfeda3b18dabf0a2d0ef340d6ba13789f438fac11bc3267b3fea8f3fd4"
 OAL_RENDITIONS = "Patefona offers its individual standard and warm radio renditions under this licence."
+CARNIVAL_SCHEMA_VERSION = 8
+CARNIVAL_PROFILE = "pandora-carnival-1922-excerpts"
+CARNIVAL_APPROVED_REVIEW_SHA256 = "410416a41fc35a7954f94d12e5264eb68adf7c7330c45356701b0449c989b47b"
+CARNIVAL_PUBLISHER_CREDITS_URL = "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+CARNIVAL_IDS = {
+    "c0c6eadfe88", "c7b6051a6ee", "c81120f6d9a", "c971129594a",
+    "ca5893c994e", "ca9b676836d", "cc60334f473", "cd39f8698d4",
+    "ce1374a4e92", "ce22ae3580f", "cee74a7913c", "cff52941eb8",
+}
+CARNIVAL_DERIVATION_NOTICE = "Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons)."
 
 MISSING_ARCHIVE_VALUES = {
     "anonymous", "n/a", "na", "none", "none listed", "not available", "not identified",
@@ -195,7 +206,121 @@ def oal_snapshot(ref: str, work: dict, witness: dict, evidence_dir: Path | None)
     return raw
 
 
-def pandora_oal(ref: str, video: dict, work: dict, approval: dict, evidence_dir: Path | None) -> None:
+def carnival_review(manifest: dict, evidence_dir: Path | None) -> tuple[dict, dict, dict]:
+    """Load the approved historical case and its independently bound performance evidence."""
+    if manifest.get("pandora_oal_excerpt_profile") != CARNIVAL_PROFILE:
+        raise ValueError("unknown Pandora OAL excerpt profile")
+    pin = manifest.get("pandora_oal_excerpt_review_sha256")
+    if not isinstance(pin, str) or pin != CARNIVAL_APPROVED_REVIEW_SHA256:
+        raise ValueError("Carnival OAL excerpt case awaits an independent pinned approval")
+    case = pinned(licence_evidence_path(evidence_dir, pin), pin)
+    if (case.get("schema") != "patefona.oal-excerpt-review/1" or case.get("profile") != CARNIVAL_PROFILE
+            or case.get("decision") != "approved" or case.get("scope") != "world"
+            or case.get("writer_death") != 1921 or case.get("first_score_publication") != 1922
+            or not isinstance(case.get("recordings"), dict) or not case["recordings"]
+            or not case["recordings"].keys() <= CARNIVAL_IDS
+            or not re.fullmatch(r"[a-f0-9]{64}", str(case.get("independent_stereo_review_sha256")))):
+        raise ValueError("unapproved or invalid Carnival OAL excerpt case")
+    expiry_sha = case.get("underlying_work_expiry_sha256")
+    if expiry_sha != manifest.get("underlying_work_expiry_sha256"):
+        raise ValueError("wrong independently reviewed Carnival underlying-work evidence")
+    expiry = pinned(licence_evidence_path(evidence_dir, expiry_sha), expiry_sha)
+    if (expiry.get("work_by") != "Camille Saint-Saëns" or expiry.get("writer_death") != 1921
+            or expiry.get("first_score_publication") != 1922):
+        raise ValueError("wrong Carnival composer or published edition")
+    custody = expiry.get("original_score_custody", {})
+    score = custody.get("Toronto_1922_plate_scan", {})
+    complete_score = {key: score.get(key) for key in ("url", "sha256", "bytes")}
+    if (complete_score != case.get("original_score")
+            or not re.fullmatch(r"[a-f0-9]{64}", str(complete_score["sha256"]))
+            or type(complete_score["bytes"]) is not int or complete_score["bytes"] <= 0):
+        raise ValueError("wrong independently reviewed Carnival original score")
+    proof_sha = case.get("binding_receipt_sha256")
+    binding = pinned(licence_evidence_path(evidence_dir, proof_sha), proof_sha)
+    donor = case.get("donor_copy")
+    download = binding.get("source_download", {})
+    if ({key: download.get(key) for key in ("url", "sha1", "sha256", "bytes")} != donor
+            or download.get("status") != 200 or download.get("final_url") != donor["url"]):
+        raise ValueError("Carnival derivation receipt names a different publisher original")
+    stereo_sha = case["independent_stereo_review_sha256"]
+    stereo = pinned(licence_evidence_path(evidence_dir, stereo_sha), stereo_sha)
+    if (stereo.get("decision") != "PASS independent complete stereo interval correspondence"
+            or stereo.get("donor_sha256") != donor["sha256"]):
+        raise ValueError("Carnival independent stereo review names a different publisher original")
+    credits = case.get("publisher_credits_source")
+    if (not isinstance(credits, dict) or credits.keys() != {"url", "sha256", "bytes"}
+            or credits["url"] != CARNIVAL_PUBLISHER_CREDITS_URL or type(credits["bytes"]) is not int
+            or credits["bytes"] <= 0):
+        raise ValueError("missing Carnival publisher credits witness")
+    credits_bytes = licence_evidence_path(evidence_dir, credits["sha256"]).read_bytes()
+    credits_line = b" ".join(credits_bytes.split())
+    if (len(credits_bytes) != credits["bytes"] or hashlib.sha256(credits_bytes).hexdigest() != credits["sha256"]
+            or b"Artists: Neal and Nancy O'Doan" not in credits_line
+            or (b"Pan116e St-Saens,Poulenc,Korsakov,Tufts and Warner. Played with the "
+                b"Seattle Youth Symphony conducted by Vilem Sokol.") not in credits_line):
+        raise ValueError("Carnival publisher credits witness differs from the approved master credits")
+    review_sha = case.get("independent_source_review_sha256")
+    review = pinned(licence_evidence_path(evidence_dir, review_sha), review_sha)
+    if (review.get("schema") != "patefona.independent-source-review/1"
+            or type(review.get("ids")) is not list or sorted(review["ids"]) != sorted(case["recordings"])
+            or review.get("credits_review", {}).get("primary_source") != credits
+            or review.get("rights_review", {}).get("underlying_expiry_sha256") != expiry_sha
+            or review.get("master_review", {}).get("independent_stereo_receipt_sha256") != stereo_sha):
+        raise ValueError("Carnival independent source review does not bind the approved recordings and witnesses")
+    return case, binding, stereo
+
+
+def carnival_selected_copy(ref: str, video: dict, work: dict, approval: dict, case: dict, binding: dict, stereo: dict) -> dict:
+    excerpt = approval.get("pandora_oal_excerpt")
+    certified = case["recordings"].get(ref)
+    if (not isinstance(excerpt, dict) or not isinstance(certified, dict)
+            or approval.get("underlying_work_expiry_sha256") != case["underlying_work_expiry_sha256"]
+            or excerpt.get("binding_receipt_sha256") != case["binding_receipt_sha256"]
+            or excerpt.get("donor_sha256") != case["donor_copy"]["sha256"]):
+        raise ValueError(f"Carnival excerpt is not bound to the approved case and original donor: {ref}")
+    packed = compiler.literary.canonical
+    if (certified.get("approval_sha256") != hashlib.sha256(packed(approval)).hexdigest()
+            or certified.get("work_sha256") != hashlib.sha256(packed(work)).hexdigest()):
+        raise ValueError(f"Carnival excerpt approval or reviewed work changed: {ref}")
+    selected = excerpt.get("selected_copy")
+    observed = binding.get("excerpts", {}).get(ref, {})
+    actual = observed.get("exact_vps", {})
+    if (not isinstance(selected, dict) or selected.keys() != {"url", "sha1", "sha256", "bytes"}
+            or not isinstance(selected["url"], str)
+            or not selected["url"].startswith("https://upload.wikimedia.org/wikipedia/commons/")
+            or not re.fullmatch(r"[a-f0-9]{40}", str(selected["sha1"]))
+            or not re.fullmatch(r"[a-f0-9]{64}", str(selected["sha256"]))
+            or type(selected["bytes"]) is not int or selected["bytes"] <= 0
+            or selected["sha256"] != approval.get("audio_sha256") or selected["sha256"] == case["donor_copy"]["sha256"]
+            or {key: selected[key] for key in ("sha1", "sha256", "bytes")} != {key: actual.get(key) for key in ("sha1", "sha256", "bytes")}
+            or actual.get("path") != video.get("src")):
+        raise ValueError(f"Carnival selected excerpt differs from independently reviewed bytes: {ref}")
+    rate = excerpt.get("sample_rate")
+    start = excerpt.get("source_start_sample")
+    end = excerpt.get("source_end_sample")
+    measure = observed.get("pcm_proof", {})
+    times = [measure.get(key) for key in ("donor_in_seconds", "donor_out_seconds", "excerpt_seconds")]
+    duration = float(binding["source_format"]["format"]["duration"])
+    if (rate != 8000 or type(rate) is not int or type(start) is not int or type(end) is not int
+            or not math.isfinite(duration) or not 0 <= start < end <= round(rate * duration)
+            or not all(type(t) in (int, float) and math.isfinite(t) for t in times)
+            or [start, end, end - start] != [round(rate * t) for t in times]):
+        raise ValueError(f"Carnival excerpt interval differs from the pinned contiguous donor binding: {ref}")
+    independent = stereo.get("rows", {}).get(ref, {})
+    if (independent.get("donor_sha256") != case["donor_copy"]["sha256"]
+            or independent.get("selected_sha256") != selected["sha256"]
+            or independent.get("source_samples") != [start, end] or independent.get("sample_rate") != rate
+            or independent.get("samples") != end - start):
+        raise ValueError(f"Carnival excerpt differs from the independent stereo interval review: {ref}")
+    if (excerpt.get("contributor") != "Intforce"
+            or excerpt.get("operations") != ["trim to movement", "re-encode as Ogg Vorbis"]
+            or not isinstance(approval.get("credit"), str) or CARNIVAL_DERIVATION_NOTICE not in approval["credit"]):
+        raise ValueError(f"missing Carnival excerpt contributor or changes notice: {ref}")
+    return selected
+
+
+def pandora_oal(ref: str, video: dict, work: dict, approval: dict, evidence_dir: Path | None, *,
+                excerpt_case: tuple[dict, dict, dict] | None = None) -> dict:
     grant = approval.get("pandora_oal")
     if (not isinstance(grant, dict) or grant.keys() != {"declaration", "terms", "issuer", "edition", "score", "copy"}
             or approval.get("licence_url") != OAL_PANDORA_TERMS or video.get("licence_url") != OAL_PANDORA_TERMS):
@@ -225,17 +350,25 @@ def pandora_oal(ref: str, video: dict, work: dict, approval: dict, evidence_dir:
             or not re.fullmatch(r"[a-f0-9]{40}", str(copy["sha1"]))
             or not re.fullmatch(r"[a-f0-9]{64}", str(copy["sha256"]))
             or type(copy["bytes"]) is not int or copy["bytes"] <= 0
-            or approval.get("audio_sha256") != copy["sha256"]):
+            or (excerpt_case is None and approval.get("audio_sha256") != copy["sha256"])):
         raise ValueError(f"Pandora original audio does not match its issue listing or approval: {ref}")
+    selected_copy = copy
+    if excerpt_case is not None:
+        case, binding, stereo = excerpt_case
+        if copy != case["donor_copy"]:
+            raise ValueError(f"Carnival publisher donor differs from independently reviewed bytes: {ref}")
+        selected_copy = carnival_selected_copy(ref, video, work, approval, case, binding, stereo)
     notice, credit = video.get("oal_notice"), approval.get("credit")
     died = video.get("max_writer_died")
     if (not isinstance(credit, str) or not credit.startswith("(O) ") or OAL_1 not in credit
             or not isinstance(video.get("artist"), str) or not video["artist"].strip() or video["artist"] not in credit
             or approval.get("arrangement") != "composer_original"
-            or type(died) is not int or not 0 < died <= 1900 or approval.get("last_writer_death") != died
+            or type(died) is not int or approval.get("last_writer_death") != died
+            or (not 0 < died <= 1900 if excerpt_case is None else died != 1921)
             or notice != {"original": copy["url"], "credit": credit, "renditions": OAL_RENDITIONS}
             or not compiler.literary.attributed_title(video, work).endswith(" · credits / attribution · " + credit + " " + OAL_RENDITIONS)):
         raise ValueError(f"missing original author, score, copy or standard/warm OAL terms: {ref}")
+    return selected_copy
 
 
 def oal_schedule(manifest: dict, candidates: set[str], evidence_dir: Path | None) -> None:
@@ -320,11 +453,22 @@ def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: 
 def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
           archive_evidence: Path | None = None, licence_evidence: Path | None = None) -> dict:
     version = manifest.get("schema_version")
-    if type(version) is not int or version not in (1, 2, 3, 4, 5, 6) or manifest.get("mode") != "reviewed_subset":
-        raise ValueError("expected reviewed_subset manifest v1 through v6")
+    if (type(version) is not int or version not in (1, 2, 3, 4, 5, 6, CARNIVAL_SCHEMA_VERSION)
+            or manifest.get("mode") != "reviewed_subset"):
+        raise ValueError("expected reviewed_subset manifest v1 through v6 or the explicit Carnival v8 case")
     allowed = manifest["recordings"]
     if not isinstance(allowed, dict) or not allowed:
         raise ValueError("empty or invalid release allowlist")
+    excerpt_refs = {ref for ref, approval in allowed.items() if isinstance(approval, dict)
+                    and ("pandora_oal_excerpt" in approval or "underlying_work_expiry_sha256" in approval)}
+    excerpt_case = None
+    if version == CARNIVAL_SCHEMA_VERSION:
+        if not excerpt_refs:
+            raise ValueError("Carnival excerpt profile requires an approved excerpt")
+        excerpt_case = carnival_review(manifest, licence_evidence)
+    elif excerpt_refs or any(key in manifest for key in ("pandora_oal_excerpt_profile", "pandora_oal_excerpt_review_sha256",
+                                                          "underlying_work_expiry_sha256")):
+        raise ValueError("the Pandora OAL excerpt requires the explicit Carnival v8 case")
     catalog = pinned(catalog_path, manifest["catalog_sha256"])
     batches = load_batches(manifest, batch_path)
     index = compiler.compile_subsets(catalog, batches, set(allowed))
@@ -343,7 +487,7 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
             if (type(inherited_version) is not int or inherited_version not in (2, 3, 4)
                     or previous.get("mode") != "reviewed_subset" or not isinstance(inherited, dict)):
                 raise ValueError("invalid previously reviewed manifest")
-    if version == 6:
+    if version >= 6:
         eligible_licences += (OAL_1,)
         oal_candidates = {ref for ref in allowed if catalog["videos"][ref].get("licence") == OAL_1}
         if oal_candidates:
@@ -353,6 +497,8 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
         work = index["works"][index["records"][ref]["group_id"]]
         sources = {s["url"] for s in work["sources"] if s["kind"] == "catalog"}
         licence = video.get("licence")
+        if ref in excerpt_refs and licence != OAL_1:
+            raise ValueError(f"Carnival excerpt requires the original Pandora OAL grant: {ref}")
         if (not isinstance(approval, dict) or approval.get("licence") != licence
                 or not video.get("licence_url") or video.get("kids_display")
                 or approval.get("rights_source") != video.get("page") or video.get("page") not in sources):
@@ -362,8 +508,10 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
             continue
         if licence not in eligible_licences or video.get("rights_scope") != "world":
             raise ValueError(f"missing or mismatched recording rights: {ref}")
+        oal_copy = None
         if licence == OAL_1:
-            pandora_oal(ref, video, work, approval, licence_evidence)
+            oal_copy = pandora_oal(ref, video, work, approval, licence_evidence,
+                                   excerpt_case=excerpt_case if ref in excerpt_refs else None)
         elif version >= 5 and licence != "CC0":
             if licence == BY_SA_4 and "original_grant" not in approval and inherited.get(ref) == approval:
                 attributed_original(ref, video, work, approval, inherited_version)
@@ -378,11 +526,10 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
                 or (version >= 5 and selected.resolve() != root / video["src"])):
             raise ValueError(f"expected reviewed original audio: {ref}")
         require_audio_digest(ref, selected, approval.get("audio_sha256"))
-        if licence == OAL_1:
-            original = approval["pandora_oal"]["copy"]
+        if oal_copy is not None:
             with selected.open("rb") as stream:
-                if selected.stat().st_size != original["bytes"] or hashlib.file_digest(stream, "sha1").hexdigest() != original["sha1"]:
-                    raise ValueError(f"Pandora publisher binary does not match the selected audio: {ref}")
+                if selected.stat().st_size != oal_copy["bytes"] or hashlib.file_digest(stream, "sha1").hexdigest() != oal_copy["sha1"]:
+                    raise ValueError(f"Pandora {'excerpt' if ref in excerpt_refs else 'publisher'} binary does not match the selected audio: {ref}")
     return index
 
 

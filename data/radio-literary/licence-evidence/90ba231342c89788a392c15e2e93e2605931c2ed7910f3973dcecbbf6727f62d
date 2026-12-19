@@ -1,0 +1,199 @@
+{
+  "decision": "PASS independent complete stereo interval correspondence",
+  "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+  "method": "Root decoded donor and exact selected files independently to stereo8kHz; checked both separate channel correlations over complete interval and consecutive non-silent2s windows using pinned source offsets. This verifies performance derivation, not binary equality of reencoded files.",
+  "rows": {
+    "c0c6eadfe88": {
+      "checked_windows": 67,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9885008256596086,
+      "sample_rate": 8000,
+      "samples": 1071822,
+      "selected_sha256": "2a15c3d4c275eac4b86fc23aeae481076ea28c89930cd0b91cd99558b02c583e",
+      "source_samples": [
+        5576307,
+        6648129
+      ],
+      "stereo_channel_full_correlations": [
+        0.997074574572163,
+        0.9969915251334296
+      ]
+    },
+    "c7b6051a6ee": {
+      "checked_windows": 90,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.958210432210021,
+      "sample_rate": 8000,
+      "samples": 1447846,
+      "selected_sha256": "9bff619fb1ee8adebd7057d8d46963d1edb9699ae0d7ec273dbd633f99915fd6",
+      "source_samples": [
+        8536364,
+        9984210
+      ],
+      "stereo_channel_full_correlations": [
+        0.9857516469581242,
+        0.9844975566264151
+      ]
+    },
+    "c81120f6d9a": {
+      "checked_windows": 23,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9835063873120397,
+      "sample_rate": 8000,
+      "samples": 375897,
+      "selected_sha256": "4efbde0b2e455fd6b972c1e9640ff15f6d97e27cccf5a3da5f3e719863bc1095",
+      "source_samples": [
+        5184354,
+        5560251
+      ],
+      "stereo_channel_full_correlations": [
+        0.997435906008278,
+        0.9969505514728404
+      ]
+    },
+    "c971129594a": {
+      "checked_windows": 24,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9142785512267944,
+      "sample_rate": 8000,
+      "samples": 391988,
+      "selected_sha256": "10c6fec40964fba810c6da79c5cb9c8bb71aff40423db522fe97420e662feddb",
+      "source_samples": [
+        1176242,
+        1568230
+      ],
+      "stereo_channel_full_correlations": [
+        0.9575226082075667,
+        0.965935638174839
+      ]
+    },
+    "ca5893c994e": {
+      "checked_windows": 43,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9803071181126958,
+      "sample_rate": 8000,
+      "samples": 687810,
+      "selected_sha256": "ba46609209d70fb831fb787a3cea923c1d67809948eea9209f28a0dd74b4bdbb",
+      "source_samples": [
+        7216263,
+        7904073
+      ],
+      "stereo_channel_full_correlations": [
+        0.9899699607457993,
+        0.990615929054139
+      ]
+    },
+    "ca9b676836d": {
+      "checked_windows": 61,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9932030668599483,
+      "sample_rate": 8000,
+      "samples": 983911,
+      "selected_sha256": "2b1c0d9e71a4568bce89153332d7bd467ef477bb16718235e04c8f61b6129e7e",
+      "source_samples": [
+        1840216,
+        2824127
+      ],
+      "stereo_channel_full_correlations": [
+        0.9956574739791233,
+        0.9961498098806403
+      ]
+    },
+    "cc60334f473": {
+      "checked_windows": 38,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9756430173686621,
+      "sample_rate": 8000,
+      "samples": 607887,
+      "selected_sha256": "d4295e8be0d28d43eb0580decd8ffcbe5af56b11052f93d2fde0d73ec454bf2a",
+      "source_samples": [
+        7904247,
+        8512134
+      ],
+      "stereo_channel_full_correlations": [
+        0.9867865562938285,
+        0.9891499537858391
+      ]
+    },
+    "cd39f8698d4": {
+      "checked_windows": 56,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9856038364560094,
+      "sample_rate": 8000,
+      "samples": 903767,
+      "selected_sha256": "7427f73f4daf89785e33e29be5a294008bdfd2b4ad983f77952fc0469bb82b69",
+      "source_samples": [
+        10040343,
+        10944110
+      ],
+      "stereo_channel_full_correlations": [
+        0.992746981150443,
+        0.9939540098896192
+      ]
+    },
+    "ce1374a4e92": {
+      "checked_windows": 74,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9936868512585603,
+      "sample_rate": 8000,
+      "samples": 1184043,
+      "selected_sha256": "0f52601bf88e629f22e0c9307808939814efbaa192d9839b7701d7afea040c2e",
+      "source_samples": [
+        4000299,
+        5184342
+      ],
+      "stereo_channel_full_correlations": [
+        0.9978842484224806,
+        0.9979857408730535
+      ]
+    },
+    "ce22ae3580f": {
+      "checked_windows": 27,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9686589939267872,
+      "sample_rate": 8000,
+      "samples": 432042,
+      "selected_sha256": "0cb67cc416d65cd2f92bacff5a3152865028fe8414dd97bbbaeb396a2414391a",
+      "source_samples": [
+        3552247,
+        3984289
+      ],
+      "stereo_channel_full_correlations": [
+        0.9880473099242115,
+        0.990054089895017
+      ]
+    },
+    "cee74a7913c": {
+      "checked_windows": 44,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9896918001304402,
+      "sample_rate": 8000,
+      "samples": 696030,
+      "selected_sha256": "62496797766847f4f1bd0354d13a2ad88ed130d89068f36e34f8fc302190c382",
+      "source_samples": [
+        2848218,
+        3544248
+      ],
+      "stereo_channel_full_correlations": [
+        0.9954252936109708,
+        0.9957457456813682
+      ]
+    },
+    "cff52941eb8": {
+      "checked_windows": 34,
+      "donor_sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+      "minimum_non_silent_stereo_2s_correlation": 0.9629883298536278,
+      "sample_rate": 8000,
+      "samples": 536021,
+      "selected_sha256": "f9392f435b0eb31759a1010eb7d77e553931d67c962bc6918e8eff98be8e88bb",
+      "source_samples": [
+        6664208,
+        7200229
+      ],
+      "stereo_channel_full_correlations": [
+        0.986949886222447,
+        0.9893419296896847
+      ]
+    }
+  }
+}

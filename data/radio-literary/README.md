@@ -130,6 +130,32 @@ Unlisted recordings keep the unverified fallback. The receipt reports
 Each release replaces the whole previous set. Carry forward still-approved
 members in the next reviewed batch if they should remain visible.
 
+### Cumulative release 02
+
+This release retains the seven approved recordings and adds 31. Thirteen
+more recordings belong to the cycle in Bernhard. Eighteen pair Bach with a
+passage naming the composer in Goncharov, Proust or Tolstoy. No passage
+identifies Ishizaka's recording. Each new note has its own recording source.
+
+For a cumulative manifest, pass the directory to `--batch`. Only the named
+components are read. The manifest pins each file and the canonical JSON map
+of component names to digests. Each component must still pass its own
+membership and identity checks. The allowlist must equal their disjoint union.
+
+```sh
+set -- --catalog "$RADIO/data/catalog.json" --radio-root "$RADIO" \
+  --manifest data/radio-literary/releases/bach-ishizaka-02.json \
+  --manifest-sha256 75e9cb61496270c948f537bb2170d9dee89babe6e5156aefa44d6de878f7bac7 \
+  --batch data/radio-literary/batches
+python3 tools/stage_radio_literary_batch.py "$@" --dry-run
+python3 tools/stage_radio_literary_batch.py "$@" --output "$STAGE"
+python3 tools/stage_radio_literary_batch.py "$@" --verify "$STAGE"
+```
+
+On an already compatible installation, swap only the verified metadata pair.
+Keep the previous pair for rollback. Playout reads the replacement between
+tracks. Confirm that the search index, shards and radio agree on the revision.
+
 ## Activation and recovery
 
 For either release mode, stage and verify the entire metadata revision first, then

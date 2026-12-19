@@ -31,9 +31,14 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
 
 def compile_subset(catalog: dict, batch: dict, allowlist: set[str]) -> dict:
     """A reviewed release covers exactly its nonempty, currently playable set."""
+    return compile_subsets(catalog, [batch], allowlist)
+
+
+def compile_subsets(catalog: dict, batches: list[dict], allowlist: set[str]) -> dict:
+    """Compile the exact union, checking each batch's own identities."""
     if not allowlist:
         raise ValueError("empty release allowlist")
-    return _compile(catalog, [batch], preview=False, subset=allowlist)
+    return _compile(catalog, batches, preview=False, subset=allowlist)
 
 
 def _compile(catalog: dict, batches: list[dict], *, preview: bool, subset: set[str] | None) -> dict:

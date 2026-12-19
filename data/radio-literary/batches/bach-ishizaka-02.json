@@ -1,0 +1,1461 @@
+{
+ "schema_version": 1,
+ "batch_id": "bach-ishizaka-02",
+ "recording_identities": {
+  "c3970b308ee": "80ae716bf06e5312b0f5ee54e0da7d4d93f410339c17de7335949e0c948bcfd8",
+  "c024e5ddc98": "a3451247e98f8b4ebb0cbf616066ea8d8d3a958d430a9371b0b51112d37b46cd",
+  "c7967b41399": "59fb79e1fc081292df6d20943c10f5b4bc2d37f2c0d37c833e43e94c2f745ad5",
+  "c2afa45eaff": "06875d7530fe560547ba754df29f70cbcf0a9daeec1620989fec723f95157d5a",
+  "cd9255cfe83": "5b27ac907c3fbbf9f060cb35530baa66e8b8a2e79a9619877df7086e424bfa5e",
+  "c6aa7f1f013": "1bf7bfd23e72eea6965157a52b13ecdb389e2dff4b860ae0d28357ef33b51bba",
+  "c3e42497268": "90478ec2a1356912a729ad4cbb751c4428a9b3e1732d97cc7bae01044892dd62",
+  "caf811ee69b": "677379a904bc4e948a0ab4e10818d1fc272700122b0aa96bfa52be08d0a12037",
+  "ce5bad315f0": "d8acb6b3aa55b43dd34929548b4f866adb96bb2ecf1a7abf6974db841c0c59a1",
+  "ceeedf92d8d": "c8ff1fb78baeb6b1ada3967b16431aa3bec8b70ab079784d74048b0c5ed521dc",
+  "cab1534d48d": "cb6d7e3ab8748f6abe1587a1244c3a44e160bb1ed9a30a53c920c876edabd399",
+  "c6839f1f79c": "661c0cb8ee9dd013b04f0165b290c9b62cc29bb8a7d2e6384c79b98dc39488c8",
+  "c384984b211": "99f7f77d25580393dcc1cb856d6625a6f07b6a043ff9cda0ca4341ea48e28dc3",
+  "c0d4cc70629": "32e3e4ea45fe9627554c7c14e9039c0bdf2acd8f4b086aa130fe432fa9863d2b",
+  "c47c08db695": "52d860a2c92a706ff4908f35af4dc3ba12ec4bb3a96e7a0d8b5e5ed3eae25584",
+  "c2bf5d4cddb": "35d97a01dbd6b88bff1b4fae699e9a027aacd4e23f2d7ca4c8ce19e1a49e924f",
+  "c2da4c3503b": "3db0798a8c0972c89da17f70034b0e7295f002423448413423048e337075d3b5",
+  "cf8cc8cb993": "bc1d984d5ef0c09742c05bf29b1f7e8be42698a0efa8452c34c682d6146100ea",
+  "c0d89a3a395": "5af51059c667fdb03d4352d5fa986b07d9ad92f729fbbe7f4e8557c40f08e312",
+  "c54884424b2": "1da0b0956dda6d4e4bdaac16c35c0909636cf129a9147d1536bcde6c0a1ac487",
+  "ca50023708c": "542d4237d55e2f8445624df32305befc9714a7113781772db3bea7b67e25b008",
+  "c373a295358": "53f9be29b3826aa82bfd502b6b08d47709cb96a445a3cf8851b7bd04a4b41d12",
+  "c59ecb8b88c": "b07afacc7a41c6ec42d01968cdd8cd37601a2e06e7a777787fbf2ae680cfd3be",
+  "c083e592230": "210a2d5bd9a2a90ba3c52f244575e1ec51ace0d10ef3a7aae2f9be2fdfc9a8bb",
+  "cf52900c44f": "a5c69ae4be6054e1dd60a06148460685c0349bbb1395ba869fad3896470e075d",
+  "c8afa24bd04": "1847122d909e9e326ea47e7341e6e9b23c6a8c0e9a1ae2edf3ac6d20c5926704",
+  "c22562299bf": "10a968e59175ddf29311ac3c0444a9576a3515e819ef8d4cca437d718e134fa0",
+  "ccf1c65a8d5": "165210f99ce55d8ff3796be58fb6a3380ac6f67c3ab8713babc90182d0b80372",
+  "c4ba3ab8e0a": "6961b3e9efa2d31f70397e2ad87dadd685070e1518000bf12295136f5954b936",
+  "cfb4234af5b": "0ada8884c8396b6595aa8a5d4271b3a108f60bced053969a26111ba9be5466b7",
+  "c5f1db31fc4": "0eff88ebe03fab84f43e165c42a5925c7255db34190cf305ad7023706d020f11"
+ },
+ "results": [
+  {
+   "group_id": "w-39d8e478dd1bfd37",
+   "recording_ids": [
+    "c3970b308ee"
+   ],
+   "work_title": "Goldberg Variations BWV 988 05 Variatio 4 a 1 Clav",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "В четвёртой вариации Бах меняет рисунок. Рассказчик тоже пробует сменить тему. Опять Гульд.",
+   "editorial_en": "Bach changes the pattern in Variation Four. The narrator tries a change of subject. Gould again.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations BWV 988 05 Variatio 4 a 1 Clav.flac",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_05_Variatio_4_a_1_Clav.flac",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-38802e6cf60704e4",
+   "recording_ids": [
+    "c024e5ddc98"
+   ],
+   "work_title": "Goldberg Variations BWV 988 06 Variatio 5 a 1 ovvero 2 Clav",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "Пятая вариация успевает сбегать туда и обратно. Рассказчик всё ещё в Зальцбурге.",
+   "editorial_en": "Variation Five has time to get there and back. The narrator is still in Salzburg.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations BWV 988 06 Variatio 5 a 1 ovvero 2 Clav.flac",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_06_Variatio_5_a_1_ovvero_2_Clav.flac",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-50b3c0a115e66328",
+   "recording_ids": [
+    "c7967b41399"
+   ],
+   "work_title": "Goldberg Variations BWV 988 07 Variatio 6 a 1 Clav. Canone alla Seconda",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "В шестой вариации второй голос послушно следует за первым. С Гульдом у его товарищей это выходило хуже.",
+   "editorial_en": "In Variation Six one voice duly follows the other. Gould’s friends had a harder time keeping up.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Goldberg Variations BWV 988 07 Variatio 6 a 1 Clav. Canone alla Seconda.flac",
+     "url": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_07_Variatio_6_a_1_Clav._Canone_alla_Seconda.flac",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Иван Гончаров",
+   "author_en": "Ivan Goncharov",
+   "book_title_ru": "Обломов",
+   "book_title_en": "Oblomov",
+   "chapter_ru": "Часть I, глава II. Визит Волкова, перевод Ч. Дж. Хогарта",
+   "chapter_en": "Part I, chapter II. Volkov’s visit, translated by C. J. Hogarth",
+   "basis_ru": "В английском переводе Хогарта Волков перечисляет Обломову темы светских бесед об искусстве. Среди прочих имён мелькает Бах. Обломов зевает.",
+   "basis_en": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Ivan Goncharov, Oblomov · C. J. Hogarth, Project Gutenberg 54700",
+     "url": "https://www.gutenberg.org/cache/epub/54700/pg54700-images.html#link2H_4_0004",
+     "claim": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 01 Prelude No. 1 in C major, BWV 846.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_01_Prelude_No._1_in_C_major,_BWV_846.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-56592e22754afefc",
+   "recording_ids": [
+    "c2afa45eaff"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 01 Prelude No. 1 in C major, BWV 846",
+   "editorial_ru": "Волкову за утро надо обежать полгорода. До-мажорная прелюдия обходится одной клавиатурой.",
+   "editorial_en": "Volkov has half the city to get round in a morning. The C major prelude manages with one keyboard."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Иван Гончаров",
+   "author_en": "Ivan Goncharov",
+   "book_title_ru": "Обломов",
+   "book_title_en": "Oblomov",
+   "chapter_ru": "Часть I, глава II. Визит Волкова, перевод Ч. Дж. Хогарта",
+   "chapter_en": "Part I, chapter II. Volkov’s visit, translated by C. J. Hogarth",
+   "basis_ru": "В английском переводе Хогарта Волков перечисляет Обломову темы светских бесед об искусстве. Среди прочих имён мелькает Бах. Обломов зевает.",
+   "basis_en": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Ivan Goncharov, Oblomov · C. J. Hogarth, Project Gutenberg 54700",
+     "url": "https://www.gutenberg.org/cache/epub/54700/pg54700-images.html#link2H_4_0004",
+     "claim": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 02 Fugue No. 1 in C major, BWV 846.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_02_Fugue_No._1_in_C_major,_BWV_846.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-93e210067d228408",
+   "recording_ids": [
+    "cd9255cfe83"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 02 Fugue No. 1 in C major, BWV 846",
+   "editorial_ru": "Один голос уже начал, другой вступает следом. Если бы визиты принимали по правилам фуги, Обломов так бы и не встал.",
+   "editorial_en": "One voice starts, another comes in after it. If callers observed the rules of fugue, Oblomov would never get up."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Марсель Пруст",
+   "author_en": "Marcel Proust",
+   "book_title_ru": "По направлению к Свану",
+   "book_title_en": "Swann’s Way",
+   "chapter_ru": "Любовь Свана. Дом в Байройте",
+   "chapter_en": "Swann in Love. The house in Bayreuth",
+   "basis_ru": "Думая о планах Одетты снять дом в Байройте, Сван досадует, что она не отличит Баха от Клаписсона.",
+   "basis_en": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Marcel Proust, Swann’s Way · C. K. Scott Moncrieff, Project Gutenberg 7178",
+     "url": "https://www.gutenberg.org/cache/epub/7178/pg7178-images.html#link2H_4_0003",
+     "claim": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 03 Prelude No. 2 in C minor, BWV 847.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_03_Prelude_No._2_in_C_minor,_BWV_847.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-8de19b4d1e01e5c3",
+   "recording_ids": [
+    "c6aa7f1f013"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 03 Prelude No. 2 in C minor, BWV 847",
+   "editorial_ru": "За дом в Байройте надо платить. За прелюдию до минор Свану можно выставить счёт на две минуты ревности.",
+   "editorial_en": "A house in Bayreuth costs money. For the C minor prelude, bill Swann two minutes of jealousy."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Марсель Пруст",
+   "author_en": "Marcel Proust",
+   "book_title_ru": "По направлению к Свану",
+   "book_title_en": "Swann’s Way",
+   "chapter_ru": "Любовь Свана. Дом в Байройте",
+   "chapter_en": "Swann in Love. The house in Bayreuth",
+   "basis_ru": "Думая о планах Одетты снять дом в Байройте, Сван досадует, что она не отличит Баха от Клаписсона.",
+   "basis_en": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Marcel Proust, Swann’s Way · C. K. Scott Moncrieff, Project Gutenberg 7178",
+     "url": "https://www.gutenberg.org/cache/epub/7178/pg7178-images.html#link2H_4_0003",
+     "claim": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 04 Fugue No. 2 in C minor, BWV 847.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_04_Fugue_No._2_in_C_minor,_BWV_847.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-c429a25478b8fd66",
+   "recording_ids": [
+    "c3e42497268"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 04 Fugue No. 2 in C minor, BWV 847",
+   "editorial_ru": "Фуга до минор устроена на редкость удобно для ревнивца. За одним голосом можно следить, не упуская из виду двух других.",
+   "editorial_en": "The C minor fugue is ideal for a jealous man. He can follow one voice while keeping an eye on the other two."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Лев Толстой",
+   "author_en": "Leo Tolstoy",
+   "book_title_ru": "Анна Каренина",
+   "book_title_en": "Anna Karenina",
+   "chapter_ru": "Часть VII, глава V. Левин на концерте",
+   "chapter_en": "Part VII, chapter 5. Levin at the concert",
+   "basis_ru": "В программе концерта, на который пришёл Левин, указан новый квартет памяти Баха. Сам Левин старается не смотреть на белый галстук дирижёра.",
+   "basis_en": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Leo Tolstoy, Anna Karenina · Constance Garnett, Project Gutenberg 1399",
+     "url": "https://www.gutenberg.org/cache/epub/1399/pg1399-images.html",
+     "claim": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 05 Prelude No. 3 in C-sharp major, BWV 848.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_05_Prelude_No._3_in_C-sharp_major,_BWV_848.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-a36ca20240e6b571",
+   "recording_ids": [
+    "caf811ee69b"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 05 Prelude No. 3 in C-sharp major, BWV 848",
+   "editorial_ru": "В до-диез мажоре семь диезов. Левину для полного сосредоточения мешает один белый галстук.",
+   "editorial_en": "C-sharp major has seven sharps. All it takes to distract Levin is one white tie."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Лев Толстой",
+   "author_en": "Leo Tolstoy",
+   "book_title_ru": "Анна Каренина",
+   "book_title_en": "Anna Karenina",
+   "chapter_ru": "Часть VII, глава V. Левин на концерте",
+   "chapter_en": "Part VII, chapter 5. Levin at the concert",
+   "basis_ru": "В программе концерта, на который пришёл Левин, указан новый квартет памяти Баха. Сам Левин старается не смотреть на белый галстук дирижёра.",
+   "basis_en": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Leo Tolstoy, Anna Karenina · Constance Garnett, Project Gutenberg 1399",
+     "url": "https://www.gutenberg.org/cache/epub/1399/pg1399-images.html",
+     "claim": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 06 Fugue No. 3 in C-sharp major, BWV 848.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_06_Fugue_No._3_in_C-sharp_major,_BWV_848.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-c8f7915220479dc2",
+   "recording_ids": [
+    "ce5bad315f0"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 06 Fugue No. 3 in C-sharp major, BWV 848",
+   "editorial_ru": "Стоило Левину отвести глаза от дирижёра, как в фуге обнаружилось сразу несколько предметов для наблюдения.",
+   "editorial_en": "Once Levin looks away from the conductor, a fugue offers him several things to follow at once."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Иван Гончаров",
+   "author_en": "Ivan Goncharov",
+   "book_title_ru": "Обломов",
+   "book_title_en": "Oblomov",
+   "chapter_ru": "Часть I, глава II. Визит Волкова, перевод Ч. Дж. Хогарта",
+   "chapter_en": "Part I, chapter II. Volkov’s visit, translated by C. J. Hogarth",
+   "basis_ru": "В английском переводе Хогарта Волков перечисляет Обломову темы светских бесед об искусстве. Среди прочих имён мелькает Бах. Обломов зевает.",
+   "basis_en": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Ivan Goncharov, Oblomov · C. J. Hogarth, Project Gutenberg 54700",
+     "url": "https://www.gutenberg.org/cache/epub/54700/pg54700-images.html#link2H_4_0004",
+     "claim": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 07 Prelude No. 4 in C-sharp minor, BWV 849.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_07_Prelude_No._4_in_C-sharp_minor,_BWV_849.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-9497f45fb4bacc1f",
+   "recording_ids": [
+    "ceeedf92d8d"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 07 Prelude No. 4 in C-sharp minor, BWV 849",
+   "editorial_ru": "До-диез минор годится для весьма серьёзного визита. Обломов просил бы поручить его прелюдии.",
+   "editorial_en": "C-sharp minor is just the key for a solemn call. Oblomov would send the prelude in his place."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Иван Гончаров",
+   "author_en": "Ivan Goncharov",
+   "book_title_ru": "Обломов",
+   "book_title_en": "Oblomov",
+   "chapter_ru": "Часть I, глава II. Визит Волкова, перевод Ч. Дж. Хогарта",
+   "chapter_en": "Part I, chapter II. Volkov’s visit, translated by C. J. Hogarth",
+   "basis_ru": "В английском переводе Хогарта Волков перечисляет Обломову темы светских бесед об искусстве. Среди прочих имён мелькает Бах. Обломов зевает.",
+   "basis_en": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Ivan Goncharov, Oblomov · C. J. Hogarth, Project Gutenberg 54700",
+     "url": "https://www.gutenberg.org/cache/epub/54700/pg54700-images.html#link2H_4_0004",
+     "claim": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 08 Fugue No. 4 in C-sharp minor, BWV 849.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_08_Fugue_No._4_in_C-sharp_minor,_BWV_849.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-4ac7d8bab2dc5d8a",
+   "recording_ids": [
+    "cab1534d48d"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 08 Fugue No. 4 in C-sharp minor, BWV 849",
+   "editorial_ru": "В пятиголосной фуге все пять голосов помещаются за одним роялем. Волкову для такого общества понадобилось бы пять адресов.",
+   "editorial_en": "Five voices in this fugue fit at a single piano. Volkov would need five addresses."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Марсель Пруст",
+   "author_en": "Marcel Proust",
+   "book_title_ru": "По направлению к Свану",
+   "book_title_en": "Swann’s Way",
+   "chapter_ru": "Любовь Свана. Дом в Байройте",
+   "chapter_en": "Swann in Love. The house in Bayreuth",
+   "basis_ru": "Думая о планах Одетты снять дом в Байройте, Сван досадует, что она не отличит Баха от Клаписсона.",
+   "basis_en": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Marcel Proust, Swann’s Way · C. K. Scott Moncrieff, Project Gutenberg 7178",
+     "url": "https://www.gutenberg.org/cache/epub/7178/pg7178-images.html#link2H_4_0003",
+     "claim": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 09 Prelude No. 5 in D major, BWV 850.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_09_Prelude_No._5_in_D_major,_BWV_850.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-924a964cb29b6d62",
+   "recording_ids": [
+    "c6839f1f79c"
+   ],
+   "work_title": "Kimiko Ishizaka - Bach - Well-Tempered Clavier, Book 1 - 09 Prelude No. 5 in D major, BWV 850",
+   "editorial_ru": "Ре-мажорная прелюдия даёт Свану минуту передышки. Он, пожалуй, потратит её на составление ответа Одетте.",
+   "editorial_en": "The D major prelude gives Swann a moment’s rest. He’ll probably spend it drafting a reply to Odette."
+  },
+  {
+   "group_id": "w-ed6f44a91c34baed",
+   "recording_ids": [
+    "c384984b211"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 01 Aria",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "Ария только начинает знакомство. Рассказчик уже знает, чем опасно знакомиться с Гульдом.",
+   "editorial_en": "The aria is just making introductions. The narrator already knows the hazards of meeting Gould.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 01 Aria.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_01_Aria.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-531231d9fec330a6",
+   "recording_ids": [
+    "c0d4cc70629"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 02 Variatio 1 a 1 Clav",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "После арии первая вариация берётся за дело с такой решимостью, какой хватило бы на три пианистические карьеры.",
+   "editorial_en": "After the aria, the first variation sets to work with enough resolve for three careers at the piano.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 02 Variatio 1 a 1 Clav.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_02_Variatio_1_a_1_Clav.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-8b98ddc517483a55",
+   "recording_ids": [
+    "c47c08db695"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 03 Variatio 2 a 1 Clav",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "У Баха вторая вариация. У рассказчика вторая попытка подумать о ком-нибудь, кроме Гульда.",
+   "editorial_en": "Bach is on his second variation. The narrator is on his second attempt to think of someone besides Gould.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 03 Variatio 2 a 1 Clav.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_03_Variatio_2_a_1_Clav.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-6948972de204ea98",
+   "recording_ids": [
+    "c2bf5d4cddb"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 04 Variatio 3 a 1 Clav. Canone all Unisuono",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "Третья вариация — канон в унисон. У троих пианистов Бернхарда с унисоном как раз затруднения.",
+   "editorial_en": "Variation Three is a canon at the unison. Unison is precisely what Bernhard’s three pianists find difficult.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 04 Variatio 3 a 1 Clav. Canone all Unisuono.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_04_Variatio_3_a_1_Clav._Canone_all_Unisuono.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-649a543b595d6ad0",
+   "recording_ids": [
+    "c2da4c3503b"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 05 Variatio 4 a 1 Clav",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "У четвёртой вариации есть последняя тактовая черта. У воспоминаний о Гульде такой роскоши нет.",
+   "editorial_en": "Variation Four has a final bar line. Memories of Gould enjoy no such luxury.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 05 Variatio 4 a 1 Clav.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_05_Variatio_4_a_1_Clav.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-2207c9a4473cc904",
+   "recording_ids": [
+    "cf8cc8cb993"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 06 Variatio 5 a 1 ovvero 2 Clav",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "Пятой вариации тесно на одном месте. Рассказчику, судя по всему, и одной мысли о Гульде хватает на целую прогулку.",
+   "editorial_en": "Variation Five can’t sit still. A single thought of Gould will keep the narrator walking for miles.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 06 Variatio 5 a 1 ovvero 2 Clav.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_06_Variatio_5_a_1_ovvero_2_Clav.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-c402ee581a0845a4",
+   "recording_ids": [
+    "c0d89a3a395"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 07 Variatio 6 a 1 Clav. Canone alla Seconda",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "В этом каноне голоса разделяет секунда. Пианистам Бернхарда расстояние до Гульда измерить труднее.",
+   "editorial_en": "A second separates the voices in this canon. The distance between Bernhard’s pianists and Gould is harder to measure.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 07 Variatio 6 a 1 Clav. Canone alla Seconda.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_07_Variatio_6_a_1_Clav._Canone_alla_Seconda.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-bcbea2e3b4cda670",
+   "recording_ids": [
+    "c54884424b2"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 08 Variatio 7 a 1 ovvero 2 Clav",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "В седьмой вариации Бах предлагает темп жиги. Рассказчик тем временем опять идёт по собственным следам.",
+   "editorial_en": "For Variation Seven Bach suggests the pace of a gigue. The narrator is busy retracing his steps.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 08 Variatio 7 a 1 ovvero 2 Clav.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_08_Variatio_7_a_1_ovvero_2_Clav.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-1e8d5d95af6c7dfc",
+   "recording_ids": [
+    "ca50023708c"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 09 Variatio 8 a 2 Clav",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "Восьмая вариация меняет направление куда охотнее, чем рассказчик меняет мнение о Гульде.",
+   "editorial_en": "Variation Eight changes direction far more readily than the narrator changes his mind about Gould.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 09 Variatio 8 a 2 Clav.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_09_Variatio_8_a_2_Clav.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-d45295a9602b1950",
+   "recording_ids": [
+    "c373a295358"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 11 Variatio 10 a 1 Clav. Fughetta",
+   "kind": "cycle_heard",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Томас Бернхард",
+   "author_en": "Thomas Bernhard",
+   "book_title_ru": "Пропащий",
+   "book_title_en": "The Loser",
+   "chapter_ru": "Начало романа, воспоминание о Зальцбургском фестивале",
+   "chapter_en": "Opening pages, the recollection of the Salzburg Festival",
+   "basis_ru": "Рассказчик вспоминает, как Гленн Гульд разучивал «Гольдберг-вариации» Баха и позднее сыграл их в Зальцбурге. В эфире за роялем Кимико Исидзака.",
+   "basis_en": "The narrator recalls Glenn Gould practising Bach’s Goldberg Variations and later playing them in Salzburg. Here the pianist is Kimiko Ishizaka.",
+   "editorial_ru": "Бах счёл нужным назвать десятую вариацию маленькой фугой. Бернхард на месте Баха едва ли согласился бы на слово «маленькая».",
+   "editorial_en": "Bach called Variation Ten a little fugue. Bernhard might have taken issue with the word “little”.",
+   "uncertainty_ru": "В отрывке назван цикл. Номер вариации не указан. Запись Исидзаки вышла в 2012 году.",
+   "uncertainty_en": "The passage identifies the cycle without specifying a variation. Ishizaka’s recording was released in 2012.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Thomas Bernhard, The Loser · Vintage, 2010 · ISBN 9780307773463",
+     "url": "https://penguinrandomhousehighereducation.com/book/?isbn=9780307773463#book-excerpt",
+     "claim": "The narrator recalls Glenn Gould practising the Goldberg Variations and later playing the work at the Salzburg Festival.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Open Goldberg Variations · BWV 988",
+     "url": "https://opengoldbergvariations.org/",
+     "claim": "The project identifies Bach’s work and Kimiko Ishizaka’s public domain piano recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "publisher",
+     "title": "Kimiko Ishizaka · Open Goldberg Variations · 28 May 2012",
+     "url": "https://kimikoishizaka.bandcamp.com/album/j-s-bach-open-goldberg-variations-bwv-988-piano",
+     "claim": "The pianist’s release credits the performer, composer and production team.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach- -Open- Goldberg Variations, BWV 988 (Piano) - 11 Variatio 10 a 1 Clav. Fughetta.mp3",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_11_Variatio_10_a_1_Clav._Fughetta.mp3",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Лев Толстой",
+   "author_en": "Leo Tolstoy",
+   "book_title_ru": "Анна Каренина",
+   "book_title_en": "Anna Karenina",
+   "chapter_ru": "Часть VII, глава V. Левин на концерте",
+   "chapter_en": "Part VII, chapter 5. Levin at the concert",
+   "basis_ru": "В программе концерта, на который пришёл Левин, указан новый квартет памяти Баха. Сам Левин старается не смотреть на белый галстук дирижёра.",
+   "basis_en": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Leo Tolstoy, Anna Karenina · Constance Garnett, Project Gutenberg 1399",
+     "url": "https://www.gutenberg.org/cache/epub/1399/pg1399-images.html",
+     "claim": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 01 Contrapunctus 1.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_01_Contrapunctus_1.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-dab5a460769b3b6d",
+   "recording_ids": [
+    "c59ecb8b88c"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 01 Contrapunctus 1",
+   "editorial_ru": "Левин пришёл составить собственное мнение. Первый контрапункт предоставляет ему одну тему и несколько собеседников.",
+   "editorial_en": "Levin came to form his own opinion. The first counterpoint offers him one subject and several people to discuss it with."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Марсель Пруст",
+   "author_en": "Marcel Proust",
+   "book_title_ru": "По направлению к Свану",
+   "book_title_en": "Swann’s Way",
+   "chapter_ru": "Любовь Свана. Дом в Байройте",
+   "chapter_en": "Swann in Love. The house in Bayreuth",
+   "basis_ru": "Думая о планах Одетты снять дом в Байройте, Сван досадует, что она не отличит Баха от Клаписсона.",
+   "basis_en": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Marcel Proust, Swann’s Way · C. K. Scott Moncrieff, Project Gutenberg 7178",
+     "url": "https://www.gutenberg.org/cache/epub/7178/pg7178-images.html#link2H_4_0003",
+     "claim": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 02 Contrapunctus 2.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_02_Contrapunctus_2.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-036eaa8c09b2ddf6",
+   "recording_ids": [
+    "c083e592230"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 02 Contrapunctus 2",
+   "editorial_ru": "Сван проверяет музыкальный слух Одетты заочно. Второй контрапункт мы бы дали послушать и экзаменатору.",
+   "editorial_en": "Swann tests Odette’s ear in her absence. We’d play the second counterpoint for the examiner too."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Иван Гончаров",
+   "author_en": "Ivan Goncharov",
+   "book_title_ru": "Обломов",
+   "book_title_en": "Oblomov",
+   "chapter_ru": "Часть I, глава II. Визит Волкова, перевод Ч. Дж. Хогарта",
+   "chapter_en": "Part I, chapter II. Volkov’s visit, translated by C. J. Hogarth",
+   "basis_ru": "В английском переводе Хогарта Волков перечисляет Обломову темы светских бесед об искусстве. Среди прочих имён мелькает Бах. Обломов зевает.",
+   "basis_en": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Ivan Goncharov, Oblomov · C. J. Hogarth, Project Gutenberg 54700",
+     "url": "https://www.gutenberg.org/cache/epub/54700/pg54700-images.html#link2H_4_0004",
+     "claim": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 03 Contrapunctus 3.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_03_Contrapunctus_3.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-dc8e5ff6fd16fbf4",
+   "recording_ids": [
+    "cf52900c44f"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 03 Contrapunctus 3",
+   "editorial_ru": "В третьем контрапункте тема переворачивается. Для Обломова это, пожалуй, самое подходящее движение с утра.",
+   "editorial_en": "In the third counterpoint the subject turns over. Oblomov might approve of that much exercise in the morning."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Лев Толстой",
+   "author_en": "Leo Tolstoy",
+   "book_title_ru": "Анна Каренина",
+   "book_title_en": "Anna Karenina",
+   "chapter_ru": "Часть VII, глава V. Левин на концерте",
+   "chapter_en": "Part VII, chapter 5. Levin at the concert",
+   "basis_ru": "В программе концерта, на который пришёл Левин, указан новый квартет памяти Баха. Сам Левин старается не смотреть на белый галстук дирижёра.",
+   "basis_en": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Leo Tolstoy, Anna Karenina · Constance Garnett, Project Gutenberg 1399",
+     "url": "https://www.gutenberg.org/cache/epub/1399/pg1399-images.html",
+     "claim": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 04 Contrapunctus 4.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_04_Contrapunctus_4.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-3f9293747a55bb71",
+   "recording_ids": [
+    "c8afa24bd04"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 04 Contrapunctus 4",
+   "editorial_ru": "В четвёртом контрапункте можно слушать, как тема встаёт с ног на голову. Смотреть при этом на дирижёра необязательно.",
+   "editorial_en": "In the fourth counterpoint the subject turns upside down. Watching the conductor is optional."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Марсель Пруст",
+   "author_en": "Marcel Proust",
+   "book_title_ru": "По направлению к Свану",
+   "book_title_en": "Swann’s Way",
+   "chapter_ru": "Любовь Свана. Дом в Байройте",
+   "chapter_en": "Swann in Love. The house in Bayreuth",
+   "basis_ru": "Думая о планах Одетты снять дом в Байройте, Сван досадует, что она не отличит Баха от Клаписсона.",
+   "basis_en": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Marcel Proust, Swann’s Way · C. K. Scott Moncrieff, Project Gutenberg 7178",
+     "url": "https://www.gutenberg.org/cache/epub/7178/pg7178-images.html#link2H_4_0003",
+     "claim": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 05 Contrapunctus 5.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_05_Contrapunctus_5.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-e025d5c8d5f950aa",
+   "recording_ids": [
+    "c22562299bf"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 05 Contrapunctus 5",
+   "editorial_ru": "Свану довольно двух фамилий, чтобы вынести приговор. Пятый контрапункт даёт высказаться всем голосам.",
+   "editorial_en": "Swann needs two surnames to reach a verdict. The fifth counterpoint gives every voice a hearing."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Иван Гончаров",
+   "author_en": "Ivan Goncharov",
+   "book_title_ru": "Обломов",
+   "book_title_en": "Oblomov",
+   "chapter_ru": "Часть I, глава II. Визит Волкова, перевод Ч. Дж. Хогарта",
+   "chapter_en": "Part I, chapter II. Volkov’s visit, translated by C. J. Hogarth",
+   "basis_ru": "В английском переводе Хогарта Волков перечисляет Обломову темы светских бесед об искусстве. Среди прочих имён мелькает Бах. Обломов зевает.",
+   "basis_en": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Ivan Goncharov, Oblomov · C. J. Hogarth, Project Gutenberg 54700",
+     "url": "https://www.gutenberg.org/cache/epub/54700/pg54700-images.html#link2H_4_0004",
+     "claim": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 06 Contrapunctus 6 a 4 in Stylo Francese.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_06_Contrapunctus_6_a_4_in_Stylo_Francese.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-1d9cb84c04a6619c",
+   "recording_ids": [
+    "ccf1c65a8d5"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 06 Contrapunctus 6 a 4 in Stylo Francese",
+   "editorial_ru": "У шестого контрапункта французский стиль. Волков с таким рекомендационным письмом прошёл бы в любую гостиную.",
+   "editorial_en": "The sixth counterpoint comes in the French style. With a reference like that Volkov could enter any drawing room."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Лев Толстой",
+   "author_en": "Leo Tolstoy",
+   "book_title_ru": "Анна Каренина",
+   "book_title_en": "Anna Karenina",
+   "chapter_ru": "Часть VII, глава V. Левин на концерте",
+   "chapter_en": "Part VII, chapter 5. Levin at the concert",
+   "basis_ru": "В программе концерта, на который пришёл Левин, указан новый квартет памяти Баха. Сам Левин старается не смотреть на белый галстук дирижёра.",
+   "basis_en": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Leo Tolstoy, Anna Karenina · Constance Garnett, Project Gutenberg 1399",
+     "url": "https://www.gutenberg.org/cache/epub/1399/pg1399-images.html",
+     "claim": "The programme at Levin’s concert includes a new quartet dedicated to the memory of Bach. Levin tries to keep his eyes off the conductor in the white tie.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 07 Contrapunctus 7 a 4 Per Augmentationem.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_07_Contrapunctus_7_a_4_Per_Augmentationem.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-e1a6f063acddbd04",
+   "recording_ids": [
+    "c4ba3ab8e0a"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 07 Contrapunctus 7 a 4 Per Augmentationem",
+   "editorial_ru": "Седьмой контрапункт растягивает и сокращает тему. Левин, вероятно, хотел бы проделать то же с программой концерта.",
+   "editorial_en": "The seventh counterpoint stretches and shrinks its subject. Levin might like to do the same to the concert programme."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Марсель Пруст",
+   "author_en": "Marcel Proust",
+   "book_title_ru": "По направлению к Свану",
+   "book_title_en": "Swann’s Way",
+   "chapter_ru": "Любовь Свана. Дом в Байройте",
+   "chapter_en": "Swann in Love. The house in Bayreuth",
+   "basis_ru": "Думая о планах Одетты снять дом в Байройте, Сван досадует, что она не отличит Баха от Клаписсона.",
+   "basis_en": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Marcel Proust, Swann’s Way · C. K. Scott Moncrieff, Project Gutenberg 7178",
+     "url": "https://www.gutenberg.org/cache/epub/7178/pg7178-images.html#link2H_4_0003",
+     "claim": "Thinking of Odette’s plans to rent a house in Bayreuth, Swann reflects bitterly that she cannot tell Bach from Clapisson.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 08 Contrapunctus 8 a 3.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_08_Contrapunctus_8_a_3.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-142c65b2d8a7fccf",
+   "recording_ids": [
+    "cfb4234af5b"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 08 Contrapunctus 8 a 3",
+   "editorial_ru": "Восьмой контрапункт написан на три голоса. Между Сваном и Одеттой третьим, как водится, устраивается подозрение.",
+   "editorial_en": "The eighth counterpoint is in three voices. Between Swann and Odette, suspicion takes its usual seat as the third."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Иван Гончаров",
+   "author_en": "Ivan Goncharov",
+   "book_title_ru": "Обломов",
+   "book_title_en": "Oblomov",
+   "chapter_ru": "Часть I, глава II. Визит Волкова, перевод Ч. Дж. Хогарта",
+   "chapter_en": "Part I, chapter II. Volkov’s visit, translated by C. J. Hogarth",
+   "basis_ru": "В английском переводе Хогарта Волков перечисляет Обломову темы светских бесед об искусстве. Среди прочих имён мелькает Бах. Обломов зевает.",
+   "basis_en": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+   "uncertainty_ru": "В тексте назван композитор. Пьесу в исполнении Кимико Исидзаки подобрала редакция. В проверенном отрывке она не указана.",
+   "uncertainty_en": "The passage names the composer. This piece, performed by Kimiko Ishizaka, is an editorial choice. It is not identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Ivan Goncharov, Oblomov · C. J. Hogarth, Project Gutenberg 54700",
+     "url": "https://www.gutenberg.org/cache/epub/54700/pg54700-images.html#link2H_4_0004",
+     "claim": "In Hogarth’s English translation Volkov lists topics for drawing-room conversation about the arts. Bach is one of the names he drops. Oblomov yawns.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 09 Contrapunctus 9 a 4 Alla Duodecima.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_09_Contrapunctus_9_a_4_Alla_Duodecima.ogg",
+     "claim": "The file page credits J. S. Bach and Kimiko Ishizaka and identifies the audio as CC0.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-dba9eb167ac7b545",
+   "recording_ids": [
+    "c5f1db31fc4"
+   ],
+   "work_title": "Kimiko Ishizaka - J.S. Bach, The Art of Fugue, BWV 1080 - 09 Contrapunctus 9 a 4 Alla Duodecima",
+   "editorial_ru": "Девятый контрапункт сводит вместе две темы. Волкову бы так свести два визита в один, да и то Обломов отказался бы.",
+   "editorial_en": "The ninth counterpoint brings two subjects together. If Volkov could combine two visits into one, Oblomov would still decline."
+  }
+ ]
+}

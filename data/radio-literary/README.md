@@ -314,3 +314,19 @@ credits and cumulative runtime/site metadata together. Playout refreshes
 literary metadata between tracks. A running MCP process can retain older
 cached catalogue credits; verify this surface separately without restarting
 the mixer as part of this metadata release.
+
+### Chopin and Liszt, cumulative release 08
+
+This v4 subset preserves all 60 published references and adds the original
+CC BY-SA 4.0 performances of Chopin’s Opus 25 No 1 by eldüendesüarez and
+Liszt’s Consolation No 3 by Benedict Kramer, recorded by Tobias Lohner.
+Huneker names the exact compositions: Chopin chapter VI, and the November
+1883 Liszt letter quoted in Franz Liszt chapter VIII, page 394. These are
+composition references; neither passage describes these modern recordings.
+
+The Chopin correction preserves its exact predecessor stamp and renders the
+full work number and performer credit. The Liszt correction distinguishes
+the pianist and recordist from the composer. Publish the cumulative index
+from chopin-liszt-native-08.json with matching corrected catalogue and public
+credits. Rebuilding from original imports and from the preceding corrected
+catalogue must converge on identical metadata, including provenance.

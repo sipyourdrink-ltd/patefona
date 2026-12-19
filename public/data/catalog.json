@@ -1,5 +1,5 @@
 {
- "inputs_sha256": "d6eea09bdd4eeec52b12a18e5a366acb921cd3779856d08892f3de8d780ec572",
+ "inputs_sha256": "8f7994e51f6a069f600465e7c21b1bec6b1a9a077adc33ae0ded87b1cca17190",
  "playlists": [
   {
    "about": "«Двенадцать стульев»",
@@ -2582,7 +2582,7 @@
   },
   {
    "author": "Хармс",
-   "book": "",
+   "book": "«Елизавета Бам»",
    "chapter": "",
    "grade": "quoted",
    "id": 106,
@@ -2590,11 +2590,14 @@
    "rec": 1901,
    "scene": "«Елизавета Бам» (1927). Ремарка: «Мамаша поёт под музыку: Вот вспыхнуло утро, румянятся воды…»",
    "vid": "EJhVLZwcAkA",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Elizaveta Bam”"
+   }
   },
   {
    "author": "Хармс",
-   "book": "",
+   "book": "«Дедка за репку»",
    "chapter": "",
    "grade": "named",
    "id": 107,
@@ -2602,11 +2605,14 @@
    "rec": 1905,
    "scene": "«Дедка за репку» (балет). Под американца с фордиком на верёвочке играет «Yankee Doodle»",
    "vid": "8ykTPYaV480",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Grandpa and the Turnip”"
+   }
   },
   {
    "author": "Хармс",
-   "book": "",
+   "book": "«Дедка за репку»",
    "chapter": "",
    "grade": "named",
    "id": 108,
@@ -2614,11 +2620,14 @@
    "rec": null,
    "scene": "«Дедка за репку». Выходит Англия: «Музыка громко играет „At the long way to the…“»",
    "vid": "XVM-tFAdADg",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Grandpa and the Turnip”"
+   }
   },
   {
    "author": "Хармс",
-   "book": "",
+   "book": "«Дедка за репку»",
    "chapter": "",
    "grade": "named",
    "id": 109,
@@ -2626,11 +2635,14 @@
    "rec": 1679,
    "scene": "«Дедка за репку». …а под толстого немца с пивом — «Ach mein lieber Augustin!»",
    "vid": "UvTaYOJyYMw",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Grandpa and the Turnip”"
+   }
   },
   {
    "author": "Хармс",
-   "book": "",
+   "book": "«Рыцарь»",
    "chapter": "",
    "grade": "likely",
    "id": 110,
@@ -2638,11 +2650,14 @@
    "rec": null,
    "scene": "«Рыцарь». Алексей Алексеевич сочиняет революционную песню: «На баррикады мы все пойдём! За свободу мы все покалечимся и умрём!»",
    "vid": "JpfsIE9BT7s",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Knight”"
+   }
   },
   {
    "author": "Хармс",
-   "book": "",
+   "book": "«Исторический эпизод»",
    "chapter": "",
    "grade": "named",
    "id": 111,
@@ -2650,11 +2665,14 @@
    "rec": null,
    "scene": "«Исторический эпизод» (1939). Иван Сусанин, который положил жизнь за царя «и было впоследствии воспето в опере Глинки»",
    "vid": "yr_kHTP6PfQ",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“A Historical Episode”"
+   }
   },
   {
    "author": "Хармс",
-   "book": "",
+   "book": "«Концерт Эмиля Гиллельса в клубе писателей 19 февраля 1939 года»",
    "chapter": "",
    "grade": "named",
    "id": 112,
@@ -2662,7 +2680,10 @@
    "rec": 1939,
    "scene": "«Концерт Эмиля Гиллельса в клубе писателей 19 февраля 1939 года». Хармс-рецензент о Шопене и Листе",
    "vid": "6jh-GxZNbB0",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Emil Gilels’s Concert at the Writers’ Club, 19 February 1939”"
+   }
   },
   {
    "author": "Оруэлл",
@@ -2739,7 +2760,7 @@
   },
   {
    "author": "Воннегут",
-   "book": "",
+   "book": "«Бойня номер пять»",
    "chapter": "",
    "grade": "named",
    "id": 119,
@@ -2747,11 +2768,14 @@
    "rec": null,
    "scene": "«Бойня номер пять», гл. 1. «My name is Yon Yonson, I work in Wisconsin…» — бесконечная песенка, которой автор описывает свою книгу",
    "vid": "RrftHxqP1M0",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Slaughterhouse-Five”"
+   }
   },
   {
    "author": "Воннегут",
-   "book": "",
+   "book": "«Бойня номер пять»",
    "chapter": "",
    "grade": "named",
    "id": 120,
@@ -2759,11 +2783,14 @@
    "rec": 1923,
    "scene": "«Бойня номер пять», гл. 8. Годовщина свадьбы Билли: квартет «Фебз» поёт «That Old Gang of Mine» — и Билли накрывает Дрезденом",
    "vid": "JX016FvXO6Q",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Slaughterhouse-Five”"
+   }
   },
   {
    "author": "Воннегут",
-   "book": "",
+   "book": "«Колыбель для кошки»",
    "chapter": "",
    "grade": "adaptation",
    "id": 121,
@@ -2771,7 +2798,10 @@
    "rec": null,
    "scene": "«Колыбель для кошки». Калипсо Боконона",
    "vid": "yfoLDtn4XKM",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Cat’s Cradle”"
+   }
   },
   {
    "author": "Бёрджесс",
@@ -2896,8 +2926,8 @@
    "year": null
   },
   {
-   "author": "Азимов · Шекли · Лем",
-   "book": "",
+   "author": "Азимов",
+   "book": "«Основание и Империя»",
    "chapter": "",
    "grade": "association",
    "id": 132,
@@ -2905,11 +2935,14 @@
    "rec": null,
    "scene": "Азимов, «Основание и Империя». Шут Магнифико играет на «визи-соноре»; так Мул и ломает волю людей",
    "vid": "pSzTPGlNa5U",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Foundation and Empire”"
+   }
   },
   {
-   "author": "Азимов · Шекли · Лем",
-   "book": "",
+   "author": "Шекли",
+   "book": "«В стране чистых красок»",
    "chapter": "",
    "grade": "adaptation",
    "id": 133,
@@ -2917,11 +2950,14 @@
    "rec": null,
    "scene": "Шекли, «В стране чистых красок». Повесть начитал Пит Синфилд под музыку Брайана Ино (1979)",
    "vid": "RmWmb4Ee2Wk",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“In a Land of Clear Colours”"
+   }
   },
   {
-   "author": "Азимов · Шекли · Лем",
-   "book": "",
+   "author": "Лем",
+   "book": "«Глас Господа»",
    "chapter": "",
    "grade": "cameo",
    "id": 134,
@@ -2929,11 +2965,14 @@
    "rec": 1907,
    "scene": "Лем, «Глас Господа» (1968). Название проекта — «His Master's Voice», как у граммофонной марки с собакой Ниппером",
    "vid": "udJmZXobWiU",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“His Master’s Voice”"
+   }
   },
   {
-   "author": "Азимов · Шекли · Лем",
-   "book": "",
+   "author": "Лем",
+   "book": "«Солярис»",
    "chapter": "",
    "grade": "adaptation",
    "id": 135,
@@ -2941,11 +2980,14 @@
    "rec": null,
    "scene": "Лем, «Солярис» — фильм Тарковского (1972). В романе музыки нет; у Тарковского — хоральная прелюдия Баха",
    "vid": "fLLEumabTPA",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Solaris”"
+   }
   },
   {
-   "author": "Довлатов и Генис",
-   "book": "",
+   "author": "Довлатов",
+   "book": "«Ремесло»",
    "chapter": "",
    "grade": "named",
    "id": 136,
@@ -2953,11 +2995,14 @@
    "rec": 1974,
    "scene": "Довлатов, «Ремесло» — «Чёрная музыка». Таллин, 1974: заметка о концерте Оскара Питерсона",
    "vid": "V4vTgJstYm4",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Craft”"
+   }
   },
   {
-   "author": "Довлатов и Генис",
-   "book": "",
+   "author": "Генис",
+   "book": "«Довлатов и окрестности»",
    "chapter": "",
    "grade": "named",
    "id": 137,
@@ -2965,11 +3010,14 @@
    "rec": null,
    "scene": "Генис, «Довлатов и окрестности», «All that Jazz». Хвостенко барабанит по крыше машины и поёт «Summertime» по-русски",
    "vid": "2HJCN3upMHE",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Dovlatov and Surroundings”"
+   }
   },
   {
-   "author": "Довлатов и Генис",
-   "book": "",
+   "author": "Генис",
+   "book": "«Довлатов и окрестности»",
    "chapter": "",
    "grade": "quoted",
    "id": 138,
@@ -2978,7 +3026,10 @@
    "rec": null,
    "scene": "Генис, «Довлатов и окрестности». На нью-йоркском дебюте Довлатов «необычайно чисто» спел частушку «Полюбила я шпиона»",
    "vid": null,
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Dovlatov and Surroundings”"
+   }
   },
   {
    "author": "Ерофеев",
@@ -3149,8 +3200,8 @@
    "year": 1924
   },
   {
-   "author": "Платонов · Сорокин · Кафка · Эрдман",
-   "book": "",
+   "author": "Платонов",
+   "book": "«Котлован»",
    "chapter": "",
    "grade": "association",
    "id": 153,
@@ -3158,11 +3209,14 @@
    "rec": null,
    "scene": "«Котлован». Вощев слышит издалека, как в саду совторгслужащих «томился духовой оркестр»",
    "vid": "2G4Qy0NULlI",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Foundation Pit”"
+   }
   },
   {
-   "author": "Платонов · Сорокин · Кафка · Эрдман",
-   "book": "",
+   "author": "Платонов",
+   "book": "«Котлован»",
    "chapter": "",
    "grade": "association",
    "id": 154,
@@ -3170,11 +3224,14 @@
    "rec": 1973,
    "scene": "«Котлован». Пионерский оркестр играет «музыку молодого похода»",
    "vid": "u-hZa6Up8kc",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Foundation Pit”"
+   }
   },
   {
-   "author": "Платонов · Сорокин · Кафка · Эрдман",
-   "book": "",
+   "author": "Сорокин",
+   "book": "«День опричника»",
    "chapter": "",
    "grade": "cameo",
    "id": 155,
@@ -3182,11 +3239,14 @@
    "rec": null,
    "scene": "«День опричника». Рингтон Комяги — запись пытки; «эта музыка разбудит и мёртвого»",
    "vid": "oFqyz91jTY4",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Day of the Oprichnik”"
+   }
   },
   {
-   "author": "Платонов · Сорокин · Кафка · Эрдман",
-   "book": "",
+   "author": "Кафка",
+   "book": "«Процесс»",
    "chapter": "",
    "grade": "adaptation",
    "id": 156,
@@ -3194,11 +3254,14 @@
    "rec": 1953,
    "scene": "«Процесс». Конкретной музыки в романе нет; сам Кафка писал о своей «немузыкальности»",
    "vid": "wMSkFiTsINU",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Trial”"
+   }
   },
   {
-   "author": "Платонов · Сорокин · Кафка · Эрдман",
-   "book": "",
+   "author": "Эрдман",
+   "book": "«Самоубийца»",
    "chapter": "",
    "grade": "named",
    "id": 157,
@@ -3207,11 +3270,14 @@
    "rec": null,
    "scene": "«Самоубийца». Безработный Подсекальников: вместо мечтаний и идей у него бас-геликон",
    "vid": null,
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Suicide”"
+   }
   },
   {
-   "author": "Платонов · Сорокин · Кафка · Эрдман",
-   "book": "",
+   "author": "Эрдман",
+   "book": "«Мандат»",
    "chapter": "",
    "grade": "adaptation",
    "id": 158,
@@ -3219,11 +3285,14 @@
    "rec": null,
    "scene": "«Мандат». Шарманщик в пьесе; в постановке Женовача его партия разрастается в «Цыплёнка жареного»",
    "vid": "GXwnJUGwac0",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Mandate”"
+   }
   },
   {
-   "author": "Сарамаго · Пинчон · Кортасар",
-   "book": "",
+   "author": "Сарамаго",
+   "book": "«Перебои в смерти»",
    "chapter": "",
    "grade": "named",
    "id": 159,
@@ -3231,11 +3300,14 @@
    "rec": null,
    "scene": "«Перебои в смерти». Смерть влюбляется в виолончелиста: ноты Шестой сюиты Баха открыты на стуле, он играет её для неё",
    "vid": "ULmx4yWAFSQ",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Death with Interruptions”"
+   }
   },
   {
-   "author": "Сарамаго · Пинчон · Кортасар",
-   "book": "",
+   "author": "Пинчон",
+   "book": "«Выкрикивается лот 49»",
    "chapter": "",
    "grade": "named",
    "id": 160,
@@ -3243,11 +3315,14 @@
    "rec": 1989,
    "scene": "«Выкрикивается лот 49». Первая музыкальная отсылка романа — уже на первой странице",
    "vid": "OV9g4XtArNY",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Crying of Lot 49”"
+   }
   },
   {
-   "author": "Сарамаго · Пинчон · Кортасар",
-   "book": "",
+   "author": "Пинчон",
+   "book": "«Выкрикивается лот 49»",
    "chapter": "",
    "grade": "named",
    "id": 161,
@@ -3255,11 +3330,14 @@
    "rec": null,
    "scene": "«Выкрикивается лот 49». Мучо насвистывает «I Want to Kiss Your Feet» вымышленной группы Sick Dick and the Volkswagens",
    "vid": "jenWdylTtzs",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Crying of Lot 49”"
+   }
   },
   {
-   "author": "Сарамаго · Пинчон · Кортасар",
-   "book": "",
+   "author": "Пинчон",
+   "book": "«Выкрикивается лот 49»",
    "chapter": "",
    "grade": "named",
    "id": 162,
@@ -3267,11 +3345,14 @@
    "rec": null,
    "scene": "«Выкрикивается лот 49». Битлз в романе и напрямую",
    "vid": "x7prHYwxWPY",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Crying of Lot 49”"
+   }
   },
   {
-   "author": "Сарамаго · Пинчон · Кортасар",
-   "book": "",
+   "author": "Пинчон",
+   "book": "«Выкрикивается лот 49»",
    "chapter": "",
    "grade": "cameo",
    "id": 163,
@@ -3279,11 +3360,14 @@
    "rec": null,
    "scene": "«Выкрикивается лот 49». Нью-йоркская no wave-группа 1978–1983 взяла имя из романа",
    "vid": "CgmlhTZ0ZD0",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Crying of Lot 49”"
+   }
   },
   {
-   "author": "Сарамаго · Пинчон · Кортасар",
-   "book": "",
+   "author": "Кортасар",
+   "book": "«Истории хронопов и фамов»",
    "chapter": "",
    "grade": "named",
    "id": 164,
@@ -3291,11 +3375,14 @@
    "rec": null,
    "scene": "«Истории хронопов и фамов». «Инструкция, как петь»: начните с того, что разбейте все зеркала в доме",
    "vid": "jxUeLRmfI48",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Cronopios and Famas”"
+   }
   },
   {
-   "author": "Сарамаго · Пинчон · Кортасар",
-   "book": "",
+   "author": "Кортасар",
+   "book": "«Преследователь»",
    "chapter": "",
    "grade": "cameo",
    "id": 165,
@@ -3303,7 +3390,10 @@
    "rec": null,
    "scene": "«Преследователь» (другой рассказ). Герой Джонни Картер списан с Чарли Паркера и его записи «Lover Man»",
    "vid": "oNJpes0XFGU",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“The Pursuer”"
+   }
   },
   {
    "author": "Шкворецкий",
@@ -3354,8 +3444,8 @@
    "year": 1958
   },
   {
-   "author": "Тул · Сондерс · Керет",
-   "book": "",
+   "author": "Тул",
+   "book": "«Сговор остолопов»",
    "chapter": "",
    "grade": "association",
    "id": 170,
@@ -3363,11 +3453,14 @@
    "rec": 1987,
    "scene": "«Сговор остолопов», гл. 1. Игнатиус купил у Werlein's ноты для трубы и новую струну для лютни — и бьёт ими полицейского",
    "vid": "pSCvIc36Bik",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“A Confederacy of Dunces”"
+   }
   },
   {
-   "author": "Тул · Сондерс · Керет",
-   "book": "",
+   "author": "Сондерс",
+   "book": "«Пасторалия»",
    "chapter": "",
    "grade": "cameo",
    "id": 171,
@@ -3376,11 +3469,14 @@
    "rec": null,
    "scene": "«Пасторалия». В аудиокнигу 2019 года вошла песня, которую сочинил и спел сам Сондерс",
    "vid": null,
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Pastoralia”"
+   }
   },
   {
-   "author": "Тул · Сондерс · Керет",
-   "book": "",
+   "author": "Керет",
+   "book": "«Внезапно в дверь стучат»",
    "chapter": "",
    "grade": "named",
    "id": 172,
@@ -3388,11 +3484,14 @@
    "rec": null,
    "scene": "«Внезапно в дверь стучат». Рассказчик: в Швеции солистка Ace of Base напоила бы гостя чаем и спела ему под гитару",
    "vid": "iqu132vTl5Y",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Suddenly, a Knock on the Door”"
+   }
   },
   {
-   "author": "Тул · Сондерс · Керет",
-   "book": "",
+   "author": "Керет",
+   "book": "«Внезапно в дверь стучат»",
    "chapter": "",
    "grade": "cameo",
    "id": 173,
@@ -3400,11 +3499,14 @@
    "rec": null,
    "scene": "Плейлист Керета к сборнику. Сам Керет собрал музыку к книге (Largehearted Boy, 2012)",
    "vid": "OJ62RzJkYUo",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Suddenly, a Knock on the Door”"
+   }
   },
   {
-   "author": "Тул · Сондерс · Керет",
-   "book": "",
+   "author": "Керет",
+   "book": "«Внезапно в дверь стучат»",
    "chapter": "",
    "grade": "cameo",
    "id": 174,
@@ -3412,11 +3514,14 @@
    "rec": null,
    "scene": "Плейлист Керета. …там же",
    "vid": "QVh9uTk2iJA",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Suddenly, a Knock on the Door”"
+   }
   },
   {
-   "author": "Тул · Сондерс · Керет",
-   "book": "",
+   "author": "Керет",
+   "book": "«Внезапно в дверь стучат»",
    "chapter": "",
    "grade": "cameo",
    "id": 175,
@@ -3424,7 +3529,10 @@
    "rec": null,
    "scene": "Плейлист Керета. …там же",
    "vid": "CGrR-7_OBpA",
-   "year": null
+   "year": null,
+   "en": {
+    "book": "“Suddenly, a Knock on the Door”"
+   }
   },
   {
    "author": "Бёрджесс",
@@ -5738,7 +5846,7 @@
    "book": "«1984»",
    "chapter": "",
    "en": {
-    "book": "Nineteen Eighty-Four (1949; фильм М. Рэдфорда"
+    "book": "Nineteen Eighty-Four (1949)"
    },
    "grade": "adaptation",
    "id": 1146,
@@ -7238,7 +7346,7 @@
    "book": "«Мечтают ли андроиды об электроовцах?»",
    "chapter": "",
    "en": {
-    "book": "Do Androids Dream of Electric Sheep? (1968; фильм «Бегущий по лезвию»"
+    "book": "Do Androids Dream of Electric Sheep? (1968)"
    },
    "grade": "adaptation",
    "id": 1250,
@@ -7253,7 +7361,7 @@
    "book": "«Мечтают ли андроиды об электроовцах?»",
    "chapter": "",
    "en": {
-    "book": "Do Androids Dream of Electric Sheep? (1968; фильм «Бегущий по лезвию»"
+    "book": "Do Androids Dream of Electric Sheep? (1968)"
    },
    "grade": "adaptation",
    "id": 1251,
@@ -7808,7 +7916,7 @@
    "book": "«Внезапно в дверь стучат»",
    "chapter": "(плейлист автора, Book Notes)",
    "en": {
-    "book": "Suddenly"
+    "book": "“Suddenly, a Knock on the Door”"
    },
    "grade": "association",
    "id": 1292,
@@ -7823,7 +7931,7 @@
    "book": "«Внезапно в дверь стучат»",
    "chapter": "(плейлист автора, Book Notes)",
    "en": {
-    "book": "Suddenly"
+    "book": "“Suddenly, a Knock on the Door”"
    },
    "grade": "association",
    "id": 1293,
@@ -7838,7 +7946,7 @@
    "book": "«Внезапно в дверь стучат»",
    "chapter": "(плейлист автора, Book Notes)",
    "en": {
-    "book": "Suddenly"
+    "book": "“Suddenly, a Knock on the Door”"
    },
    "grade": "association",
    "id": 1294,
@@ -7853,7 +7961,7 @@
    "book": "«Внезапно в дверь стучат»",
    "chapter": "(плейлист автора, Book Notes)",
    "en": {
-    "book": "Suddenly"
+    "book": "“Suddenly, a Knock on the Door”"
    },
    "grade": "association",
    "id": 1295,

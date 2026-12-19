@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 import re
@@ -1166,6 +1167,12 @@ def cmd_catalog(a) -> None:
     # radio_station); "shelf" sides fall through to the shelf below. Their files live on the host only.
     s78 = shellac78_audio()
     audio.update(s78)
+    # Apply exact, source-backed identity corrections before catalogue and credits are emitted.
+    correction_path = Path(__file__).with_name("recording_corrections.py")
+    correction_spec = importlib.util.spec_from_file_location("radio_recording_corrections", correction_path)
+    corrections = importlib.util.module_from_spec(correction_spec)
+    correction_spec.loader.exec_module(corrections)
+    corrections.apply(audio)
     by_prog: dict = {}
     for gid, v in sorted(s78.items()):
         if v["program"] != "shelf":
@@ -1201,12 +1208,14 @@ def cmd_catalog(a) -> None:
         sc = scene_by_id.get(by_audio[aid], {})
         credits.append({"id": aid, "file": a_["title"], "artist": a_["artist"], "licence": a_["licence"],
                         "licence_url": a_["licence_url"], "page": a_["page"], "work_year": a_["work_year"],
-                        "scene": sc.get("id"), "book": sc.get("book"), "music": sc.get("music")})
+                        "scene": sc.get("id"), "book": sc.get("book"),
+                        "music": a_.get("music") or Path(a_["title"]).stem})
     for sc in assoc_scenes:  # associations come after every direct match
         a_ = audio[sc["vid"]]
         credits.append({"id": sc["vid"], "file": a_["title"], "artist": a_["artist"], "licence": a_["licence"],
                         "licence_url": a_["licence_url"], "page": a_["page"], "work_year": a_["work_year"],
-                        "scene": sc["host"], "book": sc["book"], "music": sc["music"],
+                        "scene": sc["host"], "book": sc["book"],
+                        "music": a_.get("music") or Path(a_["title"]).stem,
                         "association": True, "association_of": a_["of_names"], "association_scenes": sc["of"],
                         "attribution": a_["title_suffix"].split(" · ", 1)[1] if " · " in a_["title_suffix"] else None})
     for gid, a_ in sorted(s78.items()):  # Archival 78 RPM sides last: performer, writers, label / matrix, licence basis
@@ -1216,6 +1225,15 @@ def cmd_catalog(a) -> None:
                         "label": a_["label"], "matrix": a_["matrix"], "catalog_no": a_.get("catalog_no", ""),
                         "licence_basis": a_["licence_basis"], "rights_scope": a_["rights_scope"],
                         "source": a_.get("source") or "Archival 78 RPM Collection"})
+    # Reviewed Commons credits keep contributor provenance separately from
+    # performers, and retain a recording's regional/review classification.
+    for row in credits:
+        recording = audio[row["id"]]
+        if row["id"].startswith("c") and recording.get("metadata_correction"):
+            row["source_credit"] = recording.get("credit", "")
+            row["rights_scope"] = recording["rights_scope"]
+            if "licence_basis" in recording:
+                row["licence_basis"] = recording["licence_basis"]
     site_data = stage if stage else APP / "site/data"
     (site_data / "radio-credits.json").write_text(json.dumps(
         {"cutoff_year": CUTOFF_YEAR, "credits": credits}, ensure_ascii=False, indent=1) + "\n")

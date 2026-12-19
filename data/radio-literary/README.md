@@ -14,6 +14,9 @@ Patefona note, sources and any remaining uncertainty. The validator lives in
 
 | Kind | What it establishes |
 | --- | --- |
+| `same_recording` | A primary passage and a recording catalogue independently identify this exact recording. Check performer, label, matrix and take. |
+| `work_heard` | Characters hear or perform the work. Identify other performers in the scene and explain how the audio differs. |
+| `comparison` | The writer uses the music in a comparison. This alone gives no evidence of playback. |
 | `work_named` | The musical composition is named in the literary text. |
 | `text_setting` | The literary text supplies words set to music, including an instrumental arrangement of that setting. |
 | `adaptation` | A documented literary source for an opera, incidental music or other instrumental work. The basis states the actual relationship. |
@@ -27,6 +30,13 @@ rendered as a quotation from the book. Poems, plays, essays and published libret
 are literary works too; their form must be identified accurately. A source URL
 must support the associated claim. A homepage, a plausible title match or a
 programme-wide mood is insufficient evidence.
+
+Before accepting an editorial association or an uncertain match, check other
+books as well as the programme reading. Log each title variant, translation,
+performer, composer, alias, source and edition checked. Inspect the actual
+passage for every candidate. Distinguish dialogue, performance, quotation
+and comparison. Keep a negative result bounded to the sources checked.
+A title match alone cannot identify the recording.
 
 Research batches require an independent factual and editorial review before
 integration. Keep correction proposals, research notes and unreviewed work out

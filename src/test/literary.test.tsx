@@ -66,7 +66,7 @@ function feed(data: Record<string, unknown>) {
 describe("radio reference integration", () => {
   it("uses exact recording evidence instead of borrowing a stronger host-scene grade", async () => {
     vi.useFakeTimers();
-    feed({ title: "Wire title with book", recording_title: "Example aria", ref, k: "music", literary_status: "matched", literary: wire });
+    feed({ title: "Wire title with book", recording_title: "Example aria", ref, k: "music", scope: "world", literary_status: "matched", literary: wire });
     const { result } = renderHook(() => useNowPlaying("radio", "en"));
     await act(() => vi.advanceTimersByTimeAsync(0));
     expect(result.current.now).toMatchObject({ title: "Example aria", book: "Example Play", grade: "adaptation" });
@@ -150,4 +150,15 @@ it("lets the credits page search books and loads evidence only when expanded", a
   details.open = true; fireEvent(details, new Event("toggle"));
   await screen.findByText(fixture.editorial_en);
   expect(screen.getByText(fixture.basis_en)).toBeVisible();
+});
+
+it("distinguishes hearing a composition from identifying the recording", () => {
+  expect(parseLiteraryReference({ ...wire, kind: "work_heard" }, ref)?.kind).toBe("work_heard");
+  expect(parseLiteraryReference({ ...wire, kind: "comparison" }, ref)?.kind).toBe("comparison");
+  expect(parseLiteraryReference({ ...wire, kind: "same_recording" }, ref)).toBeUndefined();
+  const exact = { ...wire, kind: "same_recording", scope: "recording" };
+  expect(parseLiteraryReference(exact, ref)).toBeUndefined();
+  const sources = [...wire.sources, { ...wire.sources[0], kind: "catalog", url: "https://example.org/record" }];
+  expect(parseLiteraryReference({ ...exact, sources }, ref)?.kind).toBe("same_recording");
+  expect(parseLiteraryReference({ ...exact, sources, confidence: "low" }, ref)).toBeUndefined();
 });

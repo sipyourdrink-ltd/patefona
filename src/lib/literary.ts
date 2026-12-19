@@ -1,6 +1,6 @@
 import type { Lang } from "./usePreferences";
 
-export const RELATION_KINDS = ["work_named", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"] as const;
+export const RELATION_KINDS = ["work_named", "work_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"] as const;
 export type RelationKind = typeof RELATION_KINDS[number];
 type Bilingual = { ru: string; en: string };
 export interface LiteraryReference {
@@ -21,6 +21,9 @@ export interface LiteraryShard { schema_version: 1; revision: string; records: R
 export const literaryLanguage = (lang: Lang) => lang === "ru" ? "ru" : "en";
 export const literaryText = (value: Bilingual, lang: Lang) => value[literaryLanguage(lang)];
 export const relationLabel = (kind: RelationKind, lang: Lang) => ({
+  same_recording: ["В тексте указана именно эта запись", "This exact recording is identified in the text"],
+  work_heard: ["В сцене звучит это произведение", "The music is heard in the scene"],
+  comparison: ["В тексте с этой музыкой что-то сравнивают", "The text uses the music as a comparison"],
   work_named: ["Произведение названо в тексте", "The musical work is named in the text"],
   text_setting: ["Текст положен на музыку", "A musical setting of the text"],
   adaptation: ["По литературному произведению", "Based on a literary work"],
@@ -47,6 +50,8 @@ export function literaryShardPath(ref: string) {
 
 export function parseLiteraryReference(value: unknown, ref: string): LiteraryReference | undefined {
   if (!object(value) || value.recording_id !== ref || !groupId(value.group_id) || !revision(value.revision) || !isKind(value.kind)) return;
+  if (value.kind === "same_recording" && (value.scope !== "recording" || value.confidence !== "high")) return;
+  if ((value.kind === "work_heard" || value.kind === "comparison") && value.scope !== "composition") return;
   const evidenceStatus = value.kind === "unknown" ? "unresolved" : value.kind.startsWith("editorial_") ? "editorial" : "verified";
   if (value.evidence_status !== evidenceStatus || !["high", "medium", "low"].includes(String(value.confidence))) return;
   const pair = (key: string, limit: number, required = true): Bilingual | undefined => {
@@ -57,6 +62,10 @@ export function parseLiteraryReference(value: unknown, ref: string): LiteraryRef
   const chapter = pair("chapter", 300, false), basis = pair("basis", 900, value.kind !== "unknown");
   const editorial = pair("editorial", 400, value.kind !== "unknown"), uncertainty = pair("uncertainty", 600, false);
   if (!book || !author || !chapter || !basis || !editorial || !uncertainty || !Array.isArray(value.sources) || value.sources.length > 12) return;
+  if (value.kind === "same_recording") {
+    const kinds = new Set(value.sources.map(source => object(source) && source.kind));
+    if (!kinds.has("primary") || !kinds.has("catalog")) return;
+  }
   const sources: LiteraryReference["sources"] = [];
   for (const source of value.sources) {
     if (!object(source) || !text(source.title, 500) || typeof source.url !== "string") return;

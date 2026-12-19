@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { radioReading } from "../lib/radioReading";
 import { Link } from "react-router-dom";
 import * as Popover from "@radix-ui/react-popover";
 import type { Prefs } from "../lib/usePreferences";
@@ -11,6 +12,7 @@ import SydIcon from "./SydIcon";
 export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playback: Playback; onTvLayout: () => void }) {
   const s = I18N[prefs.lang];
   const { broadcast: { now, loading, error: metadataError }, engaged, status } = playback;
+  const reading = prefs.channel === "radio" && now ? radioReading(now, prefs.lang) : null;
   const [reportOpen, setReportOpen] = useState(false);
   const reportHintId = useId();
   const channelCopy = prefs.channel === "radio" ? s.playingRadio : prefs.channel === "kids" ? s.playingKids : prefs.channel === "tv1948" ? s.playingTv1948 : s.playingTv;
@@ -32,7 +34,10 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
         <div className="meta">{playbackCopy}</div>
         <div className={cn("onair__music", loading && "is-loading")}>{now?.title || (loading ? s.tuning : "—")}</div>
         {playback.artistCaption && <div className="performer">{playback.artistCaption}</div>}
-        {now?.book && <p className="scene__book">{now.book}</p>}
+        {reading ? <div className="radio-reading">
+          {reading.book && <><span>{reading.label}</span> <strong>{reading.book}</strong></>}
+          {reading.source ? <a href={reading.source.url} target="_blank" rel="noopener noreferrer">{reading.source.label}</a> : <span>{reading.note}</span>}
+        </div> : now?.book && <p className="scene__book">{now.book}</p>}
         {now?.licence && <div className="licence">{now.licenceUrl ? <a className="licence-badge" href={now.licenceUrl} target="_blank" rel="noopener noreferrer">{now.licence}</a> : <span className="licence-badge">{now.licence}</span>} <Link to="/credits">{s.credits}</Link></div>}
         {now?.hash && <p className="meta"><code>#{now.hash.slice(0, 12)}</code></p>}
         {(status === "loading" || status === "reconnecting") && <p className="notice is-loading" role="status">{status === "reconnecting" ? s.reconnecting : s.tuning}…</p>}

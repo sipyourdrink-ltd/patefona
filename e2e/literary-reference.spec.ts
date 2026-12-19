@@ -13,6 +13,11 @@ for (const lang of ["ru", "en"] as const) {
         literary_status: "matched", literary: { ...fixture, recording_id: "gfixture001", revision: "a".repeat(64) },
       } }));
       await page.goto(`/air?channel=radio&lang=${lang}`);
+      const card = page.locator(".onair__now .radio-reading");
+      await expect(card).toContainText(fixture[`book_title_${lang}`]);
+      await expect(card).toContainText(fixture[`author_${lang}`]);
+      await expect(card).toContainText(lang === "ru" ? "По литературному произведению" : "Based on a literary work");
+      await expect(card.locator("a")).toHaveAttribute("href", fixture.sources[0].url);
       const why = page.locator("section.why");
       await expect(why.locator(".scene__book")).toContainText(fixture[`book_title_${lang}`]);
       const evidence = why.locator(".literary-reference");

@@ -12,7 +12,7 @@ FIXTURE = json.loads((ROOT / "tests/fixtures/literary-reference.json").read_text
 def test_now_playing_exposes_book_evidence_without_borrowing_a_quote():
     reference = {**FIXTURE, "recording_id": "gfixture001", "revision": "a" * 64}
     feeds = {"https://patefona.com/nowplaying-eu.json": {
-        "title": "Example aria · [adaptation] Example Play", "ref": "gfixture001", "scope": "eu",
+        "k": "music", "title": "Example aria · [adaptation] Example Play", "ref": "gfixture001", "scope": "eu",
         "literary_status": "matched", "literary": reference}}
     radio = mcp_server.tool_now_playing({}, fetcher=feeds.get)["radioI"]
     assert radio["book"] == "Example Play"
@@ -62,3 +62,12 @@ def test_legacy_and_icecast_fallbacks_never_borrow_a_book_or_quote(monkeypatch):
         assert radio["book"] is None and radio["chapter"] is None and radio["quote"] is None
         assert radio["grade"] == "unknown" and radio["literaryStatus"] == "unreviewed"
         assert "literaryReference" not in radio
+
+
+def test_unscoped_replacement_and_interstitial_cannot_supply_evidence():
+    wire = {**FIXTURE, "kind": "work_heard", "recording_id": "gfixture001", "revision": "b" * 64}
+    now = {"k": "music", "ref": "gfixture001", "scope": "world", "literary_status": "matched", "literary": wire}
+    assert mcp_server._radio_literary_reference(now)["kind"] == "work_heard"
+    for patch in ({"k": "ident"}, {"k": None}, {"scope": None}, {"scope": "kids"}, {"replacement_reason": "hold"},
+                  {"literary": {**wire, "kind": "same_recording"}}, {"literary": {**wire, "revision": "bad"}}):
+        assert mcp_server._radio_literary_reference({**now, **patch}) is None

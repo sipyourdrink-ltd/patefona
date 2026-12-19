@@ -1,0 +1,35 @@
+import { test, expect } from "./fixtures";
+
+for (const lang of ["ru", "en"]) for (const width of [390, 1548]) {
+  test(`radio programme reading, ${lang} at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 960 });
+    await page.route(/\/nowplaying\.json/, route => route.fulfill({ json: {
+      t: Date.now() / 1000, d: 233, k: "music", p: "road", ref: "gbc457f2bad", scope: "world",
+      title: "MONTAUK TRIO - YOU WANTED SOMEONE TO PLAY WITH (1923)", h: "706113d8a992",
+    } }));
+    await page.goto(`/air?channel=radio&lang=${lang}&skin=ap1926&variant=atelier`);
+    const card = page.locator(".onair__now");
+    await expect(card).toContainText("#706113d8a992");
+    await expect(card).toContainText("MONTAUK TRIO");
+    await expect(card).toContainText(lang === "en" ? "Programme reading" : "Книга программы");
+    await expect(card).toContainText(lang === "en" ? "Ilf & Petrov · Little Golden America" : "Ильф и Петров · «Одноэтажная Америка»");
+    await expect(card.locator(".radio-reading a")).toHaveAttribute("href", /#глава9$/);
+    await expect(page.locator(".why__note")).toContainText(lang === "en" ? "foxtrots" : "Фокстроты");
+    await expect(page.locator(".why__facts")).toContainText("51228-R");
+    await expect(page.locator(".why__facts a[href*='gbia0527209b']")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const [left, right, timer, overflow] = await page.evaluate(() => {
+      const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const viewport = document.documentElement.clientWidth;
+      return [rect(".why").left, viewport - rect(".onair").right, rect(".air .sleep-timer").left - rect(".onair").left, document.documentElement.scrollWidth - viewport];
+    });
+    expect(Math.abs(left - right)).toBeLessThan(1);
+    expect(Math.abs(timer)).toBeLessThan(1);
+    expect(overflow).toBe(0);
+    await page.screenshot({ fullPage: true, path: info.outputPath("reading.png") });
+    await page.reload();
+    await expect(card.locator(".radio-reading")).toBeVisible();
+    await page.locator('.onair__actions [role="radio"]').last().click();
+    await expect(page.locator(".radio-reading")).toHaveCount(0);
+  });
+}

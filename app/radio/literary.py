@@ -12,17 +12,18 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-KINDS = frozenset({"work_named", "text_setting", "adaptation", "literary_response", "composer", "performer",
+KINDS = frozenset({"work_named", "work_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer",
                    "editorial_scene", "editorial_theme", "unknown"})
 EDITORIAL_KINDS = frozenset({"editorial_scene", "editorial_theme"})
 LABELS = {
+    "same_recording": "same recording", "work_heard": "work heard", "comparison": "comparison",
     "work_named": "named work", "text_setting": "text setting", "adaptation": "adaptation",
     "literary_response": "literary response",
     "composer": "named composer", "performer": "named performer",
     "editorial_scene": "scene pairing", "editorial_theme": "theme pairing", "unknown": "unverified",
 }
 CREDITS_MARKER = "credits / attribution"
-IDENTITY_FIELDS = ("title", "music", "writers", "page", "artist", "work_year")
+IDENTITY_FIELDS = ("title", "music", "writers", "page", "artist", "work_year", "label", "catalog_no", "matrix")
 TEXT_LIMITS = {"work_title": 600, "book_title_ru": 300, "book_title_en": 300,
                "author_ru": 200, "author_en": 200, "chapter_ru": 300, "chapter_en": 300,
                "basis_ru": 900, "basis_en": 900, "editorial_ru": 400, "editorial_en": 400,
@@ -60,6 +61,10 @@ def validate_reference(row: dict) -> None:
     kind = row.get("kind")
     if kind not in KINDS or row.get("scope") not in SCOPES:
         raise ValueError(f"invalid relation kind or scope: {row['group_id']}")
+    if kind == "same_recording" and (row.get("scope") != "recording" or row.get("confidence") != "high"):
+        raise ValueError("same_recording requires high-confidence recording evidence")
+    if kind in {"work_heard", "comparison"} and row.get("scope") != "composition":
+        raise ValueError("work_heard and comparison require composition evidence")
     expected_status = "unresolved" if kind == "unknown" else "editorial" if kind in EDITORIAL_KINDS else "verified"
     if row.get("evidence_status") != expected_status:
         raise ValueError(f"relation strength/status disagree: {row['group_id']}")
@@ -79,6 +84,9 @@ def validate_reference(row: dict) -> None:
     sources = row.get("sources")
     if not isinstance(sources, list) or not 1 <= len(sources) <= 12:
         raise ValueError(f"missing or excessive evidence: {row['group_id']}")
+    if kind == "same_recording" and (not any(isinstance(s, dict) and s.get("kind") == "primary" for s in sources)
+                                    or not any(isinstance(s, dict) and s.get("kind") == "catalog" for s in sources)):
+        raise ValueError("same_recording requires both primary and catalog sources")
     for source in sources:
         if not isinstance(source, dict) or source.get("kind") not in SOURCE_KINDS:
             raise ValueError("invalid source kind")
@@ -132,7 +140,10 @@ class ReferenceIndex:
             self._index = candidate
         except (OSError, ValueError, TypeError) as error:
             # A missing index is an explicit unreviewed state, never an audio failure.
-            if not isinstance(error, FileNotFoundError):
+            if isinstance(error, FileNotFoundError):
+                self._index = {}
+                self._stamp = None
+            else:
                 logging.getLogger(__name__).warning("literary index retained: %s", error)
 
     def resolve(self, ref: str, recording: dict) -> tuple[dict | None, str]:

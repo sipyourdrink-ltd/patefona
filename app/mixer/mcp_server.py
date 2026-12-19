@@ -424,12 +424,20 @@ def _stream_url_for(stream_key: str) -> dict:
 def _radio_literary_reference(now: dict) -> dict | None:
     """Pass reviewed recording-bound evidence through without inventing a quote."""
     value = now.get("literary")
-    kinds = {"work_named", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"}
-    if now.get("k") not in {None, "music"} or now.get("literary_status") != "matched" or not isinstance(value, dict):
+    kinds = {"work_named", "work_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"}
+    if now.get("k") != "music" or now.get("scope") not in ("world", "eu") or now.get("replacement_reason"):
+        return None
+    if now.get("literary_status") != "matched" or not isinstance(value, dict):
         return None
     if not isinstance(now.get("ref"), str) or value.get("recording_id") != now["ref"] or value.get("kind") not in kinds:
         return None
     kind = value["kind"]
+    if kind == "same_recording" and (value.get("scope") != "recording" or value.get("confidence") != "high"):
+        return None
+    if kind in {"work_heard", "comparison"} and value.get("scope") != "composition":
+        return None
+    if not re.fullmatch(r"[a-f0-9]{64}", str(value.get("revision", ""))):
+        return None
     status = "unresolved" if kind == "unknown" else "editorial" if kind.startswith("editorial_") else "verified"
     if value.get("evidence_status") != status:
         return None
@@ -442,6 +450,10 @@ def _radio_literary_reference(now: dict) -> dict | None:
         payload[name] = pair
     sources = value.get("sources")
     if not isinstance(sources, list) or not 1 <= len(sources) <= 12:
+        return None
+    if kind == "same_recording" and not {"primary", "catalog"} <= {
+        s.get("kind") for s in sources if isinstance(s, dict) and isinstance(s.get("kind"), str)
+    }:
         return None
     payload["sources"] = []
     for source in sources:

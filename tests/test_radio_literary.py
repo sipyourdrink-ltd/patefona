@@ -174,3 +174,32 @@ def test_a_new_or_changed_recording_exposes_its_unverified_degree_on_receivers(s
     assert rendered.startswith("[unverified] Reference pending | ")
     assert "previously associated" not in rendered
     assert rendered.endswith(" | CC BY-SA 4.0: Example performer")
+
+
+@pytest.mark.parametrize("kind", ["work_heard", "comparison", "same_recording"])
+def test_degree_reaches_the_receiver_without_upgrading_the_composition(source, kind):
+    row, catalog = source
+    row["kind"] = kind
+    if kind == "same_recording":
+        with pytest.raises(ValueError, match="recording evidence"):
+            lit.validate_reference(row)
+        row["scope"] = "recording"
+        with pytest.raises(ValueError, match="primary and catalog"):
+            lit.validate_reference(row)
+        row["sources"].append({**row["sources"][0], "kind": "catalog", "url": "https://example.org/record"})
+    index = compiler.compile_index(catalog, [batch(row, catalog)])
+    work = index["works"][row["group_id"]]
+    title = lit.attributed_title(catalog["videos"]["gfixture001"], work)
+    assert receiver.format_title(title, "compact").startswith("[" + lit.LABELS[kind] + "]")
+    assert "CC BY-SA 4.0" in receiver.format_title(title, "compact")
+
+
+def test_removed_index_retracts_the_previously_loaded_reference(source, tmp_path):
+    row, catalog = source
+    path = tmp_path / "literary.json"
+    compiler.write_json(path, compiler.compile_index(catalog, [batch(row, catalog)]))
+    reader = lit.ReferenceIndex(path)
+    recording = catalog["videos"]["gfixture001"]
+    assert reader.resolve("gfixture001", recording)[1] == "matched"
+    path.unlink()
+    assert reader.resolve("gfixture001", recording) == (None, "unreviewed")

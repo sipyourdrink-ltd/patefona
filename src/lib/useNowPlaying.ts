@@ -18,7 +18,7 @@ export interface NowPlaying {
   title: string; artist?: string; composer?: string; album?: string; licence?: string; licenceUrl?: string; source?: string; sourceUrl?: string;
   programme?: string; program?: string; time?: string; until?: string; startsAt?: number; duration?: number; videoId?: string; ref?: string; hash?: string; scope?: string;
   book?: string; author?: string; chapter?: string; scene?: string; grade?: string; isPressing?: boolean; selected?: boolean; musicTitle?: string;
-  literary?: LiteraryReference; literaryStatus?: string;
+  radioMusic?: boolean; literary?: LiteraryReference; literaryStatus?: string;
 }
 export interface ScheduleSlot { time: string; program: string; title?: string; artist?: string; active?: boolean; startsAt?: number; scheduled?: boolean }
 export interface TvInterstitial { key: string; ref: string; startsAt: number; endsAt: number; video?: string; audio?: string; videoOffset?: number; videoDuration?: number; disclosure?: string; synthetic: boolean }
@@ -243,10 +243,13 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         }
         schedule = schedule.slice(0, scheduleLimit);
         const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
-        if (channel === "radio" && data.k !== "jingle" && data.k !== "lost") {
+        now.radioMusic = channel === "radio" && data.k === "music" && Boolean(ref) &&
+          !data.replacement_reason && (data.scope === "world" || data.scope === "eu");
+        if (channel === "radio" && !data.k) now.grade = "unknown";
+        if (channel === "radio" && data.k === "music" && ref && !data.replacement_reason) {
           // Only the live playout can attest that this reference still belongs
           // to the current recording. A static ID match cannot do that.
-          const reference = ref && data.literary_status === "matched" ? parseLiteraryReference(data.literary, ref) : undefined;
+          const reference = now.radioMusic && data.literary_status === "matched" ? parseLiteraryReference(data.literary, ref) : undefined;
           now.literaryStatus = reference ? "matched" : data.literary_status === "matched" ? "invalid"
             : typeof data.literary_status === "string" ? data.literary_status : "unreviewed";
           if (typeof data.recording_title === "string" && data.recording_title.trim()) now.title = data.recording_title;

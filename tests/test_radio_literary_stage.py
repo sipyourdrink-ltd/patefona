@@ -281,7 +281,8 @@ def test_attributed_originals_have_their_own_profile(tmp_path, candidate, fault)
 
 @pytest.mark.parametrize("fault", [
     "none", "original_only", "legacy_profile", "territorial", "kids", "wrong_matrix", "missing_catalog_number",
-    "future_publication", "future_review", "missing_arrangement", "unlinked_evidence", "invalid_proof_digest",
+    "placeholder_catalog_no", "placeholder_matrix", "placeholder_label", "placeholder_artist", "future_publication",
+    "future_review", "missing_arrangement", "unlinked_evidence", "invalid_proof_digest",
     "no_snapshot_dir", "missing_snapshot", "changed_snapshot", "linked_snapshot", "original_bytes",
     "linked_original", "master_bytes", "master_selection", "linked_master",
 ])
@@ -329,6 +330,9 @@ def test_archival_recordings_pin_edition_rights_and_both_audio_files(tmp_path, m
         review["matrix"] = "4103-2"
     elif fault == "missing_catalog_number":
         video.pop("catalog_no")
+    elif fault.startswith("placeholder_"):
+        field = fault.removeprefix("placeholder_")
+        video[field] = review[field] = "None listed"
     elif fault == "future_publication":
         review["first_publication_year"] = date.today().year + 1
     elif fault == "future_review":

@@ -64,6 +64,11 @@ BY_SA_4_EN = BY_SA_4_URL + "/deed.en"
 PUBLIC_DOMAIN = "Public domain"
 PUBLIC_DOMAIN_MARK = "https://creativecommons.org/publicdomain/mark/1.0/"
 
+MISSING_ARCHIVE_VALUES = {
+    "anonymous", "n/a", "na", "none", "none listed", "not available", "not identified",
+    "not listed", "uncredited", "unidentified", "unknown", "unspecified",
+}
+
 ARCHIVE_EVIDENCE_KINDS = {
     "pressing": {"primary", "institution"},
     "publication": {"primary", "institution"},
@@ -126,8 +131,12 @@ def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: 
         raise ValueError(f"missing or invalid archive publication year: {ref}")
     for field in ("artist", "label", "catalog_no", "matrix"):
         value = archive.get(field)
-        if not isinstance(value, str) or not value.strip() or video.get(field) != value:
+        if not isinstance(value, str) or video.get(field) != value:
             raise ValueError(f"missing or mismatched archive pressing {field}: {ref}")
+        normalized = " ".join(value.casefold().split())
+        if (normalized in MISSING_ARCHIVE_VALUES or not any(c.isalnum() for c in normalized)
+                or (field in ("catalog_no", "matrix") and not any(c.isdigit() for c in normalized))):
+            raise ValueError(f"missing archive pressing {field}: {ref}")
 
     evidence = archive.get("evidence")
     if not isinstance(evidence, dict) or evidence.keys() != ARCHIVE_EVIDENCE_KINDS.keys():

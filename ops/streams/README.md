@@ -38,6 +38,43 @@ checks without failures. One runner's short observation cannot establish
 continuous uptime, regional routing elsewhere, audible differences, picture
 effects in the UI, YouTube playback or physical device compatibility.
 
+## Compare the hour signal with an independent recording
+
+Use this offline check to measure one explicit EU, World or Kids mount. Record
+its return independently, with a reliable UTC timestamp for the first decoded
+sample. Use a continuous mono 8 kHz, 16-bit PCM WAV of up to 60 seconds around
+the hour. Capture at least six seconds before the mark and one second after.
+Preserve the sample clock through any trimming or resampling. A filename,
+a cue sheet or an estimated stream connection time cannot supply that clock.
+
+Run from the kit root with the matching UTC radio schedule day.
+
+```sh
+python3 -m ops.streams.hour_marks return.wav --mount /radio-world-warm.mp3 \
+  --first-sample 2026-01-15T11:59:52Z --schedule schedule-world/2026-01-15.json
+```
+
+The reader checks the day's item chain and the region recorded in its station
+and rights settings. It searches the WAV for five short 1 kHz pips one second
+apart and the long sixth pip, in 10 ms frames. The signed offset measures
+the long pip against the scheduled `time:hour` start. A positive value is late.
+The [station timing target](../../docs/broadcast-automation.md) is ±300 ms.
+Transport delay and recorder clock error are included in the measurement.
+
+* Exit 0 means one pattern matched in the window with no extra patterns.
+* Exit 1 reports a missed window or unexpected patterns. An early or late
+  pattern outside the tolerance appears under `unexpected_offsets_ms`.
+* Exit 2 means the measurement is inconclusive. Check the capture clock,
+  recording format, coverage and schedule. Silence in a complete recording
+  counts as a missing pattern. It cannot identify the cause.
+
+The operator supplies the mount and sample time. A match applies only to this
+recording. It cannot establish the identity of music, listener audibility or
+the human checks in [#59](https://github.com/sipyourdrink-ltd/patefona/issues/59).
+The command prints a summary and WAV digest, writes no audio or as-run entries
+and makes no network requests. Keep any capture private, use the station's
+existing seven-day retention limit and avoid attaching recordings to reports.
+
 ## Audio HLS staging measurements
 
 [Issue #20](https://github.com/sipyourdrink-ltd/patefona/issues/20) concerns

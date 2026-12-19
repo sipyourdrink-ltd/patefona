@@ -107,7 +107,8 @@ def require_audio_digest(ref: str, path: Path, expected: str | None) -> None:
             raise ValueError(f"audio SHA-256 mismatch: {ref}")
 
 
-def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: Path) -> None:
+def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: Path,
+                       evidence_dir: Path | None) -> None:
     """Require a reviewed pressing and pin both the source transfer and the selected master."""
     archive = approval.get("archive")
     if not isinstance(archive, dict) or archive.get("scope") != "world" or video.get("rights_scope") != "world":
@@ -116,20 +117,24 @@ def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: 
             or not isinstance(archive.get("regional_basis"), str) or not archive["regional_basis"].strip()
             or not isinstance(archive.get("arrangement_basis"), str) or not archive["arrangement_basis"].strip()):
         raise ValueError(f"missing archive rights evidence: {ref}")
-    reviewed = date.fromisoformat(archive.get("reviewed_on", ""))
+    reviewed_on = archive.get("reviewed_on", "")
+    reviewed = date.fromisoformat(reviewed_on)
+    if reviewed_on != reviewed.isoformat() or reviewed > date.today():
+        raise ValueError(f"invalid archive review date: {ref}")
     published = archive.get("first_publication_year")
     if type(published) is not int or not 0 < published <= reviewed.year:
         raise ValueError(f"missing or invalid archive publication year: {ref}")
     for field in ("artist", "label", "catalog_no", "matrix"):
         value = archive.get(field)
-        if (not isinstance(value, str) or not value.strip()
-                or (video.get(field) and video[field] != value)
-                or (field == "artist" and video.get(field) != value)):
+        if not isinstance(value, str) or not value.strip() or video.get(field) != value:
             raise ValueError(f"missing or mismatched archive pressing {field}: {ref}")
 
     evidence = archive.get("evidence")
     if not isinstance(evidence, dict) or evidence.keys() != ARCHIVE_EVIDENCE_KINDS.keys():
         raise ValueError(f"incomplete archive evidence: {ref}")
+    if evidence_dir is None or not evidence_dir.is_dir() or evidence_dir.is_symlink():
+        raise ValueError(f"missing archive evidence directory: {ref}")
+    evidence_dir = evidence_dir.resolve(strict=True)
     for role, kinds in ARCHIVE_EVIDENCE_KINDS.items():
         cite = evidence[role]
         if (not isinstance(cite, dict)
@@ -138,6 +143,12 @@ def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: 
                 or not any(source["url"] == cite.get("url") and source["kind"] in kinds
                            for source in work["sources"])):
             raise ValueError(f"unverified archive evidence {role}: {ref}")
+        snapshot = evidence_dir / cite["sha256"]
+        if not snapshot.is_file() or snapshot.is_symlink():
+            raise ValueError(f"missing archive evidence snapshot {role}: {ref}")
+        with snapshot.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != cite["sha256"]:
+                raise ValueError(f"archive evidence SHA-256 mismatch for {role}: {ref}")
 
     original = root / video["src"]
     selected = compiler.playout.music_src(ref, video, root=root)
@@ -153,7 +164,8 @@ def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: 
     require_audio_digest(ref, selected, approval.get("audio_sha256"))
 
 
-def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> dict:
+def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
+          archive_evidence: Path | None = None) -> dict:
     version = manifest.get("schema_version")
     if type(version) is not int or version not in (1, 2, 3, 4) or manifest.get("mode") != "reviewed_subset":
         raise ValueError("expected reviewed_subset manifest v1, v2, v3 or v4")
@@ -177,7 +189,7 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> 
                 or approval.get("rights_source") != video.get("page") or video.get("page") not in sources):
             raise ValueError(f"missing or mismatched recording rights: {ref}")
         if licence == PUBLIC_DOMAIN and version == 4:
-            archival_recording(ref, video, work, approval, root)
+            archival_recording(ref, video, work, approval, root, archive_evidence)
             continue
         if licence not in (("CC0", BY_SA_4) if version >= 2 else ("CC0",)) or video.get("rights_scope") != "world":
             raise ValueError(f"missing or mismatched recording rights: {ref}")
@@ -211,6 +223,7 @@ def main() -> int:
     for name in ("catalog", "batch", "manifest", "radio-root"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--manifest-sha256", required=True)
+    parser.add_argument("--archive-evidence", type=Path, help="directory of archive snapshots named by SHA-256")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--dry-run", action="store_true")
     action.add_argument("--output", type=Path, help="a new directory under an existing staging parent")
@@ -218,7 +231,8 @@ def main() -> int:
     args = parser.parse_args()
     try:
         manifest = pinned(args.manifest, args.manifest_sha256)
-        index = build(manifest, args.catalog, args.batch, args.radio_root)
+        index = build(manifest, args.catalog, args.batch, args.radio_root,
+                      archive_evidence=args.archive_evidence)
         parent = args.output.parent if args.output else None
         with tempfile.TemporaryDirectory(dir=parent) as tmp:
             stage = Path(tmp) / "candidate"

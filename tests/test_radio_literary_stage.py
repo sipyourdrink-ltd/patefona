@@ -1,4 +1,5 @@
 """A reviewed subset is a pinned release with neutral fallbacks, never a preview."""
+from datetime import date, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -279,9 +280,10 @@ def test_attributed_originals_have_their_own_profile(tmp_path, candidate, fault)
 
 
 @pytest.mark.parametrize("fault", [
-    "none", "original_only", "legacy_profile", "territorial", "wrong_matrix", "future_publication",
-    "missing_arrangement", "unlinked_evidence", "invalid_proof_digest", "original_bytes",
-    "master_bytes", "master_selection", "linked_master",
+    "none", "original_only", "legacy_profile", "territorial", "kids", "wrong_matrix", "missing_catalog_number",
+    "future_publication", "future_review", "missing_arrangement", "unlinked_evidence", "invalid_proof_digest",
+    "no_snapshot_dir", "missing_snapshot", "changed_snapshot", "linked_snapshot", "original_bytes",
+    "linked_original", "master_bytes", "master_selection", "linked_master",
 ])
 def test_archival_recordings_pin_edition_rights_and_both_audio_files(tmp_path, monkeypatch, candidate, fault):
     catalog, batch, manifest = candidate
@@ -301,14 +303,19 @@ def test_archival_recordings_pin_edition_rights_and_both_audio_files(tmp_path, m
                  licence_url=stage.PUBLIC_DOMAIN_MARK, label="Fixture Records",
                  catalog_no="42-B", matrix="4103-1")
     evidence = {}
+    snapshots = tmp_path / "evidence"
+    snapshots.mkdir()
     for role in ("pressing", "publication", "composition", "arrangement", "regional_rights"):
         source = {"kind": "institution", "url": f"https://example.org/{role}", "title": role,
                   "claim": f"Fixture claim for {role}", "retrieved": "2026-12-19"}
         work["sources"].append(source)
-        evidence[role] = {"url": source["url"], "sha256": "a" * 64}
+        payload = f"Source snapshot for {source['url']}".encode()
+        sha256 = hashlib.sha256(payload).hexdigest()
+        (snapshots / sha256).write_bytes(payload)
+        evidence[role] = {"url": source["url"], "sha256": sha256}
     approval = manifest["recordings"][REF]
     review = {"scope": "world", "artist": video["artist"], "label": video["label"], "catalog_no": video["catalog_no"],
-              "matrix": video["matrix"], "first_publication_year": 1917, "reviewed_on": "2026-12-19",
+              "matrix": video["matrix"], "first_publication_year": 1917, "reviewed_on": date.today().isoformat(),
               "regional_basis": "Fixture for worldwide clearance", "arrangement_basis": "Fixture for the reviewed arrangement",
               "selected_path": selected.relative_to(tmp_path).as_posix(), "original_sha256": digest(original),
               "evidence": evidence}
@@ -316,16 +323,31 @@ def test_archival_recordings_pin_edition_rights_and_both_audio_files(tmp_path, m
     manifest["schema_version"] = 3 if fault == "legacy_profile" else 4
     if fault == "territorial":
         video["rights_scope"] = review["scope"] = "eu"
+    elif fault == "kids":
+        video["kids_display"] = {"title": "For children"}
     elif fault == "wrong_matrix":
         review["matrix"] = "4103-2"
+    elif fault == "missing_catalog_number":
+        video.pop("catalog_no")
     elif fault == "future_publication":
-        review["first_publication_year"] = 2027
+        review["first_publication_year"] = date.today().year + 1
+    elif fault == "future_review":
+        review["reviewed_on"] = (date.today() + timedelta(days=1)).isoformat()
     elif fault == "missing_arrangement":
         review.pop("arrangement_basis")
     elif fault == "unlinked_evidence":
         evidence["publication"]["url"] = "https://example.org/other"
     elif fault == "invalid_proof_digest":
         evidence["pressing"]["sha256"] = "unknown"
+    elif fault == "missing_snapshot":
+        (snapshots / evidence["pressing"]["sha256"]).unlink()
+    elif fault == "changed_snapshot":
+        (snapshots / evidence["pressing"]["sha256"]).write_bytes(b"changed proof")
+    elif fault in {"linked_snapshot", "linked_original"}:
+        path = snapshots / evidence["pressing"]["sha256"] if fault == "linked_snapshot" else original
+        target = tmp_path / "external-proof"
+        path.rename(target)
+        path.symlink_to(target)
     elif fault == "original_bytes":
         original.write_bytes(b"new source transfer")
     elif fault == "master_bytes":
@@ -342,11 +364,12 @@ def test_archival_recordings_pin_edition_rights_and_both_audio_files(tmp_path, m
     batch["recording_identities"][REF] = lit.identity(REF, video)
     manifest["revision"] = compiler.compile_subset(catalog, batch, {REF})["revision"]
     dest = tmp_path / "archive-stage"
+    evidence_args = [] if fault == "no_snapshot_dir" else ["--archive-evidence", snapshots]
     if fault in {"none", "original_only"}:
-        assert invoke(tmp_path, monkeypatch, candidate, "--output", dest) == 0
-        assert invoke(tmp_path, monkeypatch, candidate, "--verify", dest) == 0
+        assert invoke(tmp_path, monkeypatch, candidate, *evidence_args, "--output", dest) == 0
+        assert invoke(tmp_path, monkeypatch, candidate, *evidence_args, "--verify", dest) == 0
         result = json.loads((dest / "radio/literary.json").read_text())
         assert set(result["records"]) == {REF}
     else:
-        assert invoke(tmp_path, monkeypatch, candidate, "--output", dest) == 1
+        assert invoke(tmp_path, monkeypatch, candidate, *evidence_args, "--output", dest) == 1
         assert not dest.exists()

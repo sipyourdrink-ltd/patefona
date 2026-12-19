@@ -259,13 +259,16 @@ validation also applies to v4. Earlier manifest versions continue to reject
 archival approvals.
 
 For each archival recording, the `archive` object records the exact artist,
-label, catalog number and matrix, the evidence-supported first publication
+label, catalog number and matrix matching populated catalog fields, the evidence-supported first publication
 year, the review date, worldwide scope, and the arrangement and rights basis.
 Include separately identified evidence for the pressing, publication,
 composition, arrangement and territorial rights. Each item names a source
 already cited by the verified reference and gives the SHA-256 of the reviewer's
-source snapshot. The compiler checks the pins, file selection and scope. The
-reviewer establishes the underlying rights from the recorded evidence.
+source snapshot. Pass the snapshot directory with `--archive-evidence`.
+Each file is named by its lowercase SHA-256. Staging and verification rehash
+those bytes and check the linked sources, file selection and scope. Store the
+snapshots with the release evidence. The reviewer establishes the underlying
+rights from that evidence.
 
 Pin the catalog's original file digest and the digest and path of the file
 chosen by playout. Run the dry-run and verification on a snapshot that

@@ -28,7 +28,7 @@ describe("website radio notes", () => {
         !["world", "eu"].includes(row.scope) || !sameCredit(row, credit(id, row)) ||
         !row.credit[0] || !row.credit[2] || !row.credit[9] ||
         url.protocol !== "https:" || url.username || url.password ||
-        [row.ru, row.en].some(pair => pair.length !== 3 || pair.some(value => !value.trim() || value.length > 400));
+        [row.ru, row.en].some(pair => pair.length !== 3 || !/[.!?…»”]$/.test(pair[2]) || pair.some(value => !value.trim() || value.length > 400));
     });
     expect(bad.map(([id]) => id)).toEqual([]);
   });

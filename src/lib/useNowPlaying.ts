@@ -270,7 +270,9 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         schedule = schedule.slice(0, scheduleLimit);
         const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
         now.radioMusic = liveSlot && channel === "radio" && data.k === "music" && Boolean(ref) &&
-          !data.replacement_reason && (data.scope === "world" || data.scope === "eu");
+          !data.replacement_reason && (data.scope === "world" || data.scope === "eu") &&
+          (data.scheduled_ref === undefined || data.scheduled_ref === ref) &&
+          (data.scheduled_kind === undefined || data.scheduled_kind === "music");
         if (channel === "radio" && !data.replacement_reason && (data.k === "music" || !data.k)) {
           now.title = recordingTitle(now.title);
           now.grade = "unknown";
@@ -280,11 +282,11 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           // to the current recording. A static ID match cannot do that.
           const reference = now.radioMusic && data.literary_status === "matched" ? parseLiteraryReference(data.literary, ref) : undefined;
           // Keep the original programme note for the one verified legacy Montauk slot.
-          now.legacyRoadReading = data.literary_status === undefined && data.literary === undefined &&
+          now.legacyRoadReading = now.radioMusic && data.literary_status === undefined && data.literary === undefined &&
             data.recording_title === undefined && program === "road" && ref === "gbc457f2bad" &&
             credit?.matrix === "8750A-3-5" && credit.catalog_no === "51228-R" &&
             credit.file === "MONTAUK TRIO - YOU WANTED SOMEONE TO PLAY WITH (1923).mp3" &&
-            now.title === credit.file.slice(0, -4) && (!data.scheduled_ref || data.scheduled_ref === ref);
+            now.title === credit.file.slice(0, -4);
           now.literaryStatus = reference ? "matched" : data.literary_status === "matched" ? "invalid"
             : typeof data.literary_status === "string" ? data.literary_status : "unreviewed";
           if (now.radioMusic && typeof data.recording_title === "string" && data.recording_title.trim()) now.title = data.recording_title;
@@ -300,7 +302,6 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         if (!expired) setState({ channel, now, schedule, loading: false, error: null });
         // Render the new title immediately. A delayed reading must never land on the next track.
         if (!expired && now.radioMusic && credit && now.scope && data.recording_title === now.title &&
-            (!data.scheduled_ref || data.scheduled_ref === ref) && (!data.scheduled_kind || data.scheduled_kind === "music") &&
             !(data.literary_status === "unreviewed" && data.literary != null)) {
           void liveRadioNote(credit, now.scope, now.title, data.literary_status, now.literary).then((radioNote) => {
             if (!expired && radioNote && now.startsAt !== undefined && now.duration &&

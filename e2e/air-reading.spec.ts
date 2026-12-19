@@ -60,3 +60,15 @@ for (const lang of ["ru", "en"] as const) for (const width of [390, 1548]) {
     await expect(reading).toHaveCount(0);
   });
 }
+
+test("legacy road music never lends a book to a scheduled jingle", async ({ page }) => {
+  await page.route(/\/nowplaying\.json/, route => route.fulfill({ json: {
+    t: Date.now() / 1000, d: 233, k: "music", scheduled_kind: "jingle",
+    p: "road", ref: "gbc457f2bad", scope: "world",
+    title: "MONTAUK TRIO - YOU WANTED SOMEONE TO PLAY WITH (1923)",
+  } }));
+  await page.goto("/air?channel=radio&lang=en");
+  await expect(page.locator(".onair__music")).toContainText("MONTAUK TRIO");
+  await expect(page.locator(".onair__now")).not.toContainText("Little Golden America");
+  await expect(page.locator(".radio-reading")).toHaveCount(0);
+});

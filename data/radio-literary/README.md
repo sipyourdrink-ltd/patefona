@@ -399,3 +399,11 @@ The retained eight OAL recordings carry a newly replayed future schedule proof f
 `releases/brahms-dowland-92.json` preserves all 90 preceding strict cards and adds two independently reviewed performances. La Pianista’s Brahms Op. 117 No. 1 retains its original CC BY-SA 3.0 grant, with the 1892 Simrock score and Herder’s translated lullaby epigraph as composition-level literary evidence. Makemi’s Dowland Flow, my tears retains CC BY 2.5 and the original soprano-with-lute credit; the English text and performed setting are bound to song II in the 1600 Second Booke. Neither card claims an undocumented modern physical printing.
 
 All eight OAL grants and notices are retained and bound to a fresh native future-schedule proof for the catalogue. Strict actual-media staging, exact-head review, green CI and coordinated activation precede publication.
+
+### Seven original Pandora performances (99 cards)
+
+`releases/pandora-seven-99.json` preserves all 92 preceding strict cards and adds seven independently reviewed original Pandora recordings: six movements from Bach’s Well-Tempered Clavier, Book I, performed by Martha Goldstein on Flemish harpsichord, and the Adagio from Brandenburg Concerto No. 6. The publisher-designated performers, source URL, original EFF Open Audio License 1.0.1, credit and rendition notices are retained.
+
+The C-major Prelude follows the original 35-bar reading without the Schwencke interpolation. Source scores and actual recorded openings establish the other movements and original forces. Forkel and Terry provide the limited cycle references. No undocumented modern physical printing is claimed. All 15 OAL recordings are covered by a fresh native future-programme proof for both scopes, with the loaded and frozen prefix preserved.
+
+Strict actual-media staging, exact-head review, green CI and coordinated schedule/metadata activation precede publication. The separately source-reviewed Brahms Quartet is deferred because it has no actual occurrence in this future schedule; it is not counted.

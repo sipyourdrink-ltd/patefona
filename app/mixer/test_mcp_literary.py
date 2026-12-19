@@ -93,3 +93,13 @@ def test_search_uses_only_the_index_for_the_matching_pressing(tmp_path, monkeypa
     credit["matrix"] = "C"
     assert not search("Example Play")
     assert search("aria")[0]["book"] is None
+
+
+def test_expired_book_cannot_reappear_in_the_raw_title():
+    old = "Example aria · [adaptation] Example Play"
+    source = {"title": old, "listenurl": "/radio-eu.mp3"}
+    feeds = {"https://patefona.com/nowplaying-eu.json": {"t": 100, "d": 10, "title": old, "scope": "eu"},
+             "https://patefona.com/status-json.xsl": {"icestats": {"source": source}}}
+    assert mcp_server.tool_now_playing({}, fetcher=feeds.get, now_ts=121)["radioI"]["rawTitle"] is None
+    source["title"] = "Next recording"
+    assert mcp_server.tool_now_playing({}, fetcher=feeds.get, now_ts=121)["radioI"]["rawTitle"] == "Next recording"

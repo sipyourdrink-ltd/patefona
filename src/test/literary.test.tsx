@@ -165,13 +165,13 @@ it("distinguishes hearing a composition from identifying the recording", () => {
 
 it("removes the book when the primary feed stalls past the slot", async () => {
   vi.useFakeTimers();
-  feed({ t: Date.now() / 1000, d: 2, title: "Example", ref, k: "music", scope: "eu", literary_status: "matched", literary: wire });
+  feed({ t: Date.now() / 1000, d: 2, title: "Example · [adaptation] Example Play", ref, k: "music", scope: "eu", literary_status: "matched", literary: wire });
   const { result } = renderHook(() => useNowPlaying("radio", "en"));
   await act(() => vi.advanceTimersByTimeAsync(0));
   expect(result.current.now?.book).toBe("Example Play");
   await act(() => vi.advanceTimersByTimeAsync(15_000));
   expect(result.current.now?.book).toBeUndefined();
-  expect(result.current.now?.radioMusic).toBe(false);
+  expect(result.current.now).toBeNull();
 });
 
 it("prefers a passage to a label scan beside the book", () => {

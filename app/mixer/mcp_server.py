@@ -421,13 +421,16 @@ def _stream_url_for(stream_key: str) -> dict:
     return by_key.get(stream_key, STREAMS[0])
 
 
+def _current_radio_slot(now: dict, clock: float) -> bool:
+    start, duration = now.get("t"), now.get("d")
+    if any(type(x) not in (int, float) or abs(x) > 1e12 or not math.isfinite(x) for x in (start, duration)):
+        return False
+    return duration > 0 and start - 10 <= clock < start + duration + 10
+
+
 def _radio_literary_reference(now: dict, now_ts: float | None = None) -> dict | None:
     """Pass reviewed recording-bound evidence through without inventing a quote."""
-    start, duration = now.get("t"), now.get("d")
-    clock = time.time() if now_ts is None else now_ts
-    if any(type(x) not in (int, float) or abs(x) > 1e12 or not math.isfinite(x) for x in (start, duration)):
-        return None
-    if duration <= 0 or not start - 10 <= clock < start + duration + 10:
+    if not _current_radio_slot(now, time.time() if now_ts is None else now_ts):
         return None
     value = now.get("literary")
     kinds = {"work_named", "work_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"}
@@ -518,7 +521,9 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
     ice_url = os.environ.get("PATEFONA_ICECAST_STATUS_URL", "https://patefona.com/status-json.xsl")
     radio_title = ""
     np_js = fetcher(np_url)
-    if isinstance(np_js, dict) and np_js.get("title") and np_js.get("scope", region) == region:
+    stale = isinstance(np_js, dict) and ("t" in np_js or "d" in np_js or np_js.get("literary_status") == "matched") and not _current_radio_slot(np_js, ts)
+    expired_title = np_js.get("title") if stale else None
+    if isinstance(np_js, dict) and not stale and np_js.get("title") and np_js.get("scope", region) == region:
         radio_title = str(np_js["title"])
     else:
         np_js = {}  # A different region's JSON must not supply a book or recording ID.
@@ -527,7 +532,7 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
         if isinstance(sources, dict):
             sources = [sources]
         for mount in (f"/radio-{region}.mp3", f"/radio-{region}-warm.mp3"):
-            picked = next((s for s in sources if s.get("title") and str(s.get("listenurl", "")).endswith(mount)), None)
+            picked = next((s for s in sources if s.get("title") and s["title"] != expired_title and str(s.get("listenurl", "")).endswith(mount)), None)
             if picked:
                 radio_title = str(picked["title"])
                 break

@@ -217,17 +217,27 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         const stream = audio?.currentSrc || audio?.getAttribute("src") || configured;
         const explicitRegion = /^\/radio-(eu|world)(?:-warm)?\.mp3$/.exec(streamPath(stream))?.[1];
         let data: Record<string, unknown>;
+        let liveSlot = false;
+        let expiredTitle: string | undefined;
         try {
           data = await json<Record<string, unknown>>(channel === "kids" ? "/nowplaying-kids.json" : "/nowplaying.json");
           if (typeof data.title !== "string" || !data.title.trim()) throw new Error("Missing live title");
           if (channel === "radio" && ((explicitRegion && data.scope !== explicitRegion) || data.scope === "kids")) throw new Error("Metadata belongs to another stream");
           if (channel === "kids" && data.scope !== undefined && data.scope !== "kids") throw new Error("Metadata belongs to another stream");
           region = data.scope === "eu" || data.scope === "world" ? data.scope : undefined;
+          // Keep untimed legacy titles, but never carry a stalled slot's book in the wire title.
+          const clock = Date.now() / 1000;
+          liveSlot = typeof data.t === "number" && typeof data.d === "number" &&
+            Number.isFinite(data.t + data.d) && data.d > 0 && data.t <= clock + 10 && clock < data.t + data.d + 10;
+          if (!liveSlot && (data.t !== undefined || data.d !== undefined || data.literary_status === "matched")) {
+            expiredTitle = data.title;
+            throw new Error("Expired radio slot");
+          }
         } catch {
           const statusPath = typeof config.status === "string" && /^\/(?!\/)/.test(config.status) ? config.status : "/status-json.xsl";
           const status = await json<{ icestats?: { source?: IcecastSource | IcecastSource[] } }>(statusPath);
           const match = icecastMetadata(status?.icestats?.source, stream, channel, region);
-          if (!match) throw new Error("No current metadata for the selected mount");
+          if (!match || match.title === expiredTitle) throw new Error("No current metadata for the selected mount");
           data = match;
         }
         const credits = await creditsPromise;
@@ -243,10 +253,6 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         }
         schedule = schedule.slice(0, scheduleLimit);
         const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
-        // Allow modest clock skew, but remove evidence when the feed stalls.
-        const clock = Date.now() / 1000;
-        const liveSlot = typeof data.t === "number" && typeof data.d === "number" &&
-          Number.isFinite(data.t + data.d) && data.d > 0 && data.t <= clock + 10 && clock < data.t + data.d + 10;
         now.radioMusic = liveSlot && channel === "radio" && data.k === "music" && Boolean(ref) &&
           !data.replacement_reason && (data.scope === "world" || data.scope === "eu");
         if (channel === "radio" && !data.k) now.grade = "unknown";

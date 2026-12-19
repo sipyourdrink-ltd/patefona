@@ -8242,6 +8242,37 @@
         },
         "remove": {}
       }
+    },
+    {
+      "id": "c4fe21ccfa4",
+      "mode": "metadata",
+      "reason": "The exact recording is performed by pianist Patrizia Prati. Chopin remains the composer; the source contributor credit and performance date are retained.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Fryderyk_Chopin_-_Nocturne_op._15_n.1_F-dur_-_Patrizia_Prati.ogg",
+          "claim": "The file identifies Patrizia Prati at the Museum of Romanticism, Madrid, on 24 November 2015; VRT ticket 2015120610013684 confirms the copyright holder permission under CC BY-SA 4.0."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c4fe21ccfa4.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Fryderyk_Chopin_-_Nocturne_op._15_n.1_F-dur_-_Patrizia_Prati.ogg",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "work_year": 2015,
+          "rights_scope": "world",
+          "credit": "Patrizia Prati. Piano. Live performance at Museum of Romanticism (Madrid) on November 24, 2015."
+        },
+        "before": {
+          "artist": "Frédéric Chopin",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Frédéric Chopin"
+        },
+        "after": {
+          "artist": "Patrizia Prati (piano)",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Patrizia Prati (piano)"
+        },
+        "remove": {}
+      }
     }
   ]
 }

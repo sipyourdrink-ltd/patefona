@@ -34,6 +34,65 @@ def dispatch(body, headers=None):
     return mcp.handle_mcp_post(json.dumps(body).encode(), fetcher=lambda _url: None, headers=headers)
 
 
+class TestArchiveIdentifiers(unittest.TestCase):
+    """Compile synthetic shellac credits and search them through the public RPC boundary."""
+
+    def setUp(self):
+        from app.radio import sources
+
+        root = Path(self.enterContext(TemporaryDirectory()))
+        record = {
+            "src": "library78/test.mp3", "dur": 92, "title": "Test waltz", "performer": "Alex",
+            "year": 1916, "writers": "", "writers_credit": "", "label": "Test label",
+            "program": "jazz", "page": "https://example.invalid/disc", "rights_scope": "eu",
+            "licence_basis": "fixture", "catalog_no": "A 0017 (B)", "matrix": "MC-9752-1",
+        }
+        rows = {
+            "a": record, "b": dict(record, matrix="MC-9752-10", year=1921),
+            "c": dict(record, matrix="None listed", catalog_no="MC97521"),
+            "unadmitted": dict(record, dur=0),
+        }
+        with patch.multiple(
+            sources, SITE_CATALOG=root / "site.json", FETCHED=root / "missing.json",
+            SHELLAC78=root / "sides.json", _AUDIO={}, accepted=lambda: {}, accepted_associations=lambda: [],
+        ):
+            sources.SITE_CATALOG.write_text(json.dumps({"scenes": [{"id": 1, "book": "MC97521"}], "playlists": []}))
+            sources.SHELLAC78.write_text(json.dumps({"rows": rows}))
+            sources.main(["catalog", "--stage", str(root / "data")])
+        self.enterContext(patch.object(mcp, "STORE", mcp.ArchiveStore(root)))
+
+    def search(self, query, **filters):
+        params = {"name": "search_archive", "arguments": {"query": query, **filters}}
+        status, reply = dispatch(*modern_request("tools/call", params))
+        self.assertEqual(status, 200)
+        self.assertFalse(reply["result"]["isError"])
+        return reply["result"]["structuredContent"]
+
+    def test_disc_numbers_preserve_each_side_and_the_credit(self):
+        result = self.search("a-0017b")
+        self.assertEqual([r["id"] for r in result["radioRecordings"]], ["a", "b"])
+        self.assertEqual(result["archiveTotals"]["radioTracks"], 3)
+        hit = self.search("matrix: mc 9752–1")["radioRecordings"]
+        self.assertEqual([r["id"] for r in hit], ["a"])
+        self.assertEqual((hit[0]["catalogNo"], hit[0]["matrix"], hit[0]["label"]),
+                         ("A 0017 (B)", "MC-9752-1", "Test label"))
+        self.assertEqual((hit[0]["rightsScope"], hit[0]["sourceUrl"]), ("eu", "https://example.invalid/disc"))
+
+    def test_field_selection_filters_and_text_fallback(self):
+        result = self.search("MC97521")
+        self.assertEqual([r["id"] for r in result["radioRecordings"]], ["a", "c"])
+        self.assertEqual(result["scenes"], [])
+        for query, filters, expected in [
+            ("catalogue: MC97521", {}, ["c"]), ("catalog: A0017B", {"decade": 1920}, ["b"]),
+            ("A0017B", {"limit": 1}, ["a"]), ("A0017B", {"program": "road"}, []),
+            ("matrix: None listed", {}, []), ("matrix:", {}, []), ("catalog: A17B", {}, []),
+            ("matrix: MC9752", {}, []), ("matrix: Test waltz", {}, []),
+            ("Test waltz", {}, ["a", "b", "c"]),
+        ]:
+            with self.subTest(query=query, filters=filters):
+                self.assertEqual([r["id"] for r in self.search(query, **filters)["radioRecordings"]], expected)
+
+
 class TestModernProtocol(unittest.TestCase):
     def test_discovery_advertises_versions_and_identity_without_initialization(self):
         body, headers = modern_request("server/discover")

@@ -40,3 +40,16 @@ Configure only one connection per client.
 The root of the MCP subdomain is a web page. The transport accepts JSON-RPC
 requests by POST on `/mcp`. Opening that path in a browser can return HTTP 405.
 Use the [server card](https://patefona.com/.well-known/mcp.json) for discovery.
+
+## Find a 78 rpm side
+
+Call `search_archive` with `{"query":"A0017B"}` to look for a complete catalogue
+or matrix number in local recording credits. If neither field matches, the usual
+text search runs. Use `{"query":"catalogue: A 0017 (B)"}` (also `catalog:`) or
+`{"query":"matrix: MC-9752-1"}` for an exact lookup in one field with no fallback.
+
+A number needs at least one digit. Case, spaces, stops, parentheses and dashes
+are ignored. Leading zeros and side or take suffixes count. Different sides can
+share a number, so check the returned label, catalogue number, matrix and source
+page. The existing programme, decade and limit filters still apply. A match
+describes an archived credit and grants no playback rights.

@@ -60,7 +60,7 @@ remain bound to their existing source preimages.
 
 The corrections for cb73b42c92a, c5b84db5f2d and c187fae797f preserve the
 selected original concert audio and CC BY-SA 4.0 permission. Each renders
-the singer, pianist and Asociación de Fomento Social (AFS) recording credit.
+the singer, pianist and Associació Franz Schubert (AFS) recording credit.
 Paloma Camacho retains the issuer’s supplied name. The work identifier,
 performed key and final writer-death year include the relevant poet.
 Original metadata guards, complete correction provenance and idempotent

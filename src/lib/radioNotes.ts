@@ -28,7 +28,13 @@ export function sameCredit(row: RadioNote, c: NoteCredit) {
 export async function liveRadioNote(c: NoteCredit, scope: string, title: string, status: unknown, reference?: LiteraryReference) {
   if (!/^[gc][0-9a-f]{10}$/.test(c.id) || (scope !== "world" && scope !== "eu")) return;
   if (status !== "matched" && status !== "unreviewed") return;
-  if (typeof c.file !== "string" || c.file.replace(/\.[^.]+$/, "").replaceAll("_", " ").trim() !== title) return;
+  // Playout derives recording_title with Path(title).stem, even for a slash
+  // in a descriptive title. The full unsplit credit must still match below.
+  if (typeof c.file !== "string") return;
+  const basename = c.file.slice(c.file.lastIndexOf("/") + 1);
+  const dot = basename.lastIndexOf(".");
+  const stem = dot > 0 && dot < basename.length - 1 ? basename.slice(0, dot) : basename;
+  if (!title || stem.replaceAll("_", " ").trim() !== title) return;
   const row = (await page(c.id[1]))[c.id];
   if (!row || !sameCredit(row, c) || (row.scope !== "world" && row.scope !== scope)) return;
   if (row.reviewed) {

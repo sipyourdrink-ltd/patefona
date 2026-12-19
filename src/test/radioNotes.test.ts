@@ -32,6 +32,13 @@ describe("website radio notes", () => {
     });
     expect(bad.map(([id]) => id)).toEqual([]);
   });
+  it("accepts the playout stem for slashes only under an exact full credit match", async () => {
+    const id = "c07cd5312b9", c = credit(id, pages[0][id]);
+    const title = "MuseScore rendering)";
+    expect(await liveRadioNote(c, "world", title, "unreviewed")).toBeDefined();
+    expect(await liveRadioNote({ ...c, file: "Another work / MuseScore rendering)" }, "world", title, "unreviewed")).toBeUndefined();
+    expect(await liveRadioNote(c, "world", "Other title", "unreviewed")).toBeUndefined();
+  });
   it("only recommends a reading for the current identity, stream and explicit status", async () => {
     const id = "cb57482ad7f", c = credit(id, pages[11][id]);
     const title = "Gounod - Morceaux religieux No. 4";

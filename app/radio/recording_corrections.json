@@ -2363,399 +2363,1095 @@
       }
     },
     {
-      "id": "c971129594a",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/c971129594a.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 02 Poules et coqs.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 02 Poules et coqs.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 02 Poules et coqs.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 2, Poules et coqs. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 2, Poules et coqs. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 2, Poules et coqs.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "c971129594a",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Piano II repeats C5 staccato before violin I answers in the same register. Piano I and clarinet have opening rests.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=22"
+        }
+      ],
+      "supersedes": {
+        "id": "c971129594a",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "ca9b676836d",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/ca9b676836d.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 04 Tortues.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 04 Tortues.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 04 Tortues.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 4, Tortues. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 4, Tortues. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 4, Tortues.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "ca9b676836d",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The slow original opens with repeated F in piano I. The strings enter after the introductory piano bars. Durand identifies the borrowed Offenbach motives.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=26"
+        }
+      ],
+      "supersedes": {
+        "id": "ca9b676836d",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "cee74a7913c",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/cee74a7913c.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 05 L'Éléphant.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 05 L'Éléphant.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 05 L'Éléphant.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 5, L’Éléphant. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 5, L’Éléphant. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 5, L’Éléphant.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "cee74a7913c",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Piano II opens in E-flat before the written double-bass melody enters. The historical score identifies the Berlioz quotation and the original piano-and-bass texture.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=28"
+        }
+      ],
+      "supersedes": {
+        "id": "cee74a7913c",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "ce22ae3580f",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/ce22ae3580f.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 06 Kangourous.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 06 Kangourous.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 06 Kangourous.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 6, Kangourous. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 6, Kangourous. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 6, Kangourous.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "ce22ae3580f",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Isolated leaping chords with accelerando and ritardando start in Piano II before Piano I responds. E-flat and F-sharp heard in the leaping figure and the D/A low articulation at the transition follow the 1922 reading.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=30"
+        }
+      ],
+      "supersedes": {
+        "id": "ce22ae3580f",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "ce1374a4e92",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/ce1374a4e92.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 07 Aquarium.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 07 Aquarium.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 07 Aquarium.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 7, Aquarium. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 7, Aquarium. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 7, Aquarium.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "ce1374a4e92",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The flute and muted strings have sustained material over contrary figuration in two pianos. The opening A–E, followed by E-flat and F, matches the historical score. The score names a harmonica part.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=31"
+        }
+      ],
+      "supersedes": {
+        "id": "ce1374a4e92",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "c81120f6d9a",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/c81120f6d9a.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 08 Personnages à longues oreilles.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 08 Personnages à longues oreilles.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 08 Personnages à longues oreilles.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 8, Personnages à longues oreilles. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 8, Personnages à longues oreilles. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 8, Personnages à longues oreilles.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "c81120f6d9a",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Violin duet with 8va calls followed by a much lower sustained pitch. The first clear high call and following low C4, then the following B3/B-flat3 lowering, match the printed exchange.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=39"
+        }
+      ],
+      "supersedes": {
+        "id": "c81120f6d9a",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "c0c6eadfe88",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/c0c6eadfe88.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 09 Le Coucou au fond des bois.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 09 Le Coucou au fond des bois.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 09 Le Coucou au fond des bois.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 9, Le Coucou au fond des bois. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 9, Le Coucou au fond des bois. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 9, Le Coucou au fond des bois.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "c0c6eadfe88",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Two pianos over E-flat, C-sharp and F-sharp bass regions. The B-flat clarinet’s first call sounds roughly C5 then A-flat4 against the unchanged piano chord, confirming the published transposing part.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=39"
+        }
+      ],
+      "supersedes": {
+        "id": "c0c6eadfe88",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "cff52941eb8",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/cff52941eb8.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 10 Volière.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 10 Volière.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 10 Volière.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 10, Volière. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 10, Volière. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 10, Volière.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "cff52941eb8",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Quiet strings establish the repeated accompaniment before the flute enters in a high rapidly moving register, matching the score’s flute entrance and untouched piano rests.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=42"
+        }
+      ],
+      "supersedes": {
+        "id": "cff52941eb8",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "ca5893c994e",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/ca5893c994e.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 11 Pianistes.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 11 Pianistes.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 11 Pianistes.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 11, Pianistes. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 11, Pianistes. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 11, Pianistes.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "ca5893c994e",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Two pianos start with loudly articulated C-major practice patterns over string rests. The rapid C and D, then rising E and F regions match the opening keyboard exercise.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=48"
+        }
+      ],
+      "supersedes": {
+        "id": "ca5893c994e",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "cc60334f473",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/cc60334f473.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 12 Fossiles.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 12 Fossiles.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 12 Fossiles.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 12, Fossiles. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 12, Fossiles. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 12, Fossiles.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "cc60334f473",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The G-minor pizzicato and low G opening frame the xylophone’s distinct B-flat, A, G attacks. The original Durand preface identifies the historical quotations in this movement.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=52"
+        }
+      ],
+      "supersedes": {
+        "id": "cc60334f473",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "c7b6051a6ee",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/c7b6051a6ee.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 13 Le cygne.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 13 Le cygne.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 13 Le cygne.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 13, Le cygne. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 13, Le cygne. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 13, Le cygne.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "c7b6051a6ee",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The original two separate piano parts accompany a cello. G-major piano arpeggios and punctuating bass chords lead to the recorded cello G4–F-sharp4–B3–E4–D4–G3 phrase.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=59"
+        }
+      ],
+      "supersedes": {
+        "id": "c7b6051a6ee",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {
-      "id": "cd39f8698d4",
-      "mode": "metadata",
-      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg",
-          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
-        }
-      ],
       "catalog": {
         "guards": {
           "src": "library/cd39f8698d4.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg",
-          "title": "Saint-Saens - The Carnival of the Animals - 14 Final.ogg"
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org. Direct link [1] (in 116e)",
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Camille Saint-Saëns",
-          "work_year": 1886,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
-        },
-        "after": {
           "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
           "work_year": null,
-          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Saint-Saens - The Carnival of the Animals - 14 Final.ogg"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Camille Saint-Saëns",
+            "licence": "CC BY-SA 2.0",
+            "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+            "oal_notice": null,
+            "title": "Saint-Saens - The Carnival of the Animals - 14 Final.ogg",
+            "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns",
+            "work_year": 1886
+          }
+        ],
+        "after": {
+          "artist": "Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e)",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · (O) Camille Saint-Saëns — Le Carnaval des animaux, No. 14, Final. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence.",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 14, Final. Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, Vilem Sokol (conductor), Pandora Records (PAN 116e). Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 14, Final.ogg"
+        }
       },
-      "source_snapshot": {
-        "file": "001-commons-metadata.json",
-        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      "id": "cd39f8698d4",
+      "mode": "metadata",
+      "reason": "Credit the original licensed publisher recording and document the retained trimmed and Vorbis re-encoded movement.",
+      "sources": [
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The original opening piano tremolos establish G and D before the other ensemble voices build up, followed by the characteristic bass and orchestral entrance.",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=64"
+        }
+      ],
+      "supersedes": {
+        "id": "cd39f8698d4",
+        "reviewed_on": "2026-12-19",
+        "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+        "sources": [
+          {
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg",
+            "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+          }
+        ]
       }
     },
     {

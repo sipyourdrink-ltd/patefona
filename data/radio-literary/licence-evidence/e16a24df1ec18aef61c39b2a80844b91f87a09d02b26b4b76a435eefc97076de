@@ -1,0 +1,3160 @@
+{
+  "definition": "Same complete contiguous performance interval checked by exact Ogg payload sequence when found and independent sample correlation after conventional 8 kHz mono decoding.",
+  "excerpts": {
+    "c0c6eadfe88": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 09 Le Coucou au fond des bois.ogg",
+      "exact_vps": {
+        "bytes": 1756706,
+        "path": "library/c0c6eadfe88.ogg",
+        "sha1": "c55f29249720e4bec7234c5e902916d18214c4c1",
+        "sha256": "2a15c3d4c275eac4b86fc23aeae481076ea28c89930cd0b91cd99558b02c583e"
+      },
+      "format": {
+        "format": {
+          "duration": "133.990748"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 5788
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99740969,
+        "donor_in_seconds": 697.038375,
+        "donor_out_seconds": 831.016125,
+        "entire_excerpt_correlation": 0.99718531,
+        "excerpt_seconds": 133.97775,
+        "minimum_non_silent_2s_correlation": 0.993983,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.996983
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.996897
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.997125
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.996541
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.997039
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.99728
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.996865
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.997311
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.997181
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.997653
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.996887
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.997297
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.997125
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.997764
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.996568
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.99679
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.996228
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.996832
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.997129
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.99698
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.996855
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.997025
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.996997
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.99696
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.996315
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.996861
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.997209
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.996953
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.996469
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.997664
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.997115
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.99801
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.998356
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.998008
+          },
+          {
+            "at_seconds": 68.0,
+            "correlation": 0.997077
+          },
+          {
+            "at_seconds": 70.0,
+            "correlation": 0.998626
+          },
+          {
+            "at_seconds": 72.0,
+            "correlation": 0.997649
+          },
+          {
+            "at_seconds": 74.0,
+            "correlation": 0.99694
+          },
+          {
+            "at_seconds": 76.0,
+            "correlation": 0.997784
+          },
+          {
+            "at_seconds": 78.0,
+            "correlation": 0.997444
+          },
+          {
+            "at_seconds": 80.0,
+            "correlation": 0.997386
+          },
+          {
+            "at_seconds": 82.0,
+            "correlation": 0.996614
+          },
+          {
+            "at_seconds": 84.0,
+            "correlation": 0.996834
+          },
+          {
+            "at_seconds": 86.0,
+            "correlation": 0.997314
+          },
+          {
+            "at_seconds": 88.0,
+            "correlation": 0.997625
+          },
+          {
+            "at_seconds": 90.0,
+            "correlation": 0.996826
+          },
+          {
+            "at_seconds": 92.0,
+            "correlation": 0.997588
+          },
+          {
+            "at_seconds": 94.0,
+            "correlation": 0.997247
+          },
+          {
+            "at_seconds": 96.0,
+            "correlation": 0.997182
+          },
+          {
+            "at_seconds": 98.0,
+            "correlation": 0.997272
+          },
+          {
+            "at_seconds": 100.0,
+            "correlation": 0.997353
+          },
+          {
+            "at_seconds": 102.0,
+            "correlation": 0.996989
+          },
+          {
+            "at_seconds": 104.0,
+            "correlation": 0.997172
+          },
+          {
+            "at_seconds": 106.0,
+            "correlation": 0.996976
+          },
+          {
+            "at_seconds": 108.0,
+            "correlation": 0.99744
+          },
+          {
+            "at_seconds": 110.0,
+            "correlation": 0.997465
+          },
+          {
+            "at_seconds": 112.0,
+            "correlation": 0.996875
+          },
+          {
+            "at_seconds": 114.0,
+            "correlation": 0.99697
+          },
+          {
+            "at_seconds": 116.0,
+            "correlation": 0.996778
+          },
+          {
+            "at_seconds": 118.0,
+            "correlation": 0.996965
+          },
+          {
+            "at_seconds": 120.0,
+            "correlation": 0.99706
+          },
+          {
+            "at_seconds": 122.0,
+            "correlation": 0.997136
+          },
+          {
+            "at_seconds": 124.0,
+            "correlation": 0.997234
+          },
+          {
+            "at_seconds": 126.0,
+            "correlation": 0.995926
+          },
+          {
+            "at_seconds": 128.0,
+            "correlation": 0.996921
+          },
+          {
+            "at_seconds": 130.0,
+            "correlation": 0.996828
+          },
+          {
+            "at_seconds": 132.0,
+            "correlation": 0.993983
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "92cc6c18252747af04f4ea4a0340c4d2bebbe052153fbedd7c14e2212c04d832",
+        "normalized_8k_mono_excerpt_pcm_sha256": "d36976b35859e3b92cfa75d6aac100dbbc72934442d3cf8efcdf3da31ee43922",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 5576307,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 1756706,
+        "catalogue_original": "library/c0c6eadfe88.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:13:38Z",
+        "commons_cached_sha256": "679ee280b8b52014ca6b4b009b6c8484991808ba714b3ede3f3af66969404784",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-01.json",
+        "commons_revision": 1036894930,
+        "fetched_utc": "2026-12-19T22:46:27.245857+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 09 Le Coucou au fond des bois.ogg",
+        "path": "audio/c0c6eadfe88.ogg",
+        "sha1": "c55f29249720e4bec7234c5e902916d18214c4c1",
+        "sha256": "2a15c3d4c275eac4b86fc23aeae481076ea28c89930cd0b91cd99558b02c583e",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg"
+      }
+    },
+    "c7b6051a6ee": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 13 Le cygne.ogg",
+      "exact_vps": {
+        "bytes": 2369800,
+        "path": "library/c7b6051a6ee.ogg",
+        "sha1": "c28a5de264c67a2bdfb0326bd7ae3240b352d475",
+        "sha256": "9bff619fb1ee8adebd7057d8d46963d1edb9699ae0d7ec273dbd633f99915fd6"
+      },
+      "format": {
+        "format": {
+          "duration": "180.985034"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 7807
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.98975536,
+        "donor_in_seconds": 1067.0455,
+        "donor_out_seconds": 1248.02625,
+        "entire_excerpt_correlation": 0.98541073,
+        "excerpt_seconds": 180.98075,
+        "minimum_non_silent_2s_correlation": 0.97182,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.992299
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.989939
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.991693
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.989244
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.985656
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.987168
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.988385
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.982019
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.987046
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.989495
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.991434
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.984907
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.985999
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.97881
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.98836
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.986903
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.985731
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.98897
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.987984
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.986444
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.983589
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.991599
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.987359
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.982135
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.984086
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.97365
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.989339
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.980934
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.982205
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.984492
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.983857
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.987586
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.988056
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.979421
+          },
+          {
+            "at_seconds": 68.0,
+            "correlation": 0.986755
+          },
+          {
+            "at_seconds": 70.0,
+            "correlation": 0.984817
+          },
+          {
+            "at_seconds": 72.0,
+            "correlation": 0.981742
+          },
+          {
+            "at_seconds": 74.0,
+            "correlation": 0.986547
+          },
+          {
+            "at_seconds": 76.0,
+            "correlation": 0.98715
+          },
+          {
+            "at_seconds": 78.0,
+            "correlation": 0.988953
+          },
+          {
+            "at_seconds": 80.0,
+            "correlation": 0.985532
+          },
+          {
+            "at_seconds": 82.0,
+            "correlation": 0.984207
+          },
+          {
+            "at_seconds": 84.0,
+            "correlation": 0.986099
+          },
+          {
+            "at_seconds": 86.0,
+            "correlation": 0.985519
+          },
+          {
+            "at_seconds": 88.0,
+            "correlation": 0.987406
+          },
+          {
+            "at_seconds": 90.0,
+            "correlation": 0.987798
+          },
+          {
+            "at_seconds": 92.0,
+            "correlation": 0.981381
+          },
+          {
+            "at_seconds": 94.0,
+            "correlation": 0.979981
+          },
+          {
+            "at_seconds": 96.0,
+            "correlation": 0.983378
+          },
+          {
+            "at_seconds": 98.0,
+            "correlation": 0.985198
+          },
+          {
+            "at_seconds": 100.0,
+            "correlation": 0.98617
+          },
+          {
+            "at_seconds": 102.0,
+            "correlation": 0.986076
+          },
+          {
+            "at_seconds": 104.0,
+            "correlation": 0.985595
+          },
+          {
+            "at_seconds": 106.0,
+            "correlation": 0.984893
+          },
+          {
+            "at_seconds": 108.0,
+            "correlation": 0.990615
+          },
+          {
+            "at_seconds": 110.0,
+            "correlation": 0.986963
+          },
+          {
+            "at_seconds": 112.0,
+            "correlation": 0.983636
+          },
+          {
+            "at_seconds": 114.0,
+            "correlation": 0.989289
+          },
+          {
+            "at_seconds": 116.0,
+            "correlation": 0.992119
+          },
+          {
+            "at_seconds": 118.0,
+            "correlation": 0.98445
+          },
+          {
+            "at_seconds": 120.0,
+            "correlation": 0.984586
+          },
+          {
+            "at_seconds": 122.0,
+            "correlation": 0.985007
+          },
+          {
+            "at_seconds": 124.0,
+            "correlation": 0.981389
+          },
+          {
+            "at_seconds": 126.0,
+            "correlation": 0.980407
+          },
+          {
+            "at_seconds": 128.0,
+            "correlation": 0.982644
+          },
+          {
+            "at_seconds": 130.0,
+            "correlation": 0.984608
+          },
+          {
+            "at_seconds": 132.0,
+            "correlation": 0.98492
+          },
+          {
+            "at_seconds": 134.0,
+            "correlation": 0.989982
+          },
+          {
+            "at_seconds": 136.0,
+            "correlation": 0.986718
+          },
+          {
+            "at_seconds": 138.0,
+            "correlation": 0.99055
+          },
+          {
+            "at_seconds": 140.0,
+            "correlation": 0.986468
+          },
+          {
+            "at_seconds": 142.0,
+            "correlation": 0.984543
+          },
+          {
+            "at_seconds": 144.0,
+            "correlation": 0.984871
+          },
+          {
+            "at_seconds": 146.0,
+            "correlation": 0.986264
+          },
+          {
+            "at_seconds": 148.0,
+            "correlation": 0.985385
+          },
+          {
+            "at_seconds": 150.0,
+            "correlation": 0.983035
+          },
+          {
+            "at_seconds": 152.0,
+            "correlation": 0.988212
+          },
+          {
+            "at_seconds": 154.0,
+            "correlation": 0.986658
+          },
+          {
+            "at_seconds": 156.0,
+            "correlation": 0.984677
+          },
+          {
+            "at_seconds": 158.0,
+            "correlation": 0.981202
+          },
+          {
+            "at_seconds": 160.0,
+            "correlation": 0.97182
+          },
+          {
+            "at_seconds": 162.0,
+            "correlation": 0.978314
+          },
+          {
+            "at_seconds": 164.0,
+            "correlation": 0.980297
+          },
+          {
+            "at_seconds": 166.0,
+            "correlation": 0.988443
+          },
+          {
+            "at_seconds": 168.0,
+            "correlation": 0.991068
+          },
+          {
+            "at_seconds": 170.0,
+            "correlation": 0.991949
+          },
+          {
+            "at_seconds": 172.0,
+            "correlation": 0.989236
+          },
+          {
+            "at_seconds": 174.0,
+            "correlation": 0.983392
+          },
+          {
+            "at_seconds": 176.0,
+            "correlation": 0.992729
+          },
+          {
+            "at_seconds": 178.0,
+            "correlation": 0.994511
+          },
+          {
+            "at_seconds": 180.0,
+            "correlation": 0.98902
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "1f6bbf059339a9b8bd42761b816c028be7a4fc603379200e4eab43e4c9b4d311",
+        "normalized_8k_mono_excerpt_pcm_sha256": "212482ba7d4b70c4c55464c131f49dddca1e97490d86c5001f8472f537ac17d8",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 8536364,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 2369800,
+        "catalogue_original": "library/c7b6051a6ee.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:13:55Z",
+        "commons_cached_sha256": "cb0aacdf68962cdea18f5739a1d42052f070d95f3c93cac1a290a1ddfc945781",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-05.json",
+        "commons_revision": 1036894950,
+        "fetched_utc": "2026-12-19T22:46:31.554231+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 13 Le cygne.ogg",
+        "path": "audio/c7b6051a6ee.ogg",
+        "sha1": "c28a5de264c67a2bdfb0326bd7ae3240b352d475",
+        "sha256": "9bff619fb1ee8adebd7057d8d46963d1edb9699ae0d7ec273dbd633f99915fd6",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg"
+      }
+    },
+    "c81120f6d9a": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 08 Personnages à longues oreilles.ogg",
+      "exact_vps": {
+        "bytes": 619867,
+        "path": "library/c81120f6d9a.ogg",
+        "sha1": "55d57c61bc587b2f158b5d44597dd3fb58268192",
+        "sha256": "4efbde0b2e455fd6b972c1e9640ff15f6d97e27cccf5a3da5f3e719863bc1095"
+      },
+      "format": {
+        "format": {
+          "duration": "46.997188"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 2025
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99798371,
+        "donor_in_seconds": 648.04425,
+        "donor_out_seconds": 695.031375,
+        "entire_excerpt_correlation": 0.99746157,
+        "excerpt_seconds": 46.987125,
+        "minimum_non_silent_2s_correlation": 0.981646,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.997212
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.998333
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.997547
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.997536
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.995952
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.997993
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.997552
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.993449
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.997595
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.996575
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.996227
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.995226
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.998228
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.997567
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.996659
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.99814
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.994226
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.997892
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.981646
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.99721
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.998121
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.997593
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.997895
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.993861
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "2a0555cae33beed8bb51eb2aaa4242802a646d658f25b33100f36610e5abc3ba",
+        "normalized_8k_mono_excerpt_pcm_sha256": "53f15a255ed2bc494478dbc1e6b1e9a47ecd4ed698a3e1940bdc7e9622fc3169",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 5184354,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 619867,
+        "catalogue_original": "library/c81120f6d9a.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:13:16Z",
+        "commons_cached_sha256": "cb0aacdf68962cdea18f5739a1d42052f070d95f3c93cac1a290a1ddfc945781",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-05.json",
+        "commons_revision": 1221733325,
+        "fetched_utc": "2026-12-19T22:46:35.436765+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 08 Personnages à longues oreilles.ogg",
+        "path": "audio/c81120f6d9a.ogg",
+        "sha1": "55d57c61bc587b2f158b5d44597dd3fb58268192",
+        "sha256": "4efbde0b2e455fd6b972c1e9640ff15f6d97e27cccf5a3da5f3e719863bc1095",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg"
+      }
+    },
+    "c971129594a": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 02 Poules et coqs.ogg",
+      "exact_vps": {
+        "bytes": 673124,
+        "path": "library/c971129594a.ogg",
+        "sha1": "e56fc1f5c9d321ec8282328cecf2b28f58df9867",
+        "sha256": "10c6fec40964fba810c6da79c5cb9c8bb71aff40423db522fe97420e662feddb"
+      },
+      "format": {
+        "format": {
+          "duration": "49.002812"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 2151
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.97254289,
+        "donor_in_seconds": 147.03025,
+        "donor_out_seconds": 196.02875,
+        "entire_excerpt_correlation": 0.95956266,
+        "excerpt_seconds": 48.9985,
+        "minimum_non_silent_2s_correlation": 0.918596,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.987968
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.980855
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.978362
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.971708
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.957364
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.976218
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.952817
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.940061
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.927781
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.985487
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.9873
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.982973
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.972774
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.958056
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.9383
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.949738
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.934585
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.926145
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.918596
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.928706
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.924188
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.923835
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.929342
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.980221
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.991486
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "8d5205b2f024bfde80dfc465b2eeea7f93687465fae8a9cb3f11bf0e1dd0ca23",
+        "normalized_8k_mono_excerpt_pcm_sha256": "b2d9cb6a73d1f23955d7c988e1ca70c494bc1f60e4faac917fe9609764612066",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 1176242,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 673124,
+        "catalogue_original": "library/c971129594a.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:12:28Z",
+        "commons_cached_sha256": "bc8c986adb390ff57e90138c9091e36e2e1de4b4612b5a9f0953c45fc93a4377",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-06.json",
+        "commons_revision": 1036894969,
+        "fetched_utc": "2026-12-19T22:46:39.654121+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 02 Poules et coqs.ogg",
+        "path": "audio/c971129594a.ogg",
+        "sha1": "e56fc1f5c9d321ec8282328cecf2b28f58df9867",
+        "sha256": "10c6fec40964fba810c6da79c5cb9c8bb71aff40423db522fe97420e662feddb",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg"
+      }
+    },
+    "ca5893c994e": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 11 Pianistes.ogg",
+      "exact_vps": {
+        "bytes": 1142520,
+        "path": "library/ca5893c994e.ogg",
+        "sha1": "c5b9c239fdec3e17367687a970a9fd43aebd8993",
+        "sha256": "ba46609209d70fb831fb787a3cea923c1d67809948eea9209f28a0dd74b4bdbb"
+      },
+      "format": {
+        "format": {
+          "duration": "85.998005"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 3747
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99054587,
+        "donor_in_seconds": 902.032875,
+        "donor_out_seconds": 988.009125,
+        "entire_excerpt_correlation": 0.99048909,
+        "excerpt_seconds": 85.97625,
+        "minimum_non_silent_2s_correlation": 0.97884,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.991584
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.990955
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.993129
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.992494
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.986118
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.990227
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.990316
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.991678
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.990321
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.991858
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.993402
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.983042
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.98702
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.99068
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.993541
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.991926
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.992695
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.993023
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.993172
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.990961
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.97884
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.98855
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.990348
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.991568
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.992906
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.992551
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.991197
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.987556
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.986329
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.986517
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.987902
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.990333
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.989166
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.991501
+          },
+          {
+            "at_seconds": 68.0,
+            "correlation": 0.990133
+          },
+          {
+            "at_seconds": 70.0,
+            "correlation": 0.988809
+          },
+          {
+            "at_seconds": 72.0,
+            "correlation": 0.990041
+          },
+          {
+            "at_seconds": 74.0,
+            "correlation": 0.990183
+          },
+          {
+            "at_seconds": 76.0,
+            "correlation": 0.989937
+          },
+          {
+            "at_seconds": 78.0,
+            "correlation": 0.990638
+          },
+          {
+            "at_seconds": 80.0,
+            "correlation": 0.990469
+          },
+          {
+            "at_seconds": 82.0,
+            "correlation": 0.989418
+          },
+          {
+            "at_seconds": 84.0,
+            "correlation": 0.991561
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "114e4ed60751ddd3ddbc90e5a8ecd5e5effdda340bfad969729705f439d7e813",
+        "normalized_8k_mono_excerpt_pcm_sha256": "dfc88abfb668075a0be42693ad1d1433674ddfaffce90bf8c241f6b6c3304b4c",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 7216263,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 1142520,
+        "catalogue_original": "library/ca5893c994e.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:13:43Z",
+        "commons_cached_sha256": "bc8c986adb390ff57e90138c9091e36e2e1de4b4612b5a9f0953c45fc93a4377",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-06.json",
+        "commons_revision": 1315417847,
+        "fetched_utc": "2026-12-19T22:46:43.485944+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 11 Pianistes.ogg",
+        "path": "audio/ca5893c994e.ogg",
+        "sha1": "c5b9c239fdec3e17367687a970a9fd43aebd8993",
+        "sha256": "ba46609209d70fb831fb787a3cea923c1d67809948eea9209f28a0dd74b4bdbb",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg"
+      }
+    },
+    "ca9b676836d": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 04 Tortues.ogg",
+      "exact_vps": {
+        "bytes": 1597680,
+        "path": "library/ca9b676836d.ogg",
+        "sha1": "e42ebc52d68388b0dddd82c3d5f569e59212b3d4",
+        "sha256": "2b1c0d9e71a4568bce89153332d7bd467ef477bb16718235e04c8f61b6129e7e"
+      },
+      "format": {
+        "format": {
+          "duration": "123.004807"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 5334
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99660124,
+        "donor_in_seconds": 230.027,
+        "donor_out_seconds": 353.015875,
+        "entire_excerpt_correlation": 0.99618281,
+        "excerpt_seconds": 122.988875,
+        "minimum_non_silent_2s_correlation": 0.993489,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.997177
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.996421
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.997009
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.994671
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.994817
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.993879
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.996802
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.997164
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.995458
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.994321
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.993906
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.995429
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.995492
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.994847
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.99697
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.995024
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.996232
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.998441
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.996785
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.994831
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.994284
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.994302
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.995393
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.995029
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.995811
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.997412
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.997106
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.996143
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.997887
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.997272
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.996944
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.995256
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.995161
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.996887
+          },
+          {
+            "at_seconds": 68.0,
+            "correlation": 0.993489
+          },
+          {
+            "at_seconds": 70.0,
+            "correlation": 0.99551
+          },
+          {
+            "at_seconds": 72.0,
+            "correlation": 0.994793
+          },
+          {
+            "at_seconds": 74.0,
+            "correlation": 0.994395
+          },
+          {
+            "at_seconds": 76.0,
+            "correlation": 0.996497
+          },
+          {
+            "at_seconds": 78.0,
+            "correlation": 0.996651
+          },
+          {
+            "at_seconds": 80.0,
+            "correlation": 0.995091
+          },
+          {
+            "at_seconds": 82.0,
+            "correlation": 0.995046
+          },
+          {
+            "at_seconds": 84.0,
+            "correlation": 0.995258
+          },
+          {
+            "at_seconds": 86.0,
+            "correlation": 0.99607
+          },
+          {
+            "at_seconds": 88.0,
+            "correlation": 0.995615
+          },
+          {
+            "at_seconds": 90.0,
+            "correlation": 0.996048
+          },
+          {
+            "at_seconds": 92.0,
+            "correlation": 0.995943
+          },
+          {
+            "at_seconds": 94.0,
+            "correlation": 0.997165
+          },
+          {
+            "at_seconds": 96.0,
+            "correlation": 0.99718
+          },
+          {
+            "at_seconds": 98.0,
+            "correlation": 0.997034
+          },
+          {
+            "at_seconds": 100.0,
+            "correlation": 0.997847
+          },
+          {
+            "at_seconds": 102.0,
+            "correlation": 0.997686
+          },
+          {
+            "at_seconds": 104.0,
+            "correlation": 0.997838
+          },
+          {
+            "at_seconds": 106.0,
+            "correlation": 0.997584
+          },
+          {
+            "at_seconds": 108.0,
+            "correlation": 0.997661
+          },
+          {
+            "at_seconds": 110.0,
+            "correlation": 0.996753
+          },
+          {
+            "at_seconds": 112.0,
+            "correlation": 0.9958
+          },
+          {
+            "at_seconds": 114.0,
+            "correlation": 0.997198
+          },
+          {
+            "at_seconds": 116.0,
+            "correlation": 0.996745
+          },
+          {
+            "at_seconds": 118.0,
+            "correlation": 0.996723
+          },
+          {
+            "at_seconds": 120.0,
+            "correlation": 0.997536
+          },
+          {
+            "at_seconds": 122.0,
+            "correlation": 0.99644
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "cc7007b9cfba3cbe7be735bdf292b50a61eaf63ba96b0c48fa04dbcba6da9687",
+        "normalized_8k_mono_excerpt_pcm_sha256": "c9c6abea441efc8ef4f992a788f7b57e622181bb97d4d8a97a987abfe6028350",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 1840216,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 1597680,
+        "catalogue_original": "library/ca9b676836d.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:12:40Z",
+        "commons_cached_sha256": "bc8c986adb390ff57e90138c9091e36e2e1de4b4612b5a9f0953c45fc93a4377",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-06.json",
+        "commons_revision": 1036894963,
+        "fetched_utc": "2026-12-19T22:46:47.703233+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 04 Tortues.ogg",
+        "path": "audio/ca9b676836d.ogg",
+        "sha1": "e42ebc52d68388b0dddd82c3d5f569e59212b3d4",
+        "sha256": "2b1c0d9e71a4568bce89153332d7bd467ef477bb16718235e04c8f61b6129e7e",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg"
+      }
+    },
+    "cc60334f473": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 12 Fossiles.ogg",
+      "exact_vps": {
+        "bytes": 1049181,
+        "path": "library/cc60334f473.ogg",
+        "sha1": "2e3a21eaad36c328c9efc73eac5bb11ce94d6946",
+        "sha256": "d4295e8be0d28d43eb0580decd8ffcbe5af56b11052f93d2fde0d73ec454bf2a"
+      },
+      "format": {
+        "format": {
+          "duration": "75.996009"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 3812
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.98624214,
+        "donor_in_seconds": 988.030875,
+        "donor_out_seconds": 1064.01675,
+        "entire_excerpt_correlation": 0.98751452,
+        "excerpt_seconds": 75.985875,
+        "minimum_non_silent_2s_correlation": 0.977678,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.994906
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.989304
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.981594
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.981029
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.987237
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.982891
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.977678
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.981464
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.98668
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.989639
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.990852
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.993982
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.994638
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.994791
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.994117
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.991826
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.991656
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.988007
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.979277
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.983749
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.987753
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.985445
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.978926
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.987504
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.986046
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.987898
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.991405
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.989362
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.993548
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.995033
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.989262
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.990526
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.9912
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.982535
+          },
+          {
+            "at_seconds": 68.0,
+            "correlation": 0.986756
+          },
+          {
+            "at_seconds": 70.0,
+            "correlation": 0.986211
+          },
+          {
+            "at_seconds": 72.0,
+            "correlation": 0.986272
+          },
+          {
+            "at_seconds": 74.0,
+            "correlation": 0.99532
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "a0ee9a34a401a21c5e8df9235252e89cdeec399394699a890e1605ad455fc32e",
+        "normalized_8k_mono_excerpt_pcm_sha256": "ac776e35524b1a397275eddec9c691c93c7ae20f69b0953fe3b04f33bbdbf119",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 7904247,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 1049181,
+        "catalogue_original": "library/cc60334f473.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:13:49Z",
+        "commons_cached_sha256": "3ced27cfb5f4abc24719609ab850d195d7d8703f903b97ca3f0f0fe72ee9b068",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-07.json",
+        "commons_revision": 1036894959,
+        "fetched_utc": "2026-12-19T22:46:51.485468+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 12 Fossiles.ogg",
+        "path": "audio/cc60334f473.ogg",
+        "sha1": "2e3a21eaad36c328c9efc73eac5bb11ce94d6946",
+        "sha256": "d4295e8be0d28d43eb0580decd8ffcbe5af56b11052f93d2fde0d73ec454bf2a",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg"
+      }
+    },
+    "cd39f8698d4": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 14 Final.ogg",
+      "exact_vps": {
+        "bytes": 1520653,
+        "path": "library/cd39f8698d4.ogg",
+        "sha1": "fa5b0bdbc049b82ebce32297698f0b0c9eea5e53",
+        "sha256": "7427f73f4daf89785e33e29be5a294008bdfd2b4ad983f77952fc0469bb82b69"
+      },
+      "format": {
+        "format": {
+          "duration": "112.994104"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 4945
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99183137,
+        "donor_in_seconds": 1255.042875,
+        "donor_out_seconds": 1368.01375,
+        "entire_excerpt_correlation": 0.99323963,
+        "excerpt_seconds": 112.970875,
+        "minimum_non_silent_2s_correlation": 0.988067,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.989105
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.990735
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.991151
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.992972
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.994814
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.993813
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.99056
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.99772
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.997656
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.997313
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.996599
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.996675
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.997727
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.998064
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.996842
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.995578
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.993949
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.991781
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.992808
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.994848
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.992132
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.994856
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.994662
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.994694
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.994755
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.992524
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.993499
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.997901
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.998111
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.996973
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.996078
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.99485
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.992931
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.994066
+          },
+          {
+            "at_seconds": 68.0,
+            "correlation": 0.994068
+          },
+          {
+            "at_seconds": 70.0,
+            "correlation": 0.992499
+          },
+          {
+            "at_seconds": 72.0,
+            "correlation": 0.991214
+          },
+          {
+            "at_seconds": 74.0,
+            "correlation": 0.990627
+          },
+          {
+            "at_seconds": 76.0,
+            "correlation": 0.990939
+          },
+          {
+            "at_seconds": 78.0,
+            "correlation": 0.988067
+          },
+          {
+            "at_seconds": 80.0,
+            "correlation": 0.993491
+          },
+          {
+            "at_seconds": 82.0,
+            "correlation": 0.992462
+          },
+          {
+            "at_seconds": 84.0,
+            "correlation": 0.992753
+          },
+          {
+            "at_seconds": 86.0,
+            "correlation": 0.995776
+          },
+          {
+            "at_seconds": 88.0,
+            "correlation": 0.994929
+          },
+          {
+            "at_seconds": 90.0,
+            "correlation": 0.993661
+          },
+          {
+            "at_seconds": 92.0,
+            "correlation": 0.994108
+          },
+          {
+            "at_seconds": 94.0,
+            "correlation": 0.992111
+          },
+          {
+            "at_seconds": 96.0,
+            "correlation": 0.9922
+          },
+          {
+            "at_seconds": 98.0,
+            "correlation": 0.991119
+          },
+          {
+            "at_seconds": 100.0,
+            "correlation": 0.991877
+          },
+          {
+            "at_seconds": 102.0,
+            "correlation": 0.991705
+          },
+          {
+            "at_seconds": 104.0,
+            "correlation": 0.993328
+          },
+          {
+            "at_seconds": 106.0,
+            "correlation": 0.99185
+          },
+          {
+            "at_seconds": 108.0,
+            "correlation": 0.989689
+          },
+          {
+            "at_seconds": 110.0,
+            "correlation": 0.992896
+          },
+          {
+            "at_seconds": 112.0,
+            "correlation": 0.991523
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "ec61a4f8ac03ae2ac568b73105e5d579763a457727b42f9b18622a89f26e8bb3",
+        "normalized_8k_mono_excerpt_pcm_sha256": "702ee8b715700ea85f71e7266edca0e16edab1afc535e78888c16af3370089a7",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 10040343,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 1520653,
+        "catalogue_original": "library/cd39f8698d4.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:13:59Z",
+        "commons_cached_sha256": "6dd350241ef09a06863b22d66dc52ba31b4bfcb032641811e5bf0577a1bae9a3",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-08.json",
+        "commons_revision": 1036894968,
+        "fetched_utc": "2026-12-19T22:46:55.403677+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 14 Final.ogg",
+        "path": "audio/cd39f8698d4.ogg",
+        "sha1": "fa5b0bdbc049b82ebce32297698f0b0c9eea5e53",
+        "sha256": "7427f73f4daf89785e33e29be5a294008bdfd2b4ad983f77952fc0469bb82b69",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg"
+      }
+    },
+    "ce1374a4e92": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 07 Aquarium.ogg",
+      "exact_vps": {
+        "bytes": 1969578,
+        "path": "library/ce1374a4e92.ogg",
+        "sha1": "17f8b735b8754fac17967b9122cd050f47322805",
+        "sha256": "0f52601bf88e629f22e0c9307808939814efbaa192d9839b7701d7afea040c2e"
+      },
+      "format": {
+        "format": {
+          "duration": "148.006893"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 6379
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99813374,
+        "donor_in_seconds": 500.037375,
+        "donor_out_seconds": 648.04275,
+        "entire_excerpt_correlation": 0.99778945,
+        "excerpt_seconds": 148.005375,
+        "minimum_non_silent_2s_correlation": 0.993876,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.998099
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.998271
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.997905
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.997922
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.998015
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.997911
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.997933
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.998099
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.998
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.997493
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.997677
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.998563
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.997953
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.997865
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.998031
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.995964
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.995609
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.996257
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.996597
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.996939
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.996891
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.997317
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.99796
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.998086
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.997973
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.997692
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.99795
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.998307
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.997859
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.998063
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.998105
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.997701
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.997861
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.998097
+          },
+          {
+            "at_seconds": 68.0,
+            "correlation": 0.997776
+          },
+          {
+            "at_seconds": 70.0,
+            "correlation": 0.998101
+          },
+          {
+            "at_seconds": 72.0,
+            "correlation": 0.998166
+          },
+          {
+            "at_seconds": 74.0,
+            "correlation": 0.99777
+          },
+          {
+            "at_seconds": 76.0,
+            "correlation": 0.99828
+          },
+          {
+            "at_seconds": 78.0,
+            "correlation": 0.997523
+          },
+          {
+            "at_seconds": 80.0,
+            "correlation": 0.997149
+          },
+          {
+            "at_seconds": 82.0,
+            "correlation": 0.996966
+          },
+          {
+            "at_seconds": 84.0,
+            "correlation": 0.996973
+          },
+          {
+            "at_seconds": 86.0,
+            "correlation": 0.99756
+          },
+          {
+            "at_seconds": 88.0,
+            "correlation": 0.997084
+          },
+          {
+            "at_seconds": 90.0,
+            "correlation": 0.99831
+          },
+          {
+            "at_seconds": 92.0,
+            "correlation": 0.99778
+          },
+          {
+            "at_seconds": 94.0,
+            "correlation": 0.997392
+          },
+          {
+            "at_seconds": 96.0,
+            "correlation": 0.998453
+          },
+          {
+            "at_seconds": 98.0,
+            "correlation": 0.997841
+          },
+          {
+            "at_seconds": 100.0,
+            "correlation": 0.997547
+          },
+          {
+            "at_seconds": 102.0,
+            "correlation": 0.99799
+          },
+          {
+            "at_seconds": 104.0,
+            "correlation": 0.998033
+          },
+          {
+            "at_seconds": 106.0,
+            "correlation": 0.99813
+          },
+          {
+            "at_seconds": 108.0,
+            "correlation": 0.997647
+          },
+          {
+            "at_seconds": 110.0,
+            "correlation": 0.997261
+          },
+          {
+            "at_seconds": 112.0,
+            "correlation": 0.997599
+          },
+          {
+            "at_seconds": 114.0,
+            "correlation": 0.99819
+          },
+          {
+            "at_seconds": 116.0,
+            "correlation": 0.998022
+          },
+          {
+            "at_seconds": 118.0,
+            "correlation": 0.997571
+          },
+          {
+            "at_seconds": 120.0,
+            "correlation": 0.997009
+          },
+          {
+            "at_seconds": 122.0,
+            "correlation": 0.997899
+          },
+          {
+            "at_seconds": 124.0,
+            "correlation": 0.998089
+          },
+          {
+            "at_seconds": 126.0,
+            "correlation": 0.997235
+          },
+          {
+            "at_seconds": 128.0,
+            "correlation": 0.996025
+          },
+          {
+            "at_seconds": 130.0,
+            "correlation": 0.996918
+          },
+          {
+            "at_seconds": 132.0,
+            "correlation": 0.996967
+          },
+          {
+            "at_seconds": 134.0,
+            "correlation": 0.997108
+          },
+          {
+            "at_seconds": 136.0,
+            "correlation": 0.997198
+          },
+          {
+            "at_seconds": 138.0,
+            "correlation": 0.997629
+          },
+          {
+            "at_seconds": 140.0,
+            "correlation": 0.99679
+          },
+          {
+            "at_seconds": 142.0,
+            "correlation": 0.997095
+          },
+          {
+            "at_seconds": 144.0,
+            "correlation": 0.996182
+          },
+          {
+            "at_seconds": 146.0,
+            "correlation": 0.993876
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "8f59b821e470120333100382e41e06e791e1ff644eb025f51c3952ce6bef404d",
+        "normalized_8k_mono_excerpt_pcm_sha256": "e6b97d943c409328f8ab0664358696ee175db2863374a688404a6b56ad94323c",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 4000299,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 1969578,
+        "catalogue_original": "library/ce1374a4e92.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:13:23Z",
+        "commons_cached_sha256": "6dd350241ef09a06863b22d66dc52ba31b4bfcb032641811e5bf0577a1bae9a3",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-08.json",
+        "commons_revision": 1065923025,
+        "fetched_utc": "2026-12-19T22:47:00.318902+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 07 Aquarium.ogg",
+        "path": "audio/ce1374a4e92.ogg",
+        "sha1": "17f8b735b8754fac17967b9122cd050f47322805",
+        "sha256": "0f52601bf88e629f22e0c9307808939814efbaa192d9839b7701d7afea040c2e",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg"
+      }
+    },
+    "ce22ae3580f": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 06 Kangourous.ogg",
+      "exact_vps": {
+        "bytes": 707289,
+        "path": "library/ce22ae3580f.ogg",
+        "sha1": "534caf5c69ee930911d0b8eb22340245707c85b7",
+        "sha256": "0cb67cc416d65cd2f92bacff5a3152865028fe8414dd97bbbaeb396a2414391a"
+      },
+      "format": {
+        "format": {
+          "duration": "54.009615"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 2329
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99394244,
+        "donor_in_seconds": 444.030875,
+        "donor_out_seconds": 498.036125,
+        "entire_excerpt_correlation": 0.98822243,
+        "excerpt_seconds": 54.00525,
+        "minimum_non_silent_2s_correlation": 0.967911,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.990721
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.967911
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.994266
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.993471
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.994887
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.995105
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.994677
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.982973
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.988111
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.994063
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.993524
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.992726
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.994975
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.992955
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.991941
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.9705
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.992442
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.988631
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.993058
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.991898
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.992989
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.995702
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.993785
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.99529
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.991221
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.994607
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.993916
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "879a1c3626f000f0d24fad571d6032f405917ccb05dbcabe20cf5271b53917d3",
+        "normalized_8k_mono_excerpt_pcm_sha256": "96dfb97aea860bc320554f83c5559e4da1d643c03158be617284ec3d610ee835",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 3552247,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 707289,
+        "catalogue_original": "library/ce22ae3580f.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:12:51Z",
+        "commons_cached_sha256": "6dd350241ef09a06863b22d66dc52ba31b4bfcb032641811e5bf0577a1bae9a3",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-08.json",
+        "commons_revision": 1306742247,
+        "fetched_utc": "2026-12-19T22:47:04.392640+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 06 Kangourous.ogg",
+        "path": "audio/ce22ae3580f.ogg",
+        "sha1": "534caf5c69ee930911d0b8eb22340245707c85b7",
+        "sha256": "0cb67cc416d65cd2f92bacff5a3152865028fe8414dd97bbbaeb396a2414391a",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg"
+      }
+    },
+    "cee74a7913c": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 05 L'Éléphant.ogg",
+      "exact_vps": {
+        "bytes": 1156077,
+        "path": "library/cee74a7913c.ogg",
+        "sha1": "20136e30706c5837fd4c09d4726480eec68636be",
+        "sha256": "62496797766847f4f1bd0354d13a2ad88ed130d89068f36e34f8fc302190c382"
+      },
+      "format": {
+        "format": {
+          "duration": "87.005170"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 3835
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99702808,
+        "donor_in_seconds": 356.02725,
+        "donor_out_seconds": 443.031,
+        "entire_excerpt_correlation": 0.99570774,
+        "excerpt_seconds": 87.00375,
+        "minimum_non_silent_2s_correlation": 0.990155,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.990155
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.990555
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.991146
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.994978
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.996994
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.995555
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.99658
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.997394
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.994713
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.995742
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.997276
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.994485
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.994602
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.997011
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.996673
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.995442
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.994118
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.998224
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.996781
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.997963
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.998
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.997705
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.99772
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.997657
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.997104
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.996615
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.995354
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.993341
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.992327
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.996919
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.995932
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.996025
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.993502
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.998065
+          },
+          {
+            "at_seconds": 68.0,
+            "correlation": 0.994048
+          },
+          {
+            "at_seconds": 70.0,
+            "correlation": 0.99425
+          },
+          {
+            "at_seconds": 72.0,
+            "correlation": 0.996137
+          },
+          {
+            "at_seconds": 74.0,
+            "correlation": 0.996308
+          },
+          {
+            "at_seconds": 76.0,
+            "correlation": 0.996421
+          },
+          {
+            "at_seconds": 78.0,
+            "correlation": 0.997673
+          },
+          {
+            "at_seconds": 80.0,
+            "correlation": 0.996936
+          },
+          {
+            "at_seconds": 82.0,
+            "correlation": 0.990889
+          },
+          {
+            "at_seconds": 84.0,
+            "correlation": 0.995057
+          },
+          {
+            "at_seconds": 86.0,
+            "correlation": 0.997153
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "61eb2cdf1cb72b087d27b8cee66233ac948a7f4833bc70ed5f8a10ce16ea20eb",
+        "normalized_8k_mono_excerpt_pcm_sha256": "c09f325429dd4c532d89d0d61a2641e3ea1a0a4054e65b4772d701b259530ad9",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 2848218,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 1156077,
+        "catalogue_original": "library/cee74a7913c.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:12:46Z",
+        "commons_cached_sha256": "1576e9f6c988fa11c36ae8a01bcb5add623d94bc4e52d3f24d5381c5e6739305",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-09.json",
+        "commons_revision": 1036894940,
+        "fetched_utc": "2026-12-19T22:50:24.594642+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 05 L'Éléphant.ogg",
+        "path": "audio/cee74a7913c.ogg",
+        "sha1": "20136e30706c5837fd4c09d4726480eec68636be",
+        "sha256": "62496797766847f4f1bd0354d13a2ad88ed130d89068f36e34f8fc302190c382",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg"
+      }
+    },
+    "cff52941eb8": {
+      "catalogue": "Saint-Saens - The Carnival of the Animals - 10 Volière.ogg",
+      "exact_vps": {
+        "bytes": 889434,
+        "path": "library/cff52941eb8.ogg",
+        "sha1": "951822ad62d435d1df1d7e9ce04fef6103a11dee",
+        "sha256": "f9392f435b0eb31759a1010eb7d77e553931d67c962bc6918e8eff98be8e88bb"
+      },
+      "format": {
+        "format": {
+          "duration": "67.009887"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ARTIST": "Neil and Nancy O'Doan, Seattle Youth Symphony, Vilem Sokol",
+              "COMPOSER": "Camille Saint-Saëns",
+              "COMPOSITION": "The Carnival of the Animals",
+              "TITLE": "The Carnival of the Animals",
+              "encoder": "Lavc58.54.100 libvorbis"
+            }
+          }
+        ]
+      },
+      "packet_proof": {
+        "contiguous_identical_payload_packets": 0,
+        "excerpt_audio_payload_packets": 2894
+      },
+      "pcm_proof": {
+        "anchor_correlation": 0.99184091,
+        "donor_in_seconds": 833.026,
+        "donor_out_seconds": 900.028625,
+        "entire_excerpt_correlation": 0.98751004,
+        "excerpt_seconds": 67.002625,
+        "minimum_non_silent_2s_correlation": 0.969325,
+        "non_silent_2s_checks": [
+          {
+            "at_seconds": 0.0,
+            "correlation": 0.995371
+          },
+          {
+            "at_seconds": 2.0,
+            "correlation": 0.997217
+          },
+          {
+            "at_seconds": 4.0,
+            "correlation": 0.995923
+          },
+          {
+            "at_seconds": 6.0,
+            "correlation": 0.986546
+          },
+          {
+            "at_seconds": 8.0,
+            "correlation": 0.98976
+          },
+          {
+            "at_seconds": 10.0,
+            "correlation": 0.988685
+          },
+          {
+            "at_seconds": 12.0,
+            "correlation": 0.985273
+          },
+          {
+            "at_seconds": 14.0,
+            "correlation": 0.98217
+          },
+          {
+            "at_seconds": 16.0,
+            "correlation": 0.979504
+          },
+          {
+            "at_seconds": 18.0,
+            "correlation": 0.986077
+          },
+          {
+            "at_seconds": 20.0,
+            "correlation": 0.987382
+          },
+          {
+            "at_seconds": 22.0,
+            "correlation": 0.983832
+          },
+          {
+            "at_seconds": 24.0,
+            "correlation": 0.994384
+          },
+          {
+            "at_seconds": 26.0,
+            "correlation": 0.987751
+          },
+          {
+            "at_seconds": 28.0,
+            "correlation": 0.986482
+          },
+          {
+            "at_seconds": 30.0,
+            "correlation": 0.988713
+          },
+          {
+            "at_seconds": 32.0,
+            "correlation": 0.991859
+          },
+          {
+            "at_seconds": 34.0,
+            "correlation": 0.994988
+          },
+          {
+            "at_seconds": 36.0,
+            "correlation": 0.992372
+          },
+          {
+            "at_seconds": 38.0,
+            "correlation": 0.991477
+          },
+          {
+            "at_seconds": 40.0,
+            "correlation": 0.986501
+          },
+          {
+            "at_seconds": 42.0,
+            "correlation": 0.980623
+          },
+          {
+            "at_seconds": 44.0,
+            "correlation": 0.986382
+          },
+          {
+            "at_seconds": 46.0,
+            "correlation": 0.975526
+          },
+          {
+            "at_seconds": 48.0,
+            "correlation": 0.987835
+          },
+          {
+            "at_seconds": 50.0,
+            "correlation": 0.969325
+          },
+          {
+            "at_seconds": 52.0,
+            "correlation": 0.982887
+          },
+          {
+            "at_seconds": 54.0,
+            "correlation": 0.97077
+          },
+          {
+            "at_seconds": 56.0,
+            "correlation": 0.972223
+          },
+          {
+            "at_seconds": 58.0,
+            "correlation": 0.97739
+          },
+          {
+            "at_seconds": 60.0,
+            "correlation": 0.980407
+          },
+          {
+            "at_seconds": 62.0,
+            "correlation": 0.977873
+          },
+          {
+            "at_seconds": 64.0,
+            "correlation": 0.996269
+          },
+          {
+            "at_seconds": 66.0,
+            "correlation": 0.994057
+          }
+        ],
+        "normalized_8k_mono_donor_pcm_sha256": "5b83b89ff1165722a3eddb6a30df48f3e15ac1a86b48f7a1f72b0bcb0036a74c",
+        "normalized_8k_mono_excerpt_pcm_sha256": "9957f73b7b3e85226ac9f5b075f044f9b72c0b770bd93518f1a2eccbdccdf8a8",
+        "numerical_sample_rate": 8000,
+        "offset_samples": 6664208,
+        "same_normalized_8k_mono_pcm": false
+      },
+      "source": {
+        "bytes": 889434,
+        "catalogue_original": "library/cff52941eb8.ogg",
+        "commons_audio_revision_utc": "2021-01-20T13:13:34Z",
+        "commons_cached_sha256": "078d851a936b4b3ccbed5d80e82bcdb85fba4fe9cf85d1f95a6589174d35c854",
+        "commons_cached_snapshot": "rights14-literary/sources/commons-10.json",
+        "commons_revision": 1144415577,
+        "fetched_utc": "2026-12-19T22:50:30.380016+00:00",
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg",
+        "movement_title": "Saint-Saens - The Carnival of the Animals - 10 Volière.ogg",
+        "path": "audio/cff52941eb8.ogg",
+        "sha1": "951822ad62d435d1df1d7e9ce04fef6103a11dee",
+        "sha256": "f9392f435b0eb31759a1010eb7d77e553931d67c962bc6918e8eff98be8e88bb",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg"
+      }
+    }
+  },
+  "source_download": {
+    "bytes": 24622128,
+    "fetched_utc": "2026-12-19T22:46:23.096844+00:00",
+    "final_url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg",
+    "path": "audio/pandora-PAN116e-original.ogg",
+    "sha1": "07a9d658aa2af262a1ce04a01862774e7ad3ff5f",
+    "sha256": "7754f4a697885a9ba056f58e94c7dae96b5551009a1cde170e15f16ec24f001f",
+    "status": 200,
+    "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg"
+  },
+  "source_format": {
+    "format": {
+      "duration": "1372.293333"
+    },
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "channels": 2,
+        "codec_name": "vorbis",
+        "sample_rate": "44100",
+        "tags": {
+          "album": "Pan 116e",
+          "artist": "Neal and Nancy O'Doan",
+          "title": "Duo Piannists"
+        }
+      }
+    ]
+  },
+  "source_packets": 60167,
+  "vps_sha256": "ec6f4d6bda29353c3281dda68e5f0f6c433970b2cf729a71e4c7164969d93818"
+}

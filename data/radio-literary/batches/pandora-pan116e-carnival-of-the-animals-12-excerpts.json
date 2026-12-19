@@ -1,0 +1,1088 @@
+{
+  "batch_id": "pandora-pan116e-carnival-of-the-animals-12-excerpts",
+  "recording_identities": {
+    "c0c6eadfe88": "697efe4378e4720c223fc29623c40c39618c216809fe033e63c7f4b3e890f981",
+    "c7b6051a6ee": "7f1df8257008415e0d7bde5968907ce463cf6b623410eacaf7b101d0ab3d785d",
+    "c81120f6d9a": "b53a6be40263fff1b4b0550ce6817385d1b19bb04a38eec77f9924cc002dd44f",
+    "c971129594a": "9e2b0f138f388cbd7b355ee87697cbd0d8fdd99ce14b3ed1de08b42ae95c3c4b",
+    "ca5893c994e": "c6e817f66c88dfe8fa5e9b53e7e04919cc5d9605b32d4aebdda7752edd7c2d30",
+    "ca9b676836d": "70cbbed0ab6f90cffb64b00cfbdcb1e2a71fae6ecddd8361373ba1d6e608cf81",
+    "cc60334f473": "dc5eba424497a0257bb503c8dfe3a731f3694feb962063b89f0da82b7990924b",
+    "cd39f8698d4": "8b64f20ef061c602e0b7d1991dc10ead83547a408d7406d0c57f731f613e52d4",
+    "ce1374a4e92": "8b1de91316d3696128d37c35179aa48558bd2055f31785a14bb89d42b66f159b",
+    "ce22ae3580f": "b8533abfa4bd291db5c3818d5f4abe16fc121761fd5c7af49873f9375f4cd26b",
+    "cee74a7913c": "3422cdd9892b287bfdeefc78849f38224226097cf69e61340b04b2c732b6ff5e",
+    "cff52941eb8": "9b44fed8babd0fc73d7a6330780bd1a3549721f585631558405cede8d002a909"
+  },
+  "results": [
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-0f85efbd141a5a54",
+      "kind": "composer",
+      "recording_ids": [
+        "c971129594a"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Piano II repeats C5 staccato before violin I answers in the same register. Piano I and clarinet have opening rests.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=22"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 2, Poules et coqs"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-016e7cc1a110097c",
+      "kind": "composer",
+      "recording_ids": [
+        "ca9b676836d"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The slow original opens with repeated F in piano I. The strings enter after the introductory piano bars. Durand identifies the borrowed Offenbach motives.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=26"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 4, Tortues"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-27fd6455b4fedcde",
+      "kind": "composer",
+      "recording_ids": [
+        "cee74a7913c"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Piano II opens in E-flat before the written double-bass melody enters. The historical score identifies the Berlioz quotation and the original piano-and-bass texture.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=28"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 5, L’Éléphant"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-c121b5a6536aa972",
+      "kind": "composer",
+      "recording_ids": [
+        "ce22ae3580f"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Isolated leaping chords with accelerando and ritardando start in Piano II before Piano I responds. E-flat and F-sharp heard in the leaping figure and the D/A low articulation at the transition follow the 1922 reading.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=30"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 6, Kangourous"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-782f0a73a1c68013",
+      "kind": "composer",
+      "recording_ids": [
+        "ce1374a4e92"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The flute and muted strings have sustained material over contrary figuration in two pianos. The opening A–E, followed by E-flat and F, matches the historical score. The score names a harmonica part.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=31"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 7, Aquarium"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-377b00ecb12db558",
+      "kind": "composer",
+      "recording_ids": [
+        "c81120f6d9a"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Violin duet with 8va calls followed by a much lower sustained pitch. The first clear high call and following low C4, then the following B3/B-flat3 lowering, match the printed exchange.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=39"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 8, Personnages à longues oreilles"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-b6ff4ef4280b1802",
+      "kind": "composer",
+      "recording_ids": [
+        "c0c6eadfe88"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Two pianos over E-flat, C-sharp and F-sharp bass regions. The B-flat clarinet’s first call sounds roughly C5 then A-flat4 against the unchanged piano chord, confirming the published transposing part.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=39"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 9, Le Coucou au fond des bois"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-acde2f0c6b4e75d8",
+      "kind": "composer",
+      "recording_ids": [
+        "cff52941eb8"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Quiet strings establish the repeated accompaniment before the flute enters in a high rapidly moving register, matching the score’s flute entrance and untouched piano rests.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=42"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 10, Volière"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-f2f50cb66754f29f",
+      "kind": "composer",
+      "recording_ids": [
+        "ca5893c994e"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "Two pianos start with loudly articulated C-major practice patterns over string rests. The rapid C and D, then rising E and F regions match the opening keyboard exercise.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=48"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 11, Pianistes"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-37c4c142c22fb347",
+      "kind": "composer",
+      "recording_ids": [
+        "cc60334f473"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The G-minor pizzicato and low G opening frame the xylophone’s distinct B-flat, A, G attacks. The original Durand preface identifies the historical quotations in this movement.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=52"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 12, Fossiles"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-5c9641838c84110c",
+      "kind": "composer",
+      "recording_ids": [
+        "c7b6051a6ee"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The original two separate piano parts accompany a cello. G-major piano arpeggios and punctuating bass chords lead to the recorded cello G4–F-sharp4–B3–E4–D4–G3 phrase.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=59"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 13, Le cygne"
+    },
+    {
+      "author_en": "Romain Rolland",
+      "author_ru": "Ромен Роллан",
+      "basis_en": "Rolland discusses Camille Saint-Saëns and his music. Saint-Saëns composed the identified movement of The Carnival of the Animals.",
+      "basis_ru": "Роллан пишет о Камиле Сен-Сансе и его музыке. Сен-Санс сочинил указанную пьесу из «Карнавала животных».",
+      "book_title_en": "Musicians of To-Day",
+      "book_title_ru": "Музыканты наших дней",
+      "chapter_en": "Camille Saint-Saëns · paragraph 8",
+      "chapter_ru": "Камиль Сен-Санс · абзац 8",
+      "confidence": "high",
+      "editorial_en": "The selected excerpt comes from Neal and Nancy O’Doan’s Pandora recording with Seattle Youth Symphony and Vilem Sokol.",
+      "editorial_ru": "Фрагмент взят из записи Нила и Нэнси О’Доан с Молодёжным симфоническим оркестром Сиэтла под управлением Вилема Сокола.",
+      "evidence_status": "verified",
+      "group_id": "w-5e1e6555a3b18158",
+      "kind": "composer",
+      "recording_ids": [
+        "cd39f8698d4"
+      ],
+      "scene_ids": [],
+      "scope": "composer",
+      "sources": [
+        {
+          "claim": "Rolland discusses Saint-Saëns and his music. The literary link is through the composer.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Romain Rolland, Musicians of To-Day, Camille Saint-Saëns",
+          "url": "https://www.gutenberg.org/cache/epub/16467/pg16467-images.html#CAMILLE_SAINT_SAENS"
+        },
+        {
+          "claim": "The Commons issue identifies this as an extract of the complete Pandora recording and preserves the original ensemble credits.",
+          "kind": "catalog",
+          "retrieved": "2026-12-19",
+          "title": "Wikimedia Commons, Intforce movement extract",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg"
+        },
+        {
+          "claim": "The issuer links the EFF Open Audio License governing the original archive release.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora Records, archive declaration",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The exact linked licence authorizes performance and adaptations with original author notice and the same terms.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "EFF Open Audio License 1.0.1",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner releases the original archive files under the EFF Open Audio License.",
+          "kind": "primary",
+          "retrieved": "2026-12-19",
+          "title": "Allen A. Goldstein, direct original archive announcement",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher lists the complete original Ogg. The selected recording is a source-bound movement excerpt.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e original issue directory",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/"
+        },
+        {
+          "claim": "The authority names each movement, identifies Saint-Saëns and records the 1922 Durand first complete publication.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "BnF authority, Le Carnaval des animaux, R 125",
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb13918517c"
+        },
+        {
+          "claim": "The original archive naming is Neal and Nancy O’Doan, Seattle Youth Symphony, and Vilem Sokol.",
+          "kind": "publisher",
+          "retrieved": "2026-12-19",
+          "title": "Pandora PAN 116e performance credits",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/Readme"
+        },
+        {
+          "claim": "The original opening piano tremolos establish G and D before the other ensemble voices build up, followed by the characteristic bass and orchestral entrance.",
+          "kind": "institution",
+          "retrieved": "2026-12-19",
+          "title": "Durand 1922 original scoring as issued, University of Toronto scan",
+          "url": "https://archive.org/download/31761052133014/31761052133014.pdf#page=64"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Camille Saint-Saëns — Le Carnaval des animaux, No. 14, Final"
+    }
+  ],
+  "schema_version": 1
+}

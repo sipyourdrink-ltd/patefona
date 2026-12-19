@@ -9,6 +9,7 @@ import { usePreferences, type Lang } from "./lib/usePreferences";
 import { I18N } from "./lib/i18n-full";
 import { UI_STATES } from "./lib/i18n";
 import { maybeLoadUmami } from "./lib/umami";
+import { ViewErrorBoundary } from "./components/ViewErrorBoundary";
 
 const ShelfView = lazy(() => import("./views/ShelfView").then((module) => ({ default: module.ShelfView })));
 const FindView = lazy(() => import("./views/FindView").then((module) => ({ default: module.FindView })));
@@ -175,6 +176,7 @@ export function App() {
         <AirView prefs={prefs} active={airActive} tvLayout={tvLayout} dedicatedTv={dedicatedTv} />
         {!airActive && prefs.lang !== "ru" && prefs.lang !== "en" && <p className="home-language-boundary">{HOME_LOCALES[prefs.lang].boundary}</p>}
         <div className="pf-route-content" lang={secondaryLang}>
+        <ViewErrorBoundary lang={prefs.lang} resetKey={location.pathname}>
         <Suspense fallback={<div className="page skeleton" role="status" aria-busy="true">{UI_STATES[prefs.lang].loading}</div>}>
         <Routes>
           <Route path="/" element={<Navigate to={`/air${location.search}${location.hash}`} replace />} />
@@ -194,6 +196,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/air" replace />} />
         </Routes>
         </Suspense>
+        </ViewErrorBoundary>
         </div>
       </main>
       <SiteFooter prefs={prefs} studioAvailable={studioAvailable} />

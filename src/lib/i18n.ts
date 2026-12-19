@@ -2,10 +2,10 @@ import type { Lang } from "./usePreferences";
 
 // New asynchronous React states, separate from the unchanged legacy copy catalogue.
 export const UI_STATES = {
-  ru: { loading: "Загрузка…", copyFailed: "Не удалось скопировать." },
-  en: { loading: "Loading…", copyFailed: "Could not copy." },
-  "zh-Hans": { loading: "正在加载…", copyFailed: "无法复制。" },
-  hi: { loading: "लोड हो रहा है…", copyFailed: "कॉपी नहीं हो सका।" },
+  ru: { loading: "Загрузка…", copyFailed: "Не удалось скопировать.", viewFailed: "Не удалось загрузить раздел. Возможно, вышла новая версия.", reload: "Перезагрузить" },
+  en: { loading: "Loading…", copyFailed: "Could not copy.", viewFailed: "This section could not be loaded (a new version may have been released).", reload: "Reload" },
+  "zh-Hans": { loading: "正在加载…", copyFailed: "无法复制。", viewFailed: "无法加载此栏目，可能已发布新版本。", reload: "重新加载" },
+  hi: { loading: "लोड हो रहा है…", copyFailed: "कॉपी नहीं हो सका।", viewFailed: "यह खंड लोड नहीं हो सका; शायद नया संस्करण आ गया है।", reload: "फिर से लोड करें" },
 } as const;
 
 type Strings = {

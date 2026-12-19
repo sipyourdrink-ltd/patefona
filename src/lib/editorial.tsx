@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import type { Lang } from "./usePreferences";
 import { I18N } from "./i18n-full.ts";
 import { UI_STATES } from "./i18n";
+import edition from "../content/radio-notes.json";
 import { Cc0DatasetCard } from "../views/ShowcaseView";
 import streams from "../content/direct-streams.json";
 import { analyticsOptedOut, maybeLoadUmami } from "./umami";
@@ -80,7 +81,7 @@ function PrivacyControls({ lang, source }: { lang: Lang; source: Element }) {
 /** Only our statically bundled editorial templates enter this renderer, never fetched HTML.
  * Build-time snapshots preserve the exact approved copy. React owns every node and action.
  */
-export function EditorialContent({ html, lang }: { html: string; lang: Lang }) {
+export function EditorialContent({ html, lang, radioNotes = false }: { html: string; lang: Lang; radioNotes?: boolean }) {
   const t = I18N[lang];
   const document = useMemo(() => new DOMParser().parseFromString(html, "text/html"), [html]);
   const [openPanels, setOpenPanels] = useState<string[]>([]);
@@ -100,7 +101,22 @@ export function EditorialContent({ html, lang }: { html: string; lang: Lang }) {
     if (!(node instanceof Element)) return null;
     const tag = node.tagName.toLowerCase();
     if (!TAGS.has(tag)) return null;
-    if (node.classList.contains("cc0-card")) return <Cc0DatasetCard lang={lang} key={key} />;
+    if (node.classList.contains("cc0-card")) {
+      if (!radioNotes) return <Cc0DatasetCard lang={lang} key={key} />;
+      const ru = lang === "ru";
+      const count = edition.total.toLocaleString(ru ? "ru-RU" : "en-US");
+      return <div key={key}>
+        <section className="prose-card radio-notes-card">
+          <p className="eyebrow">{ru ? "Радио · Книги и музыка" : "Radio · Books and music"}</p>
+          <h2 className="prose__h2">{ru ? "Что почитать под эту музыку" : "What to read while you listen"}</h2>
+          <p className="prose__p">{ru
+            ? `У каждой из ${count} записей на сайте есть своя ремарка на русском и английском. «Выбор редакции» означает, что мы сами подобрали пару. Если музыку называют или исполняют в тексте, мы уточняем, что именно удалось подтвердить. В файлы CC0 ниже входят только данные библиографического указателя.`
+            : `Each of the ${count} radio recordings has its own note in English and Russian. “Editor’s pick” means we paired the music with the reading. Where a text names a piece or describes a performance, we explain what the source confirms. The CC0 downloads below cover the bibliographic index only.`}</p>
+          <Link className="more" to="/credits">{ru ? "Найти запись или книгу" : "Find a recording or a book"}</Link>
+        </section>
+        <Cc0DatasetCard lang={lang} />
+      </div>;
+    }
     if (node.classList.contains("sub-box")) return <Subscription lang={lang} key={key} />;
     if (node.classList.contains("privacy-ctl")) return <PrivacyControls lang={lang} source={node} key={`${key}-${lang}`} />;
     if (node.classList.contains("gloss-wrap")) return <Glossary source={node} key={key} />;

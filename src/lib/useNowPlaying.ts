@@ -3,6 +3,7 @@ import type { Channel, Lang } from "./usePreferences";
 import { radioProgrammeBlocks, type ProgrammeBlock } from "./stationClock";
 import { I18N, PROGRAMS } from "./i18n-full.ts";
 import { localizeAuthor, localizeBook, localizeChapter } from "./i18nCatalog.ts";
+import { liveRadioNote, type NoteCredit, type RadioNote } from "./radioNotes";
 import { literaryText, parseLiteraryReference, type LiteraryReference } from "./literary";
 
 export const TV_HLS_URL = "https://tv.patefona.com/tv/live.m3u8";
@@ -10,7 +11,7 @@ export const TV_AM_HLS_URL = "https://patefona.com/tv/am/master.m3u8";
 export const TV_NOW_URL = "https://tv.patefona.com/tv/now.json";
 interface Scene { id: number; vid?: string; music?: string; author?: string; book?: string; chapter?: string; scene?: string; grade?: string; en?: { music?: string; book?: string; chapter?: string; scene?: string } }
 interface Catalog { scenes: Scene[]; playlists?: { key: string; ids: string[] }[]; videos: Record<string, { title?: string; channel?: string; dur?: number; playable?: boolean; embeddable?: boolean }> }
-interface Credit { id: string; artist?: string; composer?: string; licence?: string; licence_url?: string; page?: string; source?: string; label?: string; catalog_no?: string; matrix?: string; year?: string | number; scene?: number; book?: string; association?: boolean }
+interface Credit extends NoteCredit { source?: string; year?: string | number; scene?: number; book?: string; association?: boolean }
 interface ScheduleItem { t: number; d: number; p: string; ref: string; k: string; s?: number; h?: string }
 interface Day { start: number; end: number; items: ScheduleItem[] }
 interface ScheduleIndex { days: { date: string; start: number; end: number }[] }
@@ -18,7 +19,7 @@ export interface NowPlaying {
   title: string; artist?: string; composer?: string; album?: string; licence?: string; licenceUrl?: string; source?: string; sourceUrl?: string;
   programme?: string; program?: string; time?: string; until?: string; startsAt?: number; duration?: number; videoId?: string; ref?: string; hash?: string; scope?: string;
   book?: string; author?: string; chapter?: string; scene?: string; grade?: string; isPressing?: boolean; selected?: boolean; musicTitle?: string;
-  radioMusic?: boolean; literary?: LiteraryReference; literaryStatus?: string;
+  radioMusic?: boolean; legacyRoadReading?: boolean; radioNote?: RadioNote; literary?: LiteraryReference; literaryStatus?: string;
 }
 export interface ScheduleSlot { time: string; program: string; title?: string; artist?: string; active?: boolean; startsAt?: number; scheduled?: boolean }
 export interface TvInterstitial { key: string; ref: string; startsAt: number; endsAt: number; video?: string; audio?: string; videoOffset?: number; videoDuration?: number; disclosure?: string; synthetic: boolean }
@@ -269,7 +270,9 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         schedule = schedule.slice(0, scheduleLimit);
         const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
         now.radioMusic = liveSlot && channel === "radio" && data.k === "music" && Boolean(ref) &&
-          !data.replacement_reason && (data.scope === "world" || data.scope === "eu");
+          !data.replacement_reason && (data.scope === "world" || data.scope === "eu") &&
+          (data.scheduled_ref === undefined || data.scheduled_ref === ref) &&
+          (data.scheduled_kind === undefined || data.scheduled_kind === "music");
         if (channel === "radio" && !data.replacement_reason && (data.k === "music" || !data.k)) {
           now.title = recordingTitle(now.title);
           now.grade = "unknown";
@@ -278,6 +281,12 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           // Only the live playout can attest that this reference still belongs
           // to the current recording. A static ID match cannot do that.
           const reference = now.radioMusic && data.literary_status === "matched" ? parseLiteraryReference(data.literary, ref) : undefined;
+          // Keep the original programme note for the one verified legacy Montauk slot.
+          now.legacyRoadReading = now.radioMusic && data.literary_status === undefined && data.literary === undefined &&
+            data.recording_title === undefined && program === "road" && ref === "gbc457f2bad" &&
+            credit?.matrix === "8750A-3-5" && credit.catalog_no === "51228-R" &&
+            credit.file === "MONTAUK TRIO - YOU WANTED SOMEONE TO PLAY WITH (1923).mp3" &&
+            now.title === credit.file.slice(0, -4);
           now.literaryStatus = reference ? "matched" : data.literary_status === "matched" ? "invalid"
             : typeof data.literary_status === "string" ? data.literary_status : "unreviewed";
           if (now.radioMusic && typeof data.recording_title === "string" && data.recording_title.trim()) now.title = data.recording_title;
@@ -291,6 +300,16 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         }
         if (channel === "kids" && ref === "gcbcac23163" && now.title === "Franz Drdla — Serenade No. 1 in A major · Erika Morini (violin) & Sándor Vas (1923)") now.title = "Enrico Toselli — Serenade (Rimpianto), Op. 6 No. 1 · Erika Morini (violin) & Sándor Vas (1923)";
         if (!expired) setState({ channel, now, schedule, loading: false, error: null });
+        // Render the new title immediately. A delayed reading must never land on the next track.
+        if (!expired && now.radioMusic && credit && now.scope && data.recording_title === now.title &&
+            !(data.literary_status === "unreviewed" && data.literary != null)) {
+          void liveRadioNote(credit, now.scope, now.title, data.literary_status, now.literary, data.scheduled_ref).then((radioNote) => {
+            if (!expired && radioNote && now.startsAt !== undefined && now.duration &&
+                Date.now() / 1000 < now.startsAt + now.duration) {
+              setState((previous) => previous.now === now ? { ...previous, now: { ...now, radioNote } } : previous);
+            }
+          }).catch(() => { /* Reading unavailable. Keep the live metadata. */ });
+        }
       } catch {
         if (expired) return;
         if (channel === "radio" || channel === "kids") {

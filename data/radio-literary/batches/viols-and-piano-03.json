@@ -17,22 +17,22 @@
    "confidence": "medium",
    "evidence_status": "editorial",
    "scene_ids": [],
-   "author_ru": "Джейн Остин",
-   "author_en": "Jane Austen",
-   "book_title_ru": "Гордость и предубеждение",
-   "book_title_en": "Pride and Prejudice",
-   "chapter_ru": "Глава 6",
-   "chapter_en": "Chapter 6",
-   "basis_ru": "В доме Лукасов Мэри Беннет играет на фортепиано. По просьбе младших сестёр она переходит к танцевальным мелодиям.",
-   "basis_en": "At Lucas Lodge Mary Bennet plays the piano. At her younger sisters’ request she turns to dance tunes.",
+   "author_ru": "Уильям Шекспир",
+   "author_en": "William Shakespeare",
+   "book_title_ru": "Двенадцатая ночь",
+   "book_title_en": "Twelfth Night",
+   "chapter_ru": "Действие I, сцена 1",
+   "chapter_en": "Act I, scene 1",
+   "basis_ru": "В начале пьесы Орсино просит музыкантов играть ещё, надеясь пресытиться музыкой. Через несколько строк он останавливает их.",
+   "basis_en": "As the play opens Orsino asks the musicians to play on, hoping for a surfeit of music. A few lines later he tells them to stop.",
    "uncertainty_ru": "Музыку к сцене выбрала редакция. В проверенных источниках упоминания этой пьесы или записи мы не нашли.",
    "uncertainty_en": "An editorial pairing. We found no mention of this piece or recording in the sources checked.",
    "sources": [
     {
      "kind": "primary",
-     "title": "Jane Austen, Pride and Prejudice · Project Gutenberg 1342, chapter VI",
-     "url": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html",
-     "claim": "At Lucas Lodge Mary Bennet plays the piano. At her younger sisters’ request she turns to dance tunes.",
+     "title": "William Shakespeare, Twelfth Night · Project Gutenberg 1526, act I, scene 1",
+     "url": "https://www.gutenberg.org/cache/epub/1526/pg1526-images.html",
+     "claim": "As the play opens Orsino asks the musicians to play on, hoping for a surfeit of music. A few lines later he tells them to stop.",
      "retrieved": "2026-12-19"
     },
     {
@@ -55,8 +55,8 @@
     "c008e6f9567"
    ],
    "work_title": "Henry Purcell (1659-1695) – In Nomine à6, Z.746 for Treble, Tenor & Bass Viols",
-   "editorial_ru": "Шесть партий у Пёрселла сыграл один человек. Мэри Беннет пришлось бы по душе такое общество. Никто не перебивает.",
-   "editorial_en": "One man plays all six parts in Purcell. Mary Bennet might like that sort of company. Nobody interrupts."
+   "editorial_ru": "Орсино просит музыки с избытком. На шесть партий Пёрселла явился один Филлип Серна. И ни одной не осталось незанятой.",
+   "editorial_en": "Orsino asks for a surfeit of music. Only Phillip Serna turns up for Purcell’s six parts. He fills every vacancy."
   },
   {
    "kind": "editorial_scene",
@@ -64,22 +64,22 @@
    "confidence": "medium",
    "evidence_status": "editorial",
    "scene_ids": [],
-   "author_ru": "Джейн Остин",
-   "author_en": "Jane Austen",
-   "book_title_ru": "Гордость и предубеждение",
-   "book_title_en": "Pride and Prejudice",
-   "chapter_ru": "Глава 6",
-   "chapter_en": "Chapter 6",
-   "basis_ru": "В доме Лукасов Мэри Беннет играет на фортепиано. По просьбе младших сестёр она переходит к танцевальным мелодиям.",
-   "basis_en": "At Lucas Lodge Mary Bennet plays the piano. At her younger sisters’ request she turns to dance tunes.",
+   "author_ru": "Уильям Шекспир",
+   "author_en": "William Shakespeare",
+   "book_title_ru": "Двенадцатая ночь",
+   "book_title_en": "Twelfth Night",
+   "chapter_ru": "Действие I, сцена 1",
+   "chapter_en": "Act I, scene 1",
+   "basis_ru": "В начале пьесы Орсино просит музыкантов играть ещё, надеясь пресытиться музыкой. Через несколько строк он останавливает их.",
+   "basis_en": "As the play opens Orsino asks the musicians to play on, hoping for a surfeit of music. A few lines later he tells them to stop.",
    "uncertainty_ru": "Музыку к сцене выбрала редакция. В проверенных источниках упоминания этой пьесы или записи мы не нашли.",
    "uncertainty_en": "An editorial pairing. We found no mention of this piece or recording in the sources checked.",
    "sources": [
     {
      "kind": "primary",
-     "title": "Jane Austen, Pride and Prejudice · Project Gutenberg 1342, chapter VI",
-     "url": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html",
-     "claim": "At Lucas Lodge Mary Bennet plays the piano. At her younger sisters’ request she turns to dance tunes.",
+     "title": "William Shakespeare, Twelfth Night · Project Gutenberg 1526, act I, scene 1",
+     "url": "https://www.gutenberg.org/cache/epub/1526/pg1526-images.html",
+     "claim": "As the play opens Orsino asks the musicians to play on, hoping for a surfeit of music. A few lines later he tells them to stop.",
      "retrieved": "2026-12-19"
     },
     {
@@ -102,8 +102,8 @@
     "c9578d6dd5f"
    ],
    "work_title": "Henry Purcell (1659-1695) – In Nomine à7, Z.747 for Treble, Tenor & Bass Viols",
-   "editorial_ru": "Для семи партий Филлипу Серне хватило одного музыканта. У сестёр Беннет задача сложнее. Им нужны ещё и кавалеры.",
-   "editorial_en": "For seven parts Phillip Serna needed just one musician. The Bennet sisters face a harder problem. They need partners too."
+   "editorial_ru": "Орсино уже велел музыкантам умолкнуть. В случае с этой записью достаточно было бы обратиться к одному человеку. Филлип Серна сыграл все семь партий.",
+   "editorial_en": "Orsino has called a halt to the music. For this recording he need only tell one man. Phillip Serna plays all seven parts."
   },
   {
    "kind": "composer",

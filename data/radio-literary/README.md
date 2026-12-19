@@ -180,7 +180,7 @@ scheduling changes to the station.
 ```sh
 set -- --catalog "$RADIO/data/catalog.json" --radio-root "$RADIO" \
   --manifest data/radio-literary/releases/viols-and-piano-03.json \
-  --manifest-sha256 783eed9b1e6840dcd1495bc1a9f5da70d2a406d1773c8dfc3905b8e90828d48c \
+  --manifest-sha256 c7211dffbec5523998037ef0467a3ca7d736dd327c2ee2ec6e14713a6a9a9a4b \
   --batch data/radio-literary/batches
 python3 tools/stage_radio_literary_batch.py "$@" --dry-run
 python3 tools/stage_radio_literary_batch.py "$@" --output "$STAGE"

@@ -5,9 +5,9 @@
  "components": {
   "bach-bwv988-bernhard-01": "cd52125943f7b3c6b36e8d813b3a4179ddf5683a52bf989c2167359d2470b2ed",
   "bach-ishizaka-02": "513194034371236bc2ec48e55317a0027897df62ae2800db9a1d18320baf1257",
-  "viols-and-piano-03": "62e510af746c3b99dbe67b0d93d4073aa35159c519d3b7b6b501a77c198b808d"
+  "viols-and-piano-03": "80d8a739ba3dd62d3c22a28243d69eb3443f9af8ac7427f5e1aff9cc5e48906b"
  },
- "batch_sha256": "6522ad5c9fea106a045a93a13309830f7628fca7784b3d79d08e9e5bb3944125",
+ "batch_sha256": "ff560cd1ddfa277a81370cd156f241dcd471426dc98ab491a8c1730d4af4229f",
  "recordings": {
   "c2b9feb62d1": {
    "audio_sha256": "401287fcf745149070161b3c3c31f570f26088a55e933994116d2fcdb055c8c0",
@@ -270,5 +270,5 @@
    "last_writer_death": 1886
   }
  },
- "revision": "66fd055927da201b4bce787a005d0546b216f9cc4cfc0ed85f3a786d143fc98a"
+ "revision": "fc285bb8dcd7b86b21d7fab7f3f24a27671ba2791596f6d5f9ca7effed1764f2"
 }

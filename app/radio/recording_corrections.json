@@ -8539,6 +8539,503 @@
         },
         "remove": {}
       }
+    },
+    {
+      "id": "c084a9c0434",
+      "mode": "metadata",
+      "reason": "Restore the original institutional CC BY-SA 3.0 permission, identify the original Purcell movement, and credit the ensemble, director, recordist and recording provider.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActII_Prelude_Z629_Esmuc.flac",
+          "claim": "The school supplied the recording and names the ensemble, director and recordist."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/407377197",
+          "claim": "The ESMUC contributor records institutional permission on this file."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460217",
+          "claim": "CC BY-SA 3.0 for student recordings produced in school activities, published in March 2017."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460740",
+          "claim": "The public permissions revision records VRT ticket 2017030610013992."
+        },
+        {
+          "url": "https://ajuntament.barcelona.cat/museumusica/sites/default/files/memoria_museu_musica_18_ok.pdf#page=23",
+          "claim": "The museum documents the ESMUC Fairy Queen concert on 7 April 2018 with Alba Roca directing."
+        },
+        {
+          "url": "https://www.esmuc.cat/wp-content/uploads/2024/12/GS23-programa-final.pdf",
+          "claim": "The school reports donating its sound recordings to Commons."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=62",
+          "claim": "Printed p. 36. Repeated written C/E/G strings sound as B3/E-flat4/F-sharp4 above a B2 bass. The following written A and G bass pillars are heard as A-flat and F-sharp at historical pitch."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=3",
+          "claim": "Purcell's original score and the Restoration adaptation from Shakespeare."
+        },
+        {
+          "url": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/",
+          "claim": "The complete play adapted by the semi-opera."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "claim": "Terms of the institutional reuse grant."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c084a9c0434.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActII_Prelude_Z629_Esmuc.flac",
+          "work_year": null,
+          "credit": "Escola Superior de Música de Catalunya (ESMUC)",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Purcell TheFairyQueen ActII Prelude Z629 Esmuc.flac",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Escola Superior de Música de Catalunya (ESMUC)"
+        },
+        "after": {
+          "artist": "Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Purcell — The Fairy Queen, Z 629, Prelude, Act II",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "c144e78d0dc",
+      "mode": "metadata",
+      "reason": "Restore the original institutional CC BY-SA 3.0 permission, identify the original Purcell movement, and credit the ensemble, director, recordist and recording provider.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActV_MonkeySDance_Z629_Esmuc.flac",
+          "claim": "The school supplied the recording and names the ensemble, director and recordist."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/409683736",
+          "claim": "The ESMUC contributor records institutional permission on this file."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460217",
+          "claim": "CC BY-SA 3.0 for student recordings produced in school activities, published in March 2017."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460740",
+          "claim": "The public permissions revision records VRT ticket 2017030610013992."
+        },
+        {
+          "url": "https://ajuntament.barcelona.cat/museumusica/sites/default/files/memoria_museu_musica_18_ok.pdf#page=23",
+          "claim": "The museum documents the ESMUC Fairy Queen concert on 7 April 2018 with Alba Roca directing."
+        },
+        {
+          "url": "https://www.esmuc.cat/wp-content/uploads/2024/12/GS23-programa-final.pdf",
+          "claim": "The school reports donating its sound recordings to Commons."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=200",
+          "claim": "Printed p. 174, with the cue at RAM MS 3 fol. 93b. The written G4 pickup and G/B/D ensemble entry produce sounding F-sharp, B-flat and C-sharp. The next score bass motion through C and D gives sounding B and C-sharp."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=3",
+          "claim": "Purcell's original score and the Restoration adaptation from Shakespeare."
+        },
+        {
+          "url": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/",
+          "claim": "The complete play adapted by the semi-opera."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "claim": "Terms of the institutional reuse grant."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c144e78d0dc.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActV_MonkeySDance_Z629_Esmuc.flac",
+          "work_year": null,
+          "credit": "Escola Superior de Música de Catalunya (ESMUC)",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Purcell TheFairyQueen ActV MonkeySDance Z629 Esmuc.flac",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Escola Superior de Música de Catalunya (ESMUC)"
+        },
+        "after": {
+          "artist": "Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Purcell — The Fairy Queen, Z 629, Monkeys’ Dance, Act V",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "c23464bacdf",
+      "mode": "metadata",
+      "reason": "Restore the original institutional CC BY-SA 3.0 permission, identify the original Purcell movement, and credit the ensemble, director, recordist and recording provider.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActV_Chaconne_Z629_Esmuc.flac",
+          "claim": "The school supplied the recording and names the ensemble, director and recordist."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/409683612",
+          "claim": "The ESMUC contributor records institutional permission on this file."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460217",
+          "claim": "CC BY-SA 3.0 for student recordings produced in school activities, published in March 2017."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460740",
+          "claim": "The public permissions revision records VRT ticket 2017030610013992."
+        },
+        {
+          "url": "https://ajuntament.barcelona.cat/museumusica/sites/default/files/memoria_museu_musica_18_ok.pdf#page=23",
+          "claim": "The museum documents the ESMUC Fairy Queen concert on 7 April 2018 with Alba Roca directing."
+        },
+        {
+          "url": "https://www.esmuc.cat/wp-content/uploads/2024/12/GS23-programa-final.pdf",
+          "claim": "The school reports donating its sound recordings to Commons."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=225",
+          "claim": "Printed p. 199 and RAM MS 3 fols. 163b–165b. The written C/G/C/E opening sounds as B2/F-sharp4/B4/E-flat5. The first ground-bass changes C–G–D are present as B–F-sharp–C-sharp at historical pitch."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=3",
+          "claim": "Purcell's original score and the Restoration adaptation from Shakespeare."
+        },
+        {
+          "url": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/",
+          "claim": "The complete play adapted by the semi-opera."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "claim": "Terms of the institutional reuse grant."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c23464bacdf.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActV_Chaconne_Z629_Esmuc.flac",
+          "work_year": null,
+          "credit": "Escola Superior de Música de Catalunya (ESMUC)",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Purcell TheFairyQueen ActV Chaconne Z629 Esmuc.flac",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Escola Superior de Música de Catalunya (ESMUC)"
+        },
+        "after": {
+          "artist": "Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Purcell — The Fairy Queen, Z 629, Chaconne, Act V",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "c3e5d439d6c",
+      "mode": "metadata",
+      "reason": "Restore the original institutional CC BY-SA 3.0 permission, identify the original Purcell movement, and credit the ensemble, director, recordist and recording provider.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActI_Jig_Z629_Esmuc.flac",
+          "claim": "The school supplied the recording and names the ensemble, director and recordist."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/407376812",
+          "claim": "The ESMUC contributor records institutional permission on this file."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460217",
+          "claim": "CC BY-SA 3.0 for student recordings produced in school activities, published in March 2017."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460740",
+          "claim": "The public permissions revision records VRT ticket 2017030610013992."
+        },
+        {
+          "url": "https://ajuntament.barcelona.cat/museumusica/sites/default/files/memoria_museu_musica_18_ok.pdf#page=23",
+          "claim": "The museum documents the ESMUC Fairy Queen concert on 7 April 2018 with Alba Roca directing."
+        },
+        {
+          "url": "https://www.esmuc.cat/wp-content/uploads/2024/12/GS23-programa-final.pdf",
+          "claim": "The school reports donating its sound recordings to Commons."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=60",
+          "claim": "Printed p. 34 and RAM MS 3 fol. 20b. The upper G4/D5 pickup and B-flat4/G5 pair sound as F-sharp4/C-sharp5 and A4/F-sharp5. The following G5-to-F5 figure and D bass entry agree at historical pitch."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=3",
+          "claim": "Purcell's original score and the Restoration adaptation from Shakespeare."
+        },
+        {
+          "url": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/",
+          "claim": "The complete play adapted by the semi-opera."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "claim": "Terms of the institutional reuse grant."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c3e5d439d6c.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActI_Jig_Z629_Esmuc.flac",
+          "work_year": null,
+          "credit": "Escola Superior de Música de Catalunya (ESMUC)",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Purcell TheFairyQueen ActI Jig Z629 Esmuc.flac",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Escola Superior de Música de Catalunya (ESMUC)"
+        },
+        "after": {
+          "artist": "Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Purcell — The Fairy Queen, Z 629, Jig, First Act Tune",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "c5cbd5067b7",
+      "mode": "metadata",
+      "reason": "Restore the original institutional CC BY-SA 3.0 permission, identify the original Purcell movement, and credit the ensemble, director, recordist and recording provider.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActII_ADanceOfFollowersOfTheNight_Z629_Esmuc.flac",
+          "claim": "The school supplied the recording and names the ensemble, director and recordist."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/408157594",
+          "claim": "The ESMUC contributor records institutional permission on this file."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460217",
+          "claim": "CC BY-SA 3.0 for student recordings produced in school activities, published in March 2017."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460740",
+          "claim": "The public permissions revision records VRT ticket 2017030610013992."
+        },
+        {
+          "url": "https://ajuntament.barcelona.cat/museumusica/sites/default/files/memoria_museu_musica_18_ok.pdf#page=23",
+          "claim": "The museum documents the ESMUC Fairy Queen concert on 7 April 2018 with Alba Roca directing."
+        },
+        {
+          "url": "https://www.esmuc.cat/wp-content/uploads/2024/12/GS23-programa-final.pdf",
+          "claim": "The school reports donating its sound recordings to Commons."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=90",
+          "claim": "Printed p. 64. The written C in both upper strings begins on sounding B4, then written C5/E-flat5 sound as B4/D5. A4/F-sharp5 and the following B2–D3 bass agree with the next bars at historical pitch."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=3",
+          "claim": "Purcell's original score and the Restoration adaptation from Shakespeare."
+        },
+        {
+          "url": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/",
+          "claim": "The complete play adapted by the semi-opera."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "claim": "Terms of the institutional reuse grant."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c5cbd5067b7.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActII_ADanceOfFollowersOfTheNight_Z629_Esmuc.flac",
+          "work_year": null,
+          "credit": "Escola Superior de Música de Catalunya (ESMUC)",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Purcell TheFairyQueen ActII ADanceOfFollowersOfTheNight Z629 Esmuc.flac",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Escola Superior de Música de Catalunya (ESMUC)"
+        },
+        "after": {
+          "artist": "Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Purcell — The Fairy Queen, Z 629, Dance for the Followers of Night, Act II",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "c7f146f6c47",
+      "mode": "metadata",
+      "reason": "Restore the original institutional CC BY-SA 3.0 permission, identify the original Purcell movement, and credit the ensemble, director, recordist and recording provider.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_SecondMusic_Aire_Z629_Esmuc.flac",
+          "claim": "The school supplied the recording and names the ensemble, director and recordist."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/406921423",
+          "claim": "The ESMUC contributor records institutional permission on this file."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460217",
+          "claim": "CC BY-SA 3.0 for student recordings produced in school activities, published in March 2017."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460740",
+          "claim": "The public permissions revision records VRT ticket 2017030610013992."
+        },
+        {
+          "url": "https://ajuntament.barcelona.cat/museumusica/sites/default/files/memoria_museu_musica_18_ok.pdf#page=23",
+          "claim": "The museum documents the ESMUC Fairy Queen concert on 7 April 2018 with Alba Roca directing."
+        },
+        {
+          "url": "https://www.esmuc.cat/wp-content/uploads/2024/12/GS23-programa-final.pdf",
+          "claim": "The school reports donating its sound recordings to Commons."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=32",
+          "claim": "Printed p. 6. The written B-flat opening and bass B-flat–E-flat begin with sounding A/A5 and then D3. The following E3 and return to A follow the written F-to-B-flat bass at historical pitch."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=3",
+          "claim": "Purcell's original score and the Restoration adaptation from Shakespeare."
+        },
+        {
+          "url": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/",
+          "claim": "The complete play adapted by the semi-opera."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "claim": "Terms of the institutional reuse grant."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c7f146f6c47.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_SecondMusic_Aire_Z629_Esmuc.flac",
+          "work_year": null,
+          "credit": "Escola Superior de Música de Catalunya (ESMUC)",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Purcell TheFairyQueen SecondMusic Aire Z629 Esmuc.flac",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Escola Superior de Música de Catalunya (ESMUC)"
+        },
+        "after": {
+          "artist": "Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Purcell — The Fairy Queen, Z 629, Air, Second Music",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "c89ee867b1d",
+      "mode": "metadata",
+      "reason": "Restore the original institutional CC BY-SA 3.0 permission, identify the original Purcell movement, and credit the ensemble, director, recordist and recording provider.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActIII_SymphonyWhileTheSwansComeForward_Z629_Esmuc.flac",
+          "claim": "The school supplied the recording and names the ensemble, director and recordist."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/408173560",
+          "claim": "The ESMUC contributor records institutional permission on this file."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460217",
+          "claim": "CC BY-SA 3.0 for student recordings produced in school activities, published in March 2017."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/236460740",
+          "claim": "The public permissions revision records VRT ticket 2017030610013992."
+        },
+        {
+          "url": "https://ajuntament.barcelona.cat/museumusica/sites/default/files/memoria_museu_musica_18_ok.pdf#page=23",
+          "claim": "The museum documents the ESMUC Fairy Queen concert on 7 April 2018 with Alba Roca directing."
+        },
+        {
+          "url": "https://www.esmuc.cat/wp-content/uploads/2024/12/GS23-programa-final.pdf",
+          "claim": "The school reports donating its sound recordings to Commons."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=98",
+          "claim": "Printed p. 72. The historical G-minor string opening gives sounding F-sharp3/C-sharp4/A4. The lower ascent through A-flat and A to the following D bass matches the score's upper B-flat held over the G-minor opening at historical pitch."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/f/f5/IMSLP611116-PMLP237007-92329-00.fsc.pdf#page=3",
+          "claim": "Purcell's original score and the Restoration adaptation from Shakespeare."
+        },
+        {
+          "url": "https://www.folger.edu/explore/shakespeares-works/a-midsummer-nights-dream/read/",
+          "claim": "The complete play adapted by the semi-opera."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "claim": "Terms of the institutional reuse grant."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c89ee867b1d.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActIII_SymphonyWhileTheSwansComeForward_Z629_Esmuc.flac",
+          "work_year": null,
+          "credit": "Escola Superior de Música de Catalunya (ESMUC)",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Purcell TheFairyQueen ActIII SymphonyWhileTheSwansComeForward Z629 Esmuc.flac",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Escola Superior de Música de Catalunya (ESMUC)"
+        },
+        "after": {
+          "artist": "Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "title": "Purcell — The Fairy Queen, Z 629, Symphony While the Swans Come Forward, Act III",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Cor i Orquestra de música antiga de l'Esmuc (ensemble), Alba Roca (concertino and director), Marc Urrutia (recording), Escola Superior de Música de Catalunya (recording provider)"
+        },
+        "remove": {}
+      }
     }
   ]
 }

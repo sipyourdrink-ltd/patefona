@@ -65,3 +65,12 @@ Paloma Camacho retains the issuer’s supplied name. The work identifier,
 performed key and final writer-death year include the relevant poet.
 Original metadata guards, complete correction provenance and idempotent
 reapplication bind these three corrections to the audited recordings.
+
+## ESMUC institutional permission and complete credits, 2026-12-19
+
+Seven corrections restore the donor’s original CC BY-SA 3.0 permission and
+credit Cor i Orquestra de música antiga de l’Esmuc, Alba Roca (concertino
+and director), Marc Urrutia (recording) and ESMUC (provider). Both public
+licence fields and in-stream attribution follow that same permission.
+Exact original guards, complete provenance and idempotent reapplication
+bind each correction to the reviewed source. No audio asset is replaced.

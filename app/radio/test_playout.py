@@ -30,7 +30,7 @@ class Playout(unittest.TestCase):
         for i, (f, d) in enumerate([(220, 50), (330, 61), (440, 47), (550, 70), (660, 55)]):
             vid = f"t{i}"
             tone(self.root / "library" / f"{vid}.ogg", f, d)
-            videos[vid] = {"dur": d, "playable": True, "src": f"library/{vid}.ogg", "title": f"tone {f} Hz"}
+            videos[vid] = {"dur": d, "playable": True, "rights_scope": "world", "src": f"library/{vid}.ogg", "title": f"tone {f} Hz"}
             scenes.append({"id": i + 1, "vid": vid, "book": "B", "author": f"A{i % 3}", "music": f"tone {f}"})
         scenes.append({"id": 99, "vid": None, "book": "B", "author": "A9", "music": "lost one"})
         cat = {"schema": "test", "playlists": [{"key": "T", "ids": list(videos)}], "scenes": scenes, "videos": videos}
@@ -176,7 +176,7 @@ class Dsp(unittest.TestCase):
             (root / "restored/files").mkdir(parents=True)
             orig = root / "library/c1.ogg"
             orig.write_bytes(b"orig")
-            cat = {"videos": {"c1": {"src": "library/c1.ogg", "dur": 120, "cue_in": 3.5,
+            cat = {"videos": {"c1": {"src": "library/c1.ogg", "playable": True, "rights_scope": "world", "dur": 120, "cue_in": 3.5,
                                      "lufs": -21.0, "layout": "mono"}}}
             it = {"k": "music", "ref": "c1", "t": 0, "d": 60, "h": "x"}
             self.p.RADIO = root
@@ -308,7 +308,7 @@ class PlayoutCrossfade(unittest.TestCase):
         for i, (f, d) in enumerate([(220, 50), (330, 61), (440, 47), (550, 70), (660, 55), (770, 52), (880, 64)]):
             vid = f"t{i}"
             tone(self.root / "library" / f"{vid}.wav", f, d)
-            videos[vid] = {"dur": d, "playable": True, "src": f"library/{vid}.wav", "title": f"tone {f} Hz",
+            videos[vid] = {"dur": d, "playable": True, "rights_scope": "world", "src": f"library/{vid}.wav", "title": f"tone {f} Hz",
                            "lufs": -16.0, "tp": -18.0}  # static gain 0 dB: both tones at the same level
             self.freq[vid] = f
             scenes.append({"id": i + 1, "vid": vid, "book": f"B{i}", "author": f"A{i}", "music": f"tone {f}"})

@@ -96,6 +96,25 @@ This authenticates the recorded events. Verify playback separately.
 **For your own station**, supply media and hosting, review rights in each territory and adapt the reference domains, paths and stream settings.
 The station’s recordings, films and live schedules are managed separately.
 
+### Embed the current radio programme
+
+A station page can show the latest World playout declaration with a plain image.
+
+```html
+<img src="https://mcp.patefona.com/nowplaying-world.svg" width="512" height="88"
+     alt="Patefona World radio programme" referrerpolicy="no-referrer">
+```
+
+Use `nowplaying-eu.svg` or `nowplaying-kids.svg` for the other services. Each
+image shows the region, programme and UTC slot end. Reload to refresh the
+snapshot. An image proxy may cache it beyond that time. The badge reports
+playout metadata and makes no claim about received audio.
+
+The mixer reads the matching JSON feed from `patefona-web:8080` on the
+[Compose network](app/deploy/compose.yaml). A missing or mismatched region,
+response age of 90 seconds or more, inactive music slot, replacement or
+unreadable feed yields **Unavailable**. No other channel supplies a fallback.
+
 ### Technical Subsystems
 
 | Subsystem | Implementation | Key Invariants |

@@ -2,6 +2,19 @@
 
 Each entry describes the [source kit](docs/kit-release.md). See [GitHub Releases](https://github.com/sipyourdrink-ltd/patefona/releases) for published tags and downloads.
 
+## 1.3.0
+
+- **Radio programme badge.** [Embed an SVG snapshot](README.md#embed-the-current-radio-programme) for World, EU or Kids. The badge shows the declared programme, recording title and UTC slot end. It displays “Unavailable” when the matching feed cannot confirm a current music slot. Reload the image to refresh it.
+- **Hour signal check.** [Compare a clocked return recording](ops/streams/README.md#compare-the-hour-signal-with-an-independent-recording) with the scheduled six pips. The offline command reports timing offsets, missed marks and extra patterns. The result applies only to the supplied recording and includes any transport delay.
+
+## 1.2.0
+
+- **Radio.** See the programme reading next to the track on End of the Line. The link goes to chapter 9 of Ilf and Petrov’s *Little Golden America*. The label identifies an editorial pairing. The chapter does not name the foxtrots.
+- **Listening.** Set a sleep timer. On supported audio paths the receiver softens the sound and fades it before pausing. Hardware volume stays under device control. Try the 1998 digital receiver and the acoustic programme code.
+- **TV.** Switch the optional VHS picture effect on or off during live TV playback. The source stream and soundtrack stay unchanged.
+- **Catalogue and playout.** Preserve book titles across rebuilds, distinguish writers from performers, refresh changed recordings and check availability and regional eligibility before playback. Compact receivers show the linked book first when available.
+- **Operations.** Document how a sole maintainer checks and publishes the site while retaining independent code review, CI, live checks and rollback.
+
 ## 1.1.0
 
 - **Receiver.** Switch between Russian, English, Simplified Chinese and Hindi on the home screen without interrupting playback. Keep the same channel when switching. The catalogue and recordings keep their original languages.

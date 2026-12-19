@@ -234,6 +234,25 @@ class ArchiveStore:
         s = re.sub(r"\.[a-z0-9]{2,4}$", "", str(s or ""), flags=re.I)
         return re.sub(r"\s+[—–-]\s+", " - ", s).strip().lower()
 
+    @staticmethod
+    def _disc_number(value) -> str:
+        if not isinstance(value, (str, int)):
+            return ""
+        key = re.sub(r"[\s.()‐‑‒–—-]", "", str(value).casefold())
+        return key if key.isalnum() and any(c.isdecimal() for c in key) else ""
+
+    def disc_credits(self, query: str) -> list[dict] | None:
+        """Exact local matches. None continues text search, [] is a field-specific miss."""
+        prefix, colon, value = query.partition(":")
+        fields = {"catalog": "catalog_no", "catalogue": "catalog_no", "matrix": "matrix"}
+        field = fields.get(prefix.strip().casefold()) if colon else None
+        key = self._disc_number(value if field else query)
+        if not key:
+            return [] if field else None
+        names = (field,) if field else ("catalog_no", "matrix")
+        hits = [c for c in self.credits if any(self._disc_number(c.get(name)) == key for name in names)]
+        return hits if hits or field else None
+
     def ensure(self):
         if self._loaded:
             return
@@ -827,7 +846,8 @@ def tool_search_archive(args: dict) -> dict:
     except (TypeError, ValueError):
         limit = 10
 
-    tokens = [t for t in re.split(r"\s+", q_raw.lower().replace("ё", "е")) if len(t) >= 2]
+    discs = STORE.disc_credits(q_raw)
+    tokens = [] if discs is not None else [t for t in re.split(r"\s+", q_raw.lower().replace("ё", "е")) if len(t) >= 2]
     dec_int = None
     if decade is not None:
         try:
@@ -850,7 +870,7 @@ def tool_search_archive(args: dict) -> dict:
                             prog_scene_ids.add(it["s"])
 
     scene_hits = []
-    for s in STORE.scenes:
+    for s in STORE.scenes if discs is None else ():
         if prog_scene_ids is not None and s["id"] not in prog_scene_ids:
             continue
         blob = " ".join([
@@ -890,7 +910,7 @@ def tool_search_archive(args: dict) -> dict:
 
     index = _search_references(STORE.site_dir)
     track_hits = []
-    for c in STORE.credits:
+    for c in STORE.credits if discs is None else discs:
         if prog_scene_ids is not None and c.get("scene") not in prog_scene_ids:
             continue
         if dec_int is not None:
@@ -919,6 +939,9 @@ def tool_search_archive(args: dict) -> dict:
             "sourceUrl": c.get("page"),
             "sceneId": None,
         })
+        if discs is not None:
+            track_hits[-1].update(catalogNo=c.get("catalog_no"), matrix=c.get("matrix"),
+                                  label=c.get("label"), rightsScope=c.get("rights_scope"))
         if len(track_hits) >= limit:
             break
 
@@ -1497,7 +1520,7 @@ TOOLS_SPEC = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "query": {"type": "string", "description": "Author, book, song, composer, or theme (e.g. 'Bulgakov', 'jazz', 'Murakami', 'Chaliapin')."},
+                "query": {"type": "string", "description": "Author, book, song, composer, theme or exact disc number. Use 'catalogue: A0017B' or 'matrix: MC97521' to restrict the field."},
                 "decade": {"type": "integer", "description": "Optional decade filter, e.g. 1920, 1930, 1960."},
                 "program": {"type": "string", "description": "Optional programme slug (nep, road, fools, march, jazz, kommunal, watched, spooky, murakami, highway, mountain, sheep)."},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 30, "description": "Max results per section (default 10)."},

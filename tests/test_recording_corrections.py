@@ -143,6 +143,21 @@ def test_new_commons_corrections_preserve_contributors_and_tombstones(reviewed):
         for key in ('title_suffix', 'licence', 'licence_url', 'page'):
             assert rows[ref][key] == before[key]
         assert before['credit'] in rows[ref]['credit']
+    # Replacing an imported source creator with the performer must not erase
+    # the creator's separate attribution, even when the old credit was generic.
+    source_contributors = {
+        'c821dd707c4': ('A1', 'https://www.youtube.com/watch?v=vlxNUJtB2mk'),
+        'c97ba76a2c9': ('Michaellugansky', 'Pluke'),
+        'c78ce6b796f': ('Fredamas',),
+        'cba7e0399d1': ('Fredamas',),
+        'cb72db8bf57': ('Carl Flisch', 'Pdproject'),
+        'c446560b44d': ('Carl Flisch', 'Pdproject'),
+    }
+    for ref, contributors in source_contributors.items():
+        assert PREIMAGES['catalog'][ref]['credit'] in rows[ref]['credit']
+        for contributor in contributors:
+            assert contributor in rows[ref]['credit']
+            assert contributor not in rows[ref]['artist']
     live = copy.deepcopy(PREIMAGES['live_variants'])
     before = copy.deepcopy(live['c46e703f65a'])
     repair.apply(live, manifest=reviewed)

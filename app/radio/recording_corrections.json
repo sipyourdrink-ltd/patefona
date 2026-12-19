@@ -4304,11 +4304,15 @@
     {
       "id": "c821dd707c4",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. The description identifies Oksana Petrykova, voice, and Natalia Svyrydenko, keyboard, at the Ukrainian Ministry of Education and Science hall, 15 January 2016. The filename calls it Elvira’s aria while the prose calls it an Elvira/Frederick duet.",
+      "reason": "Describe the selected recording accurately. The description identifies Oksana Petrykova, voice, and Natalia Svyrydenko, keyboard, at the Ukrainian Ministry of Education and Science hall, 15 January 2016. The filename calls it Elvira’s aria while the prose calls it an Elvira/Frederick duet. Preserve source attribution separately from the performer.",
       "sources": [
         {
           "url": "https://commons.wikimedia.org/wiki/File:Bortnianski_Elvira%27s_aria_from_Le_faucon_(Petrykova).oga",
           "claim": "The description identifies Oksana Petrykova, voice, and Natalia Svyrydenko, keyboard, at the Ukrainian Ministry of Education and Science hall, 15 January 2016. The filename calls it Elvira’s aria while the prose calls it an Elvira/Frederick duet."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Bortnianski_Elvira%27s_aria_from_Le_faucon_(Petrykova).oga",
+          "claim": "Commons credits A1 as the source creator and gives the YouTube source behind its [1] label; retain both separately from the named performers."
         }
       ],
       "catalog": {
@@ -4320,11 +4324,13 @@
         },
         "before": {
           "artist": "A1",
-          "music": null
+          "music": null,
+          "credit": "[1]"
         },
         "after": {
           "artist": "Oksana Petrykova; Natalia Svyrydenko",
-          "music": "Bortniansky: Le Faucon — excerpt (aria/duet description conflict)"
+          "music": "Bortniansky: Le Faucon — excerpt (aria/duet description conflict)",
+          "credit": "[1]; source creator: A1; original source [1]: https://www.youtube.com/watch?v=vlxNUJtB2mk&list=PLiZhXeeqwmlpBaLIZLAg99KHMtcBDQ07m&index=21"
         },
         "remove": {}
       },
@@ -4754,11 +4760,15 @@
     {
       "id": "c97ba76a2c9",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. The description names soprano Xiaobo Su and pianist Giorgi Latsabidze, USC Alfred Newmann Concert Hall, Los Angeles, 2010. The 2012 field describes the 22kHz derivative; Michaellugansky and Pluke are contribution provenance. Session chronology is distinguished from composition, upload and issue dates; no unidentified session year is invented.",
+      "reason": "Describe the selected recording accurately. The description names soprano Xiaobo Su and pianist Giorgi Latsabidze, USC Alfred Newmann Concert Hall, Los Angeles, 2010. The 2012 field describes the 22kHz derivative; Michaellugansky and Pluke are contribution provenance. Session chronology is distinguished from composition, upload and issue dates; no unidentified session year is invented. Preserve source attribution separately from the performer.",
       "sources": [
         {
           "url": "https://commons.wikimedia.org/wiki/File:CPT-Sound-Giorgi_Latsabidze_Ariettes_Oubli%C3%A9es-22kHz.ogg",
           "claim": "The description names soprano Xiaobo Su and pianist Giorgi Latsabidze, USC Alfred Newmann Concert Hall, Los Angeles, 2010. The 2012 field describes the 22kHz derivative; Michaellugansky and Pluke are contribution provenance. Session chronology is distinguished from composition, upload and issue dates; no unidentified session year is invented."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:CPT-Sound-Giorgi_Latsabidze_Ariettes_Oubli%C3%A9es-22kHz.ogg",
+          "claim": "The exact derivative-file metadata credits Michaellugansky for the original file and Pluke for the derivative work, separately from the performers."
         }
       ],
       "catalog": {
@@ -4770,12 +4780,14 @@
         "before": {
           "artist": "Giorgi_Latsabidze_Ariettes_Oubliées2.ogg: Michaellugansky\nderivative work: Pluke (talk)",
           "music": null,
-          "work_year": 2012
+          "work_year": 2012,
+          "credit": "This file was derived from:  Giorgi Latsabidze Ariettes Oubliées2.ogg:"
         },
         "after": {
           "artist": "Xiaobo Su; Giorgi Latsabidze",
           "music": "Debussy: Ariettes oubliées, No.2 — Il pleure dans mon cœur",
-          "work_year": 2010
+          "work_year": 2010,
+          "credit": "This file was derived from:  Giorgi Latsabidze Ariettes Oubliées2.ogg:; original file contributor: Michaellugansky; derivative work: Pluke"
         },
         "remove": {}
       },
@@ -6345,11 +6357,15 @@
     {
       "id": "c78ce6b796f",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact categories identify the male choir and event. Fredamas is the uploader/creator attribution, not a substitute performer. Retain CC BY-SA 4.0.",
+      "reason": "Describe the selected recording accurately. Exact categories identify the male choir and event. Fredamas is the uploader/creator attribution, not a substitute performer. Retain CC BY-SA 4.0. Preserve source attribution separately from the performer.",
       "sources": [
         {
           "url": "https://commons.wikimedia.org/wiki/File:Ch%C5%93ur_d%27hommes_de_Hombourg-Haut_-_Brahms_-_In_stiller_Nacht_-_Thionville_-_06-11-2005.oga",
           "claim": "Exact categories identify the male choir and event. Fredamas is the uploader/creator attribution, not a substitute performer. Retain CC BY-SA 4.0."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Ch%C5%93ur_d%27hommes_de_Hombourg-Haut_-_Brahms_-_In_stiller_Nacht_-_Thionville_-_06-11-2005.oga",
+          "claim": "Commons names Fredamas as creator of this own-work recording under CC BY-SA 4.0; the choir is the performer."
         }
       ],
       "catalog": {
@@ -6360,11 +6376,13 @@
         },
         "before": {
           "artist": "Fredamas",
-          "title": "Chœur d'hommes de Hombourg-Haut - Brahms - In stiller Nacht - Thionville - 06-11-2005.oga"
+          "title": "Chœur d'hommes de Hombourg-Haut - Brahms - In stiller Nacht - Thionville - 06-11-2005.oga",
+          "credit": "Own work"
         },
         "after": {
           "artist": "Chœur d’hommes de Hombourg-Haut",
-          "title": "Brahms: In stiller Nacht (Chœur d’hommes de Hombourg-Haut, 2005)"
+          "title": "Brahms: In stiller Nacht (Chœur d’hommes de Hombourg-Haut, 2005)",
+          "credit": "Own work; source creator: Fredamas"
         },
         "remove": {}
       },
@@ -6376,11 +6394,15 @@
     {
       "id": "cba7e0399d1",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact categories identify the male choir and event. Fredamas is the uploader/creator attribution, not a substitute performer. Retain CC BY-SA 4.0. The description names choir leader Norbert Ott and includes his spoken introduction.",
+      "reason": "Describe the selected recording accurately. Exact categories identify the male choir and event. Fredamas is the uploader/creator attribution, not a substitute performer. Retain CC BY-SA 4.0. The description names choir leader Norbert Ott and includes his spoken introduction. Preserve source attribution separately from the performer.",
       "sources": [
         {
           "url": "https://commons.wikimedia.org/wiki/File:Ch%C5%93ur_d%27hommes_de_Hombourg-Haut_-_Schubert_-_Die_Nacht_-_Thionville_-_06-11-2005.oga",
           "claim": "Exact categories identify the male choir and event. Fredamas is the uploader/creator attribution, not a substitute performer. Retain CC BY-SA 4.0. The description names choir leader Norbert Ott and includes his spoken introduction."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Ch%C5%93ur_d%27hommes_de_Hombourg-Haut_-_Schubert_-_Die_Nacht_-_Thionville_-_06-11-2005.oga",
+          "claim": "Commons names Fredamas as creator of this own-work recording under CC BY-SA 4.0; the choir is the performer."
         }
       ],
       "catalog": {
@@ -6391,11 +6413,13 @@
         },
         "before": {
           "artist": "Fredamas",
-          "title": "Chœur d'hommes de Hombourg-Haut - Schubert - Die Nacht - Thionville - 06-11-2005.oga"
+          "title": "Chœur d'hommes de Hombourg-Haut - Schubert - Die Nacht - Thionville - 06-11-2005.oga",
+          "credit": "Own work"
         },
         "after": {
           "artist": "Chœur d’hommes de Hombourg-Haut",
-          "title": "Schubert: Die Nacht, D 983C (Chœur d’hommes de Hombourg-Haut, 2005)"
+          "title": "Schubert: Die Nacht, D 983C (Chœur d’hommes de Hombourg-Haut, 2005)",
+          "credit": "Own work; source creator: Fredamas"
         },
         "remove": {}
       },
@@ -6938,11 +6962,15 @@
     {
       "id": "cb72db8bf57",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. The detailed source identifies Tannhäuser overture sides 3/4 (ax 1540/1541), recording 1 May 1926, release 1927. Carl Flisch is the transfer/uploader credit;2012 is upload chronology. The verified non-CC recording year falls after the catalogue’s worldwide cutoff and before its EU historical cutoff. Apply the existing conservative EU-only classification; no recording becomes more permissive.",
+      "reason": "Describe the selected recording accurately. The detailed source identifies Tannhäuser overture sides 3/4 (ax 1540/1541), recording 1 May 1926, release 1927. Carl Flisch is the transfer/uploader credit;2012 is upload chronology. The verified non-CC recording year falls after the catalogue’s worldwide cutoff and before its EU historical cutoff. Apply the existing conservative EU-only classification; no recording becomes more permissive. Preserve source attribution separately from the performer.",
       "sources": [
         {
           "url": "https://commons.wikimedia.org/wiki/File:Columbia-l1771-ax1540.ogg",
           "claim": "The detailed source identifies Tannhäuser overture sides 3/4 (ax 1540/1541), recording 1 May 1926, release 1927. Carl Flisch is the transfer/uploader credit;2012 is upload chronology. The verified non-CC recording year falls after the catalogue’s worldwide cutoff and before its EU historical cutoff. Apply the existing conservative EU-only classification; no recording becomes more permissive."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Columbia-l1771-ax1540.ogg",
+          "claim": "The Commons source attribution names Carl Flisch, linked to the Pdproject account; retain this provenance separately from the historic orchestra and conductor."
         }
       ],
       "catalog": {
@@ -6954,13 +6982,15 @@
           "artist": "Carl Flisch",
           "work_year": 2012,
           "title": "Columbia-l1771-ax1540.ogg",
-          "rights_scope": "world"
+          "rights_scope": "world",
+          "credit": "https://pool.publicdomainproject.org/index.php/Columbia-l1771-ax1540"
         },
         "after": {
           "artist": "Royal Concertgebouw Orchestra; Willem Mengelberg",
           "work_year": 1926,
           "title": "Wagner: Tannhäuser Overture, Part 3 (Mengelberg / Concertgebouw, Columbia L1771)",
-          "rights_scope": "eu"
+          "rights_scope": "eu",
+          "credit": "https://pool.publicdomainproject.org/index.php/Columbia-l1771-ax1540; source attribution: Carl Flisch (Pdproject)"
         },
         "remove": {}
       },
@@ -6972,11 +7002,15 @@
     {
       "id": "c446560b44d",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. The detailed source identifies Tannhäuser overture sides 3/4 (ax 1540/1541), recording 1 May 1926, release 1927. Carl Flisch is the transfer/uploader credit;2012 is upload chronology. The verified non-CC recording year falls after the catalogue’s worldwide cutoff and before its EU historical cutoff. Apply the existing conservative EU-only classification; no recording becomes more permissive.",
+      "reason": "Describe the selected recording accurately. The detailed source identifies Tannhäuser overture sides 3/4 (ax 1540/1541), recording 1 May 1926, release 1927. Carl Flisch is the transfer/uploader credit;2012 is upload chronology. The verified non-CC recording year falls after the catalogue’s worldwide cutoff and before its EU historical cutoff. Apply the existing conservative EU-only classification; no recording becomes more permissive. Preserve source attribution separately from the performer.",
       "sources": [
         {
           "url": "https://commons.wikimedia.org/wiki/File:Columbia-l1771-ax1541.ogg",
           "claim": "The detailed source identifies Tannhäuser overture sides 3/4 (ax 1540/1541), recording 1 May 1926, release 1927. Carl Flisch is the transfer/uploader credit;2012 is upload chronology. The verified non-CC recording year falls after the catalogue’s worldwide cutoff and before its EU historical cutoff. Apply the existing conservative EU-only classification; no recording becomes more permissive."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Columbia-l1771-ax1541.ogg",
+          "claim": "The Commons source attribution names Carl Flisch, linked to the Pdproject account; retain this provenance separately from the historic orchestra and conductor."
         }
       ],
       "catalog": {
@@ -6988,13 +7022,15 @@
           "artist": "Carl Flisch",
           "work_year": 2012,
           "title": "Columbia-l1771-ax1541.ogg",
-          "rights_scope": "world"
+          "rights_scope": "world",
+          "credit": "http://pool.publicdomainproject.org/index.php/Columbia-l1771-ax1541"
         },
         "after": {
           "artist": "Royal Concertgebouw Orchestra; Willem Mengelberg",
           "work_year": 1926,
           "title": "Wagner: Tannhäuser Overture, Part 4 (Mengelberg / Concertgebouw, Columbia L1771)",
-          "rights_scope": "eu"
+          "rights_scope": "eu",
+          "credit": "http://pool.publicdomainproject.org/index.php/Columbia-l1771-ax1541; source attribution: Carl Flisch (Pdproject)"
         },
         "remove": {}
       },

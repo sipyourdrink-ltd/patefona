@@ -1,4 +1,5 @@
-import { relationLabel } from "./literary";
+import { noteText } from "./radioNotes";
+import { literaryText, relationLabel } from "./literary";
 import type { Lang } from "./usePreferences";
 import type { NowPlaying } from "./useNowPlaying";
 
@@ -32,9 +33,10 @@ export function radioReading(now: NowPlaying, lang: Lang) {
   const t = copy[lang];
   if (now.literary && now.literary.kind !== "unknown") return {
     label: relationLabel(now.literary.kind, lang), book: [now.author, now.book].filter(Boolean).join(" · "),
-    note: "", source: { url: now.literary.sources[0].url, label: now.literary.sources[0].title },
+    note: now.radioNote ? noteText(now.radioNote, lang).note : literaryText(now.literary.editorial, lang), source: { url: now.literary.sources[0].url, label: now.literary.sources[0].title },
   };
-  if (now.program === "road") return {
+  if (now.radioNote && now.literaryStatus === "unreviewed") return noteText(now.radioNote, lang);
+  if (now.program === "road" && now.literaryStatus === "unreviewed" && !now.literary && now.legacyRadio) return {
     label: t.programme, book: t.book, note: t.story, source: { url: chapter, label: t.source },
   };
   return { label: "", book: "", note: t.unverified, source: null };

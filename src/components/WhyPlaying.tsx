@@ -29,6 +29,10 @@ export function WhyPlaying({ prefs, broadcast }: { prefs: Prefs; broadcast: Broa
       {now?.chapter && <p className="scene__chapter">{now.chapter}</p>}
       {prefs.channel === "tv" && now?.scene && <blockquote className="scene__quote">{now.scene}</blockquote>}
       {note && <p className="why__note">{note}</p>}
+      {reading?.source && now?.radioNote && !now.literary && <p className="meta">
+        <a href={reading.source.url} target="_blank" rel="noopener noreferrer">{reading.source.label}</a>
+        {" · "}{prefs.lang === "ru" ? "Музыку к чтению подобрала редакция. Звучание этой записи в тексте не подтверждено." : "Our choice of music for reading. The passage does not establish that this recording is heard."}
+      </p>}
       {prefs.channel === "radio" && now?.literary && <LiteraryReference reference={now.literary} lang={prefs.lang} />}
       <dl className="why__facts">
         {now?.musicTitle && <div className="why__fact"><dt>{s.whyFactMusic}</dt><dd>{now.musicTitle}</dd></div>}

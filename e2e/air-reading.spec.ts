@@ -33,3 +33,30 @@ for (const lang of ["ru", "en"]) for (const width of [390, 1548]) {
     await expect(page.locator(".radio-reading")).toHaveCount(0);
   });
 }
+
+for (const lang of ["ru", "en"] as const) for (const width of [390, 1548]) {
+  test(`individual reading on the whole shelf, ${lang} at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 960 });
+    const title = "Gounod - Morceaux religieux No. 4";
+    const card = page.locator(".onair__now");
+    const reading = card.locator(".radio-reading");
+    await page.route(/\/nowplaying\.json/, route => route.fulfill({ json: {
+      t: Date.now() / 1000, d: 86, k: "music", p: "shelf", ref: "cb57482ad7f", scope: "world",
+      title, recording_title: title, literary_status: "unreviewed", h: "03b967fa176f",
+    } }));
+    await page.goto(`/air?channel=radio&lang=${lang}&skin=ap1926&variant=atelier`);
+    await expect(card).toContainText("#03b967fa176f");
+    await expect(reading).toContainText(lang === "ru" ? "Выбор редакции" : "Editor’s pick");
+    await expect(reading).toContainText(lang === "ru" ? "Рождественская песнь" : "A Christmas Carol");
+    await expect(reading).toContainText(lang === "ru" ? "пудинг" : "pudding");
+    await expect(reading.locator("a")).toHaveAttribute("href", /pg46-images.html#link3$/);
+    await expect(card).toContainText("CC BY-SA 4.0");
+    await expect(card).toContainText("Acta Organologica");
+    await expect(page.locator(".why__note")).toContainText(lang === "ru" ? "Гуно" : "Gounod");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    await page.reload();
+    await expect(reading).toContainText(lang === "ru" ? "Диккенс" : "Dickens");
+    await page.locator('.onair__actions [role="radio"]').last().click();
+    await expect(reading).toHaveCount(0);
+  });
+}

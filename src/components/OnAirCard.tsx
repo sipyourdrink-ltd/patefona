@@ -36,7 +36,8 @@ export function OnAirCard({ prefs, playback, onTvLayout }: { prefs: Prefs; playb
         {playback.artistCaption && <div className="performer">{playback.artistCaption}</div>}
         {reading ? <div className="radio-reading">
           {reading.book && <><span>{reading.label}</span> <strong>{reading.book}</strong></>}
-          {reading.source ? <a href={reading.source.url} target="_blank" rel="noopener noreferrer">{reading.source.label}</a> : <span>{reading.note}</span>}
+          {reading.note && <span>{reading.note}</span>}
+          {reading.source && <a href={reading.source.url} target="_blank" rel="noopener noreferrer">{reading.source.label}</a>}
         </div> : now?.book && <p className="scene__book">{now.book}</p>}
         {now?.licence && <div className="licence">{now.licenceUrl ? <a className="licence-badge" href={now.licenceUrl} target="_blank" rel="noopener noreferrer">{now.licence}</a> : <span className="licence-badge">{now.licence}</span>} <Link to="/credits">{s.credits}</Link></div>}
         {now?.hash && <p className="meta"><code>#{now.hash.slice(0, 12)}</code></p>}

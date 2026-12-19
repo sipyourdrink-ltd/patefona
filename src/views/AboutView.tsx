@@ -9,6 +9,7 @@ import { Cc0DatasetCard } from "./ShowcaseView";
 import editorial from "../content/editorial.json";
 import SydIcon from "../components/SydIcon";
 import { LiteraryReference } from "../components/LiteraryReference";
+import { catalogueNotes, noteText, type RadioNote } from "../lib/radioNotes";
 import { literaryLanguage, literaryShardPath, parseLiteraryIndex, referenceFromShard, relationLabel, type LiteraryIndex, type LiteraryReference as Reference } from "../lib/literary";
 
 export function AboutView({ prefs, initialTab = "about" }: { prefs: Prefs; initialTab?: string }) {
@@ -16,7 +17,7 @@ export function AboutView({ prefs, initialTab = "about" }: { prefs: Prefs; initi
   if (key === "credits") return <CreditsList prefs={prefs} />;
   const documents = editorial[prefs.lang === "ru" ? "ru" : "en"];
   const html = documents[key as keyof typeof documents] || documents.about;
-  return <div className="page editorial-page"><EditorialContent key={`${key}-${prefs.lang}`} html={html} lang={prefs.lang} /></div>;
+  return <div className="page editorial-page"><EditorialContent key={`${key}-${prefs.lang}`} html={html} lang={prefs.lang} radioNotes={key === "about"} /></div>;
 }
 
 interface Credit {
@@ -72,6 +73,8 @@ function CreditsList({ prefs }: { prefs: Prefs }) {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(80);
+  const [notes, setNotes] = useState<Map<string, RadioNote>>();
   const [literary, setLiterary] = useState<LiteraryIndex>();
   useEffect(() => {
     const controller = new AbortController(); setStatus("loading"); setLiterary(undefined);
@@ -96,27 +99,47 @@ function CreditsList({ prefs }: { prefs: Prefs }) {
     }).catch(() => {});
     return () => controller.abort();
   }, [attempt]);
+  useEffect(() => {
+    setNotes(undefined);
+    if (!literary || !credits.length) return;
+    let cancelled = false;
+    void catalogueNotes(credits, literary).then((result) => {
+      if (!cancelled) setNotes(result);
+    }).catch(() => { /* Credits remain available without the reading suggestions. */ });
+    return () => { cancelled = true; };
+  }, [credits, literary]);
   const visible = useMemo(() => credits.filter((credit) => {
+    const note = notes?.get(credit.id);
     const relation = reviewedWork(literary, credit);
-    return !query || [credit.music, credit.file, credit.artist, credit.display_title?.en, credit.display_title?.ru,
+    return !query || [credit.id, note?.ru[0], note?.en[0], credit.music, credit.file, credit.artist, credit.display_title?.en, credit.display_title?.ru,
       relation?.book_title_ru, relation?.book_title_en, relation?.author_ru, relation?.author_en].join(" ").toLocaleLowerCase().includes(query.toLocaleLowerCase());
-  }), [credits, query, literary]);
+  }), [credits, query, literary, notes]);
   return <section className="page credits-page">
     <Link className="more" to="/air"><SydIcon name="arrow-left" size={14} /> {t.tabAir}</Link>
     <div className="page__head"><div><h1 className="page__title">{t.creditsTitle}</h1><p className="page__lead">{t.creditsIntro} <Link to="/showcase">{t.navShowcase}</Link></p></div></div>
     <Cc0DatasetCard lang={prefs.lang} />
-    <div className="search"><label htmlFor="credits-query">{t.findLabel}</label><input type="search" id="credits-query" placeholder={t.findPh} value={query} onChange={(event) => setQuery(event.target.value)} /></div>
+    <div className="search"><label htmlFor="credits-query">{t.findLabel}</label><input type="search" id="credits-query" placeholder={t.findPh} value={query} onChange={(event) => { setQuery(event.target.value); setLimit(80); }} /></div>
     {status === "loading" ? <p role="status">{UI_STATES[prefs.lang].loading}</p>
       : status === "error" ? <div className="notice notice--error" role="alert"><p>{t.netError}</p><button className="btn btn--ghost" onClick={() => setAttempt((value) => value + 1)}>{t.studioRefreshBtn}</button></div>
-        : visible.length ? <ul className="credits">{visible.map((credit, index) => {
+        : visible.length ? <ul className="credits">{visible.slice(0, limit).map((credit, index) => {
+          const row = notes?.get(credit.id);
+          const reading = row && (!row.reviewed || reviewedWork(literary, credit)) ? noteText(row, prefs.lang) : undefined;
           const relation = reviewedWork(literary, credit);
           const book = relation ? relation[prefs.lang === "ru" ? "book_title_ru" : "book_title_en"] : "";
           const licence = safeUrl(credit.licence_url); const source = safeUrl(credit.page);
           return <li className="credit" key={`${credit.id}-${index}`}><div><p className="credit__what">{decode(credit.display_title?.[prefs.lang === "ru" ? "ru" : "en"] || credit.music || credit.file)}{relation ? <span className="muted" lang={literaryLanguage(prefs.lang)}> · {relationLabel(relation.kind, prefs.lang)}</span> : null}</p><p className="credit__where">{[book, credit.work_year].filter(Boolean).join(" · ")}</p></div>
             <dl className="facts"><div><dt>{t.artistL}</dt><dd>{decode(credit.artist?.split("\n")[0]) || "—"}</dd></div><div><dt>{t.licence}</dt><dd>{licence ? <a href={licence} rel="noopener noreferrer">{credit.licence}</a> : credit.licence || "—"}</dd></div><div><dt>{t.source}</dt><dd>{source ? <a href={source} rel="noopener noreferrer">{t.source}</a> : "—"}</dd></div>{credit.file && <div><dt>{t.fileL}</dt><dd className="mono">{credit.file}</dd></div>}</dl>
             {literary && relation && <RadioLiteraryCredit id={credit.id} index={literary} prefs={prefs} />}
-            {!relation && <p className="credit__literary" lang={literaryLanguage(prefs.lang)}>{relationLabel("unknown", prefs.lang)}</p>}
+            {reading && <div className="credit__literary radio-reading" lang={literaryLanguage(prefs.lang)}>
+              {!relation && <><span>{reading.label}</span><strong>{reading.book}</strong></>}
+              <span>{reading.note}</span>
+              {!relation && <a href={reading.source.url} target="_blank" rel="noopener noreferrer">{reading.source.label}</a>}
+            </div>}
+            {!relation && !reading && <p className="credit__literary" lang={literaryLanguage(prefs.lang)}>{relationLabel("unknown", prefs.lang)}</p>}
           </li>;
         })}</ul> : <p className="empty" role="status">{t.creditsEmpty}</p>}
+    {status === "ready" && visible.length > limit && <button type="button" className="btn btn--ghost" onClick={() => setLimit(value => value + 80)}>
+      {prefs.lang === "ru" ? "Показать ещё" : "Show more"} · {limit} / {visible.length}
+    </button>}
   </section>;
 }

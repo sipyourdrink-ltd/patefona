@@ -496,7 +496,8 @@ def title_of(it: dict, catalog: dict, reference: dict | None = None, reference_s
             try:
                 return literary.attributed_title(a, reference or {"kind": "unknown", "book_title_en": "Reference pending"})
             except ValueError as error:
-                print(f"  literary title retained legacy attribution: {error}", file=sys.stderr)
+                print(f"  literary title omitted, check attribution: {error}", file=sys.stderr)
+                return literary.recording_only(a)
         # the actual recording (file name on the source), not the scene text, which may name another version
         sc = next((s for s in catalog["scenes"] if s.get("vid") == it["ref"]), {})
         name = Path(a["title"]).stem.replace("_", " ").strip()

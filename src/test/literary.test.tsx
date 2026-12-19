@@ -11,7 +11,7 @@ const ref = "gfixture001";
 const revision = "a".repeat(64);
 const wire = { ...fixture, recording_id: ref, revision };
 const shard = { schema_version: 1, revision, records: { [ref]: wire } };
-const index = { schema_version: 1, revision, credits: { [ref]: ["Example aria.ogg", "Performer", null, null, null, null, null] }, records: { [ref]: fixture.group_id }, works: { [fixture.group_id]: fixture } };
+const index = { schema_version: 1, revision, credits: { [ref]: ["Example aria.ogg", "Performer", null, null, null, null, null, "Example aria", null] }, records: { [ref]: fixture.group_id }, works: { [fixture.group_id]: fixture } };
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("literary evidence boundaries", () => {
@@ -55,7 +55,7 @@ function feed(data: Record<string, unknown>) {
     if (url === "/data/catalog.json") return jsonResponse({ scenes: [{ id: 7, book: "Old scene", author: "Old author", grade: "named" }], videos: {} });
     if (url === "/data/radio-credits.json") return jsonResponse({ credits: [{ id: ref, scene: 7, association: true }] });
     if (url === "/data/radio.json") return jsonResponse({ stream: "/radio.mp3" });
-    if (url === "/nowplaying.json" || url === "/nowplaying-kids.json") return jsonResponse({ t: Date.now() / 1000, d: 180, ...data });
+    if (url === "/nowplaying.json" || url === "/nowplaying-kids.json" || url === "/nowplaying-world.json") return jsonResponse({ t: Date.now() / 1000, d: 180, ...data });
     if (url === literaryShardPath(ref)) return jsonResponse(shard);
     throw Error("Unexpected URL " + url);
   });
@@ -129,14 +129,14 @@ describe("radio reference integration", () => {
     const fetcher = feed({ title: "EU recording", ref, k: "music", scope: "eu", literary_status: "matched", literary: wire });
     const original = fetcher.getMockImplementation()!;
     fetcher.mockImplementation(async (url: string) => url === "/status-json.xsl"
-      ? jsonResponse({ icestats: { source: [{ listenurl: "/radio-world.mp3", title: "World recording" }] } })
+      ? jsonResponse({ icestats: { source: [{ listenurl: "/radio-world.mp3", title: "World recording · [work heard] Old Book · credits / attribution · CC BY-SA 3.0: Singer" }] } })
       : original(url));
     const audio = document.createElement("audio");
     audio.setAttribute("src", "/radio-world.mp3");
     const audioRef = { current: audio };
     const { result } = renderHook(() => useNowPlaying("radio", "en", undefined, undefined, audioRef));
     await act(() => vi.advanceTimersByTimeAsync(0));
-    expect(result.current.now).toMatchObject({ title: "World recording", scope: "world", grade: "unknown" });
+    expect(result.current.now).toMatchObject({ title: "World recording · CC BY-SA 3.0: Singer", scope: "world", grade: "unknown" });
     expect(result.current.now?.ref).toBeUndefined();
     expect(result.current.now?.book).toBeUndefined();
     expect(result.current.now?.literary).toBeUndefined();
@@ -188,4 +188,54 @@ it("removes the book when the primary feed stalls past the slot", async () => {
 it("prefers a passage to a label scan beside the book", () => {
   const sources = [{ ...wire.sources[0], kind: "catalog", url: "https://example.org/record" }, ...wire.sources];
   expect(parseLiteraryReference({ ...wire, sources }, ref)?.sources[0].url).toBe(wire.sources[0].url);
+});
+
+it("discards book suffixes in pre-index playout while keeping the required attribution", async () => {
+  vi.useFakeTimers();
+  feed({ title: "Quartet · Old book · ассоциация / association · CC BY 3.0: Player", ref, k: "music", scope: "world" });
+  const { result } = renderHook(() => useNowPlaying("radio", "en"));
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  expect(result.current.now).toMatchObject({ title: "Quartet · CC BY 3.0: Player", grade: "unknown" });
+  expect(result.current.now?.book).toBeUndefined();
+});
+
+it("asks for the selected regional deck even when the geo alias points elsewhere", async () => {
+  vi.useFakeTimers();
+  const fetcher = feed({ title: "World recording", ref, k: "music", scope: "world", literary_status: "matched", literary: wire });
+  const audio = document.createElement("audio");
+  audio.src = "/radio-world-warm.mp3";
+  const audioRef = { current: audio };
+  const { result } = renderHook(() => useNowPlaying("radio", "en", undefined, undefined, audioRef));
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  const urls = fetcher.mock.calls.map(([url]) => url);
+  expect(urls).toContain("/nowplaying-world.json");
+  expect(urls).not.toContain("/nowplaying.json");
+  expect(result.current.now?.book).toBe("Example Play");
+});
+
+it.each(["missing", "invalid", "music", "composer"])("keeps credits neutral on %s evidence", async (fault) => {
+  const credit = { id: ref, file: "Example aria.ogg", artist: "Performer", music: "Example aria", scene: 7, association: true };
+  const changes = fault === "music" ? { music: "Another song" } : fault === "composer" ? { composer: "Somebody else" } : {};
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    if (url === "/data/catalog.json") return jsonResponse({ scenes: [{ id: 7, book: "Old scene", grade: "named" }], videos: {}, playlists: [] });
+    if (url === "/data/radio-credits.json") return jsonResponse({ credits: [{ ...credit, ...changes }] });
+    if (url === "/data/literary/index.json") return fault === "missing" ? new Response(null, { status: 404 }) : jsonResponse(fault === "invalid" ? {} : index);
+    throw Error("Unexpected URL " + url);
+  }));
+  const { container } = renderRoute(<AboutView prefs={makePrefs()} initialTab="credits" />);
+  await screen.findByText("Performer");
+  await screen.findByText("The connection is still being checked");
+  expect(container).not.toHaveTextContent(/Old scene|Example Play/);
+  expect(container.querySelector("details.credit__literary")).toBeNull();
+});
+
+it("respects the reviewed artist and published licence when the legacy fix no longer applies", async () => {
+  const artist = "Rosa Ponselle (soprano), with orchestra";
+  const credit = { id: "c6578d3e4cd", artist, work_year: 1919, music: "Giacomo Puccini — Madama Butterfly: Un bel dì vedremo", licence: "Public domain", licence_url: "" };
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => url === "/data/radio-credits.json"
+    ? jsonResponse({ credits: [credit] }) : new Response(null, { status: 404 })));
+  const { container } = renderRoute(<AboutView prefs={makePrefs()} initialTab="credits" />);
+  await screen.findByText(artist);
+  expect(container).toHaveTextContent(credit.music);
+  expect(container.querySelector(".credit a[href*='creativecommons.org']")).toBeNull();
 });

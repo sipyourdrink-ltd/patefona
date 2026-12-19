@@ -24,6 +24,8 @@ function station(source: Source, stream = "/radio.mp3") {
       case "/data/radio-credits.json": return Response.json({ credits: [] });
       case "/data/radio.json": return Response.json({ stream: feed.stream, status: "/status-json.xsl" });
       case "/nowplaying.json":
+      case "/nowplaying-world.json":
+      case "/nowplaying-eu.json":
       case "/nowplaying-kids.json":
         return feed.primary ? Response.json(feed.primary) : new Response(null, { status: 503 });
       case "/status-json.xsl": return feed.statusAvailable

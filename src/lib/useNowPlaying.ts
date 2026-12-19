@@ -87,6 +87,16 @@ function icecastMetadata(sources: IcecastSource | IcecastSource[] | undefined, s
   return typeof title === "string" && title.trim() ? { title, scope } : null;
 }
 
+// Adult playout reserves the middle dot for a book and optional attribution.
+// A legacy title or an Icecast response can't verify the book on its own.
+function recordingTitle(title: string) {
+  const [recording, ...fields] = title.split(" · ");
+  const marker = fields.findIndex(field =>
+    ["credits / attribution", "ассоциация / association", "association"].includes(field));
+  const credits = marker >= 0 ? fields.slice(marker + 1) : fields.filter(field => field.startsWith("CC BY"));
+  return [recording, ...credits].join(" · ");
+}
+
 /** radio.json is configuration; live titles come from nowplaying[-kids].json. */
 export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo?: string, playlistKey?: string, activeAudio?: RefObject<HTMLAudioElement>) {
   const [state, setState] = useState({ ...pendingBroadcast, channel });
@@ -220,7 +230,8 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         let liveSlot = false;
         let expiredTitle: string | undefined;
         try {
-          data = await json<Record<string, unknown>>(channel === "kids" ? "/nowplaying-kids.json" : "/nowplaying.json");
+          const primary = explicitRegion ? `/nowplaying-${explicitRegion}.json` : "/nowplaying.json";
+          data = await json<Record<string, unknown>>(channel === "kids" ? "/nowplaying-kids.json" : primary);
           if (typeof data.title !== "string" || !data.title.trim()) throw new Error("Missing live title");
           if (channel === "radio" && ((explicitRegion && data.scope !== explicitRegion) || data.scope === "kids")) throw new Error("Metadata belongs to another stream");
           if (channel === "kids" && data.scope !== undefined && data.scope !== "kids") throw new Error("Metadata belongs to another stream");
@@ -259,7 +270,10 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
         now.radioMusic = liveSlot && channel === "radio" && data.k === "music" && Boolean(ref) &&
           !data.replacement_reason && (data.scope === "world" || data.scope === "eu");
-        if (channel === "radio" && !data.k) now.grade = "unknown";
+        if (channel === "radio" && !data.replacement_reason && (data.k === "music" || !data.k)) {
+          now.title = recordingTitle(now.title);
+          now.grade = "unknown";
+        }
         if (channel === "radio" && data.k === "music" && ref && !data.replacement_reason) {
           // Only the live playout can attest that this reference still belongs
           // to the current recording. A static ID match cannot do that.

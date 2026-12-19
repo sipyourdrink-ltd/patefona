@@ -91,7 +91,7 @@ export function referenceFromShard(value: unknown, ref: string, expectedRevision
 export function parseLiteraryIndex(value: unknown): LiteraryIndex | undefined {
   if (!object(value) || value.schema_version !== 1 || !revision(value.revision) || !object(value.records) || !object(value.works) || !object(value.credits)) return;
   for (const [ref, group] of Object.entries(value.records)) {
-    if (!Array.isArray(value.credits[ref]) || value.credits[ref].length !== 7) return;
+    if (!Array.isArray(value.credits[ref]) || value.credits[ref].length !== 9) return;
     if (!literaryShardPath(ref) || !groupId(group) || !object(value.works[String(group)])) return;
   }
   for (const [group, row] of Object.entries(value.works)) {

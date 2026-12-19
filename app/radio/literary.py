@@ -162,6 +162,29 @@ def _field(text: str) -> str:
     return " ".join(str(text).replace(" · ", " / ").replace("';", "',").split())
 
 
+def _credit_suffix(recording: dict) -> str:
+    old_suffix = str(recording.get("title_suffix") or "")
+    if recording.get("association") and old_suffix:
+        fields = old_suffix.split(" · ")
+        if fields[0] in {"ассоциация / association", "association"}:
+            fields = fields[1:]
+        # Keep an unfamiliar suffix whole: it may contain required attribution.
+        if fields:
+            return " · " + CREDITS_MARKER + " · " + " · ".join(_field(f) for f in fields)
+    return ""
+
+
+def recording_only(recording: dict) -> str:
+    """Reserve the full credit before the title when a new suffix no longer fits."""
+    suffix = _credit_suffix(recording)
+    available = 4064 - len(suffix.encode("utf-8"))
+    if available < 1:
+        # No ICY block can carry this credit. Never announce an old book instead.
+        return "Patefona · https://patefona.com/credits"
+    name = _field(Path(str(recording["title"])).stem.replace("_", " "))
+    return name.encode("utf-8")[:available].decode("utf-8", "ignore") + suffix
+
+
 def attributed_title(recording: dict, reference: dict) -> str:
     """A small receiver sees the degree first, then the recognisable English book.
 
@@ -173,14 +196,7 @@ def attributed_title(recording: dict, reference: dict) -> str:
     book = _field(reference["book_title_en"])
     relation = LABELS[reference["kind"]]
     suffix = f" · [{relation}] {book}"
-    old_suffix = str(recording.get("title_suffix") or "")
-    if recording.get("association") and old_suffix:
-        fields = old_suffix.split(" · ")
-        if fields[0] in {"ассоциация / association", "association"}:
-            fields = fields[1:]
-        # Keep an unfamiliar suffix whole: it may contain required attribution.
-        if fields:
-            suffix += " · " + CREDITS_MARKER + " · " + " · ".join(_field(f) for f in fields)
+    suffix += _credit_suffix(recording)
     if len(suffix) >= 1000:
         raise ValueError("literary title and attribution exceed the ICY budget")
     return name[:1000 - len(suffix)] + suffix

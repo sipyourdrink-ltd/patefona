@@ -78,18 +78,23 @@ def test_search_uses_only_the_index_for_the_matching_pressing(tmp_path, monkeypa
     store = mcp_server.STORE
     monkeypatch.setattr(store, "ensure", lambda: None)
     monkeypatch.setattr(store, "site_dir", tmp_path)
-    credit = {"id": "gfixture001", "file": "aria.mp3", "matrix": "B", "book": "Old Book", "scene": 7}
+    credit = {"id": "gfixture001", "file": "aria.mp3", "music": "Aria", "composer": "Writer", "matrix": "B", "book": "Old Book", "scene": 7}
     monkeypatch.setattr(store, "credits", [credit])
     directory = tmp_path / "data/literary"
     directory.mkdir(parents=True)
     (directory / "index.json").write_text(json.dumps({
         "schema_version": 1, "revision": "a" * 64,
-        "credits": {"gfixture001": ["aria.mp3", None, None, None, None, None, "B"]},
+        "credits": {"gfixture001": ["aria.mp3", None, None, None, None, None, "B", "Aria", "Writer"]},
         "records": {"gfixture001": FIXTURE["group_id"]}, "works": {FIXTURE["group_id"]: FIXTURE},
     }))
     search = lambda q: mcp_server.tool_search_archive({"query": q})["radioRecordings"]
     assert search("Example Play")[0]["grade"] == "adaptation"
     assert not search("Old Book")
+    for field in ("music", "composer"):
+        before = credit[field]
+        credit[field] = "Changed"
+        assert not search("Example Play")
+        credit[field] = before
     credit["matrix"] = "C"
     assert not search("Example Play")
     assert search("aria")[0]["book"] is None
@@ -110,3 +115,14 @@ def test_start_only_legacy_title_expires_without_book():
         now = {"title": "Legacy", "t": time.time() - age, "scope": "eu"}
         radio = mcp_server.tool_now_playing({}, fetcher={"https://patefona.com/nowplaying-eu.json": now}.get)["radioI"]
         assert radio["rawTitle"] == expected and radio["book"] is None
+
+
+def test_mixer_keeps_current_credits_instead_of_the_legacy_artist_fixup(tmp_path):
+    credit = {"id": "c6578d3e4cd", "artist": "Rosa Ponselle (soprano), with orchestra",
+              "music": "Giacomo Puccini — Madama Butterfly: Un bel dì vedremo",
+              "work_year": 1919, "licence_url": ""}
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/radio-credits.json").write_text(json.dumps({"credits": [credit]}))
+    store = mcp_server.ArchiveStore(site_dir=tmp_path)
+    store.ensure()
+    assert store.credits == [credit]

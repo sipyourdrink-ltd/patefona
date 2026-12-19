@@ -254,10 +254,12 @@ class ArchiveStore:
                 cred = json.loads(cred_p.read_text(encoding="utf-8"))
                 self.credits = cred.get("credits", [])
                 for c in self.credits:
-                    if c.get("id") == "c6578d3e4cd":
+                    # Only the old bundled row mislabels this Columbia pressing as Callas.
+                    if (c.get("id") == "c6578d3e4cd" and c.get("artist") == "" and c.get("work_year") == 1954
+                            and str(c.get("file")).endswith("Columbia-7340-49571.flac")
+                            and str(c.get("music")).endswith("Мария Каллас, 1954")):
                         c.update({
                             "artist": "Rosa Ponselle",
-                            "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
                             "work_year": 1919,
                             "music": "Дж. Пуччини, «Мадам Баттерфляй» — «Un bel dì vedremo» — Роза Понсель, 1919",
                         })
@@ -807,7 +809,7 @@ def _search_references(site: Path) -> dict:
 
 def _search_work(index: dict, credit: dict) -> dict:
     ref = credit.get("id")
-    expected = [credit.get(k) for k in ("file", "artist", "page", "work_year", "label", "catalog_no", "matrix")]
+    expected = [credit.get(k) for k in ("file", "artist", "page", "work_year", "label", "catalog_no", "matrix", "music", "composer")]
     if not index or index["credits"].get(ref) != expected:
         return {}
     group = index["records"].get(ref)

@@ -203,3 +203,26 @@ def test_removed_index_retracts_the_previously_loaded_reference(source, tmp_path
     assert reader.resolve("gfixture001", recording)[1] == "matched"
     path.unlink()
     assert reader.resolve("gfixture001", recording) == (None, "unreviewed")
+
+
+def test_search_credit_tracks_the_public_music_and_composer(source):
+    row, catalog = source
+    video = catalog["videos"]["gfixture001"]
+    for music in ("Example aria", None):
+        video["music"] = music
+        idx = compiler.compile_index(catalog, [batch(row, catalog)])
+        assert idx["records"]["gfixture001"]["credit"][-2:] == [
+            music or Path(video["title"]).stem, video["writers"]]
+
+
+@pytest.mark.parametrize("status", ["unreviewed", "identity_changed"])
+def test_oversized_attribution_cannot_restore_a_previous_book(source, status):
+    _, catalog = source
+    catalog["scenes"] = [{"vid": "gfixture001", "book": "A previously associated book"}]
+    credit = "CC BY-SA 4.0: " + "Musician " * 110 + "Ensemble"
+    catalog["videos"]["gfixture001"]["title_suffix"] = "ассоциация / association · " + credit
+    title = playout.title_of({"k": "music", "ref": "gfixture001"}, catalog, None, status)
+    assert "previously associated" not in title
+    assert title.endswith(credit)
+    assert len(title.encode()) <= 4064
+    assert receiver.format_title(title, "compact").endswith(credit)

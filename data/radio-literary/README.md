@@ -98,6 +98,9 @@ Required recording credits retain a separate marker and are reserved before
 truncation. The browser displays the selected language's factual basis, original
 note and source links. Live radio requires a matching reference from playout;
 legacy JSON and Icecast-only fallbacks retain the recording title but expose an
-unverified literary state. Static shards serve the catalogue, not evidence for
+unverified literary state. A missing index leaves catalogue credits visible without a book. Search checks
+the file, artist, source page, year, label, catalogue number, matrix, music and
+composer against the published credits. Rebuild earlier seven-field indexes
+before staging. Static shards serve the catalogue, not evidence for
 whatever recording currently happens to reuse an ID. An explicit regional deck
 also rejects another region's primary metadata before reading its reference.

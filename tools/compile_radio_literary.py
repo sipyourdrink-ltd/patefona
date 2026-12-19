@@ -62,6 +62,9 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
                     raise ValueError(f"reviewed recording identity changed: {ref}; a new evidence review is required")
                 video = videos[ref]
                 credit = [video.get(k) for k in ("title", "artist", "page", "work_year", "label", "catalog_no", "matrix")]
+                # sources.py publishes the work with a filename fallback. Its
+                # "composer" comes from writers, not the separate contributor credit.
+                credit.extend([video.get("music") or Path(video["title"]).stem, video.get("writers")])
                 records[ref] = {"group_id": group, "identity": approved_identity, "credit": credit}
                 batch_members.add(ref)
         if set(reviewed) != batch_members:

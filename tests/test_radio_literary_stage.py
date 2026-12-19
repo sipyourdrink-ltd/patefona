@@ -147,3 +147,55 @@ def test_approved_manifest_and_batch_are_consistent():
     assert len(manifest["recordings"]) == 7
     with pytest.raises(ValueError, match="duplicate"):
         json.loads('{"id": 1, "id": 2}', object_pairs_hook=stage.unique)
+
+
+def test_cumulative_subset_is_pinned_and_explicit(tmp_path, candidate):
+    catalog, batch, manifest = candidate
+    another = "gfixture002"
+    video = catalog["videos"].pop("unchecked")
+    video["src"] = f"library/{another}.ogg"
+    catalog["videos"][another] = video
+    sound = tmp_path / video["src"]
+    sound.write_bytes(b"second recording")
+    second = json.loads(json.dumps(batch))
+    second["batch_id"] = "two"
+    second["recording_identities"] = {another: lit.identity(another, video)}
+    second["results"][0].update(group_id="w-1122334455667788", recording_ids=[another])
+    manifest["recordings"][another] = {**manifest["recordings"][REF], "audio_sha256": digest(sound)}
+    manifest["revision"] = compiler.compile_index(catalog, [batch, second])["revision"]
+    cat = tmp_path / "catalog.json"
+    compiler.write_json(cat, catalog)
+    manifest["catalog_sha256"] = digest(cat)
+    parts = tmp_path / "batches"
+    parts.mkdir()
+    compiler.write_json(parts / "one.json", batch)
+    compiler.write_json(parts / "two.json", second)
+    (parts / "draft.json").write_bytes(b"never include me")
+    components = {"two": digest(parts / "two.json"), "one": digest(parts / "one.json")}
+
+    def approve(names):
+        manifest.update(components=names, batch_sha256=hashlib.sha256(lit.canonical(names)).hexdigest())
+
+    approve(components)
+    combined = stage.build(manifest, cat, parts, tmp_path)
+    assert set(combined["records"]) == {REF, another}
+    assert combined["revision"] == manifest["revision"]
+    manifest["batch_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="roster"):
+        stage.build(manifest, cat, parts, tmp_path)
+    approve({"one": components["one"]})
+    with pytest.raises(ValueError, match="allowlist"):
+        stage.build(manifest, cat, parts, tmp_path)
+    approve({"../one": components["one"]})
+    with pytest.raises(ValueError, match="batch name"):
+        stage.build(manifest, cat, parts, tmp_path)
+    approve(components)
+    (parts / "two.json").write_bytes(b"{}")
+    with pytest.raises(ValueError, match="SHA-256"):
+        stage.build(manifest, cat, parts, tmp_path)
+    compiler.write_json(parts / "two.json", batch)
+    approve({**components, "two": digest(parts / "two.json")})
+    with pytest.raises(ValueError, match="mismatched"):
+        stage.build(manifest, cat, parts, tmp_path)
+    with pytest.raises(ValueError, match="duplicate"):
+        compiler.compile_subsets(catalog, [batch, batch], {REF})

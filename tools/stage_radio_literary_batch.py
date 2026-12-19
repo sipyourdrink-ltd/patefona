@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 
@@ -34,6 +35,28 @@ def pinned(path: Path, digest: str) -> dict:
     return value
 
 
+def load_batches(manifest: dict, path: Path) -> list[dict]:
+    """Only read explicitly named and individually pinned batch files."""
+    if "components" not in manifest:
+        return [pinned(path, manifest["batch_sha256"])]
+    parts = manifest["components"]
+    if (not isinstance(parts, dict) or not parts or not path.is_dir() or path.is_symlink()
+            or hashlib.sha256(compiler.literary.canonical(parts)).hexdigest() != manifest["batch_sha256"]):
+        raise ValueError("invalid batch roster")
+    batches = []
+    for name, digest in sorted(parts.items()):
+        if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,99}", name):
+            raise ValueError("invalid batch name")
+        part = path / (name + ".json")
+        if part.is_symlink() or not part.is_file():
+            raise ValueError(f"expected regular batch: {name}")
+        batch = pinned(part, digest)
+        if batch.get("batch_id") != name or not batch.get("results"):
+            raise ValueError(f"mismatched or empty batch: {name}")
+        batches.append(batch)
+    return batches
+
+
 def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> dict:
     if manifest.get("schema_version") != 1 or manifest.get("mode") != "reviewed_subset":
         raise ValueError("expected reviewed_subset manifest v1")
@@ -41,8 +64,8 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> 
     if not isinstance(allowed, dict) or not allowed:
         raise ValueError("empty or invalid release allowlist")
     catalog = pinned(catalog_path, manifest["catalog_sha256"])
-    batch = pinned(batch_path, manifest["batch_sha256"])
-    index = compiler.compile_subset(catalog, batch, set(allowed))
+    batches = load_batches(manifest, batch_path)
+    index = compiler.compile_subsets(catalog, batches, set(allowed))
     index["catalog_sha256"] = manifest["catalog_sha256"]
     if index["revision"] != manifest["revision"]:
         raise ValueError("wrong content revision")

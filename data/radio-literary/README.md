@@ -393,3 +393,9 @@ Profile v6 requires the OAL notice, direct original recording link, same-licence
 `releases/dalal-five-90.json` preserves the preceding 85 strict cards and adds five movements from Bach’s Christmas Oratorio performed by Phiroz Dalal and St Matthew’s Concert Choir and Orchestra. Original publisher smce is retained in the recording credit. The original 2013 video grant is CC BY 3.0; complete Vorbis packet and decoded PCM equality bind the Commons transfers to that publication. The original publisher identifies German, and the text/version evidence uses the 1734 wordbook and 1856 score. The precise modern printed copies used by the ensemble are not claimed.
 
 The retained eight OAL recordings carry a newly replayed future schedule proof for this catalogue. Only the catalogue input stamp changes in 46 future day files; the installed rotator, both schedule indexes, item chains and current/past days stay fixed. Actual strict staging and coordinated production activation are required before the total becomes 90.
+
+### Brahms and Dowland (92 cards)
+
+`releases/brahms-dowland-92.json` preserves all 90 preceding strict cards and adds two independently reviewed performances. La Pianista’s Brahms Op. 117 No. 1 retains its original CC BY-SA 3.0 grant, with the 1892 Simrock score and Herder’s translated lullaby epigraph as composition-level literary evidence. Makemi’s Dowland Flow, my tears retains CC BY 2.5 and the original soprano-with-lute credit; the English text and performed setting are bound to song II in the 1600 Second Booke. Neither card claims an undocumented modern physical printing.
+
+All eight OAL grants and notices are retained and bound to a fresh native future-schedule proof for the catalogue. Strict actual-media staging, exact-head review, green CI and coordinated activation precede publication.

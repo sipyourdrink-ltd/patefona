@@ -10110,6 +10110,76 @@
           "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/303746387"
         }
       ]
+    },
+    {
+      "id": "cb16b1f9bba",
+      "mode": "metadata",
+      "reason": "Identify the original voice-and-lute song and Makemi’s original recording credit.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/3378862",
+          "claim": "Makemi declares this live performance their own and gives CC BY 2.5 as an original licence."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Flow,_my_tears.ogg",
+          "claim": "The file identifies the 2004 soprano-and-lute performance."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cb16b1f9bba.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Flow,_my_tears.ogg",
+          "work_year": 2004,
+          "credit": "Live performance by self (soprano voice with lute)",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Self",
+          "title": "Flow, my tears.ogg",
+          "title_suffix": "ассоциация / association · CC BY 2.5: Self"
+        },
+        "after": {
+          "artist": "Makemi (soprano with lute)",
+          "title": "John Dowland — Flow, my tears (Lacrime)",
+          "title_suffix": "ассоциация / association · CC BY 2.5: Makemi (soprano with lute)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "ce668e8da27",
+      "mode": "metadata",
+      "reason": "Identify the first intermezzo of Op 117 and the pianist named in the original recording grant.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Brahms_-_Intermezzo,_Op._117,_No._1.ogg",
+          "claim": "The exact release names the pianist and the performed first intermezzo."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/70995236",
+          "claim": "The performer identifies this as their own work and declares its original CC BY-SA 3.0 licence."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ce668e8da27.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Brahms_-_Intermezzo,_Op._117,_No._1.ogg",
+          "work_year": 2012,
+          "credit": "Own work",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "La Pianista",
+          "title": "Brahms - Intermezzo, Op. 117, No. 1.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: La Pianista"
+        },
+        "after": {
+          "artist": "La Pianista (piano)",
+          "title": "Brahms — Intermezzo in E-flat major, Op 117 No 1",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: La Pianista (piano)"
+        },
+        "remove": {}
+      }
     }
   ]
 }

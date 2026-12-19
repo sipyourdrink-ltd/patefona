@@ -74,3 +74,10 @@ and director), Marc Urrutia (recording) and ESMUC (provider). Both public
 licence fields and in-stream attribution follow that same permission.
 Exact original guards, complete provenance and idempotent reapplication
 bind each correction to the reviewed source. No audio asset is replaced.
+
+## Four further ESMUC instrumental recordings, 2026-12-19
+
+The continuation carries the same institutional CC BY-SA 3.0 permission
+and ensemble, director, recordist and provider credits. The titles identify
+two original preludes, the score-directed Fairies’ Dance reprise and the
+instrumental Echo. Exact donor and selected media hashes remain unchanged.

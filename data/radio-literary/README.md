@@ -367,3 +367,17 @@ The manifest esmuc-native-10.json preserves 65 prior cards and pins the
 prior v4 manifest plus the original institutional grant by SHA-256 in
 licence-evidence. Matching catalogue and public credits use the 3.0 terms.
 All selected audio and territory assignments remain exact.
+
+### ESMUC instrumental continuation, cumulative release 11
+
+Four more exact original FLACs continue the same reviewed institutional
+CC BY-SA 3.0 cohort: the Act V Prelude, Second Prelude of Act II,
+Fairies’ Dance of Act II, and the instrumental Echo of Act II. The
+historical orchestral score expressly directs the Fairies’ Dance as an
+instrumental reprise of the preceding chorus. The Echo is the separately
+issued instrumental passage; no sung text is attributed to this excerpt.
+
+Original donor revisions, concert credits, exact audio hashes and score
+figures support these four settings. The current performance’s physical
+printed edition remains unspecified. The cumulative v5 manifest preserves
+all 72 preceding cards and the unchanged original-grant evidence.

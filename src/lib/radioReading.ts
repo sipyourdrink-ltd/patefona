@@ -36,7 +36,7 @@ export function radioReading(now: NowPlaying, lang: Lang) {
     note: now.radioNote ? noteText(now.radioNote, lang).note : literaryText(now.literary.editorial, lang), source: { url: now.literary.sources[0].url, label: now.literary.sources[0].title },
   };
   if (now.radioNote && now.literaryStatus === "unreviewed") return noteText(now.radioNote, lang);
-  if (now.program === "road" && now.literaryStatus === "unreviewed" && !now.literary && now.legacyRadio) return {
+  if (now.program === "road" && now.literaryStatus === "unreviewed" && !now.literary && now.legacyRoadReading) return {
     label: t.programme, book: t.book, note: t.story, source: { url: chapter, label: t.source },
   };
   return { label: "", book: "", note: t.unverified, source: null };

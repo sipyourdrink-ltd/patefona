@@ -48,6 +48,7 @@ describe("website radio notes", () => {
     expect(await liveRadioNote(other, "world", name, "unreviewed")).toBeUndefined();
     expect(await liveRadioNote(other, "eu", name, "unreviewed")).toBeDefined();
     expect(radioReading({ title, radioMusic: false, radioNote: row }, "ru")).toBeNull();
+    expect(radioReading({ title, radioMusic: true, program: "road", literaryStatus: "unreviewed" }, "en")?.book).toBe("");
     expect(radioReading({ title, radioMusic: true, program: "road", literaryStatus: "identity_changed" }, "en")?.book).toBe("");
   });
 });

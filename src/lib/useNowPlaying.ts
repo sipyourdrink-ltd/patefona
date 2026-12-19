@@ -19,7 +19,7 @@ export interface NowPlaying {
   title: string; artist?: string; composer?: string; album?: string; licence?: string; licenceUrl?: string; source?: string; sourceUrl?: string;
   programme?: string; program?: string; time?: string; until?: string; startsAt?: number; duration?: number; videoId?: string; ref?: string; hash?: string; scope?: string;
   book?: string; author?: string; chapter?: string; scene?: string; grade?: string; isPressing?: boolean; selected?: boolean; musicTitle?: string;
-  radioMusic?: boolean; legacyRadio?: boolean; radioNote?: RadioNote; literary?: LiteraryReference; literaryStatus?: string;
+  radioMusic?: boolean; legacyRoadReading?: boolean; radioNote?: RadioNote; literary?: LiteraryReference; literaryStatus?: string;
 }
 export interface ScheduleSlot { time: string; program: string; title?: string; artist?: string; active?: boolean; startsAt?: number; scheduled?: boolean }
 export interface TvInterstitial { key: string; ref: string; startsAt: number; endsAt: number; video?: string; audio?: string; videoOffset?: number; videoDuration?: number; disclosure?: string; synthetic: boolean }
@@ -279,7 +279,12 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           // Only the live playout can attest that this reference still belongs
           // to the current recording. A static ID match cannot do that.
           const reference = now.radioMusic && data.literary_status === "matched" ? parseLiteraryReference(data.literary, ref) : undefined;
-          now.legacyRadio = data.literary_status === undefined && data.literary === undefined;
+          // Keep the original programme note for the one verified legacy Montauk slot.
+          now.legacyRoadReading = data.literary_status === undefined && data.literary === undefined &&
+            data.recording_title === undefined && program === "road" && ref === "gbc457f2bad" &&
+            credit?.matrix === "8750A-3-5" && credit.catalog_no === "51228-R" &&
+            credit.file === "MONTAUK TRIO - YOU WANTED SOMEONE TO PLAY WITH (1923).mp3" &&
+            now.title === credit.file.slice(0, -4) && (!data.scheduled_ref || data.scheduled_ref === ref);
           now.literaryStatus = reference ? "matched" : data.literary_status === "matched" ? "invalid"
             : typeof data.literary_status === "string" ? data.literary_status : "unreviewed";
           if (now.radioMusic && typeof data.recording_title === "string" && data.recording_title.trim()) now.title = data.recording_title;

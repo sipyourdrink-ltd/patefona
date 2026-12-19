@@ -209,7 +209,7 @@ change the whole page digest. Hold any changed rights text for a new review.
 ```sh
 set -- --catalog "$RADIO/data/catalog.json" --radio-root "$RADIO" \
   --manifest data/radio-literary/releases/vivaldi-sonnets-04.json \
-  --manifest-sha256 94e5447eef215717bbd46e401ed55a0209a88410418618739d0f1d169c71e32f \
+  --manifest-sha256 2c33519369c5c794f9a8720b64fe2db16b70661d3ebf05ba51bf0b3071fcfb4c \
   --batch data/radio-literary/batches
 python3 tools/stage_radio_literary_batch.py "$@" --dry-run
 python3 tools/stage_radio_literary_batch.py "$@" --output "$STAGE"

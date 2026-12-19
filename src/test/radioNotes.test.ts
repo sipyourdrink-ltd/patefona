@@ -33,6 +33,7 @@ describe("website radio notes", () => {
     expect(bad.map(([id]) => id)).toEqual([]);
   });
   it.each([
+    ["c1f8dc6e2a8", "c0a02988498", "Chopin: Op. 74 No"],
     ["c07cd5312b9", "c2131ab42e6", "MuseScore rendering)"],
     ["cb72db8bf57", "c446560b44d", "Concertgebouw, Columbia L1771)"],
   ])("checks both IDs across a shared stem transition starting with %s", async (a, b, title) => {
@@ -52,18 +53,18 @@ describe("website radio notes", () => {
   it("only recommends a reading for the current identity, stream and explicit status", async () => {
     const id = "cb57482ad7f", c = credit(id, pages[11][id]);
     const title = "Gounod - Morceaux religieux No. 4";
-    const row = await liveRadioNote(c, "world", title, "unreviewed");
+    const row = await liveRadioNote(c, "world", title, "unreviewed", undefined, id);
     expect(row?.ru[0]).toContain("Диккенс");
     expect(row?.en[2]).toContain("pudding");
-    expect(await liveRadioNote({ ...c, artist: "Changed" }, "eu", title, "unreviewed")).toBeUndefined();
-    expect(await liveRadioNote(c, "world", "Other", "unreviewed")).toBeUndefined();
+    expect(await liveRadioNote({ ...c, artist: "Changed" }, "eu", title, "unreviewed", undefined, id)).toBeUndefined();
+    expect(await liveRadioNote(c, "world", "Other", "unreviewed", undefined, id)).toBeUndefined();
     for (const status of ["withheld", "matched", "identity_changed", "unknown", undefined]) {
-      expect(await liveRadioNote(c, "world", title, status)).toBeUndefined();
+      expect(await liveRadioNote(c, "world", title, status, undefined, id)).toBeUndefined();
     }
     const [key, restricted] = entries.find(([, note]) => note.scope === "eu" && !note.reviewed)!;
     const other = credit(key, restricted), name = other.file!.replace(/\.[^.]+$/, "").replaceAll("_", " ").trim();
-    expect(await liveRadioNote(other, "world", name, "unreviewed")).toBeUndefined();
-    expect(await liveRadioNote(other, "eu", name, "unreviewed")).toBeDefined();
+    expect(await liveRadioNote(other, "world", name, "unreviewed", undefined, key)).toBeUndefined();
+    expect(await liveRadioNote(other, "eu", name, "unreviewed", undefined, key)).toBeDefined();
     expect(radioReading({ title, radioMusic: false, radioNote: row }, "ru")).toBeNull();
     expect(radioReading({ title, radioMusic: true, program: "road", literaryStatus: "unreviewed" }, "en")?.book).toBe("");
     expect(radioReading({ title, radioMusic: true, program: "road", literaryStatus: "identity_changed" }, "en")?.book).toBe("");

@@ -32,7 +32,7 @@ export async function liveRadioNote(c: NoteCredit, scope: string, title: string,
   // in a descriptive title. The full unsplit credit must still match below.
   if (typeof c.file !== "string") return;
   // A basename can be shared by different works. Require the scheduler's ID too.
-  if ((c.file.includes("/") || scheduledRef !== undefined) && scheduledRef !== c.id) return;
+  if (scheduledRef !== c.id) return;
   const basename = c.file.slice(c.file.lastIndexOf("/") + 1);
   const dot = basename.lastIndexOf(".");
   const stem = dot > 0 && dot < basename.length - 1 ? basename.slice(0, dot) : basename;

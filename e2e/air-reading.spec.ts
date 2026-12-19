@@ -41,7 +41,7 @@ for (const lang of ["ru", "en"] as const) for (const width of [390, 1548]) {
     const card = page.locator(".onair__now");
     const reading = card.locator(".radio-reading");
     await page.route(/\/nowplaying\.json/, route => route.fulfill({ json: {
-      t: Date.now() / 1000, d: 86, k: "music", p: "shelf", ref: "cb57482ad7f", scope: "world",
+      t: Date.now() / 1000, d: 86, k: "music", p: "shelf", ref: "cb57482ad7f", scheduled_ref: "cb57482ad7f", scheduled_kind: "music", scope: "world",
       title, recording_title: title, literary_status: "unreviewed", h: "03b967fa176f",
     } }));
     await page.goto(`/air?channel=radio&lang=${lang}&skin=ap1926&variant=atelier`);

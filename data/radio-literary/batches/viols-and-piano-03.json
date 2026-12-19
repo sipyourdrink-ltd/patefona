@@ -1,0 +1,344 @@
+{
+ "schema_version": 1,
+ "batch_id": "viols-and-piano-03",
+ "recording_identities": {
+  "c008e6f9567": "e7a2a6a550c3d154cda6c5bd3046a93cf889106e31290411a49273e2cc7f876d",
+  "c9578d6dd5f": "ddcdb99f29f376f67f769aeab715b078fbe7c44571dce56bfc684a749e0b5c89",
+  "c34d47de608": "0903c0dc89d3e028a4c55169ea5c2a3fd16ea33f6557c5a1e17caa93beaf2aa7",
+  "cd5c22f0d09": "9be6f839619fbd7a293f1481b421eaeef0be912fd6ceede6d3e74501ba4e5ec6",
+  "cdbe892a8f4": "406c7f9be666e76a4763ca1670c1a71c92804c7c11356405de595ce87ccd50f2",
+  "c4f7153b010": "342d7cd076d27367652abb482a50c402c95f962a73e6f5f7d688906e42ec86fd",
+  "c46f137aee3": "87e8dd523ec63b4e127f32eae25be8e477ed59cbcf9a56e251a08c651348e629"
+ },
+ "results": [
+  {
+   "kind": "editorial_scene",
+   "scope": "editorial",
+   "confidence": "medium",
+   "evidence_status": "editorial",
+   "scene_ids": [],
+   "author_ru": "Уильям Шекспир",
+   "author_en": "William Shakespeare",
+   "book_title_ru": "Двенадцатая ночь",
+   "book_title_en": "Twelfth Night",
+   "chapter_ru": "Действие I, сцена 1",
+   "chapter_en": "Act I, scene 1",
+   "basis_ru": "В начале пьесы Орсино просит музыкантов играть ещё, надеясь пресытиться музыкой. Через несколько строк он останавливает их.",
+   "basis_en": "As the play opens Orsino asks the musicians to play on, hoping for a surfeit of music. A few lines later he tells them to stop.",
+   "uncertainty_ru": "Музыку к сцене выбрала редакция. В проверенных источниках упоминания этой пьесы или записи мы не нашли.",
+   "uncertainty_en": "An editorial pairing. We found no mention of this piece or recording in the sources checked.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "William Shakespeare, Twelfth Night · Project Gutenberg 1526, act I, scene 1",
+     "url": "https://www.gutenberg.org/cache/epub/1526/pg1526-images.html",
+     "claim": "As the play opens Orsino asks the musicians to play on, hoping for a surfeit of music. A few lines later he tells them to stop.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Henry Purcell (1659-1695) – In Nomine à6, Z.746 for Treble, Tenor & Bass Viols.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Henry_Purcell_(1659-1695)_%E2%80%93_In_Nomine_%C3%A06,_Z.746_for_Treble,_Tenor_%26_Bass_Viols.ogg",
+     "claim": "The file credits Phillip W. Serna with all parts, lists the viols used and identifies the CC BY-SA 4.0 licence.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Licence for the credited recording, including attribution and share-alike conditions.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-0c0d8e6c1bc7ad5d",
+   "recording_ids": [
+    "c008e6f9567"
+   ],
+   "work_title": "Henry Purcell (1659-1695) – In Nomine à6, Z.746 for Treble, Tenor & Bass Viols",
+   "editorial_ru": "Орсино просит музыки с избытком. На шесть партий Пёрселла явился один Филлип Серна. И ни одной не осталось незанятой.",
+   "editorial_en": "Orsino asks for a surfeit of music. Only Phillip Serna turns up for Purcell’s six parts. He fills every vacancy."
+  },
+  {
+   "kind": "editorial_scene",
+   "scope": "editorial",
+   "confidence": "medium",
+   "evidence_status": "editorial",
+   "scene_ids": [],
+   "author_ru": "Уильям Шекспир",
+   "author_en": "William Shakespeare",
+   "book_title_ru": "Двенадцатая ночь",
+   "book_title_en": "Twelfth Night",
+   "chapter_ru": "Действие I, сцена 1",
+   "chapter_en": "Act I, scene 1",
+   "basis_ru": "В начале пьесы Орсино просит музыкантов играть ещё, надеясь пресытиться музыкой. Через несколько строк он останавливает их.",
+   "basis_en": "As the play opens Orsino asks the musicians to play on, hoping for a surfeit of music. A few lines later he tells them to stop.",
+   "uncertainty_ru": "Музыку к сцене выбрала редакция. В проверенных источниках упоминания этой пьесы или записи мы не нашли.",
+   "uncertainty_en": "An editorial pairing. We found no mention of this piece or recording in the sources checked.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "William Shakespeare, Twelfth Night · Project Gutenberg 1526, act I, scene 1",
+     "url": "https://www.gutenberg.org/cache/epub/1526/pg1526-images.html",
+     "claim": "As the play opens Orsino asks the musicians to play on, hoping for a surfeit of music. A few lines later he tells them to stop.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Henry Purcell (1659-1695) – In Nomine à7, Z.747 for Treble, Tenor & Bass Viols.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Henry_Purcell_(1659-1695)_%E2%80%93_In_Nomine_%C3%A07,_Z.747_for_Treble,_Tenor_%26_Bass_Viols.ogg",
+     "claim": "The file credits Phillip W. Serna with all parts, lists the viols used and identifies the CC BY-SA 4.0 licence.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Licence for the credited recording, including attribution and share-alike conditions.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-0ef8f080d57bf7ec",
+   "recording_ids": [
+    "c9578d6dd5f"
+   ],
+   "work_title": "Henry Purcell (1659-1695) – In Nomine à7, Z.747 for Treble, Tenor & Bass Viols",
+   "editorial_ru": "Орсино уже велел музыкантам умолкнуть. В случае с этой записью достаточно было бы обратиться к одному человеку. Филлип Серна сыграл все семь партий.",
+   "editorial_en": "Orsino has called a halt to the music. For this recording he need only tell one man. Phillip Serna plays all seven parts."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Джеймс Джойс",
+   "author_en": "James Joyce",
+   "book_title_ru": "Улисс",
+   "book_title_en": "Ulysses",
+   "chapter_ru": "Часть III, эпизод 16. Разговор Стивена с Блумом о музыке",
+   "chapter_en": "Part III, episode 16. Stephen and Bloom discuss music",
+   "basis_ru": "Стивен переходит от песен шекспировской эпохи к лютнисту Доуленду и вспоминает, что тот жил на Феттер-лейн.",
+   "basis_en": "Stephen moves from songs of Shakespeare’s time to the lutenist Dowland, recalling that he lived in Fetter Lane.",
+   "uncertainty_ru": "В отрывке назван композитор. Эту пьесу и запись выбрала редакция. В отрывке они не указаны.",
+   "uncertainty_en": "The passage names the composer. This piece and recording are editorial choices. Neither is identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "James Joyce, Ulysses · Standard Ebooks, episode 16",
+     "url": "https://standardebooks.org/ebooks/james-joyce/ulysses/text/single-page#chapter-16",
+     "claim": "Stephen moves from songs of Shakespeare’s time to the lutenist Dowland, recalling that he lived in Fetter Lane.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "John Dowland (1563-1626) - The King of Denmark Galliard à5, Lachrimae, No.11 for Treble, Tenor & Bass Viols with Great Bass Violone in G.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:John_Dowland_(1563-1626)_-_The_King_of_Denmark_Galliard_%C3%A05,_Lachrimae,_No.11_for_Treble,_Tenor_%26_Bass_Viols_with_Great_Bass_Violone_in_G.ogg",
+     "claim": "The file credits Phillip W. Serna with all parts, lists the viols used and identifies the CC BY-SA 4.0 licence.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Licence for the credited recording, including attribution and share-alike conditions.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-6e17a2ce1c958e87",
+   "recording_ids": [
+    "c34d47de608"
+   ],
+   "work_title": "John Dowland (1563-1626) - The King of Denmark Galliard à5, Lachrimae, No.11 for Treble, Tenor & Bass Viols with Great Bass Violone in G",
+   "editorial_ru": "У Стивена на языке целая эпоха. У Доуленда за несколько тактов на танцы является лично король Дании.",
+   "editorial_en": "Stephen has an entire age on the tip of his tongue. In a few bars Dowland brings the King of Denmark himself to the dance."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Джеймс Джойс",
+   "author_en": "James Joyce",
+   "book_title_ru": "Улисс",
+   "book_title_en": "Ulysses",
+   "chapter_ru": "Часть III, эпизод 16. Разговор Стивена с Блумом о музыке",
+   "chapter_en": "Part III, episode 16. Stephen and Bloom discuss music",
+   "basis_ru": "Стивен переходит от песен шекспировской эпохи к лютнисту Доуленду и вспоминает, что тот жил на Феттер-лейн.",
+   "basis_en": "Stephen moves from songs of Shakespeare’s time to the lutenist Dowland, recalling that he lived in Fetter Lane.",
+   "uncertainty_ru": "В отрывке назван композитор. Эту пьесу и запись выбрала редакция. В отрывке они не указаны.",
+   "uncertainty_en": "The passage names the composer. This piece and recording are editorial choices. Neither is identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "James Joyce, Ulysses · Standard Ebooks, episode 16",
+     "url": "https://standardebooks.org/ebooks/james-joyce/ulysses/text/single-page#chapter-16",
+     "claim": "Stephen moves from songs of Shakespeare’s time to the lutenist Dowland, recalling that he lived in Fetter Lane.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "John Dowland (1563-1626) - Mistress Nichols Almand à5, Lachrimae, No.20 for Treble, Tenor & Bass Viols with Great Bass Violone in G.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:John_Dowland_(1563-1626)_-_Mistress_Nichols_Almand_%C3%A05,_Lachrimae,_No.20_for_Treble,_Tenor_%26_Bass_Viols_with_Great_Bass_Violone_in_G.ogg",
+     "claim": "The file credits Phillip W. Serna with all parts, lists the viols used and identifies the CC BY-SA 4.0 licence.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Licence for the credited recording, including attribution and share-alike conditions.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-3a6f9bbe910eb226",
+   "recording_ids": [
+    "cd5c22f0d09"
+   ],
+   "work_title": "John Dowland (1563-1626) - Mistress Nichols Almand à5, Lachrimae, No.20 for Treble, Tenor & Bass Viols with Great Bass Violone in G",
+   "editorial_ru": "Стивен помнит, на какой улице жил Доуленд. Мистресс Николс повезло ещё больше. Её имя осталось на танце.",
+   "editorial_en": "Stephen remembers Dowland’s street. Mistress Nichols went one better. She got her name on a dance."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Джеймс Джойс",
+   "author_en": "James Joyce",
+   "book_title_ru": "Улисс",
+   "book_title_en": "Ulysses",
+   "chapter_ru": "Часть III, эпизод 16. Разговор Стивена с Блумом о музыке",
+   "chapter_en": "Part III, episode 16. Stephen and Bloom discuss music",
+   "basis_ru": "Стивен переходит от песен шекспировской эпохи к лютнисту Доуленду и вспоминает, что тот жил на Феттер-лейн.",
+   "basis_en": "Stephen moves from songs of Shakespeare’s time to the lutenist Dowland, recalling that he lived in Fetter Lane.",
+   "uncertainty_ru": "В отрывке назван композитор. Эту пьесу и запись выбрала редакция. В отрывке они не указаны.",
+   "uncertainty_en": "The passage names the composer. This piece and recording are editorial choices. Neither is identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "James Joyce, Ulysses · Standard Ebooks, episode 16",
+     "url": "https://standardebooks.org/ebooks/james-joyce/ulysses/text/single-page#chapter-16",
+     "claim": "Stephen moves from songs of Shakespeare’s time to the lutenist Dowland, recalling that he lived in Fetter Lane.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "John Dowland (1563-1626) - M. George Whitehead His Almand, Lachrimae, No.21 for Treble, Tenor & Bass Viols with Great Bass Violone in G 1604.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:John_Dowland_(1563-1626)_-_M._George_Whitehead_His_Almand,_Lachrimae,_No.21_for_Treble,_Tenor_%26_Bass_Viols_with_Great_Bass_Violone_in_G_1604.ogg",
+     "claim": "The file credits Phillip W. Serna with all parts, lists the viols used and identifies the CC BY-SA 4.0 licence.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Licence for the credited recording, including attribution and share-alike conditions.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-05fe1fe9c24eafd2",
+   "recording_ids": [
+    "cdbe892a8f4"
+   ],
+   "work_title": "John Dowland (1563-1626) - M. George Whitehead His Almand, Lachrimae, No.21 for Treble, Tenor & Bass Viols with Great Bass Violone in G 1604",
+   "editorial_ru": "В Дублине Стивен вспоминает лондонский адрес лютниста. Для письма мистеру Уайтхеду хватило бы номера в сборнике. Двадцать первый.",
+   "editorial_en": "In Dublin Stephen recalls a lutenist’s London address. A letter to Mr Whitehead might reach him at No. 21 in the collection."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Марсель Пруст",
+   "author_en": "Marcel Proust",
+   "book_title_ru": "По направлению к Свану",
+   "book_title_en": "Swann’s Way",
+   "chapter_ru": "Любовь Свана. Вечер у маркизы де Сент-Эверт",
+   "chapter_en": "Swann in Love. The Marquise de Saint-Euverte’s soirée",
+   "basis_ru": "Госпожа де Франкто с тревогой следит за пианистом. Он играет пьесу Листа о святом Франциске, проповедующем птицам.",
+   "basis_en": "Madame de Franquetot watches the pianist anxiously as he plays Liszt’s piece about Saint Francis preaching to the birds.",
+   "uncertainty_ru": "В отрывке назван композитор. Эту пьесу и запись выбрала редакция. В отрывке они не указаны.",
+   "uncertainty_en": "The passage names the composer. This piece and recording are editorial choices. Neither is identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Marcel Proust, Swann’s Way · C. K. Scott Moncrieff, Project Gutenberg 7178",
+     "url": "https://www.gutenberg.org/cache/epub/7178/pg7178-images.html#link2H_4_0003",
+     "claim": "Madame de Franquetot watches the pianist anxiously as he plays Liszt’s piece about Saint Francis preaching to the birds.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Liszt-ConsolationNo4.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Liszt-ConsolationNo4.ogg",
+     "claim": "The page identifies Liszt’s piano piece, performer Constantin Stephan and the CC BY-SA 4.0 licence.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Licence for the credited recording, including attribution and share-alike conditions.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-3f7095c910acbbf5",
+   "recording_ids": [
+    "c4f7153b010"
+   ],
+   "work_title": "Liszt-ConsolationNo4",
+   "editorial_ru": "У Пруста за пальцами пианиста следят, как за акробатами. Четвёртое «Утешение» Листа мы приготовили для зрителей.",
+   "editorial_en": "Proust’s guests watch the pianist’s fingers as if they were acrobats. We’ve set aside Liszt’s fourth Consolation for the audience."
+  },
+  {
+   "kind": "composer",
+   "scope": "composer",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Марсель Пруст",
+   "author_en": "Marcel Proust",
+   "book_title_ru": "По направлению к Свану",
+   "book_title_en": "Swann’s Way",
+   "chapter_ru": "Любовь Свана. Вечер у маркизы де Сент-Эверт",
+   "chapter_en": "Swann in Love. The Marquise de Saint-Euverte’s soirée",
+   "basis_ru": "Госпожа де Франкто с тревогой следит за пианистом. Он играет пьесу Листа о святом Франциске, проповедующем птицам.",
+   "basis_en": "Madame de Franquetot watches the pianist anxiously as he plays Liszt’s piece about Saint Francis preaching to the birds.",
+   "uncertainty_ru": "В отрывке назван композитор. Эту пьесу и запись выбрала редакция. В отрывке они не указаны.",
+   "uncertainty_en": "The passage names the composer. This piece and recording are editorial choices. Neither is identified in the passage.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Marcel Proust, Swann’s Way · C. K. Scott Moncrieff, Project Gutenberg 7178",
+     "url": "https://www.gutenberg.org/cache/epub/7178/pg7178-images.html#link2H_4_0003",
+     "claim": "Madame de Franquetot watches the pianist anxiously as he plays Liszt’s piece about Saint Francis preaching to the birds.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Liszt-ConsolationNo5.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:Liszt-ConsolationNo5.ogg",
+     "claim": "The page identifies Liszt’s piano piece, performer Constantin Stephan and the CC BY-SA 4.0 licence.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Licence for the credited recording, including attribution and share-alike conditions.",
+     "retrieved": "2026-12-19"
+    }
+   ],
+   "group_id": "w-7975a87116059807",
+   "recording_ids": [
+    "c46f137aee3"
+   ],
+   "work_title": "Liszt-ConsolationNo5",
+   "editorial_ru": "Для пятого «Утешения» мы нашли адресата. Госпоже де Франкто оно пригодится, как только пианист благополучно приземлится.",
+   "editorial_en": "We’ve found a recipient for Liszt’s fifth Consolation. Madame de Franquetot could use it as soon as the pianist lands safely."
+  }
+ ]
+}

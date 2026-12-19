@@ -156,6 +156,37 @@ On an already compatible installation, swap only the verified metadata pair.
 Keep the previous pair for rollback. Playout reads the replacement between
 tracks. Confirm that the search index, shards and radio agree on the revision.
 
+### Viols and piano, cumulative release 03
+
+The v2 manifest carries forward 38 recordings and adds seven credited
+originals. The five viol performances credit Phillipwserna. The two piano
+performances credit Constantin Stephan. Each file page identifies the
+performance and its CC BY-SA 4.0 licence. The recording source and the
+[licence terms](https://creativecommons.org/licenses/by-sa/4.0/) stay linked
+from the reference. The unchanged credits page links both independently.
+Keep the complete credit in receiver metadata.
+
+The v1 profile remains CC0 only. For each CC BY-SA 4.0 member, v2 requires
+a matching source page and review digest, worldwide eligibility, the
+approved original audio bytes, an individual review of the underlying
+composition and a credit that survives ICY formatting. This profile covers
+original scores by composers who died by 1900. The date check is deliberately
+narrow. It cannot establish rights to a performance, arrangement or edition.
+Review those on the cited recording page before adding an approval.
+Do not use this profile for a replacement master, a new arrangement or
+unverified rights. Staging writes only metadata. It makes no licensing or
+scheduling changes to the station.
+
+```sh
+set -- --catalog "$RADIO/data/catalog.json" --radio-root "$RADIO" \
+  --manifest data/radio-literary/releases/viols-and-piano-03.json \
+  --manifest-sha256 c7211dffbec5523998037ef0467a3ca7d736dd327c2ee2ec6e14713a6a9a9a4b \
+  --batch data/radio-literary/batches
+python3 tools/stage_radio_literary_batch.py "$@" --dry-run
+python3 tools/stage_radio_literary_batch.py "$@" --output "$STAGE"
+python3 tools/stage_radio_literary_batch.py "$@" --verify "$STAGE"
+```
+
 ## Activation and recovery
 
 For either release mode, stage and verify the entire metadata revision first, then

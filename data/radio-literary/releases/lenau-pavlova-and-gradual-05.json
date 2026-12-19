@@ -1,0 +1,402 @@
+{
+  "schema_version": 3,
+  "mode": "reviewed_subset",
+  "catalog_sha256": "4b8d192a0218dd83c0cc467b1fd8bd54764a729cb5e839b2dca9079c09a5b659",
+  "components": {
+    "bach-bwv988-bernhard-01": "cd52125943f7b3c6b36e8d813b3a4179ddf5683a52bf989c2167359d2470b2ed",
+    "bach-ishizaka-02": "513194034371236bc2ec48e55317a0027897df62ae2800db9a1d18320baf1257",
+    "viols-and-piano-03": "80d8a739ba3dd62d3c22a28243d69eb3443f9af8ac7427f5e1aff9cc5e48906b",
+    "vivaldi-sonnets-04": "acd08ea595638b1f281680d104446314f4b758ca3d8f8980d950b9af4ef26270",
+    "lenau-pavlova-and-gradual-05": "dd389b4174bb5db1aa990ad802487f6b957b625e693c9b4afc9ad3dc4c2f1793"
+  },
+  "batch_sha256": "e24f8333b8121465502684c8724d7aea5c6278c7f57ded4e774304574944bf84",
+  "recordings": {
+    "c2b9feb62d1": {
+      "audio_sha256": "401287fcf745149070161b3c3c31f570f26088a55e933994116d2fcdb055c8c0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_03_Variatio_2_a_1_Clav.ogg",
+      "licence": "CC0"
+    },
+    "c4d326ea6cc": {
+      "audio_sha256": "c4b48ef66fe058e614726d5d60911d978c662f928c07cd4d072c7a92578e8029",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_07_Variatio_6_a_1_Clav._Canone_alla_Seconda.ogg",
+      "licence": "CC0"
+    },
+    "cbecdeff112": {
+      "audio_sha256": "0ce746918704301da2cfe99801d6dde0a3d1811105d8df78694b68b2308d17d9",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_04_Variatio_3_a_1_Clav._Canone_all%27Unisuono.ogg",
+      "licence": "CC0"
+    },
+    "cbf9f39eb0d": {
+      "audio_sha256": "8250d3a842e4a336b2b2185111c05f40486eeb2f792ee957394899f292c290a0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_08_Variatio_7_a_1_ovvero_2_Clav.ogg",
+      "licence": "CC0"
+    },
+    "cd63d929e23": {
+      "audio_sha256": "057ab316aef7de0dd4f4d54a08432e18434f6f3a3d2cae925b75d215321c25a7",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_09_Variatio_8_a_2_Clav.ogg",
+      "licence": "CC0"
+    },
+    "cd89cc3fa17": {
+      "audio_sha256": "3916be3ddba8501024cefe37816fbc61f9b641411238e54e6092392b3c99b419",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_06_Variatio_5_a_1_ovvero_2_Clav.ogg",
+      "licence": "CC0"
+    },
+    "cee1178fc70": {
+      "audio_sha256": "1405d704611bcdeecbe74dfccfe3e60db3b34c55dd858b520f1bbccb33cdff57",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_02_Variatio_1_a_1_Clav.ogg",
+      "licence": "CC0"
+    },
+    "c3970b308ee": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_05_Variatio_4_a_1_Clav.flac",
+      "audio_sha256": "e96b65176e5ffdaa1fd0040e6e4cc3335318e3573dd0b0cbeda4b5c60357ca92"
+    },
+    "c024e5ddc98": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_06_Variatio_5_a_1_ovvero_2_Clav.flac",
+      "audio_sha256": "807c6f9c13a839178f193eef106b94c2f4bff7d810282a95e7026d4df4e7a161"
+    },
+    "c7967b41399": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_BWV_988_07_Variatio_6_a_1_Clav._Canone_alla_Seconda.flac",
+      "audio_sha256": "26543b92ab420fa2753506a900bf6675b4ffe16d789b86dc1d1b7551f6024c0a"
+    },
+    "c2afa45eaff": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_01_Prelude_No._1_in_C_major,_BWV_846.ogg",
+      "audio_sha256": "abce13d492fbc909db3a00b27c66774220441bb31903f93cf2aef2d4084d93d2"
+    },
+    "cd9255cfe83": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_02_Fugue_No._1_in_C_major,_BWV_846.ogg",
+      "audio_sha256": "2d2ceda8ec407b69530fd0fef06c458a0b1a6986ad751ea47edff9e8df2cc0cb"
+    },
+    "c6aa7f1f013": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_03_Prelude_No._2_in_C_minor,_BWV_847.ogg",
+      "audio_sha256": "c59aa4e8fa683c66b683af7474ed869a94d18f99566cb6a789a3c5478a4dc66a"
+    },
+    "c3e42497268": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_04_Fugue_No._2_in_C_minor,_BWV_847.ogg",
+      "audio_sha256": "cf87e1ceaead74e859901298d69c0f0fea73c7bda9c6b62b0b689db37af25ba7"
+    },
+    "caf811ee69b": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_05_Prelude_No._3_in_C-sharp_major,_BWV_848.ogg",
+      "audio_sha256": "987ff2d79ed7a7f9f174afbf2f5d3f4ef476b8185e14576b1e37e36d13dfcf6e"
+    },
+    "ce5bad315f0": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_06_Fugue_No._3_in_C-sharp_major,_BWV_848.ogg",
+      "audio_sha256": "8551e2f547362a7d73f1e2c265026fb8a423a3aaa4ae53333df376cb53387f1b"
+    },
+    "ceeedf92d8d": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_07_Prelude_No._4_in_C-sharp_minor,_BWV_849.ogg",
+      "audio_sha256": "fc776d0189063c145294ee396d1aa15b1f2c1051e522a028f4b697c78a9d168b"
+    },
+    "cab1534d48d": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_08_Fugue_No._4_in_C-sharp_minor,_BWV_849.ogg",
+      "audio_sha256": "e2d096ddba69cf42e8c6d41503a7e8ee770d3ca3a151be4c913976bbd760d42f"
+    },
+    "c6839f1f79c": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_09_Prelude_No._5_in_D_major,_BWV_850.ogg",
+      "audio_sha256": "73e1a0d9f4aa5f8e14fe6d7c75270721aa0e618a5731ce7b1d98d53b030425d9"
+    },
+    "c384984b211": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_01_Aria.mp3",
+      "audio_sha256": "1b6c7d606d420f1b5b062b4fff8b1eb4f9c7efe11abd35bc33b2db8be7f35b73"
+    },
+    "c0d4cc70629": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_02_Variatio_1_a_1_Clav.mp3",
+      "audio_sha256": "40d52699d6064766e0d9857ba435b5c7aea53ecc46c3ce32a87ff7e82da4a639"
+    },
+    "c47c08db695": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_03_Variatio_2_a_1_Clav.mp3",
+      "audio_sha256": "2f5a6b4715db43af6f96b421ab22db223dbf7b2e37d8dc98a1f596c194041629"
+    },
+    "c2bf5d4cddb": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_04_Variatio_3_a_1_Clav._Canone_all_Unisuono.mp3",
+      "audio_sha256": "cdee9839928b626b0ed01300acbe0e5cfd7b6eea8f209c72f2d907d1e4b12a00"
+    },
+    "c2da4c3503b": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_05_Variatio_4_a_1_Clav.mp3",
+      "audio_sha256": "1c38912f9bca45fae689fb9d8b25f37577309f33a29bb8cd6f93f6c939dbb094"
+    },
+    "cf8cc8cb993": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_06_Variatio_5_a_1_ovvero_2_Clav.mp3",
+      "audio_sha256": "681e91d95fdb2522dbeb82aa5d198a32cc61d1c38861aa9898d29bd5238c8d6d"
+    },
+    "c0d89a3a395": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_07_Variatio_6_a_1_Clav._Canone_alla_Seconda.mp3",
+      "audio_sha256": "a1a94bc9262d8ac11b2322adea10ca99a499ceea5d70615580f83fc5bb97db2f"
+    },
+    "c54884424b2": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_08_Variatio_7_a_1_ovvero_2_Clav.mp3",
+      "audio_sha256": "cebf7866dde5590f7e702abe603b68ad3c097f32793f862c0dcdc7feb323a5ee"
+    },
+    "ca50023708c": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_09_Variatio_8_a_2_Clav.mp3",
+      "audio_sha256": "35ef23a984da119c65fbe215ffe3f33abafc403faaf0f1e41200f659e478c661"
+    },
+    "c373a295358": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_11_Variatio_10_a_1_Clav._Fughetta.mp3",
+      "audio_sha256": "7284c702426e16af515584509f25323516b4afc562573bf10d77c082080f2fe4"
+    },
+    "c59ecb8b88c": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_01_Contrapunctus_1.ogg",
+      "audio_sha256": "4e637d8ff71cdc53b078b2feb95378da0646d9860880a73a4adc795c4d3c35fe"
+    },
+    "c083e592230": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_02_Contrapunctus_2.ogg",
+      "audio_sha256": "1e294dab5e1e00ad72970ef0fe80aa036d6ecf575fe527e5130fa1e582ea00be"
+    },
+    "cf52900c44f": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_03_Contrapunctus_3.ogg",
+      "audio_sha256": "c3b789037bcbc99f73266341ce06ac347af7c5c84baf8d495842c53a9145f324"
+    },
+    "c8afa24bd04": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_04_Contrapunctus_4.ogg",
+      "audio_sha256": "8a5cfe7c276fda6f5abb731b686ee9baaa22843574d471d1553321e2915da1e4"
+    },
+    "c22562299bf": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_05_Contrapunctus_5.ogg",
+      "audio_sha256": "1b750919d417351c258a0f754bb3dcd2e11c4ff6909110fec6d917ce6c186f39"
+    },
+    "ccf1c65a8d5": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_06_Contrapunctus_6_a_4_in_Stylo_Francese.ogg",
+      "audio_sha256": "816d53b83a9bedc95bc79e53a49b5a0d9c48f8b58eff7f4dc73cb45710ae1f9f"
+    },
+    "c4ba3ab8e0a": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_07_Contrapunctus_7_a_4_Per_Augmentationem.ogg",
+      "audio_sha256": "bb7a527f1310575484025a6d7e17b5afd51b9659f45c07dad5a9e268113d80a5"
+    },
+    "cfb4234af5b": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_08_Contrapunctus_8_a_3.ogg",
+      "audio_sha256": "bc87309b3c14a00e0737062edeccbe2d895682c34c247893acd56ee2c5da3c40"
+    },
+    "c5f1db31fc4": {
+      "licence": "CC0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach,_The_Art_of_Fugue,_BWV_1080_-_09_Contrapunctus_9_a_4_Alla_Duodecima.ogg",
+      "audio_sha256": "eddf977dfe3161594dc7d58339ab011d7120708ecb4fe62b8b99a010566c9286"
+    },
+    "c008e6f9567": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Phillipwserna",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "audio_sha256": "3c66e28fc1fee19ad4a62546b983a6286def9b29e20b757a5c337496506655fa",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Henry_Purcell_(1659-1695)_%E2%80%93_In_Nomine_%C3%A06,_Z.746_for_Treble,_Tenor_%26_Bass_Viols.ogg",
+      "source_page_sha256": "6b6579d6073f4010cdda2f742f05e0d0f2b44c6f98bc3509fec383dda7110768",
+      "arrangement": "composer_original",
+      "last_writer_death": 1695
+    },
+    "c9578d6dd5f": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Phillipwserna",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "audio_sha256": "4dd0663eb30119dc3a5a4f8b65788895306bb846da1619ab43adeaf7ba39c280",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Henry_Purcell_(1659-1695)_%E2%80%93_In_Nomine_%C3%A07,_Z.747_for_Treble,_Tenor_%26_Bass_Viols.ogg",
+      "source_page_sha256": "69f0404becb823a546aaae383d8c8784a3a6a6ddf539e76808da40dbd8d9195a",
+      "arrangement": "composer_original",
+      "last_writer_death": 1695
+    },
+    "c34d47de608": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Phillipwserna",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "audio_sha256": "749896bf2454be0cd888b5b52629694a17632f88155bb24f4b894cae96c3cf06",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:John_Dowland_(1563-1626)_-_The_King_of_Denmark_Galliard_%C3%A05,_Lachrimae,_No.11_for_Treble,_Tenor_%26_Bass_Viols_with_Great_Bass_Violone_in_G.ogg",
+      "source_page_sha256": "e21628415fd7d20640386ea39380d4e94976da9da11841ed0e2a26c2fb5805bf",
+      "arrangement": "composer_original",
+      "last_writer_death": 1626
+    },
+    "cd5c22f0d09": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Phillipwserna",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "audio_sha256": "4a432de71bdb723cb2a734f3d5dafc1434b4b0803efa9558fdebfdad9e2a7eb2",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:John_Dowland_(1563-1626)_-_Mistress_Nichols_Almand_%C3%A05,_Lachrimae,_No.20_for_Treble,_Tenor_%26_Bass_Viols_with_Great_Bass_Violone_in_G.ogg",
+      "source_page_sha256": "84ef183accb4ea947f0b0207137c3bcbfae598081086bf1f4e938cf8b853e032",
+      "arrangement": "composer_original",
+      "last_writer_death": 1626
+    },
+    "cdbe892a8f4": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Phillipwserna",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "audio_sha256": "0a60976288585280e1a1d2a43054c5e3a35dd04411f179146241a6dcd1fca7af",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:John_Dowland_(1563-1626)_-_M._George_Whitehead_His_Almand,_Lachrimae,_No.21_for_Treble,_Tenor_%26_Bass_Viols_with_Great_Bass_Violone_in_G_1604.ogg",
+      "source_page_sha256": "988465a8c7d51385bda3098e3dac1f0495ebb49c0fe64a7acdc6f4a55c456cca",
+      "arrangement": "composer_original",
+      "last_writer_death": 1626
+    },
+    "c4f7153b010": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Constantin Stephan, piano",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "audio_sha256": "c39b594dabc351755e67e20e541b7cab9fcd001940bb3904d06cb051f4956cbb",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Liszt-ConsolationNo4.ogg",
+      "source_page_sha256": "e499cedfb9e8ac679c13c57a42ed7fd97f7c40d45339980c80b6272bfd5c3971",
+      "arrangement": "composer_original",
+      "last_writer_death": 1886
+    },
+    "c46f137aee3": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Constantin Stephan, piano",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "audio_sha256": "d4f88e91b345c50dfcb1e4b07f8ff1183678bade5865d6f616ce0a0388018c25",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Liszt-ConsolationNo5.ogg",
+      "source_page_sha256": "d4ecbd338f5ee652835a560ed0c8f80104c34f342837224dcfbe9bf5c4963b1b",
+      "arrangement": "composer_original",
+      "last_writer_death": 1886
+    },
+    "c34b6d2318a": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "audio_sha256": "6cbca92e88c875f5ad1fa49480d83dac44138538a2c1f565462609f0cc071bc7",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_2_Largo_-_John_Harrison_violin.oga",
+      "source_page_sha256": "ee880ccf315afdb45ef3dd291fdbdb12725814eacace0552ed7ee7d0da076128",
+      "commons_revision": "859454774",
+      "rights_text_sha256": "3864c77fa21d79288f9d01223a5267b8e13bb0df5ddcfbdef2b1c1846fcac86a",
+      "arrangement": "composer_original",
+      "last_writer_death": 1741
+    },
+    "c5ad95b1551": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "audio_sha256": "1dd4d580260da17a67b1c8ada017ef473ad7396b64a4352528df91ed2e489b16",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga",
+      "source_page_sha256": "39c33dbcc9b5df2577dc3909f15b2b2fafa19e4ad1a6334d13ae40b1cb6b8a69",
+      "commons_revision": "1212171646",
+      "rights_text_sha256": "726ab2eb787a95839c6a8a1a5dc14958ae085334743fe7a39d3015cbe07723b3",
+      "arrangement": "composer_original",
+      "last_writer_death": 1741
+    },
+    "c111f26c1a1": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "audio_sha256": "8c292a7d324c3e65defaf4aeb5c840407734115928b11e7801b0fc4ee8fc75cb",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_2_Adagio_-_John_Harrison_violin.oga",
+      "source_page_sha256": "002fd464052784f18ed6a182249f2a09ff81c247f4b6ce4e15781f277ecbde55",
+      "commons_revision": "922834131",
+      "rights_text_sha256": "6891dcf4073b21fcba9a4ac6addea95a6a8c41c522367fdfcf6628fff3377471",
+      "arrangement": "composer_original",
+      "last_writer_death": 1741
+    },
+    "cb7a654d0cf": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "audio_sha256": "a738f094e85e47927319a45401c0a2faa4b1ef763ce5abae5d4616d6fc45b774",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_1_Allegro_-_John_Harrison_violin.oga",
+      "source_page_sha256": "fa27a338865cc38b020bdb5ab66f8454e940502ab03260c433c620c751c07b11",
+      "commons_revision": "1190039864",
+      "rights_text_sha256": "38ab9c183b0800f2f3a901a11996c85fdf5fc036b6df2be219cc7a064b61a9d0",
+      "arrangement": "composer_original",
+      "last_writer_death": 1741
+    },
+    "cc85870f232": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "audio_sha256": "46e7ea1b408cd753e55e88d08835d77c24af3a33c5ede297dc5baf5e8e092fe5",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_2_Adagio_molto_-_John_Harrison_violin.oga",
+      "source_page_sha256": "3e28c4595ec3363ce4a0c1e36bbc764d58106dc52b2cfca5ab79ca715fca4169",
+      "commons_revision": "859455011",
+      "rights_text_sha256": "0896a3acafb1530fe3ffc66dd9d24f823ad92b1d2f483ddbe38bf6cf83f301f7",
+      "arrangement": "composer_original",
+      "last_writer_death": 1741
+    },
+    "c4240649165": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "audio_sha256": "e7d4c67c6466860d591b13978199674ce008983f56b0bf05906525dc0da0b7d4",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_4_Winter_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga",
+      "source_page_sha256": "7d4e55bed737b44279d6d3534646af8bb3670c5fec5fb337642754dc18773b01",
+      "commons_revision": "859455071",
+      "rights_text_sha256": "baf211e588ab25edab76d48001c710c94611b7767a5925545914cad29b4214cc",
+      "arrangement": "composer_original",
+      "last_writer_death": 1741
+    },
+    "cf73c0b8264": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "audio_sha256": "864cc8659495369ede90be6e82966a88419450c81853ce7e096c6727e6b75907",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg",
+      "source_page_sha256": "94fdcd8cb7a28b3af1a4792f637d448371cc508abbd8a9990ef9b9447f0f3370",
+      "commons_revision": "900340030",
+      "rights_text_sha256": "f768b9b249a544948c6e4efbac3c2a257ca88b6bd8440a4b427e5ea539bc4e07",
+      "arrangement": "composer_original",
+      "last_writer_death": 1741
+    },
+    "c69b3f891f4": {
+      "licence": "CC BY-SA 4.0",
+      "credit": "CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+      "audio_sha256": "60d2fa4fa225fdbf73859bea257f7375926860d0116b0c0e0aa9c3026d540585",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:12_-_Vivaldi_Winter_mvt_3_Allegro_-_John_Harrison_violin.ogg",
+      "source_page_sha256": "96769bf5d8f4c934db98c73c779092a7c6c63732e35f4407caafa745e3a35ccf",
+      "commons_revision": "1310697071",
+      "rights_text_sha256": "e9ebccebce95a309447bffe9d89694683a251ab36f3c5a61e09402d732d2aba2",
+      "arrangement": "composer_original",
+      "last_writer_death": 1741
+    },
+    "c92148ff4f8": {
+      "audio_sha256": "9a414832181b293b5b8c89c9388c4a42fc27f9217223bbe508cd7367946a8638",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Franz_Liszt_Mephisto_Waltz_No._1.ogg",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "CC BY-SA 4.0: Performed by Giorgi Latso; recorded by Asuas",
+      "arrangement": "composer_original",
+      "last_writer_death": 1886,
+      "source_page_sha256": "9da4cb61545423ad7ade230359591b4fad51612cc5600466a508dfdd86c81ed0"
+    },
+    "cd9f472b075": {
+      "audio_sha256": "640bb389b15e7ae11e35462de3ec356bfb9844ce45328166024e26ae7e9ca97c",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Harmonica_-_Locus_iste_-_live.ogg",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "CC BY-SA 4.0: Sofie Sigrinn / Harmonica",
+      "arrangement": "composer_original",
+      "last_writer_death": 1896,
+      "source_page_sha256": "a40452f81a563676ceebb886f39644b9285eec7ce55f93b9e1a9414e4cd58158"
+    },
+    "c8e25403c70": {
+      "audio_sha256": "39fb8ac7f0bd4ff9b993b8e6c74068c16ac36cfe123057cdbfb9e3122d61f457",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Franz_Liszt,_Romance_S.169.ogg",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "CC BY-SA 4.0: Constantin Stephan, piano",
+      "arrangement": "composer_original",
+      "last_writer_death": 1886,
+      "source_page_sha256": "2e6c6bdb64b5cfe1bfdcea27746c6d879f0082dd69f96faaa812ad59eba69a19"
+    }
+  },
+  "revision": "a3c55f5f22c427973a48d503892333bd577a05948afbf072839c593151f570eb"
+}

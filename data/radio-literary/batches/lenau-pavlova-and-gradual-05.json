@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "batch_id": "lenau-pavlova-and-gradual-05",
+  "recording_identities": {
+    "c92148ff4f8": "c509e15edc284d90e312b200dff630a2423e74913109c9eb7de0c9c327164abc",
+    "cd9f472b075": "f659aeab598765d0d145ccc9ea2dce43ffed0bea4d54190c3f9adc47bbb20e38",
+    "c8e25403c70": "01fb0e5ec6ef893fbeff6da5432dbf4dde245eb4184000bbc8736c62b6cea7e6"
+  },
+  "results": [
+    {
+      "kind": "adaptation",
+      "scope": "composition",
+      "work_title": "Franz Liszt · Mephisto Waltz No. 1, S.514",
+      "author_ru": "Николаус Ленау",
+      "author_en": "Nikolaus Lenau",
+      "book_title_ru": "Фауст",
+      "book_title_en": "Faust",
+      "chapter_ru": "Глава 7. Танец в деревенском трактире",
+      "chapter_en": "Chapter 7. The dance at the village inn",
+      "basis_ru": "В сцене Ленау Мефистофель берёт скрипку на деревенской свадьбе. Лист назвал сцену в первом издании вальса и сделал переложение для фортепиано. Его исполняет Георгий Лацо.",
+      "basis_en": "Mephistopheles takes a fiddle at a village wedding in Lenau’s scene. Liszt named the scene in the first edition and made the solo piano version played here by Giorgi Latso.",
+      "editorial_ru": "В трактире у Ленау Мефистофель берётся за скрипку. Лист поручает всю свадьбу одному роялю.",
+      "editorial_en": "Mephistopheles picks up a fiddle in Lenau’s inn. Liszt gives the whole wedding to one piano.",
+      "uncertainty_ru": "Вальс написан по сцене Ленау. Запись сделана в 2017 году.",
+      "uncertainty_en": "The waltz is based on Lenau’s scene. The recording dates from 2017.",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Nikolaus Lenau, Faust, Der Tanz",
+          "url": "https://projekt-gutenberg.org/authors/nikolaus-lenau/books/nikolaus-lenau-faust/chapter/7/",
+          "claim": "The village inn scene describes the wedding and Mephistopheles playing the fiddle.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "primary",
+          "title": "Liszt, first edition for piano, plate 2792",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/8/83/IMSLP14188-Liszt_-_S514_Mephisto_Waltz_No1_%28schubert%29_mono.pdf#page=2",
+          "claim": "The heading names the dance in the village inn as an episode from Lenau’s Faust.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "catalog",
+          "title": "Franz Liszt Mephisto Waltz No. 1.ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Franz_Liszt_Mephisto_Waltz_No._1.ogg",
+          "claim": "The original file credits pianist Giorgi Latso and recording by Asuas. Commons records VRT permission for CC BY-SA 4.0.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "institution",
+          "title": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "claim": "Conditions for reuse and attribution of this recording.",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "group_id": "w-b4a880c12eef3a4f",
+      "recording_ids": [
+        "c92148ff4f8"
+      ],
+      "confidence": "high",
+      "evidence_status": "verified",
+      "scene_ids": []
+    },
+    {
+      "kind": "text_setting",
+      "scope": "text",
+      "work_title": "Anton Bruckner · Locus iste, WAB 23",
+      "author_ru": "Традиционный латинский текст",
+      "author_en": "Traditional Latin text",
+      "book_title_ru": "Римский градуал",
+      "book_title_en": "Graduale Romanum",
+      "chapter_ru": "Освящение храма, градуал Locus iste, с. [64] издания 1908 г.",
+      "chapter_en": "Dedication of a Church, Locus iste, Vatican 1908 edition, p. [64]",
+      "basis_ru": "Брукнер положил на музыку первые строки градуала для освящения храма. Хор Harmonica исполняет его на латыни.",
+      "basis_en": "Bruckner set the opening lines of the gradual for the dedication of a church. The Harmonica choir performs it in Latin.",
+      "editorial_ru": "По тексту это место создал Бог. За четыре голоса отвечает Брукнер.",
+      "editorial_en": "The words credit God with making the place. Bruckner takes care of the four voices.",
+      "uncertainty_ru": "В мотет вошла первая часть градуала. Следующий стих в партитуру не включён.",
+      "uncertainty_en": "The motet sets the first part of the gradual. The following verse is outside the score.",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Graduale Romanum, Vatican 1908, p. [64]",
+          "url": "https://gregobase.selapa.net/chant.php?id=3542",
+          "claim": "The facsimile gives the Latin gradual Locus iste for a church dedication.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "institution",
+          "title": "Austrian Academy of Sciences, Bruckner Lexicon · WAB 23",
+          "url": "https://api-brucknerlex.acdh.oeaw.ac.at/article/d1e9284",
+          "claim": "Identifies the Latin gradual as the text of Bruckner’s four-voice setting.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "primary",
+          "title": "Locus iste, vocal score, pp. 1–2",
+          "url": "https://www.acappellaplus.ca/uploads/1/3/8/2/13821037/locus_iste.pdf",
+          "claim": "The SATB setting prints and repeats the first section of the gradual.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "catalog",
+          "title": "Harmonica - Locus iste - live.ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Harmonica_-_Locus_iste_-_live.ogg",
+          "claim": "The original file credits Sofie Sigrinn and the Harmonica choir. The file page names the choir as the rights holder, states that the recording was released with permission, and specifies CC BY-SA 4.0 and the requested attribution Harmonica.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "institution",
+          "title": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "claim": "Conditions for reuse and attribution of this recording.",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "group_id": "w-e178f8df02c7e50d",
+      "recording_ids": [
+        "cd9f472b075"
+      ],
+      "confidence": "high",
+      "evidence_status": "verified",
+      "scene_ids": []
+    },
+    {
+      "kind": "adaptation",
+      "scope": "composition",
+      "work_title": "Franz Liszt · Romance, S.169",
+      "author_ru": "Каролина Павлова",
+      "author_en": "Karolina Pavlova",
+      "book_title_ru": "Слёзы женщин",
+      "book_title_en": "Les pleurs des femmes",
+      "chapter_ru": "Французское стихотворение. Публикация Музея Листа, с. 3–4",
+      "chapter_en": "French poem. Liszt Museum publication, pp. 3–4",
+      "basis_ru": "Лист написал песню на французское стихотворение Каролины Павловой. Романс S.169 — его собственное переложение песни для фортепиано.",
+      "basis_en": "Liszt set Karolina Pavlova’s French poem as a song. Romance S.169 is his own solo piano version of the song.",
+      "editorial_ru": "У Павловой вопрос обращён к собеседнику. В переложении Листа на него отвечает рояль.",
+      "editorial_en": "Pavlova puts the question to a companion. In Liszt’s transcription the piano answers it.",
+      "uncertainty_ru": "Константин Штефан играет фортепианную версию. Французский текст в этой записи не поётся.",
+      "uncertainty_en": "Constantin Stephan performs the piano version. The French text is unsung in this recording.",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Karolina Pavlova, Les pleurs des femmes, Liszt Museum, p. 4",
+          "url": "https://lisztmuseum.hu/data/liszt_muzeum/tanulmanyok/peternak-anna_szabo-ferenc-janos_a-megtalalt-romanc_2018.pdf#page=4",
+          "claim": "Reproduces the French poem and identifies Karolina Pavlova as its author.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "institution",
+          "title": "Library of Congress · Liszt’s Romance history",
+          "url": "https://blogs.loc.gov/music/2014/10/unforgetting-the-forgotten-liszts-oublieegatory-birthday-post/",
+          "claim": "Connects the song beginning O pourquoi donc to Liszt’s solo piano Romance S.169.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "catalog",
+          "title": "Franz Liszt, Romance S.169.ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Franz_Liszt,_Romance_S.169.ogg",
+          "claim": "Constantin Stephan names himself as the pianist and publishes his own recording under CC BY-SA 4.0.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "institution",
+          "title": "CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "claim": "Conditions for reuse and attribution of this recording.",
+          "retrieved": "2026-12-19"
+        }
+      ],
+      "group_id": "w-ff7b7f022252efb1",
+      "recording_ids": [
+        "c8e25403c70"
+      ],
+      "confidence": "high",
+      "evidence_status": "verified",
+      "scene_ids": []
+    }
+  ]
+}

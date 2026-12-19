@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -102,6 +103,62 @@ class AircheckTests(unittest.TestCase):
         self.assertIn('patefona_icecast_listeners{mount="/radio-warm.mp3"} 7', text)
         self.assertIn('patefona_icecast_listeners{mount="/radio.mp3"} 3', text)
         self.assertIn("patefona_archive_last_segment_timestamp_seconds 1796020000", text)
+
+    @staticmethod
+    def _audience_fixture():
+        states = [ac.StreamState(k, m, lbls, tag, npf, connected=True) for k, m, lbls, tag, npf in ac.STREAMS]
+        ice = {
+            "/radio-eu-warm.mp3": {"up": 1, "listeners": 3},
+            "/radio-eu.mp3": {"up": 1, "listeners": 2},
+            "/radio-world-warm.mp3": {"up": 1, "listeners": 4},
+            "/radio-world.mp3": {"up": 1, "listeners": 1},
+            "/radio-kids-warm.mp3": {"up": 1, "listeners": 5},
+            "/radio-kids.mp3": {"up": 1, "listeners": 6},
+            # Icecast's own alias mounts carry no clients behind the geo proxy; a stray value must be ignored.
+            "/radio.mp3": {"up": 1, "listeners": 99},
+            "/radio-warm.mp3": {"up": 1, "listeners": 99},
+        }
+        return states, ice
+
+    @staticmethod
+    def _series(text, name):
+        out = []
+        for labels, val in re.findall(rf"^{name}\{{([^}}]*)\}} (\d+)$", text, flags=re.M):
+            out.append((dict(re.findall(r'(\w+)="([^"]*)"', labels)), int(val)))
+        return out
+
+    def test_audience_now_has_one_alias_free_series_per_real_mount(self):
+        states, ice = self._audience_fixture()
+        text = ac.format_prometheus(states, ice, 1796020000.2, 50.0)
+        aud = self._series(text, "patefona_audience_now")
+        self.assertEqual(
+            sorted((d["channel"], d["stream"]) for d, _ in aud),
+            sorted([("radio", "eu"), ("radio", "eu-warm"), ("radio", "world"), ("radio", "world-warm"),
+                    ("kids", "kids"), ("kids", "kids-warm")]),
+        )
+        by_stream = {d["stream"]: v for d, v in aud}
+        self.assertEqual(by_stream, {"eu": 2, "eu-warm": 3, "world": 1, "world-warm": 4, "kids": 6, "kids-warm": 5})
+
+    def test_audience_sum_equals_real_mounts_even_with_alias_rows(self):
+        states, ice = self._audience_fixture()
+        text = ac.format_prometheus(states, ice, 1796020000.2, 50.0)
+        aud = self._series(text, "patefona_audience_now")
+        radio = sum(v for d, v in aud if d["channel"] == "radio")
+        real_radio = sum(ice[m]["listeners"] for m in
+                         ("/radio-eu.mp3", "/radio-eu-warm.mp3", "/radio-world.mp3", "/radio-world-warm.mp3"))
+        self.assertEqual(radio, real_radio)
+        self.assertEqual(radio, 10)
+        self.assertEqual(sum(v for _, v in aud), 10 + 11)
+
+    def test_legacy_gauge_keeps_alias_rows_so_a_plain_sum_double_counts(self):
+        states, ice = self._audience_fixture()
+        text = ac.format_prometheus(states, ice, 1796020000.2, 50.0)
+        legacy = {d["mount"]: v for d, v in self._series(text, "patefona_icecast_listeners")}
+        self.assertEqual(legacy["/radio.mp3"], 2 + 1)
+        self.assertEqual(legacy["/radio-warm.mp3"], 3 + 4)
+        radio_labels = ("/radio.mp3", "/radio-warm.mp3", "/radio-eu.mp3", "/radio-eu-warm.mp3",
+                        "/radio-world.mp3", "/radio-world-warm.mp3")
+        self.assertEqual(sum(legacy[m] for m in radio_labels), 2 * 10)
 
     def test_prune_old_archives_keeps_7_days(self):
         with tempfile.TemporaryDirectory() as td:

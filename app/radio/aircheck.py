@@ -11,7 +11,9 @@ Monitors clean and warm Icecast mounts for EU, World and Kids.
    - `patefona_stream_silence_seconds_total{mount="..."}`
    - `patefona_stream_silence_events_total{mount="..."}`
    - `patefona_stream_up{mount="..."}`
-   - `patefona_icecast_listeners{mount="..."}`
+   - `patefona_icecast_listeners{mount="..."}` (legacy; includes alias rows, so `sum()` over it counts twice)
+   - `patefona_audience_now{channel="radio|kids",stream="eu|world|eu-warm|world-warm|kids|kids-warm"}`
+     (one series per real mount, no aliases; open connections, not people)
    - `patefona_archive_last_segment_timestamp_seconds`
 """
 from __future__ import annotations
@@ -55,6 +57,18 @@ STREAMS = [
     ("kids_warm", "/radio-kids-warm.mp3", ["/radio-kids-warm.mp3"], "kids", "nowplaying-kids.json"),
     ("kids_clean", "/radio-kids.mp3", ["/radio-kids.mp3"], None, "nowplaying-kids.json"),
 ]
+
+# Canonical audience identity per real mount. The geo-routed aliases (/radio.mp3, /radio-warm.mp3) never appear here.
+AUDIENCE_LABELS = {
+    "eu_warm": ("radio", "eu-warm"),
+    "eu_clean": ("radio", "eu"),
+    "world_warm": ("radio", "world-warm"),
+    "world_clean": ("radio", "world"),
+    "kids_warm": ("kids", "kids-warm"),
+    "kids_clean": ("kids", "kids"),
+}
+if set(AUDIENCE_LABELS) != {spec[0] for spec in STREAMS}:
+    raise RuntimeError("AUDIENCE_LABELS must cover exactly the STREAMS keys")
 
 
 @dataclass
@@ -289,6 +303,13 @@ def format_prometheus(states: list[StreamState], ice_mounts: dict[str, dict],
             lines.append(f'patefona_stream_silence_events_total{{mount="{label}"}} {sil_ev}')
             lines.append(f'patefona_stream_up{{mount="{label}"}} {ice_up}')
             lines.append(f'patefona_icecast_listeners{{mount="{label}"}} {listeners}')
+    # Alias-free audience: one series per real mount, never `/radio.mp3` or `/radio-warm.mp3`, so `sum()` is the
+    # number of open connections (not people). Unlike the legacy gauge above, a plain sum does not count twice.
+    for st in states:
+        channel, stream = AUDIENCE_LABELS[st.key]
+        lines.append(
+            f'patefona_audience_now{{channel="{channel}",stream="{stream}"}} {ice_mounts.get(st.mount, {}).get("listeners", 0)}'
+        )
     lines.append(f"patefona_archive_last_segment_timestamp_seconds {int(round(last_seg_ts))}")
     return "\n".join(lines) + "\n"
 

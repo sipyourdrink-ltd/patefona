@@ -126,6 +126,15 @@ describe("radio lifecycle", () => {
     unmount();
     expect(decks[0].isPaused).toBe(true);
   });
+  it.each(["tv", "tv1948"] as const)("enabling the hook for %s never sets an audio src or plays", (channel) => {
+    const { result } = renderHook(() => useRadio(channel, true));
+    expect(decks.length).toBeGreaterThan(0);
+    for (const deck of decks) {
+      expect(deck.hasAttribute("src")).toBe(false);
+      expect(deck.play).not.toHaveBeenCalled();
+    }
+    expect(result.current.status).not.toBe("playing");
+  });
   it("preserves legacy levels and restores each channel's own level after muting and reloading", () => {
     localStorage.setItem("patefona:volume", "65");
     localStorage.setItem("patefona:volume:tv1948", "40");

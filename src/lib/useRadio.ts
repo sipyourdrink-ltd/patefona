@@ -27,15 +27,14 @@ interface Streams {
   am?: string;
 }
 
-const ownsUrl = (streams: Streams, url: string) =>
-  url === streams.clean || url === streams.warm || (streams.am !== undefined && url === streams.am);
+const ownsUrl = (streams: Streams | undefined, url: string) =>
+  streams !== undefined && (url === streams.clean || url === streams.warm || (streams.am !== undefined && url === streams.am));
 
-const TV_AUDIO = { clean: "/tv/audio.mp3", warm: "/tv/audio.mp3" };
-const STREAMS: Record<Channel, Streams> = {
-  radio: { clean: "/radio.mp3", warm: "/radio-warm.mp3", am: "/radio-am" },
+const RADIO: Streams = { clean: "/radio.mp3", warm: "/radio-warm.mp3", am: "/radio-am" };
+// TV audio is HLS played by useTvHls, so TV channels have no entry here.
+const STREAMS: Partial<Record<Channel, Streams>> = {
+  radio: RADIO,
   kids: { clean: "/radio-kids.mp3", warm: "/radio-kids-warm.mp3" },
-  tv: TV_AUDIO,
-  tv1948: TV_AUDIO,
 };
 
 const INITIAL_STATE: RadioState = {
@@ -197,7 +196,7 @@ interface Fade {
 // Media events and timers read one synchronous state, independent of React's render timing.
 class RadioController {
   private state = INITIAL_STATE;
-  private urls = STREAMS.radio;
+  private urls: Streams = RADIO;
   private audio: RadioAudio;
   private unbindPrimary: () => void = () => {};
   private graph: ReturnType<typeof makeGraph> | null = null;
@@ -677,6 +676,7 @@ class RadioController {
 
   setChannel(channel: Channel, volume: number) {
     const urls = STREAMS[channel];
+    if (!urls) return;
     const changed = this.urls !== urls;
     this.urls = urls;
     this.setVolume(volume);
@@ -863,7 +863,7 @@ export function useRadio(channel: Channel, enabled = true) {
 
   const dspAvailable = !prefersNativeAudio() && Boolean(window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
   // AM: in-graph DSP where Web Audio works, otherwise the server-rendered stream if this channel has one.
-  const amAvailable = dspAvailable || Boolean(STREAMS[channel].am);
+  const amAvailable = dspAvailable || Boolean(STREAMS[channel]?.am);
   const sleepMode: SleepTransitionMode = controller.current?.sleepMode ?? (usesSystemVolume() ? "pause" : dspAvailable ? "soften" : "fade");
   return { ...state, play, pause, setVolume, setMuted, toggleMute, setTone, setBackgroundMode, setSleepDeadline, sleepMode, audioRef, analyserRef, dspAvailable, amAvailable };
 }

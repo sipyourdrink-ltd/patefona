@@ -89,3 +89,7 @@ Nine guarded metadata corrections retain exact source identities and media. Eigh
 ### 2026-12-19: Dalal Bach movement titles and recording publisher
 
 Five guarded metadata corrections identify the Bach BWV 248 movement numbers, retain Phiroz Dalal as conductor and the original choir/orchestra, and add original recording publisher smce. All five source files and original CC BY 3.0 grants are unchanged. Literary evidence preserves the performed German text and does not infer the precise modern printed edition.
+
+### 2026-12-19: Brahms and Dowland original performer credits
+
+Two guarded corrections identify La Pianista (piano) and Makemi (soprano with lute), normalize the work titles, and preserve the file-specific original CC BY-SA 3.0 and CC BY 2.5 grants. The source transfers and selected audio are unchanged.

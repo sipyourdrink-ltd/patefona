@@ -16,6 +16,15 @@ manifest. A legacy snapshot can omit both pages. On rollback the same relative
 links point into the older snapshot, so newer pages cannot leak into that
 release. The sitemap remains host-managed and must be verified separately.
 
+## Who approves a release
+
+Check the effective collaborators, including team access, before publishing.
+If the dispatcher is the only human with write, maintain or admin access and
+has the maintain or admin role, that maintainer may verify and approve the
+release. No second person is required. Keep independent review of the exact
+code revision, both CI jobs, the digest check and rollback. For shared
+repositories or uncertain membership, require a different maintainer to approve.
+
 ## Release procedure
 
 1. Get the full active SHA from the last verified operator receipt. Confirm
@@ -38,6 +47,32 @@ may release. The workflow checks `role_name` and the human account type,
 rejects re-runs and rechecks the main SHA, role and both CI jobs after any wait.
 If the read-only token cannot read this information, the job fails closed.
 A skipped activation is never a deployment receipt.
+
+## Native release before receiver onboarding
+
+For a regular-file site that has never switched to the release pointer, a
+sole maintainer can use the existing native deployment tool. This procedure
+is separate from the Actions activation test. It cannot be used to override
+an environment rejection or an active deployment. Never mix writers.
+
+1. Check the live files against the previous receipt. Stop if a release
+   pointer, release directory, unexpected link, concurrent writer or drift
+   is present. Verify that the current main commit passed both push jobs.
+2. Run **plan** as above. Verify its run, main SHA, predecessor and archive
+   digest. In an isolated checkout at that SHA, validate the package with
+   `ops.bluegreen.activate.unpack` and use only its verified files in a fresh
+   `dist/`. Rehearse the update and rollback with the old worker.
+3. Run `python3 .sdd/ops/deploy_site_react.py dry-run` and review the exact
+   file list. Recheck main, role, predecessor and absence of another writer.
+   Run `python3 .sdd/ops/deploy_site_react.py deploy`. The site lock covers
+   snapshot capture, the additive update and route checks. Keep the snapshot
+   ID. This path retains old assets and leaves live data in place.
+4. Verify every deployed package hash, the public shell, worker, returning
+   browser and streams. Record the native receipt separately. For a failed
+   check, restore the saved snapshot with
+   `python3 .sdd/ops/deploy_site_react.py rollback SNAPSHOT_ID` and verify
+   the previous hashes and public routes. On an uncertain transfer, read
+   back the host state before any further write.
 
 ## One-time onboarding by the native operator
 
@@ -66,8 +101,10 @@ A skipped activation is never a deployment receipt.
   The archive never installs or upgrades the receiver. Review receiver updates
   separately. Provisioning and access changes belong to the native operator.
 * Preconfigure the protected GitHub environment **patefona-production** for
-  **main only**, with mandatory maintainer review, self-review disabled and
-  no bypass. Protect changes to workflows, the release helpers and main.
+  **main only**, with mandatory maintainer review and no bypass. Allow
+  self-review only for the verified sole maintainer described above. Disable
+  self-review before adding another writer. Protect changes to workflows,
+  the release helpers and main.
   Use only an environment-scoped secret `PATEFONA_DEPLOY_KEY` and environment
   variables `PATEFONA_SSH_HOST`, `PATEFONA_SSH_USER` and
   `PATEFONA_KNOWN_HOSTS` containing independently verified host lines.

@@ -277,3 +277,12 @@ matrix, source or scope invalidates the approval. The profile requires
 worldwide rights because all current public literary data use a shared
 index. Region-limited releases require a region-aware publication path and
 stay outside the archive profile.
+
+### Spring Allegro, cumulative release 06
+
+The manifest retains all 56 prior references and adds the first movement of
+Vivaldi’s Spring. Apply the source-backed correction for John Harrison’s credit
+to the same catalog used to build the references. The catalog SHA in the
+manifest is for that corrected catalog. Stage and verify both the catalog and
+its public credits with the corrected reference so all surfaces use the same
+identity.

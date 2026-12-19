@@ -8210,6 +8210,38 @@
         "file": "059-commons-metadata.json",
         "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
       }
+    },
+    {
+      "id": "c98a2e063a4",
+      "mode": "metadata",
+      "reason": "The exact Spring Allegro transfer credits John Harrison as recording copyright holder and violinist, with the Wichita State University Chamber Players led by Robert Turizziani.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+          "claim": "The 6 February 2000 performance and requested attribution are listed alongside CC BY-SA 4.0 and VRT 2007022510020031. The Commons original and selected playout recording have identical SHA-256."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c98a2e063a4.oga",
+          "page": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "work_year": 1723,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Antonio Vivaldi",
+          "credit": "Own work",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Antonio Vivaldi"
+        },
+        "after": {
+          "artist": "Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)",
+          "credit": "John Harrison (violin), Wichita State University Chamber Players, Robert Turizziani (conductor)",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Music by Antonio Vivaldi published in 1725; Recording copyright John Harrison (JohnHarrisonViolin.com)"
+        },
+        "remove": {}
+      }
     }
   ]
 }

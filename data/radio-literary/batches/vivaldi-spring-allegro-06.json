@@ -1,0 +1,70 @@
+{
+  "batch_id": "vivaldi-spring-allegro-06",
+  "schema_version": 1,
+  "results": [
+    {
+      "group_id": "w-f942ce75d0895d12",
+      "recording_ids": [
+        "c98a2e063a4"
+      ],
+      "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 1, RV 269, Spring, movement 1",
+      "kind": "work_named",
+      "scope": "composition",
+      "confidence": "high",
+      "evidence_status": "verified",
+      "scene_ids": [],
+      "author_ru": "Автор сонета не установлен",
+      "author_en": "Unidentified poet",
+      "book_title_ru": "Весна (сонет)",
+      "book_title_en": "Spring (sonnet)",
+      "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 1–8, концерт № 1, часть 1",
+      "chapter_en": "Sonnets for The Four Seasons. Heading and lines 1–8, concerto No. 1, movement 1",
+      "basis_ru": "В издании 1725 года первые восемь строк сонета сопровождают начало «Весны». После раскатов грома снова поют птицы.",
+      "basis_en": "The 1725 edition pairs the opening eight lines of the sonnet with the first movement of Spring. The birds resume their song after the thunder.",
+      "editorial_ru": "Гром попытался закрыть концерт за отсутствием тишины. Птицы переждали проверку и начали сызнова.",
+      "editorial_en": "Thunder tried to close the concert for excessive noise. The birds waited for the inspector to leave and started again.",
+      "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+      "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+      "sources": [
+        {
+          "kind": "primary",
+          "title": "Bärenreiter, Le quattro stagioni · Spring, sonnet, PDF p. 10",
+          "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=10",
+          "claim": "The Spring sonnet’s heading and opening eight lines identify the concerto and the birds, streams, and thunder.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "scholarship",
+          "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+          "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+          "claim": "The published score and the unsigned sonnets coordinate imagery and particular passages in the concertos.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "catalog",
+          "title": "Vivaldi - Four Seasons 1 Spring mvt 1 Allegro - John Harrison violin.oga",
+          "url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+          "claim": "Harrison (violin), Robert Turizziani (conductor) and the Wichita State University Chamber Players, 6 February 2000. Harrison is the recording copyright holder and offers CC BY-SA 4.0. Wikimedia VRT 2007022510020031.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "institution",
+          "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "claim": "Attribution and share-alike terms for the recording.",
+          "retrieved": "2026-12-19"
+        },
+        {
+          "kind": "institution",
+          "title": "CC BY-SA 4.0 · English deed",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+          "claim": "The English deed linked from the recording’s licence notice.",
+          "retrieved": "2026-12-19"
+        }
+      ]
+    }
+  ],
+  "recording_identities": {
+    "c98a2e063a4": "8e52dbb073b9f6f2a441f1a709f67aea02ef0e699aaac7e5f048ea3c3d2a5d7b"
+  }
+}

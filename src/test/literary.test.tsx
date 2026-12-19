@@ -11,7 +11,7 @@ const ref = "gfixture001";
 const revision = "a".repeat(64);
 const wire = { ...fixture, recording_id: ref, revision };
 const shard = { schema_version: 1, revision, records: { [ref]: wire } };
-const index = { schema_version: 1, revision, records: { [ref]: fixture.group_id }, works: { [fixture.group_id]: fixture } };
+const index = { schema_version: 1, revision, credits: { [ref]: ["Example aria.ogg", "Performer", null, null, null, null, null] }, records: { [ref]: fixture.group_id }, works: { [fixture.group_id]: fixture } };
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 
 describe("literary evidence boundaries", () => {
@@ -55,7 +55,7 @@ function feed(data: Record<string, unknown>) {
     if (url === "/data/catalog.json") return jsonResponse({ scenes: [{ id: 7, book: "Old scene", author: "Old author", grade: "named" }], videos: {} });
     if (url === "/data/radio-credits.json") return jsonResponse({ credits: [{ id: ref, scene: 7, association: true }] });
     if (url === "/data/radio.json") return jsonResponse({ stream: "/radio.mp3" });
-    if (url === "/nowplaying.json" || url === "/nowplaying-kids.json") return jsonResponse(data);
+    if (url === "/nowplaying.json" || url === "/nowplaying-kids.json") return jsonResponse({ t: Date.now() / 1000, d: 180, ...data });
     if (url === literaryShardPath(ref)) return jsonResponse(shard);
     throw Error("Unexpected URL " + url);
   });
@@ -135,7 +135,7 @@ describe("radio reference integration", () => {
 it("lets the credits page search books and loads evidence only when expanded", async () => {
   const fetcher = vi.fn(async (url: string) => {
     if (url === "/data/catalog.json") return jsonResponse({ scenes: [], videos: {}, playlists: [] });
-    if (url === "/data/radio-credits.json") return jsonResponse({ credits: [{ id: ref, music: "Example aria", artist: "Performer" }, { id: "other", music: "Other record" }] });
+    if (url === "/data/radio-credits.json") return jsonResponse({ credits: [{ id: ref, file: "Example aria.ogg", music: "Example aria", artist: "Performer" }, { id: "other", music: "Other record" }] });
     if (url === "/data/literary/index.json") return jsonResponse(index);
     if (url === `/data/literary/16.json?v=${revision}`) return jsonResponse(shard);
     throw Error("Unexpected URL " + url);
@@ -161,4 +161,20 @@ it("distinguishes hearing a composition from identifying the recording", () => {
   const sources = [...wire.sources, { ...wire.sources[0], kind: "catalog", url: "https://example.org/record" }];
   expect(parseLiteraryReference({ ...exact, sources }, ref)?.kind).toBe("same_recording");
   expect(parseLiteraryReference({ ...exact, sources, confidence: "low" }, ref)).toBeUndefined();
+});
+
+it("removes the book when the primary feed stalls past the slot", async () => {
+  vi.useFakeTimers();
+  feed({ t: Date.now() / 1000, d: 2, title: "Example", ref, k: "music", scope: "eu", literary_status: "matched", literary: wire });
+  const { result } = renderHook(() => useNowPlaying("radio", "en"));
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  expect(result.current.now?.book).toBe("Example Play");
+  await act(() => vi.advanceTimersByTimeAsync(15_000));
+  expect(result.current.now?.book).toBeUndefined();
+  expect(result.current.now?.radioMusic).toBe(false);
+});
+
+it("prefers a passage to a label scan beside the book", () => {
+  const sources = [{ ...wire.sources[0], kind: "catalog", url: "https://example.org/record" }, ...wire.sources];
+  expect(parseLiteraryReference({ ...wire, sources }, ref)?.sources[0].url).toBe(wire.sources[0].url);
 });

@@ -60,7 +60,9 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
                     raise ValueError(f"missing reviewed recording identity: {ref}")
                 if approved_identity != literary.identity(ref, videos[ref]):
                     raise ValueError(f"reviewed recording identity changed: {ref}; a new evidence review is required")
-                records[ref] = {"group_id": group, "identity": approved_identity}
+                video = videos[ref]
+                credit = [video.get(k) for k in ("title", "artist", "page", "work_year", "label", "catalog_no", "matrix")]
+                records[ref] = {"group_id": group, "identity": approved_identity, "credit": credit}
                 batch_members.add(ref)
         if set(reviewed) != batch_members:
             raise ValueError(f"reviewed identities and batch membership disagree: {batch_id}")
@@ -98,6 +100,7 @@ def write_outputs(index: dict, output: Path) -> dict:
     generated = [output / "radio/literary.json", output / "site/data/literary/index.json"]
     write_json(output / "radio/literary.json", index)
     summary = {"schema_version": 1, "revision": index["revision"], "coverage": index["coverage"],
+               "credits": {ref: row["credit"] for ref, row in index["records"].items()},
                "records": {ref: row["group_id"] for ref, row in index["records"].items()},
                "works": {group: {key: row[key] for key in SUMMARY_KEYS} for group, row in index["works"].items()}}
     write_json(output / "site/data/literary/index.json", summary)

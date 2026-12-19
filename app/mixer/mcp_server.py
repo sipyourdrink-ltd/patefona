@@ -421,8 +421,14 @@ def _stream_url_for(stream_key: str) -> dict:
     return by_key.get(stream_key, STREAMS[0])
 
 
-def _radio_literary_reference(now: dict) -> dict | None:
+def _radio_literary_reference(now: dict, now_ts: float | None = None) -> dict | None:
     """Pass reviewed recording-bound evidence through without inventing a quote."""
+    start, duration = now.get("t"), now.get("d")
+    clock = time.time() if now_ts is None else now_ts
+    if any(type(x) not in (int, float) or abs(x) > 1e12 or not math.isfinite(x) for x in (start, duration)):
+        return None
+    if duration <= 0 or not start - 10 <= clock < start + duration + 10:
+        return None
     value = now.get("literary")
     kinds = {"work_named", "work_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"}
     if now.get("k") != "music" or now.get("scope") not in ("world", "eu") or now.get("replacement_reason"):
@@ -543,7 +549,7 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
         "chapter": None,
         "quote": None,
     }
-    reference = _radio_literary_reference(np_js)
+    reference = _radio_literary_reference(np_js, ts)
     if reference:
         radio_payload.update({"book": reference["book"]["en"], "author": reference["author"]["en"],
                               "chapter": reference["chapter"]["en"] or None, "quote": None,
@@ -776,6 +782,28 @@ def tool_setup_device(args: dict) -> dict:
     }
 
 
+def _search_references(site: Path) -> dict:
+    try:
+        data = json.loads((site / "data/literary/index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict) or data.get("schema_version") != 1 or not re.fullmatch(r"[a-f0-9]{64}", str(data.get("revision", ""))):
+        return {}
+    if not all(isinstance(data.get(k), dict) for k in ("works", "credits", "records")):
+        return {}
+    return data
+
+
+def _search_work(index: dict, credit: dict) -> dict:
+    ref = credit.get("id")
+    expected = [credit.get(k) for k in ("file", "artist", "page", "work_year", "label", "catalog_no", "matrix")]
+    if not index or index["credits"].get(ref) != expected:
+        return {}
+    group = index["records"].get(ref)
+    work = index["works"].get(group) if isinstance(group, str) else None
+    return work if isinstance(work, dict) and work.get("group_id") == group else {}
+
+
 def tool_search_archive(args: dict) -> dict:
     STORE.ensure()
     q_raw = str(args.get("query") or "").strip()
@@ -847,6 +875,7 @@ def tool_search_archive(args: dict) -> dict:
         for _, s in scene_hits[:limit]
     ]
 
+    index = _search_references(STORE.site_dir)
     track_hits = []
     for c in STORE.credits:
         if prog_scene_ids is not None and c.get("scene") not in prog_scene_ids:
@@ -858,18 +887,24 @@ def tool_search_archive(args: dict) -> dict:
                     continue
             except ValueError:
                 continue
-        blob = " ".join([str(c.get("music", "")), str(c.get("artist", "")), str(c.get("book", "")), str(c.get("file", ""))]).lower().replace("ё", "е")
+        work = _search_work(index, c)
+        fields = [c.get("music"), c.get("artist"), c.get("file")]
+        fields.extend(work.get(k) for k in ("book_title_ru", "book_title_en", "author_ru", "author_en"))
+        blob = " ".join(str(field) for field in fields if field).lower().replace("ё", "е")
         if tokens and not all(tok in blob for tok in tokens):
             continue
         track_hits.append({
             "id": c.get("id"),
             "music": c.get("music"),
             "artist": str(c.get("artist", "")).splitlines()[0] if c.get("artist") else None,
-            "book": c.get("book"),
+            "book": work.get("book_title_en"),
+            "author": work.get("author_en"),
+            "chapter": work.get("chapter_en"),
+            "grade": work.get("kind", "unknown"),
             "year": c.get("work_year"),
             "licence": c.get("licence"),
             "sourceUrl": c.get("page"),
-            "sceneId": c.get("scene") if isinstance(c.get("scene"), int) else None,
+            "sceneId": None,
         })
         if len(track_hits) >= limit:
             break

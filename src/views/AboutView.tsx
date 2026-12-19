@@ -23,7 +23,14 @@ export function AboutView({ prefs, initialTab = "about" }: { prefs: Prefs; initi
 interface Credit {
   id: string; file?: string; artist?: string; licence?: string; licence_url?: string;
   page?: string; music?: string; work_year?: number; scene?: number; association?: boolean;
+  matrix?: string; catalog_no?: string; label?: string;
   display_title?: { ru?: string; en?: string };
+}
+function reviewedWork(index: LiteraryIndex | undefined, credit: Credit) {
+  const expected = index?.credits[credit.id];
+  const fields = [credit.file, credit.artist, credit.page, credit.work_year, credit.label, credit.catalog_no, credit.matrix];
+  if (!index || !expected || !expected.every((v, i) => v === (fields[i] ?? null))) return;
+  return index.works[index.records[credit.id]];
 }
 function safeUrl(value?: string) {
   if (!value) return null;
@@ -69,7 +76,7 @@ function CreditsList({ prefs }: { prefs: Prefs }) {
   const [query, setQuery] = useState("");
   const [literary, setLiterary] = useState<LiteraryIndex>();
   useEffect(() => {
-    const controller = new AbortController(); setStatus("loading");
+    const controller = new AbortController(); setStatus("loading"); setLiterary(undefined);
     void fetch("/data/radio-credits.json", { signal: controller.signal }).then(async (response) => {
       if (!response.ok) throw new Error("Credits unavailable");
       const data = await response.json(); if (!Array.isArray(data.credits)) throw new Error("Invalid credits");
@@ -84,7 +91,7 @@ function CreditsList({ prefs }: { prefs: Prefs }) {
   }, [attempt]);
   const scenes = useMemo(() => new Map(catalog?.scenes.map((scene) => [scene.id, scene])), [catalog]);
   const visible = useMemo(() => credits.filter((credit) => {
-    const relation = literary?.works[literary.records[credit.id]];
+    const relation = reviewedWork(literary, credit);
     return !query || [credit.music, credit.file, credit.artist, credit.display_title?.en, credit.display_title?.ru,
       relation?.book_title_ru, relation?.book_title_en, relation?.author_ru, relation?.author_en].join(" ").toLocaleLowerCase().includes(query.toLocaleLowerCase());
   }), [credits, query, literary]);
@@ -97,8 +104,8 @@ function CreditsList({ prefs }: { prefs: Prefs }) {
       : status === "error" ? <div className="notice notice--error" role="alert"><p>{t.netError}</p><button className="btn btn--ghost" onClick={() => setAttempt((value) => value + 1)}>{t.studioRefreshBtn}</button></div>
         : visible.length ? <ul className="credits">{visible.map((credit, index) => {
           const scene = typeof credit.scene === "number" ? scenes.get(credit.scene) : undefined;
-          const grade = !scene || scene.grade === "adaptation" ? null : credit.association === true || scene.grade === "named" ? "assoc" : scene.grade === "likely" ? "likely" : scene.grade === "association" ? "sceneAssoc" : null;
-          const relation = literary?.works[literary.records[credit.id]];
+          const grade = literary || !scene || scene.grade === "adaptation" ? null : credit.association === true || scene.grade === "named" ? "assoc" : scene.grade === "likely" ? "likely" : scene.grade === "association" ? "sceneAssoc" : null;
+          const relation = reviewedWork(literary, credit);
           const book = relation ? relation[prefs.lang === "ru" ? "book_title_ru" : "book_title_en"] : grade && scene ? localizeBook(scene.book, scene.en?.book, prefs.lang) : "";
           const licence = safeUrl(credit.licence_url); const source = safeUrl(credit.page);
           return <li className="credit" key={`${credit.id}-${index}`}><div><p className="credit__what">{decode(credit.display_title?.[prefs.lang === "ru" ? "ru" : "en"] || credit.music || credit.file)}{relation ? <span className="muted" lang={literaryLanguage(prefs.lang)}> · {relationLabel(relation.kind, prefs.lang)}</span> : grade && <span className="muted"> · {t.radioAssocLabels[grade]}</span>}</p><p className="credit__where">{[book, credit.work_year].filter(Boolean).join(" · ")}</p></div>

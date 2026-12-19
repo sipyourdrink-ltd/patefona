@@ -38,6 +38,11 @@ passage for every candidate. Distinguish dialogue, performance, quotation
 and comparison. Keep a negative result bounded to the sources checked.
 A title match alone cannot identify the recording.
 
+Put the primary passage before discographic sources. Use a separate catalogue
+source for the label and take. A change to the label, catalogue number or
+matrix invalidates the approved recording identity. Recheck earlier batches
+before using the expanded identity fields.
+
 Research batches require an independent factual and editorial review before
 integration. Keep correction proposals, research notes and unreviewed work out
 of the `batches` directory. Catalogue identity corrections are a separate,
@@ -75,7 +80,7 @@ Record identity includes the exact ID, source page, title, musical-work field,
 writers, artist and work year. Playout resolves the index between tracks. If a
 record's identity changes, it emits an explicit unverified state until its
 reviewed index is rebuilt. An invalid replacement retains the last valid index;
-metadata failure does not stop audio. Kids and interstitials do not consult the
+removing the index retracts its references. Metadata failure does not stop audio. Kids and interstitials do not consult the
 adult literary index.
 
 For a release, stage and verify the complete metadata revision first, then
@@ -83,7 +88,9 @@ activate the frontend and the narrowly reviewed runtime changes. Production
 radio and mixer directories may contain private operational changes: compare
 preimages and preserve those changes. The site deployment helper intentionally
 does not replace the live data directory; metadata publication needs its own
-manifest and rollback. Confirm the book and degree on live now-playing JSON,
+manifest and rollback. Stage `radio/data/literary.json` and
+`site/data/literary/` from one build receipt. The general sync excludes
+these files. Publish `radio/literary.py` before `radio/playout.py`. Confirm the book and degree on live now-playing JSON,
 the web view, MCP and an ICY metadata block, while checking audio continuity.
 
 Compact receivers get the degree and English book before the recording title.

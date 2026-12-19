@@ -940,23 +940,31 @@ def main(argv=None) -> None:
                 np["recording_title"] = Path(catalog["videos"][rendered["ref"]]["title"]).stem.replace("_", " ").strip()
             if reference is not None:
                 np["literary"] = reference
-            write_nowplaying(np, extra_path=also_np)
-            if cfg:
-                push_metadata(cfg, song)
             need = (f_cut - cursor) * BPS       # written now
             keep = (f_dec - f_cut) * BPS        # the tail: mixed into the next item's head
             dec = Decoder(decoder_cmd(rendered, off, dur, catalog, jingles, dsp, xin, xout, xf,
                                       jingle_lufs=jlufs, scope=asrun_scope, resolved_src=src))
             short = 0
             head = min(len(carry), need)
+            # Announce the item only after the decoder supplies its first buffer.
+            first = dec.read(head or min(CHUNK, need))
+            if not first and need:
+                rendered = {**rendered, "k": "lost", "ref": "silence", "replacement_reason": "decoder_failure"}
+                song = title_of(rendered, catalog)
+                for field in ("literary_status", "literary", "recording_title"):
+                    np.pop(field, None)
+                np.update({"k": "lost", "ref": "silence", "title": song, **rendering_fields(it, rendered)})
+            write_nowplaying(np, extra_path=also_np)
+            if cfg:
+                push_metadata(cfg, song)
             if head:
-                buf = dec.read(head)
+                buf = first
                 short += head - len(buf)
                 encoder.stdin.write(mix(buf, carry.peek(head)))
                 carry.consume(head)
             sent = head
             while sent < need:
-                buf = dec.read(min(CHUNK, need - sent))
+                buf = first if not sent else dec.read(min(CHUNK, need - sent))
                 if not buf:
                     break
                 encoder.stdin.write(buf)
@@ -973,16 +981,6 @@ def main(argv=None) -> None:
             dec.close()
             if short:
                 print(f"  short by {short / BPS / RATE:.1f}s, padding", file=sys.stderr)
-            if short >= need + keep:
-                # The decoder emitted no bytes: do not claim music/noise aired when we padded silence.
-                rendered = {**rendered, "k": "lost", "ref": "silence", "replacement_reason": "decoder_failure"}
-                song = title_of(rendered, catalog)
-                for field in ("literary_status", "literary", "recording_title"):
-                    np.pop(field, None)
-                np.update({"k": "lost", "ref": "silence", "title": song, **rendering_fields(it, rendered)})
-                write_nowplaying(np, extra_path=also_np)
-                if cfg:
-                    push_metadata(cfg, song)
             if a.icecast and anchor_wall is not None and wall_start is not None:
                 ts_start = round(max(anchor_wall + written, wall_start - pipe_lead_s), 4)
                 ts_end = round(ts_start + (f_cut - item_cursor) / RATE, 6)

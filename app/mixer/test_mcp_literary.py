@@ -1,5 +1,6 @@
 """Radio evidence must retain its degree and regional/recording identity in MCP."""
 import copy
+import time
 import json
 from pathlib import Path
 
@@ -12,7 +13,7 @@ FIXTURE = json.loads((ROOT / "tests/fixtures/literary-reference.json").read_text
 def test_now_playing_exposes_book_evidence_without_borrowing_a_quote():
     reference = {**FIXTURE, "recording_id": "gfixture001", "revision": "a" * 64}
     feeds = {"https://patefona.com/nowplaying-eu.json": {
-        "k": "music", "title": "Example aria · [adaptation] Example Play", "ref": "gfixture001", "scope": "eu",
+        "t": time.time(), "d": 180, "k": "music", "title": "Example aria · [adaptation] Example Play", "ref": "gfixture001", "scope": "eu",
         "literary_status": "matched", "literary": reference}}
     radio = mcp_server.tool_now_playing({}, fetcher=feeds.get)["radioI"]
     assert radio["book"] == "Example Play"
@@ -66,8 +67,29 @@ def test_legacy_and_icecast_fallbacks_never_borrow_a_book_or_quote(monkeypatch):
 
 def test_unscoped_replacement_and_interstitial_cannot_supply_evidence():
     wire = {**FIXTURE, "kind": "work_heard", "recording_id": "gfixture001", "revision": "b" * 64}
-    now = {"k": "music", "ref": "gfixture001", "scope": "world", "literary_status": "matched", "literary": wire}
+    now = {"t": time.time(), "d": 180, "k": "music", "ref": "gfixture001", "scope": "world", "literary_status": "matched", "literary": wire}
     assert mcp_server._radio_literary_reference(now)["kind"] == "work_heard"
-    for patch in ({"k": "ident"}, {"k": None}, {"scope": None}, {"scope": "kids"}, {"replacement_reason": "hold"},
+    for patch in ({"t": time.time() - 191}, {"t": None}, {"t": time.time() + 60}, {"k": "ident"}, {"k": None}, {"scope": None}, {"scope": "kids"}, {"replacement_reason": "hold"},
                   {"literary": {**wire, "kind": "same_recording"}}, {"literary": {**wire, "revision": "bad"}}):
         assert mcp_server._radio_literary_reference({**now, **patch}) is None
+
+
+def test_search_uses_only_the_index_for_the_matching_pressing(tmp_path, monkeypatch):
+    store = mcp_server.STORE
+    monkeypatch.setattr(store, "ensure", lambda: None)
+    monkeypatch.setattr(store, "site_dir", tmp_path)
+    credit = {"id": "gfixture001", "file": "aria.mp3", "matrix": "B", "book": "Old Book", "scene": 7}
+    monkeypatch.setattr(store, "credits", [credit])
+    directory = tmp_path / "data/literary"
+    directory.mkdir(parents=True)
+    (directory / "index.json").write_text(json.dumps({
+        "schema_version": 1, "revision": "a" * 64,
+        "credits": {"gfixture001": ["aria.mp3", None, None, None, None, None, "B"]},
+        "records": {"gfixture001": FIXTURE["group_id"]}, "works": {FIXTURE["group_id"]: FIXTURE},
+    }))
+    search = lambda q: mcp_server.tool_search_archive({"query": q})["radioRecordings"]
+    assert search("Example Play")[0]["grade"] == "adaptation"
+    assert not search("Old Book")
+    credit["matrix"] = "C"
+    assert not search("Example Play")
+    assert search("aria")[0]["book"] is None

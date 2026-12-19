@@ -14,7 +14,7 @@ export interface LiterarySummary {
   author_ru: string; author_en: string; chapter_ru: string; chapter_en: string;
 }
 export interface LiteraryIndex {
-  schema_version: 1; revision: string; records: Record<string, string>; works: Record<string, LiterarySummary>;
+  schema_version: 1; revision: string; credits: Record<string, unknown[]>; records: Record<string, string>; works: Record<string, LiterarySummary>;
 }
 export interface LiteraryShard { schema_version: 1; revision: string; records: Record<string, unknown> }
 
@@ -72,7 +72,9 @@ export function parseLiteraryReference(value: unknown, ref: string): LiteraryRef
     try {
       const url = new URL(source.url);
       if (url.protocol !== "https:" || url.username || url.password) return;
-      sources.push({ url: url.href, title: source.title as string });
+      const link = { url: url.href, title: source.title as string };
+      if (source.kind === "primary") sources.unshift(link);
+      else sources.push(link);
     } catch { return; }
   }
   if (!sources.length) return;
@@ -87,8 +89,9 @@ export function referenceFromShard(value: unknown, ref: string, expectedRevision
 }
 
 export function parseLiteraryIndex(value: unknown): LiteraryIndex | undefined {
-  if (!object(value) || value.schema_version !== 1 || !revision(value.revision) || !object(value.records) || !object(value.works)) return;
+  if (!object(value) || value.schema_version !== 1 || !revision(value.revision) || !object(value.records) || !object(value.works) || !object(value.credits)) return;
   for (const [ref, group] of Object.entries(value.records)) {
+    if (!Array.isArray(value.credits[ref]) || value.credits[ref].length !== 7) return;
     if (!literaryShardPath(ref) || !groupId(group) || !object(value.works[String(group)])) return;
   }
   for (const [group, row] of Object.entries(value.works)) {

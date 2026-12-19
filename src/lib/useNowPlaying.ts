@@ -243,7 +243,11 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
         }
         schedule = schedule.slice(0, scheduleLimit);
         const now: NowPlaying = { title: String(data.title), artist: credit?.artist, composer: credit?.composer, licence: credit?.licence, licenceUrl: safeUrl(credit?.licence_url), sourceUrl: safeUrl(credit?.page), source: credit?.source, album: [credit?.label, credit?.catalog_no, credit?.matrix, credit?.year].filter(Boolean).join(" · "), ref, hash: typeof data.h === "string" ? data.h : undefined, scope: typeof data.scope === "string" ? data.scope : undefined, program, programme: programName(program, lang), time: typeof data.t === "number" ? hhmm(data.t, lang) : undefined, startsAt: typeof data.t === "number" ? data.t : undefined, duration: typeof data.d === "number" ? data.d : undefined, isPressing: Boolean(credit && (credit.id.startsWith("g") || credit.matrix || credit.catalog_no)) };
-        now.radioMusic = channel === "radio" && data.k === "music" && Boolean(ref) &&
+        // Allow modest clock skew, but remove evidence when the feed stalls.
+        const clock = Date.now() / 1000;
+        const liveSlot = typeof data.t === "number" && typeof data.d === "number" &&
+          Number.isFinite(data.t + data.d) && data.d > 0 && data.t <= clock + 10 && clock < data.t + data.d + 10;
+        now.radioMusic = liveSlot && channel === "radio" && data.k === "music" && Boolean(ref) &&
           !data.replacement_reason && (data.scope === "world" || data.scope === "eu");
         if (channel === "radio" && !data.k) now.grade = "unknown";
         if (channel === "radio" && data.k === "music" && ref && !data.replacement_reason) {
@@ -252,7 +256,7 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           const reference = now.radioMusic && data.literary_status === "matched" ? parseLiteraryReference(data.literary, ref) : undefined;
           now.literaryStatus = reference ? "matched" : data.literary_status === "matched" ? "invalid"
             : typeof data.literary_status === "string" ? data.literary_status : "unreviewed";
-          if (typeof data.recording_title === "string" && data.recording_title.trim()) now.title = data.recording_title;
+          if (now.radioMusic && typeof data.recording_title === "string" && data.recording_title.trim()) now.title = data.recording_title;
           if (reference) {
             now.literary = reference;
             now.book = literaryText(reference.book, lang);

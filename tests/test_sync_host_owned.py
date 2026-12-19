@@ -16,7 +16,7 @@ def test_data_only_sync_preserves_host_catalog_and_schedule(tmp_path, prune):
     original = Path(__file__).resolve().parents[1] / "app/deploy/sync.sh"
     script = tmp_path / "app/deploy/sync.sh"
     script.parent.mkdir(parents=True)
-    script.write_text(original.read_text().replace("LOCK=/tmp/patefona-sync.lock", 'LOCK="$APP/sync.lock"'))
+    script.write_text(original.read_text())
     # A slash before the colon makes this a local rsync pathname.
     source = tmp_path / "app/site"
     target = tmp_path / "local:/srv/patefona/site"
@@ -34,7 +34,7 @@ def test_data_only_sync_preserves_host_catalog_and_schedule(tmp_path, prune):
     wrapper.write_text('#!/bin/sh\nexec "$REAL_RSYNC" --itemize-changes "$@"\n')
     wrapper.chmod(0o700)
     env = dict(os.environ, PATH=f"{tmp_path}:{os.environ['PATH']}", REAL_RSYNC=rsync,
-               RSYNC_RSH="false", PATEFONA_SSH=str(tmp_path / "local"))
+               RSYNC_RSH="false", PATEFONA_SSH=str(tmp_path / "local"), PATEFONA_SYNC_LOCK=str(tmp_path / "sync.lock"))
     args = ["bash", str(script), "--dry-run", "--site-only", "--data-only-site"]
     if prune:
         args.append("--prune-site")

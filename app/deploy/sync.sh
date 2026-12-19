@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-command redeploy of the Patefona station to the VPS: site + radio schedule/catalog/library + AI mixer code, then restart playout.
-#   app/deploy/sync.sh [--no-restart] [--dry-run] [--data-only-site] [--site-only] [--prune-site]
+#   app/deploy/sync.sh [--no-restart] [--dry-run] [--data-only-site] [--site-only] [--prune-site] [--allow-icecast-restart]
 # --data-only-site ships the repo-tracked site/data + site/jingles files additively (no --delete), e.g. while a UI
 # change is still in progress locally. --site-only ships the page code and the same data files but skips radio.
 # --prune-site is the only way to delete anything under site/; it still excludes the host-owned set below.
@@ -11,19 +11,26 @@
 # Ships no credentials: the Icecast passwords are generated on the host (/srv/patefona/secrets, 0600) and the
 # mixer's API keys live only in /srv/patefona/mixer-secrets/mixer.env (0600, created on the host).
 # A lock dir (/tmp/patefona-sync.lock) stops two syncs from running at once.
+# Every run prints a deploy receipt (one JSON line: UTC time, git SHA + dirty flag, flags, services that will be restarted,
+# whether Icecast will be). A real run appends it to app/.deploy-receipts/deploys.jsonl (git-ignored; PATEFONA_RECEIPT_LOG
+# overrides) and to /srv/patefona/receipts/deploys.jsonl on the host over the same ssh target. --dry-run only prints it.
+# Restarting Icecast (icecast.xml.template or icecast_entry.py changed) drops every listener: a real run needs
+# --allow-icecast-restart, or a typed "yes" on a terminal, and otherwise aborts before anything is changed.
 # First-time bootstrap (dirs, edge fragment patefona.caddy, DNS) is a separate, recorded step.
 set -euo pipefail
 APP="$(cd "$(dirname "$0")/.." && pwd)"
 HOST="${PATEFONA_SSH:?set PATEFONA_SSH to the SSH target for the radio host}"
 DEST=/srv/patefona
-RESTART=1; DRY=(); SITE_UI=1; SITE_ONLY=0; PRUNE_SITE=0
+RESTART=1; DRY=(); SITE_UI=1; SITE_ONLY=0; PRUNE_SITE=0; NOREST=0; ALLOW_ICECAST=0
+FLAGS=("$@")
 for a in "$@"; do case "$a" in
-  --no-restart) RESTART=0 ;;
+  --no-restart) RESTART=0; NOREST=1 ;;
+  --allow-icecast-restart) ALLOW_ICECAST=1 ;;
   --dry-run) DRY=(--dry-run); RESTART=0 ;;
   --data-only-site) SITE_UI=0 ;;
   --site-only) SITE_ONLY=1 ;;
   --prune-site) PRUNE_SITE=1 ;;
-  *) echo "usage: $0 [--no-restart] [--dry-run] [--data-only-site] [--site-only] [--prune-site]" >&2; exit 2 ;;
+  *) echo "usage: $0 [--no-restart] [--dry-run] [--data-only-site] [--site-only] [--prune-site] [--allow-icecast-restart]" >&2; exit 2 ;;
 esac; done
 # Host-owned site/data: generated on the host or restored from backups; --delete must never touch them.
 # /idents/ is a dev symlink into the private tree and the host keeps its own ident films — never replace it.
@@ -54,7 +61,7 @@ if ! rsync --chmod=D755,F644 --version >/dev/null 2>&1; then
   R=("$RSYNC_BIN" "${R[@]:1}"); P=("$RSYNC_BIN" "${P[@]:1}")
 fi
 
-LOCK=/tmp/patefona-sync.lock
+LOCK="${PATEFONA_SYNC_LOCK:-/tmp/patefona-sync.lock}"
 # the lock is a symlink whose target is the owner pid (ln -s is atomic)
 if ! ln -s "$$" "$LOCK" 2>/dev/null; then
   pid=$(readlink "$LOCK" 2>/dev/null || true)
@@ -71,6 +78,58 @@ KEY='sk-or-[a-z0-9]+-[A-Za-z0-9]{32,}'
 if grep -rIlE "$KEY|MIXER_LLM_API_KEY" "$APP/site" "$APP/radio/station.json" "$APP/radio/playout.py" "$APP/radio/data/catalog.json" >/dev/null 2>&1 \
    || grep -rIlE "$KEY" "$APP/mixer" "$APP/prompts" "$APP/deploy" >/dev/null 2>&1; then
   echo "refusing: key-looking string in the shipped tree" >&2; exit 1
+fi
+
+# --- plan and receipt: decided and recorded before anything on the host is touched ---
+jstr() { local s=${1//\\/\\\\}; s=${s//\"/\\\"}; s=${s//$'\n'/\\n}; s=${s//$'\t'/\\t}; printf '"%s"' "$s"; }
+jarr() { local o="" i; for i in "$@"; do o+="${o:+,}$(jstr "$i")"; done; printf '[%s]' "$o"; }
+if SHA=$(git -C "$APP" rev-parse HEAD 2>/dev/null); then
+  DIRTY=false
+  if [ -n "$(git -C "$APP" status --porcelain -- "$APP" 2>/dev/null)" ]; then DIRTY=true; fi
+else SHA=unknown; DIRTY=true; fi
+# what the full sync will report as changed, from rsync's own dry run (same arguments as the real itemized calls below)
+PLAN=""
+if [ "$SITE_ONLY" = 0 ]; then
+  PLAN=$("${P[@]}" --dry-run -i "$APP/radio/station.json" "$APP/radio/playout.py" "$APP/radio/aircheck.py" "$APP/radio/icecast.xml.template" "$HOST:$DEST/radio/")
+  PLAN+=$'\n'$("${R[@]}" --dry-run -i --exclude patefona.caddy --exclude mixer.env --exclude 'sync.sh.*' "$APP/deploy/" "$HOST:$DEST/deploy/")
+fi
+ICECAST=0; WEB=0
+if printf '%s\n' "$PLAN" | grep -qE '^[<>c].* (icecast\.xml\.template|icecast_entry\.py)$'; then ICECAST=1; fi
+if printf '%s\n' "$PLAN" | grep -qE '^[<>c].* nginx\.conf$'; then WEB=1; fi
+SVC=(); UP=()
+if [ "$SITE_ONLY" = 1 ]; then UP=(web scheduler)
+else
+  UP=(icecast web playout playout-world playout-kids aircheck scheduler)
+  [ "$WEB" = 0 ] || SVC+=(web)
+  [ "$ICECAST" = 0 ] || SVC+=(icecast)
+  if [ "$NOREST" = 0 ] || [ "$ICECAST" = 1 ]; then   # an Icecast restart forces the encoders to restart, as below
+    SVC+=(playout playout-world playout-kids aircheck)
+    # mixer: restarted only when its env file exists on the host (checked read-only; assumed in a dry run)
+    if [ "${#DRY[@]}" -gt 0 ] || ssh "$HOST" "test -s $DEST/mixer-secrets/mixer.env"; then SVC+=(mixer); UP+=(mixer); fi
+  fi
+fi
+if [ "$ICECAST" = 1 ]; then
+  echo "!!! WARNING: Icecast WILL BE RESTARTED - ALL LISTENER CONNECTIONS WILL DROP (icecast.xml.template or icecast_entry.py changed) !!!" >&2
+  if [ "${#DRY[@]}" -gt 0 ]; then :   # a dry run changes nothing; the receipt below records icecast_restart=true
+  elif [ "$ALLOW_ICECAST" = 1 ]; then echo "--allow-icecast-restart given: continuing" >&2
+  elif [ -t 0 ]; then
+    read -r -p "Type 'yes' to restart Icecast and drop every listener: " ANS || ANS=""
+    if [ "$ANS" = yes ]; then ALLOW_ICECAST=1; else echo "aborted: Icecast restart not confirmed, nothing was changed" >&2; exit 1; fi
+  else echo "refusing: Icecast restart needs --allow-icecast-restart (or a terminal to confirm); nothing was changed" >&2; exit 1; fi
+fi
+IS_DRY=false; [ "${#DRY[@]}" -eq 0 ] || IS_DRY=true
+IS_ICE=false; [ "$ICECAST" = 0 ] || IS_ICE=true
+IS_OK=false; if [ "$ICECAST" = 1 ] && [ "$ALLOW_ICECAST" = 1 ]; then IS_OK=true; fi
+RECEIPT=$(printf '{"ts":%s,"event":"deploy","dry_run":%s,"sha":%s,"dirty":%s,"operator":%s,"host":%s,"flags":%s,"services_restarted":%s,"icecast_restart":%s,"icecast_restart_approved":%s,"compose_up":%s}' \
+  "$(jstr "$(date -u +%Y-%m-%dT%H:%M:%SZ)")" "$IS_DRY" "$(jstr "$SHA")" "$DIRTY" \
+  "$(jstr "$(id -un 2>/dev/null || echo unknown)")" "$(jstr "$HOST")" "$(jarr ${FLAGS[@]+"${FLAGS[@]}"})" "$(jarr ${SVC[@]+"${SVC[@]}"})" \
+  "$IS_ICE" "$IS_OK" "$(jarr ${UP[@]+"${UP[@]}"})")
+echo "deploy receipt: $RECEIPT"
+if [ "${#DRY[@]}" -eq 0 ]; then
+  RLOG="${PATEFONA_RECEIPT_LOG:-$APP/.deploy-receipts/deploys.jsonl}"
+  { mkdir -p "$(dirname "$RLOG")" && printf '%s\n' "$RECEIPT" >> "$RLOG"; } || echo "warning: could not write local receipt $RLOG" >&2
+  printf '%s\n' "$RECEIPT" | ssh "$HOST" "mkdir -p $DEST/receipts && cat >> $DEST/receipts/deploys.jsonl" \
+    || echo "warning: could not upload the receipt to $HOST:$DEST/receipts/deploys.jsonl (local copy: $RLOG)" >&2
 fi
 
 # the scheduler appends schedule days on the host: keep it from writing while the local build lands
@@ -136,7 +195,9 @@ if [ "${#DRY[@]}" -gt 0 ]; then echo "dry run: nothing started or restarted"; ex
 ssh "$HOST" "mkdir -p $DEST/archive && cd $DEST/deploy && docker compose up -d --build icecast web && docker compose up -d playout playout-world playout-kids aircheck scheduler"
 if printf '%s\n' "$CHANGED" | grep -qE '^[<>c].* nginx\.conf$'; then ssh "$HOST" "cd $DEST/deploy && docker compose restart web"; fi
 if printf '%s\n' "$CHANGED" | grep -qE '^[<>c].* (icecast\.xml\.template|icecast_entry\.py)$'; then
-  ssh "$HOST" "cd $DEST/deploy && docker compose restart icecast"; RESTART=1   # the encoder lost its server
+  if [ "$ALLOW_ICECAST" = 1 ]; then
+    ssh "$HOST" "cd $DEST/deploy && docker compose restart icecast"; RESTART=1   # the encoder lost its server
+  else echo "refusing to restart Icecast: it was not approved when the plan was made (files changed during the run); restart it by hand" >&2; fi
 fi
 if [ "$RESTART" = 1 ]; then ssh "$HOST" "cd $DEST/deploy && docker compose restart playout playout-world playout-kids aircheck"; fi
 # (scheduler: stopped for the sync, started again by the `up -d` above)

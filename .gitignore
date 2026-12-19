@@ -43,3 +43,5 @@ test-results/
 artifacts/
 # Optional, checksum-pinned runtime data for standalone internet radios.
 /app/deploy/anyascii-*.whl
+# Local deploy receipts written by app/deploy/sync.sh (one JSON line per real run).
+/app/.deploy-receipts/

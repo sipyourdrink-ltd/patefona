@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reviewed_on": "2026-12-19",
   "review_status": "approved",
-  "scope": "Five exact recording identities, corrected at the catalogue boundary; importer preimages remain evidence. No audio, timing, region expansion or re-admission. Two Adrian Schubert records require rights review; all five remain in the original literary coverage baseline.",
+  "scope": "Retains the five released corrections and adds exact source-backed recording credits. Radio audio descriptions come from the chosen recording; original public YouTube scene prose is preserved. No audio or schedule changes; the Templeton paraphrase requires a separate rights review.",
   "corrections": [
     {
       "id": "g6432a5a471",
@@ -335,6 +335,945 @@
         "catalog_no": "82076",
         "matrix": "3173-B-2-10",
         "performer": "La Sonnambula"
+      }
+    },
+    {
+      "id": "gbbb273e5f2",
+      "mode": "metadata",
+      "reason": "The exact Grey Gull 2101(b) label credits F. E. Bigelow. The Phillips Library identifies Our Director as Frederick Ellsworth Bigelow’s composition and records his death in 1929; the imported Sousa attribution is wrong.",
+      "sources": [
+        {
+          "url": "https://archive.org/download/78_our-director_grey-gull-military-band-john-philip-sousa_gbia0168335b/78_our-director_grey-gull-military-band-john-philip-sousa_gbia0168335b_itemimage.jpg",
+          "claim": "Visually inspected exact label: Our Director, F. E. Bigelow, Grey Gull Military Band, 2101(b), 41941."
+        },
+        {
+          "url": "https://pem.as.atlas-sys.com/repositories/2/resources/123",
+          "claim": "Peabody Essex Museum, Frederick Ellsworth Bigelow Papers: Our Director was published in 1895; Bigelow died 11 May 1929."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/gbbb273e5f2.mp3",
+          "page": "https://archive.org/details/78_our-director_grey-gull-military-band-john-philip-sousa_gbia0168335b",
+          "title": "Grey Gull Military Band - Our Director (1923).mp3",
+          "work_year": 1923,
+          "artist": "Grey Gull Military Band",
+          "catalog_no": "2101 (b)",
+          "matrix": "41941-2D-2"
+        },
+        "before": {
+          "writers": "John Philip Sousa",
+          "credit": "John Philip Sousa",
+          "max_writer_died": 1932,
+          "licence_basis": "PD: published 1923 <= 1925; composition: writers John Philip Sousa d.1932"
+        },
+        "after": {
+          "writers": "Frederick Ellsworth Bigelow",
+          "credit": "Frederick Ellsworth Bigelow",
+          "max_writer_died": 1929,
+          "licence_basis": "PD: published 1923 <= 1925; composition: writers Frederick Ellsworth Bigelow d.1929"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "gbbb273e5f2",
+          "ia": "78_our-director_grey-gull-military-band-john-philip-sousa_gbia0168335b",
+          "src": "library78/gbbb273e5f2.mp3",
+          "page": "https://archive.org/details/78_our-director_grey-gull-military-band-john-philip-sousa_gbia0168335b",
+          "sha1": "2a99bfb712f3102b2914b5c6ff2bfdb843da5d97",
+          "size": 5701172,
+          "year": 1923,
+          "performer": "Grey Gull Military Band"
+        },
+        "before": {
+          "writers": "John Philip Sousa",
+          "writers_credit": "John Philip Sousa",
+          "composition_basis": "writers John Philip Sousa d.1932",
+          "licence_basis": "PD: published 1923 <= 1925; composition: writers John Philip Sousa d.1932"
+        },
+        "after": {
+          "writers": "Frederick Ellsworth Bigelow",
+          "writers_credit": "Frederick Ellsworth Bigelow",
+          "composition_basis": "writers Frederick Ellsworth Bigelow d.1929",
+          "licence_basis": "PD: published 1923 <= 1925; composition: writers Frederick Ellsworth Bigelow d.1929"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g7f32a6255a",
+      "mode": "metadata",
+      "reason": "The imported SHA1 and byte count identify only the My Old Kentucky Home audio side. The combined album heading also names the other side. Preserve the unresolved matrix discrepancy.",
+      "sources": [
+        {
+          "url": "https://archive.org/metadata/78_farmers-quadrille-turkey-in-the-straw_the-sundowners-band-stephen-foster_gbia0025260",
+          "claim": "01 - My Old Kentucky Home - The Sundowners Band.mp3 has SHA1 09c790577c4ed2f82bb782987e5bf9ec6e261a61 and 5307904 bytes; the Farmer’s Quadrille file has a different checksum and size."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g7f32a6255a.mp3",
+          "page": "https://archive.org/details/78_farmers-quadrille-turkey-in-the-straw_the-sundowners-band-stephen-foster_gbia0025260",
+          "work_year": 1955,
+          "artist": "The Sundowners Band",
+          "catalog_no": "7153-A",
+          "matrix": "WC-7153-B"
+        },
+        "before": {
+          "music": "My Old Kentucky Home; Farmer's Quadrille (Turkey in the Straw)",
+          "title": "The Sundowners Band - My Old Kentucky Home; Farmer's Quadrille (Turkey in the Straw) (1955).mp3"
+        },
+        "after": {
+          "music": "My Old Kentucky Home",
+          "title": "The Sundowners Band - My Old Kentucky Home (1955).mp3"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g7f32a6255a",
+          "ia": "78_farmers-quadrille-turkey-in-the-straw_the-sundowners-band-stephen-foster_gbia0025260",
+          "src": "library78/g7f32a6255a.mp3",
+          "page": "https://archive.org/details/78_farmers-quadrille-turkey-in-the-straw_the-sundowners-band-stephen-foster_gbia0025260",
+          "sha1": "09c790577c4ed2f82bb782987e5bf9ec6e261a61",
+          "size": 5307904,
+          "year": 1955,
+          "performer": "The Sundowners Band"
+        },
+        "before": {
+          "title": "My Old Kentucky Home; Farmer's Quadrille (Turkey in the Straw) (1955)",
+          "work_title": "My Old Kentucky Home; Farmer's Quadrille (Turkey in the Straw)"
+        },
+        "after": {
+          "title": "My Old Kentucky Home (1955)",
+          "work_title": "My Old Kentucky Home"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g4053cb1d67",
+      "mode": "rights_review",
+      "reason": "The label names Alec Templeton as the sole performer and describes an imagined Gilbert and Sullivan opera treatment. That phrase is not a second performer. The existing Sullivan-only rights calculation does not verify the later paraphrase; keep this exact side out of rotation pending an arrangement-rights review.",
+      "sources": [
+        {
+          "url": "https://archive.org/download/78_the-lost-chord_alec-templeton-gilbert-and-sullivan-opera-sir-arthur-sullivan_gbia8000916a/78_the-lost-chord_alec-templeton-gilbert-and-sullivan-opera-sir-arthur-sullivan_gbia8000916a_itemimage.jpg",
+          "claim": "Visually inspected exact 1008 A / GM-415 label distinguishes Alec Templeton from a hypothetical Gilbert and Sullivan opera treatment."
+        },
+        {
+          "url": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570595451",
+          "claim": "Oxford American National Biography identifies Templeton and his death on 28 March 1963. No claim of a cleared licence for this paraphrase is made."
+        },
+        {
+          "url": "https://eur-lex.europa.eu/eli/dir/2006/116/oj/eng",
+          "claim": "Article 1 distinguishes authors’ rights from the age of a recording; the catalogue must not treat an unreviewed later contribution as cleared by Sullivan’s death alone."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g4053cb1d67.mp3",
+          "page": "https://archive.org/details/78_the-lost-chord_alec-templeton-gilbert-and-sullivan-opera-sir-arthur-sullivan_gbia8000916a",
+          "work_year": 1936,
+          "catalog_no": "1008 A",
+          "matrix": "GM415"
+        },
+        "before": {
+          "artist": "ALEC TEMPLETON; Gilbert and Sullivan Opera",
+          "title": "ALEC TEMPLETON; Gilbert and Sullivan Opera - THE LOST CHORD (1936).mp3",
+          "licence": "Public domain",
+          "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "licence_basis": "EU-PD recording: published 1936 <= 1962; composition: writers Arthur Sullivan d.1900",
+          "rights_scope": "eu"
+        },
+        "after": {
+          "artist": "ALEC TEMPLETON",
+          "title": "ALEC TEMPLETON - THE LOST CHORD (1936).mp3",
+          "licence": "Review required",
+          "licence_url": "",
+          "licence_basis": "Review required: the label includes a later operatic paraphrase; Sullivan’s death in 1900 alone does not verify that material.",
+          "rights_scope": "review"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g4053cb1d67",
+          "ia": "78_the-lost-chord_alec-templeton-gilbert-and-sullivan-opera-sir-arthur-sullivan_gbia8000916a",
+          "src": "library78/g4053cb1d67.mp3",
+          "page": "https://archive.org/details/78_the-lost-chord_alec-templeton-gilbert-and-sullivan-opera-sir-arthur-sullivan_gbia8000916a",
+          "sha1": "dad8b3dabd3de3110ae151ca0414a268720ab11e",
+          "size": 3499615,
+          "year": 1936
+        },
+        "before": {
+          "performer": "ALEC TEMPLETON; Gilbert and Sullivan Opera",
+          "licence": "Public domain",
+          "licence_basis": "EU-PD recording: published 1936 <= 1962; composition: writers Arthur Sullivan d.1900",
+          "rights_scope": "eu",
+          "composition_basis": "writers Arthur Sullivan d.1900"
+        },
+        "after": {
+          "performer": "ALEC TEMPLETON",
+          "licence": "Review required",
+          "licence_basis": "Review required: the label includes a later operatic paraphrase; Sullivan’s death in 1900 alone does not verify that material.",
+          "rights_scope": "review",
+          "composition_basis": "Review required: the label includes a later operatic paraphrase; Sullivan’s death in 1900 alone does not verify that material."
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "cb2040a0ccc",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. Description explicitly identifies the chorus and orchestra and the recording year 1915; 1833 is the anthem’s composition year.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Bozhe,_tsarya_khrani!.ogg",
+          "claim": "Description explicitly identifies the chorus and orchestra and the recording year 1915; 1833 is the anthem’s composition year."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cb2040a0ccc.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Bozhe,_tsarya_khrani!.ogg",
+          "title": "Bozhe, tsarya khrani!.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Alexei Lvov &amp; Vasily Zhukovsky",
+          "work_year": 1833
+        },
+        "after": {
+          "music": "God Save the Tsar!",
+          "artist": "Chorus and orchestra of the St Petersburg Philharmonic Society",
+          "work_year": 1915
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c6578d3e4cd",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. Detailed source card identifies Rosa Ponselle, Columbia 7340 / 49571, first recorded 9 January 1919; the public book scene selected a different Callas video.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:CC0-CH_-_Rosa_Ponselle,_soprano_with_orchestra_-_Madama_Butterfly_-_Un_bel_di_vedremo_-_Giacomo_Puccini_-_Columbia-7340-49571.flac",
+          "claim": "Detailed source card identifies Rosa Ponselle, Columbia 7340 / 49571, first recorded 9 January 1919; the public book scene selected a different Callas video."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c6578d3e4cd.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:CC0-CH_-_Rosa_Ponselle,_soprano_with_orchestra_-_Madama_Butterfly_-_Un_bel_di_vedremo_-_Giacomo_Puccini_-_Columbia-7340-49571.flac",
+          "title": "CC0-CH - Rosa Ponselle, soprano with orchestra - Madama Butterfly - Un bel di vedremo - Giacomo Puccini - Columbia-7340-49571.flac"
+        },
+        "before": {
+          "music": null,
+          "artist": "",
+          "work_year": 1954
+        },
+        "after": {
+          "music": "Giacomo Puccini — Madama Butterfly: Un bel dì vedremo",
+          "artist": "Rosa Ponselle (soprano), with orchestra",
+          "work_year": 1919
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c77c8cfe3f4",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The file identifies the work and Musopen as its source. No orchestra, conductor or performance date is established.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg",
+          "claim": "The file identifies the work and Musopen as its source. No orchestra, conductor or performance date is established."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c77c8cfe3f4.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Carmen_-_Prelude_to_Act_1.ogg",
+          "title": "Carmen - Prelude to Act 1.ogg",
+          "work_year": null
+        },
+        "before": {
+          "music": null,
+          "artist": "Musopen"
+        },
+        "after": {
+          "music": "Georges Bizet — Carmen: Prelude to Act I",
+          "artist": "Performer not identified; source: Musopen"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c0823b93c55",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The exact file description identifies the Caruso–Journet duet, Victor matrix C-8555, recorded 16 January 1910; it is not Chaliapin’s performance.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Caruso,_Journet,_Charles_Gounod%27s_Faust,_%27O_merveille!_..._A_moi_les_plaisirs%27.ogg",
+          "claim": "The exact file description identifies the Caruso–Journet duet, Victor matrix C-8555, recorded 16 January 1910; it is not Chaliapin’s performance."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c0823b93c55.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Caruso,_Journet,_Charles_Gounod%27s_Faust,_%27O_merveille!_..._A_moi_les_plaisirs%27.ogg",
+          "title": "Caruso, Journet, Charles Gounod's Faust, 'O merveille! ... A moi les plaisirs'.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Singers:\n\nEnrico Caruso (1873–1921), tenor\nMarcel Journet (1867–1933), bass\nFrieda Hempel (vocalist: soprano vocal)\nMaria Duchêne (vocalist: contralto)\nAndrés de Segurola (vocalist: bass vocal)\nLéon R",
+          "work_year": null
+        },
+        "after": {
+          "music": "Charles Gounod — Faust: O merveille! … À moi les plaisirs",
+          "artist": "Enrico Caruso (tenor); Marcel Journet (bass)",
+          "work_year": 1910
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c3f3ddc2e66",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The file describes Alun Jones’s track from the 1990 album Bas / Bass, not Marian Anderson’s performance.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Deep_River_-_Alun_Jones.ogg",
+          "claim": "The file describes Alun Jones’s track from the 1990 album Bas / Bass, not Marian Anderson’s performance."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c3f3ddc2e66.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Deep_River_-_Alun_Jones.ogg",
+          "title": "Deep River - Alun Jones.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "",
+          "work_year": null
+        },
+        "after": {
+          "music": "Deep River",
+          "artist": "Alun Jones",
+          "work_year": 1990
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cc2d028ab15",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The source credit explicitly identifies a user-created MuseScore file; it is not Wendy Carlos’s film recording. No recording year is inferred from upload metadata.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:H._Purcell_-_March_from_Music_for_the_funeral_of_Queen_Mary.oga",
+          "claim": "The source credit explicitly identifies a user-created MuseScore file; it is not Wendy Carlos’s film recording. No recording year is inferred from upload metadata."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cc2d028ab15.oga",
+          "page": "https://commons.wikimedia.org/wiki/File:H._Purcell_-_March_from_Music_for_the_funeral_of_Queen_Mary.oga",
+          "title": "H. Purcell - March from Music for the funeral of Queen Mary.oga",
+          "work_year": null
+        },
+        "before": {
+          "music": null,
+          "artist": "Creator Henry PurcellUploader Erinaceus"
+        },
+        "after": {
+          "music": "Henry Purcell — March from Music for the Funeral of Queen Mary (MuseScore rendering)",
+          "artist": "Erinaceus (MuseScore rendering)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cc173ee3282",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The file title and description identify Markevitch, Orchestre Lamoureux, 1962.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Hector_Berlioz_-_Symphonie_fantastique,_op._14_-_4._Marche_au_supplice_(Igor_Markevitch,_Orchestre_Lamoureux,_1962).ogg",
+          "claim": "The file title and description identify Markevitch, Orchestre Lamoureux, 1962."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cc173ee3282.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Hector_Berlioz_-_Symphonie_fantastique,_op._14_-_4._Marche_au_supplice_(Igor_Markevitch,_Orchestre_Lamoureux,_1962).ogg",
+          "title": "Hector Berlioz - Symphonie fantastique, op. 14 - 4. Marche au supplice (Igor Markevitch, Orchestre Lamoureux, 1962).ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Igor Markevitch, Orchestre Lamoureux",
+          "work_year": null
+        },
+        "after": {
+          "music": "Hector Berlioz — Symphonie fantastique: Marche au supplice",
+          "artist": "Igor Markevitch; Orchestre Lamoureux",
+          "work_year": 1962
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c86e69fca59",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The full Commons file page identifies Galeffi and ICBSA IT-DDS0000041586000100, dated only 1900–1950; the unrelated Battistini year 1907 is removed.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:ICBSA_Verdi_-_Un_ballo_in_maschera,_Eri_tu.ogg",
+          "claim": "The full Commons file page identifies Galeffi and ICBSA IT-DDS0000041586000100, dated only 1900–1950; the unrelated Battistini year 1907 is removed."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c86e69fca59.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:ICBSA_Verdi_-_Un_ballo_in_maschera,_Eri_tu.ogg",
+          "title": "ICBSA Verdi - Un ballo in maschera, Eri tu.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "",
+          "work_year": 1907
+        },
+        "after": {
+          "music": "Giuseppe Verdi — Un ballo in maschera: Eri tu",
+          "artist": "Carlo Galeffi",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c7bb9726a6f",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The actual digital orchestral arrangement is credited to Jerry Engelbach, 2003; 1871 is not its recording year.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Internationale_orchestral_arrangement.ogg",
+          "claim": "The actual digital orchestral arrangement is credited to Jerry Engelbach, 2003; 1871 is not its recording year."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c7bb9726a6f.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Internationale_orchestral_arrangement.ogg",
+          "title": "Internationale orchestral arrangement.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Arrangement by Jerry Engelbach (US, 2003), based on the music by Pierre Degeyter (France, 1888)",
+          "work_year": 1871
+        },
+        "after": {
+          "music": "The Internationale (orchestral arrangement)",
+          "artist": "Jerry Engelbach (arrangement)",
+          "work_year": 2003
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c9005fcdfe5",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The source identifies an instrumental version and unknown performer, approximately 2000s–2010s; no precise year is invented.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Kol_Slaven(Instrumental).ogg",
+          "claim": "The source identifies an instrumental version and unknown performer, approximately 2000s–2010s; no precise year is invented."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c9005fcdfe5.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Kol_Slaven(Instrumental).ogg",
+          "title": "Kol Slaven(Instrumental).ogg",
+          "work_year": null
+        },
+        "before": {
+          "music": null,
+          "artist": "Unknown authorUnknown author"
+        },
+        "after": {
+          "music": "Dmitry Bortniansky — Kol slaven (instrumental version)",
+          "artist": "Performer not identified"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cf829c92dac",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The source describes a modern educational recording of the chorus, names its actual contributors, and dates creation to 1 October 2008.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:La_Cucaracha.ogg",
+          "claim": "The source describes a modern educational recording of the chorus, names its actual contributors, and dates creation to 1 October 2008."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cf829c92dac.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:La_Cucaracha.ogg",
+          "title": "La Cucaracha.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Kenmayer (mix), Sean Buss (Guitar), Elisa (vocals) created as a supplement to the Educational Options Spanish course (edoptions.com).",
+          "work_year": 1850
+        },
+        "after": {
+          "music": "La Cucaracha (vocal and guitar version)",
+          "artist": "Elisa (vocals); Sean Buss (guitar); Kenmayer (mix)",
+          "work_year": 2008
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "ca8791d69b4",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The exact file describes Caruso singing the aria, approximately 1908. Verdi and Piave are authors, not the recorded singer; 1850 is not a performance year.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:La_Donna_E_Mobile_Rigoletto.ogg",
+          "claim": "The exact file describes Caruso singing the aria, approximately 1908. Verdi and Piave are authors, not the recorded singer; 1850 is not a performance year."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ca8791d69b4.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:La_Donna_E_Mobile_Rigoletto.ogg",
+          "title": "La Donna E Mobile Rigoletto.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Giuseppe Verdi &amp; Francesco Maria Piave",
+          "work_year": 1850
+        },
+        "after": {
+          "music": "Giuseppe Verdi — Rigoletto: La donna è mobile (c.1908 recording)",
+          "artist": "Enrico Caruso",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c72aa66154c",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The source explicitly describes a self-produced sampled-piano synthesizer file. Its 2014 original upload date is not promoted to a recording date; it is not Chaplin’s soundtrack.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:L%C3%A9o_Daniderff_(1878%E2%80%941943)_-_Je_cherche_apr%C3%A8s_Titine_(pianoforte).ogg",
+          "claim": "The source explicitly describes a self-produced sampled-piano synthesizer file. Its 2014 original upload date is not promoted to a recording date; it is not Chaplin’s soundtrack."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c72aa66154c.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:L%C3%A9o_Daniderff_(1878%E2%80%941943)_-_Je_cherche_apr%C3%A8s_Titine_(pianoforte).ogg",
+          "title": "Léo Daniderff (1878—1943) - Je cherche après Titine (pianoforte).ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Pracchia-78 at Italian Wikipedia",
+          "work_year": 1917
+        },
+        "after": {
+          "music": "Léo Daniderff — Je cherche après Titine (synthesizer rendering)",
+          "artist": "Pracchia-78 (synthesizer rendering)",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c9e8766f86c",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The source describes a synthesizer performance using the Titanic sound bank; it is not a Peter Dawson vocal recording.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Oh_my_darling,_Clementine_(pianoforte).ogg",
+          "claim": "The source describes a synthesizer performance using the Titanic sound bank; it is not a Peter Dawson vocal recording."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c9e8766f86c.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Oh_my_darling,_Clementine_(pianoforte).ogg",
+          "title": "Oh my darling, Clementine (pianoforte).ogg",
+          "work_year": null
+        },
+        "before": {
+          "music": null,
+          "artist": "Pracchia-78"
+        },
+        "after": {
+          "music": "Oh My Darling, Clementine (synthesizer rendering)",
+          "artist": "Pracchia-78 (synthesizer rendering)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c25660a993a",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The source names Karl Muck and the Berlin State Opera Orchestra and dates the recording October 1928.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Parsifal_Act_III-_Prelude.ogg",
+          "claim": "The source names Karl Muck and the Berlin State Opera Orchestra and dates the recording October 1928."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c25660a993a.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Parsifal_Act_III-_Prelude.ogg",
+          "title": "Parsifal Act III- Prelude.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Karl Muck, Berlin State Opera Orchestra",
+          "work_year": null
+        },
+        "after": {
+          "music": "Richard Wagner — Parsifal: Prelude to Act III",
+          "artist": "Karl Muck; Berlin State Opera Orchestra",
+          "work_year": 1928
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cff50cd7329",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The exact file is Pirogov’s Dostig ya vysshey vlasti, 1949; it is a different aria and recording from the Chaliapin clock-scene video chosen in the public book catalogue.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Pirogov_AS_-_Boris_Godunov_-_Dostig_ya_vysshey_vlasti_-_1949.ogg",
+          "claim": "The exact file is Pirogov’s Dostig ya vysshey vlasti, 1949; it is a different aria and recording from the Chaliapin clock-scene video chosen in the public book catalogue."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cff50cd7329.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Pirogov_AS_-_Boris_Godunov_-_Dostig_ya_vysshey_vlasti_-_1949.ogg",
+          "title": "Pirogov AS - Boris Godunov - Dostig ya vysshey vlasti - 1949.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Файлы третьих лиц",
+          "work_year": 1928
+        },
+        "after": {
+          "music": "Modest Mussorgsky — Boris Godunov: Dostig ya vysshey vlasti",
+          "artist": "Alexander Pirogov",
+          "work_year": 1949
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c855644d6f9",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The description identifies Alexander Pirogov and says no later than 1954. The uploader name is not the performer and no exact year is asserted.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Pirogov_AS_-_Iz-za_ostrova_na_strezhen.ogg",
+          "claim": "The description identifies Alexander Pirogov and says no later than 1954. The uploader name is not the performer and no exact year is asserted."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c855644d6f9.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Pirogov_AS_-_Iz-za_ostrova_na_strezhen.ogg",
+          "title": "Pirogov AS - Iz-za ostrova na strezhen.ogg",
+          "work_year": null
+        },
+        "before": {
+          "music": null,
+          "artist": "Посетитель музея"
+        },
+        "after": {
+          "music": "Stenka Razin: Iz-za ostrova na strezhen",
+          "artist": "Alexander Pirogov"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c465fd35511",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The file identifies American Symphony Orchestra, Edison 80638-R, matrix 7846-B-1-6, December 1921. Wagner is not the recorded performer.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_Ride_of_the_Valkyries.ogg",
+          "claim": "The file identifies American Symphony Orchestra, Edison 80638-R, matrix 7846-B-1-6, December 1921. Wagner is not the recorded performer."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c465fd35511.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_Ride_of_the_Valkyries.ogg",
+          "title": "Richard Wagner - Ride of the Valkyries.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Richard Wagner (1813–1883)",
+          "work_year": 1851
+        },
+        "after": {
+          "music": "Richard Wagner — Ride of the Valkyries",
+          "artist": "American Symphony Orchestra (Edison recording)",
+          "work_year": 1921
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cb3ef4a11c8",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. Musopen is the source; no orchestra, conductor or recording year is established. The imported 1845 date is not a recording date.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_die_meistersinger_von_nurnberg_-_overture.ogg",
+          "claim": "Musopen is the source; no orchestra, conductor or recording year is established. The imported 1845 date is not a recording date."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cb3ef4a11c8.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Richard_Wagner_-_die_meistersinger_von_nurnberg_-_overture.ogg",
+          "title": "Richard Wagner - die meistersinger von nurnberg - overture.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "(See Musopen for author information)",
+          "work_year": 1845
+        },
+        "after": {
+          "music": "Richard Wagner — Die Meistersinger von Nürnberg: Overture",
+          "artist": "Performer not identified; source: Musopen",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cc4eb473063",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The source describes the 1941 interval signal. Neither the composition year 1936 nor the file-upload date 2015 is its historical recording description.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Wide_Is_My_Motherland_in_1941.ogg",
+          "claim": "The source describes the 1941 interval signal. Neither the composition year 1936 nor the file-upload date 2015 is its historical recording description."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cc4eb473063.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Wide_Is_My_Motherland_in_1941.ogg",
+          "title": "Wide Is My Motherland in 1941.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "All-Union Radio station of USSR",
+          "work_year": 1936
+        },
+        "after": {
+          "music": "Wide Is My Motherland — All-Union Radio interval signal (1941)",
+          "artist": "All-Union Radio station of the USSR",
+          "work_year": 1941
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "c01a7620149",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The exact source credits the Bulgarian Ioan Kukuzel choir, not Valaam. The digital page date does not establish the performance year.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B9%D0%BD%D0%BE_%D0%B5%D1%81%D1%82%D1%8C.ogg",
+          "claim": "The exact source credits the Bulgarian Ioan Kukuzel choir, not Valaam. The digital page date does not establish the performance year."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c01a7620149.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B9%D0%BD%D0%BE_%D0%B5%D1%81%D1%82%D1%8C.ogg",
+          "title": "Достойно есть.ogg",
+          "work_year": null
+        },
+        "before": {
+          "music": null,
+          "artist": "Хор \"Йоан Кукузел\""
+        },
+        "after": {
+          "music": "Dostoino est — Hymn to the Mother of God",
+          "artist": "Ioan Kukuzel choir"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cd3420de787",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The file title and description identify David Medoff, with orchestra, Victor, 1927; it is not a Ruslanova recording.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D0%BE%D0%B1%D1%83%D1%88%D0%BA%D0%B0,_%D0%94%D0%B0%D0%B2%D0%B8%D0%B4_%D0%9C%D0%B5%D0%B4%D0%BE%D0%B2,_%D0%B0%D0%BA%D0%BA._%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80,_Victor,_1927.ogg",
+          "claim": "The file title and description identify David Medoff, with orchestra, Victor, 1927; it is not a Ruslanova recording."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cd3420de787.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D0%BE%D0%B1%D1%83%D1%88%D0%BA%D0%B0,_%D0%94%D0%B0%D0%B2%D0%B8%D0%B4_%D0%9C%D0%B5%D0%B4%D0%BE%D0%B2,_%D0%B0%D0%BA%D0%BA._%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80,_Victor,_1927.ogg",
+          "title": "Коробушка, Давид Медов, акк. оркестр, Victor, 1927.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "David Medoff, Victor (New Jersey)",
+          "work_year": null
+        },
+        "after": {
+          "music": "Korobushka",
+          "artist": "David Medoff, with orchestra",
+          "work_year": 1927
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cc919032bdf",
+      "mode": "metadata",
+      "reason": "Credit the selected audio recording, preserving the original public video scene. The exact file identifies Chaliapin and dates the recording 1902.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%B9,_%D1%83%D1%85%D0%BD%D0%B5%D0%BC!_-_%D0%A4%D1%91%D0%B4%D0%BE%D1%80_%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD.ogg",
+          "claim": "The exact file identifies Chaliapin and dates the recording 1902."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cc919032bdf.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%B9,_%D1%83%D1%85%D0%BD%D0%B5%D0%BC!_-_%D0%A4%D1%91%D0%B4%D0%BE%D1%80_%D0%A8%D0%B0%D0%BB%D1%8F%D0%BF%D0%B8%D0%BD.ogg",
+          "title": "Эй, ухнем! - Фёдор Шаляпин.ogg"
+        },
+        "before": {
+          "music": null,
+          "artist": "Фёдор Шаляпин",
+          "work_year": null
+        },
+        "after": {
+          "music": "Ey, ukhnem! — Song of the Volga Boatmen",
+          "artist": "Feodor Chaliapin",
+          "work_year": 1902
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "057-commons-metadata.json",
+        "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
       }
     }
   ]

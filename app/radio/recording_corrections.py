@@ -16,7 +16,7 @@ MANIFEST = Path(__file__).with_suffix('.json')
 METADATA_FIELDS = frozenset({
     'title', 'work_title', 'music', 'artist', 'performer', 'writers', 'writers_credit',
     'credit', 'matrix', 'catalog_no', 'max_writer_died', 'traditional',
-    'composition_basis', 'licence', 'licence_url', 'licence_basis', 'rights_scope',
+    'composition_basis', 'licence', 'licence_url', 'licence_basis', 'rights_scope', 'work_year',
 })
 
 

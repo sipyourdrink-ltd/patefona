@@ -103,3 +103,10 @@ def test_expired_book_cannot_reappear_in_the_raw_title():
     assert mcp_server.tool_now_playing({}, fetcher=feeds.get, now_ts=121)["radioI"]["rawTitle"] is None
     source["title"] = "Next recording"
     assert mcp_server.tool_now_playing({}, fetcher=feeds.get, now_ts=121)["radioI"]["rawTitle"] == "Next recording"
+
+
+def test_start_only_legacy_title_expires_without_book():
+    for age, expected in [(5, "Legacy"), (31, None)]:
+        now = {"title": "Legacy", "t": time.time() - age, "scope": "eu"}
+        radio = mcp_server.tool_now_playing({}, fetcher={"https://patefona.com/nowplaying-eu.json": now}.get)["radioI"]
+        assert radio["rawTitle"] == expected and radio["book"] is None

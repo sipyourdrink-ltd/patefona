@@ -27,7 +27,8 @@ export const test = base.extend({
     });
     await page.route(/\/nowplaying[^/]*\.json(?:\?.*)?$/, async (route) => {
       await route.fulfill({ json: {
-        t: Math.floor(Date.now() / 1000), d: 843, k: "music", p: "jazz", ref: "c44ec9f2303",
+        // Match the browser clock, including tests that simulate a station day boundary.
+        t: await page.evaluate(() => Math.floor(Date.now() / 1000)), d: 843, k: "music", p: "jazz", ref: "c44ec9f2303",
         title: "Smoke test orchestra — Pictures at an Exhibition", h: "a".repeat(64),
       } });
     });

@@ -64,6 +64,17 @@ function feed(data: Record<string, unknown>) {
 }
 
 describe("radio reference integration", () => {
+  it("expires a start-only legacy title after two polls without attaching evidence", async () => {
+    vi.useFakeTimers();
+    feed({ t: Date.now() / 1000, d: undefined, title: "Legacy", ref, k: "music", scope: "world" });
+    const { result } = renderHook(() => useNowPlaying("radio", "en"));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(result.current.now?.title).toBe("Legacy");
+    expect(result.current.now?.book).toBeUndefined();
+    await act(() => vi.advanceTimersByTimeAsync(31_000));
+    expect(result.current.now?.title).not.toBe("Legacy");
+  });
+
   it("uses exact recording evidence instead of borrowing a stronger host-scene grade", async () => {
     vi.useFakeTimers();
     feed({ title: "Wire title with book", recording_title: "Example aria", ref, k: "music", scope: "world", literary_status: "matched", literary: wire });

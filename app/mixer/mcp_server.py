@@ -521,7 +521,13 @@ def tool_now_playing(args: dict, fetcher=_fetch_json, now_ts: float | None = Non
     ice_url = os.environ.get("PATEFONA_ICECAST_STATUS_URL", "https://patefona.com/status-json.xsl")
     radio_title = ""
     np_js = fetcher(np_url)
-    stale = isinstance(np_js, dict) and ("t" in np_js or "d" in np_js or np_js.get("literary_status") == "matched") and not _current_radio_slot(np_js, ts)
+    start = np_js.get("t") if isinstance(np_js, dict) else None
+    # Accept a start-only legacy title for two polls, never as evidence.
+    legacy_start = (type(start) in (int, float) and ts - 30 < start <= ts + 10
+                    and not {"d", "literary", "literary_status"}.intersection(np_js))
+    stale = (isinstance(np_js, dict) and not legacy_start
+             and ("t" in np_js or "d" in np_js or np_js.get("literary_status") == "matched")
+             and not _current_radio_slot(np_js, ts))
     expired_title = np_js.get("title") if stale else None
     if isinstance(np_js, dict) and not stale and np_js.get("title") and np_js.get("scope", region) == region:
         radio_title = str(np_js["title"])

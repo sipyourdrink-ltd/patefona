@@ -229,7 +229,11 @@ export function useNowPlaying(channel: Channel, lang: Lang = "ru", selectedVideo
           const clock = Date.now() / 1000;
           liveSlot = typeof data.t === "number" && typeof data.d === "number" &&
             Number.isFinite(data.t + data.d) && data.d > 0 && data.t <= clock + 10 && clock < data.t + data.d + 10;
-          if (!liveSlot && (data.t !== undefined || data.d !== undefined || data.literary_status === "matched")) {
+          // Older receivers may report only the start. Keep the plain title for two polls.
+          const legacyStart = typeof data.t === "number" && data.d === undefined &&
+            data.literary_status === undefined && data.literary === undefined &&
+            data.t <= clock + 10 && clock < data.t + 30;
+          if (!liveSlot && !legacyStart && (data.t !== undefined || data.d !== undefined || data.literary_status === "matched")) {
             expiredTitle = data.title;
             throw new Error("Expired radio slot");
           }

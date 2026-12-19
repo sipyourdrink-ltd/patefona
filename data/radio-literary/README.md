@@ -250,3 +250,27 @@ a real transition. If any check fails, restore the prior data pair and
 matching code. On a first activation, withdraw the new index and site shards
 together. Check the next track, credit, audio, search and returning browser.
 A malformed replacement keeps the previous index and is not a rollback.
+
+### Archived recordings, manifest v4
+
+A v4 reviewed subset can carry forward v1–v3 approvals and add individually
+reviewed recordings marked `Public domain`. The existing CC0 and CC BY-SA 4.0
+validation also applies to v4. Earlier manifest versions continue to reject
+archival approvals.
+
+For each archival recording, the `archive` object records the exact artist,
+label, catalog number and matrix, the evidence-supported first publication
+year, the review date, worldwide scope, and the arrangement and rights basis.
+Include separately identified evidence for the pressing, publication,
+composition, arrangement and territorial rights. Each item names a source
+already cited by the verified reference and gives the SHA-256 of the reviewer's
+source snapshot. The compiler checks the pins, file selection and scope. The
+reviewer establishes the underlying rights from the recorded evidence.
+
+Pin the catalog's original file digest and the digest and path of the file
+chosen by playout. Run the dry-run and verification on a snapshot that
+contains those exact files. A changed selected master, original transfer,
+matrix, source or scope invalidates the approval. The profile requires
+worldwide rights because all current public literary data use a shared
+index. Region-limited releases require a region-aware publication path and
+stay outside the archive profile.

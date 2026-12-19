@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -60,6 +61,16 @@ def load_batches(manifest: dict, path: Path) -> list[dict]:
 BY_SA_4 = "CC BY-SA 4.0"
 BY_SA_4_URL = "https://creativecommons.org/licenses/by-sa/4.0"
 BY_SA_4_EN = BY_SA_4_URL + "/deed.en"
+PUBLIC_DOMAIN = "Public domain"
+PUBLIC_DOMAIN_MARK = "https://creativecommons.org/publicdomain/mark/1.0/"
+
+ARCHIVE_EVIDENCE_KINDS = {
+    "pressing": {"primary", "institution"},
+    "publication": {"primary", "institution"},
+    "composition": {"primary", "institution"},
+    "arrangement": {"primary", "institution"},
+    "regional_rights": {"institution"},
+}
 
 
 def attributed_original(ref: str, video: dict, work: dict, approval: dict, version: int) -> None:
@@ -71,7 +82,7 @@ def attributed_original(ref: str, video: dict, work: dict, approval: dict, versi
     licence_url = video.get("licence_url")
     # Some original Commons descriptions cite the English deed explicitly.
     # Preserve that exact URI alongside the standard licence and file credit.
-    if version == 3 and licence_url == BY_SA_4_EN:
+    if version in (3, 4) and licence_url == BY_SA_4_EN:
         if (not any(s["kind"] == "institution" and s["url"] == BY_SA_4_EN for s in work["sources"])
                 or not re.fullmatch(r"[1-9][0-9]{0,15}", str(approval.get("commons_revision", "")))
                 or not re.fullmatch(r"[a-f0-9]{64}", str(approval.get("rights_text_sha256", "")))):
@@ -90,10 +101,62 @@ def attributed_original(ref: str, video: dict, work: dict, approval: dict, versi
         raise ValueError(f"unverified attribution or underlying work: {ref}")
 
 
+def require_audio_digest(ref: str, path: Path, expected: str | None) -> None:
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+            raise ValueError(f"audio SHA-256 mismatch: {ref}")
+
+
+def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: Path) -> None:
+    """Require a reviewed pressing and pin both the source transfer and the selected master."""
+    archive = approval.get("archive")
+    if not isinstance(archive, dict) or archive.get("scope") != "world" or video.get("rights_scope") != "world":
+        raise ValueError(f"archive publication requires worldwide scope: {ref}")
+    if (video.get("licence_url") != PUBLIC_DOMAIN_MARK
+            or not isinstance(archive.get("regional_basis"), str) or not archive["regional_basis"].strip()
+            or not isinstance(archive.get("arrangement_basis"), str) or not archive["arrangement_basis"].strip()):
+        raise ValueError(f"missing archive rights evidence: {ref}")
+    reviewed = date.fromisoformat(archive.get("reviewed_on", ""))
+    published = archive.get("first_publication_year")
+    if type(published) is not int or not 0 < published <= reviewed.year:
+        raise ValueError(f"missing or invalid archive publication year: {ref}")
+    for field in ("artist", "label", "catalog_no", "matrix"):
+        value = archive.get(field)
+        if (not isinstance(value, str) or not value.strip()
+                or (video.get(field) and video[field] != value)
+                or (field == "artist" and video.get(field) != value)):
+            raise ValueError(f"missing or mismatched archive pressing {field}: {ref}")
+
+    evidence = archive.get("evidence")
+    if not isinstance(evidence, dict) or evidence.keys() != ARCHIVE_EVIDENCE_KINDS.keys():
+        raise ValueError(f"incomplete archive evidence: {ref}")
+    for role, kinds in ARCHIVE_EVIDENCE_KINDS.items():
+        cite = evidence[role]
+        if (not isinstance(cite, dict)
+                or not isinstance(cite.get("sha256"), str)
+                or not re.fullmatch(r"[a-f0-9]{64}", cite["sha256"])
+                or not any(source["url"] == cite.get("url") and source["kind"] in kinds
+                           for source in work["sources"])):
+            raise ValueError(f"unverified archive evidence {role}: {ref}")
+
+    original = root / video["src"]
+    selected = compiler.playout.music_src(ref, video, root=root)
+    original_dirs = (root / "library78", root / "library")
+    if (original.parent not in original_dirs or original.resolve(strict=True) != original
+            or original.stem != ref or not original.is_file()
+            or selected is None or selected.resolve(strict=True) != selected
+            or selected.stem != ref
+            or selected.parent not in (*original_dirs, root / "mastered", root / "restored/files")
+            or archive.get("selected_path") != selected.relative_to(root).as_posix()):
+        raise ValueError(f"missing or mismatched archive audio selection: {ref}")
+    require_audio_digest(ref, original, archive.get("original_sha256"))
+    require_audio_digest(ref, selected, approval.get("audio_sha256"))
+
+
 def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> dict:
     version = manifest.get("schema_version")
-    if type(version) is not int or version not in (1, 2, 3) or manifest.get("mode") != "reviewed_subset":
-        raise ValueError("expected reviewed_subset manifest v1, v2 or v3")
+    if type(version) is not int or version not in (1, 2, 3, 4) or manifest.get("mode") != "reviewed_subset":
+        raise ValueError("expected reviewed_subset manifest v1, v2, v3 or v4")
     allowed = manifest["recordings"]
     if not isinstance(allowed, dict) or not allowed:
         raise ValueError("empty or invalid release allowlist")
@@ -108,14 +171,15 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> 
         video = catalog["videos"][ref]
         work = index["works"][index["records"][ref]["group_id"]]
         sources = {s["url"] for s in work["sources"] if s["kind"] == "catalog"}
-        # Keep v1 strictly CC0. The v2 and v3 profiles also require the
-        # original recording and exact credit for attributed performances.
         licence = video.get("licence")
         if (not isinstance(approval, dict) or approval.get("licence") != licence
-                or licence not in (("CC0", BY_SA_4) if version in (2, 3) else ("CC0",))
-                or video.get("rights_scope") != "world"
                 or not video.get("licence_url") or video.get("kids_display")
                 or approval.get("rights_source") != video.get("page") or video.get("page") not in sources):
+            raise ValueError(f"missing or mismatched recording rights: {ref}")
+        if licence == PUBLIC_DOMAIN and version == 4:
+            archival_recording(ref, video, work, approval, root)
+            continue
+        if licence not in (("CC0", BY_SA_4) if version >= 2 else ("CC0",)) or video.get("rights_scope") != "world":
             raise ValueError(f"missing or mismatched recording rights: {ref}")
         if licence == BY_SA_4:
             attributed_original(ref, video, work, approval, version)
@@ -123,10 +187,7 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> 
         if (selected is None or selected.resolve(strict=True).parent != root / "library"
                 or selected.resolve().stem != ref or selected.is_symlink()):
             raise ValueError(f"expected reviewed original audio: {ref}")
-        with selected.open("rb") as stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        if digest != approval.get("audio_sha256"):
-            raise ValueError(f"audio SHA-256 mismatch: {ref}")
+        require_audio_digest(ref, selected, approval.get("audio_sha256"))
     return index
 
 

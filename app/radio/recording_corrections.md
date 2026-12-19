@@ -40,3 +40,18 @@ file and VRT permission 2015120610013684 support the pianist credit. Correct
 existing contributor credit, composer association, performance date, licence,
 regional scope and audio. The correction includes exact source/file and
 metadata preimages. Its provenance marker is emitted by the existing helper.
+
+## Chopin and Liszt piano credits, 2026-12-19
+
+`ce90577810a` retains the complete Opus 25 No 1 identifier in the rendered
+title and attributes CC BY-SA 4.0 to eldüendesüarez. Its `supersedes` value
+binds the complete earlier correction stamp. The helper embeds that stamp
+in the new provenance; unknown or altered stamps still reject the whole
+transaction. Original importer preimages and the exact prior corrected row
+converge on the same result. Applying the new correction again is a no-op.
+
+`ccef966f668` credits Benedict Kramer (piano) and Tobias Lohner (recording)
+for their May 2005 performance of Liszt’s Consolation No 3. The original
+Commons upload and VRT ticket 2016032110014115 identify the recording and
+its CC BY-SA 4.0 permission. Audio, composer association and rights scope
+remain bound to their existing source preimages.

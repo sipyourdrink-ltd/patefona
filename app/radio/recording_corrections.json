@@ -5199,18 +5199,22 @@
     {
       "id": "ce90577810a",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Named piano performer; preserve CC BY-SA 4.0 attribution. The composer-only CC display label points to full credits. The source, licence, licence URL and original contributor provenance remain available.",
+      "reason": "Preserve the reviewed performer attribution and complete Opus 25 No 1 identifier in the emitted title; retain the exact previous correction as provenance.",
       "sources": [
         {
           "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Etude_in_A-flat_Op-25_No-1_(Piano_Performance_by_eld%C3%BCendes%C3%BCarez).wav",
-          "claim": "Named piano performer; preserve CC BY-SA 4.0 attribution. The composer-only CC display label points to full credits. The source, licence, licence URL and original contributor provenance remain available."
+          "claim": "The original Elduendesuarez upload, revision 820669597, identifies this piano performance and grants CC BY-SA 4.0. The unchanged selected WAV matches the source file hash."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/ce90577810a.wav",
           "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Etude_in_A-flat_Op-25_No-1_(Piano_Performance_by_eld%C3%BCendes%C3%BCarez).wav",
-          "work_year": 2023
+          "work_year": 2023,
+          "credit": "(Piano Performance by eldüendesüarez)",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "rights_scope": "world"
         },
         "before": {
           "artist": "Chopin",
@@ -5219,14 +5223,32 @@
         },
         "after": {
           "artist": "eldüendesüarez",
-          "title": "Chopin: Étude in A-flat major, Op. 25 No. 1 (eldüendesüarez)",
-          "title_suffix": "ассоциация / association · CC BY-SA 4.0 (see credits)"
+          "title": "Chopin: Étude in A-flat major, Opus 25 No 1 (eldüendesüarez)",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: eldüendesüarez"
         },
-        "remove": {}
+        "remove": {},
+        "before_variants": [
+          {
+            "artist": "eldüendesüarez",
+            "title": "Chopin: Étude in A-flat major, Op. 25 No. 1 (eldüendesüarez)",
+            "title_suffix": "ассоциация / association · CC BY-SA 4.0 (see credits)"
+          }
+        ]
       },
       "source_snapshot": {
         "file": "060-commons-metadata.json",
         "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      },
+      "supersedes": {
+        "id": "ce90577810a",
+        "reason": "Describe the selected recording accurately. Named piano performer; preserve CC BY-SA 4.0 attribution. The composer-only CC display label points to full credits. The source, licence, licence URL and original contributor provenance remain available.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Named piano performer; preserve CC BY-SA 4.0 attribution. The composer-only CC display label points to full credits. The source, licence, licence URL and original contributor provenance remain available.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Etude_in_A-flat_Op-25_No-1_(Piano_Performance_by_eld%C3%BCendes%C3%BCarez).wav"
+          }
+        ]
       }
     },
     {
@@ -8270,6 +8292,37 @@
         "after": {
           "artist": "Patrizia Prati (piano)",
           "title_suffix": "ассоциация / association · CC BY-SA 4.0: Patrizia Prati (piano)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "ccef966f668",
+      "mode": "metadata",
+      "reason": "Credit pianist Benedict Kramer and recordist Tobias Lohner for their May 2005 recording; Liszt remains named as composer in the title.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Consolation_No._3,_Lento_placido.ogg",
+          "claim": "Original upload revision 188621413 identifies Benedict Kramer (piano) and Tobias Lohner (recording), with file-specific VRT ticket 2016032110014115 and CC BY-SA 4.0 permission."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ccef966f668.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Franz_Liszt_-_Consolation_No._3,_Lento_placido.ogg",
+          "work_year": 2005,
+          "credit": "Private recording.",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Liszt",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Franz Liszt"
+        },
+        "after": {
+          "artist": "Benedict Kramer (piano), Tobias Lohner (recording)",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Benedict Kramer (piano), Tobias Lohner (recording)"
         },
         "remove": {}
       }

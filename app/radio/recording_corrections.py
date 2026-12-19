@@ -5,11 +5,13 @@ Every present target is validated before any row changes. Missing IDs are permit
 for partial or public catalogues; a known ID with changed identity requires review.
 Apply at the catalogue boundary. The importer preimages in the JSON remain evidence,
 so rebuilding from the original import follows this same single correction step.
+An optional supersedes field binds an earlier correction stamp and retains its history.
 """
 from __future__ import annotations
 
 import copy
 import json
+from datetime import date
 from pathlib import Path
 
 MANIFEST = Path(__file__).with_suffix('.json')
@@ -18,6 +20,31 @@ METADATA_FIELDS = frozenset({
     'credit', 'matrix', 'catalog_no', 'max_writer_died', 'traditional',
     'composition_basis', 'licence', 'licence_url', 'licence_basis', 'rights_scope', 'work_year',
 })
+STAMP_FIELDS = frozenset({'id', 'reviewed_on', 'reason', 'sources'})
+
+
+def _validate_predecessor(ref: str, stamp: object) -> None:
+    """Validate each stamp in the earlier correction's provenance."""
+    seen = set()
+    while isinstance(stamp, dict) and id(stamp) not in seen:
+        if (stamp.keys() - {'supersedes'} != STAMP_FIELDS or stamp['id'] != ref
+                or not isinstance(stamp['reason'], str) or not stamp['reason'].strip()
+                or not isinstance(stamp['sources'], list) or not stamp['sources']
+                or any(not isinstance(source, dict) or source.keys() != {'url', 'claim'}
+                       or not all(isinstance(value, str) and value.strip() for value in source.values())
+                       for source in stamp['sources'])):
+            break
+        try:
+            reviewed = date.fromisoformat(stamp['reviewed_on'])
+        except (TypeError, ValueError):
+            break
+        if reviewed.isoformat() != stamp['reviewed_on']:
+            break
+        if 'supersedes' not in stamp:
+            return
+        seen.add(id(stamp))
+        stamp = stamp['supersedes']
+    raise ValueError(f'{ref}: invalid correction predecessor')
 
 
 def apply(rows: dict, *, manifest: dict | None = None) -> list[str]:
@@ -37,6 +64,9 @@ def apply(rows: dict, *, manifest: dict | None = None) -> list[str]:
         seen.add(ref)
         if item.get('mode') not in ('metadata', 'rights_review'):
             raise ValueError(f'{ref}: invalid correction mode')
+        predecessor = item.get('supersedes')
+        if 'supersedes' in item:
+            _validate_predecessor(ref, predecessor)
         spec = item['catalog']
         variants = spec.get('before_variants', [])
         if (not spec.get('guards') or not spec.get('before')
@@ -82,7 +112,9 @@ def apply(rows: dict, *, manifest: dict | None = None) -> list[str]:
             'id': ref, 'reviewed_on': document['reviewed_on'],
             'reason': item['reason'], 'sources': copy.deepcopy(item['sources']),
         }
-        if row.get('metadata_correction') not in (None, stamp):
+        if predecessor is not None:
+            stamp['supersedes'] = copy.deepcopy(predecessor)
+        if row.get('metadata_correction') not in (None, stamp, predecessor):
             raise ValueError(f'{ref}: correction provenance changed; review required')
         replacement['metadata_correction'] = stamp
         if replacement != row:

@@ -400,14 +400,15 @@ def mastered_meta(ref: str) -> dict:
     return _MASTERED_CACHE[2].get(ref, MASTERED_DEFAULT)
 
 
-def music_src(ref: str, a: dict) -> Path | None:
+def music_src(ref: str, a: dict, *, root: Path | None = None) -> Path | None:
     """Prefer offline mastered audio (mastered/<id>.flac|.ogg), then declicked (restored/files/<id>.flac|.ogg), else catalog src."""
+    root = RADIO if root is None else root
     for sub in ("mastered", "restored/files"):
         for ext in ("flac", "ogg"):
-            r = RADIO / sub / f"{ref}.{ext}"
+            r = root / sub / f"{ref}.{ext}"
             if r.is_file():
                 return r
-    src = RADIO / a["src"] if a.get("src") else None
+    src = root / a["src"] if a.get("src") else None
     return src if src and src.is_file() else None
 
 

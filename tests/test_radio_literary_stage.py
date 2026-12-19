@@ -1,0 +1,149 @@
+"""A reviewed subset is a pinned release with neutral fallbacks, never a preview."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+import icy_proxy
+from tools import stage_radio_literary_batch as stage
+
+compiler = stage.compiler
+lit = compiler.literary
+ROOT = Path(__file__).resolve().parents[1]
+REF = "gfixture001"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@pytest.fixture
+def candidate(tmp_path):
+    row = json.loads((ROOT / "tests/fixtures/literary-reference.json").read_text())
+    row["kind"] = "cycle_heard"
+    page = "https://example.org/disc"
+    row["sources"].append({**row["sources"][0], "kind": "catalog", "url": page})
+    video = {"title": "Variation 2.ogg", "src": f"library/{REF}.ogg", "page": page,
+             "artist": "Fixture Pianist", "playable": True, "rights_scope": "world",
+             "licence": "CC0", "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+    catalog = {"videos": {REF: video, "unchecked": video.copy(), "retired": {**video, "tombstone": True}}}
+    batch = {"batch_id": "one", "schema_version": 1, "results": [row],
+             "recording_identities": {REF: lit.identity(REF, video)}}
+    audio = tmp_path / video["src"]
+    audio.parent.mkdir()
+    audio.write_bytes(b"reviewed")
+    index = compiler.compile_subset(catalog, batch, {REF})
+    manifest = {"schema_version": 1, "mode": "reviewed_subset", "revision": index["revision"],
+                "recordings": {REF: {"licence": "CC0", "rights_source": page, "audio_sha256": digest(audio)}}}
+    return catalog, batch, manifest
+
+
+def invoke(tmp_path, monkeypatch, inputs, *action):
+    catalog, batch, manifest = inputs
+    args = ["stage", "--radio-root", str(tmp_path)]
+    for key, item in (("catalog", catalog), ("batch", batch), ("manifest", manifest)):
+        path = tmp_path / (key + ".json")
+        compiler.write_json(path, item)
+        args.extend(["--" + key, str(path)])
+        if key != "manifest":
+            manifest.setdefault(key + "_sha256", digest(path))
+        else:
+            args.extend(["--manifest-sha256", digest(path)])
+    monkeypatch.setattr(sys, "argv", args + list(map(str, action)))
+    return stage.main()
+
+
+def test_build_verify_receiver_and_retraction(tmp_path, monkeypatch, candidate):
+    catalog, batch, manifest = candidate
+    with pytest.raises(ValueError, match="1 missing"):
+        compiler.compile_index(catalog, [batch])
+    dest = tmp_path / "stage"
+    assert invoke(tmp_path, monkeypatch, candidate, "--dry-run") == 0 and not dest.exists()
+    assert invoke(tmp_path, monkeypatch, candidate, "--output", dest) == 0
+    assert invoke(tmp_path, monkeypatch, candidate, "--output", dest) == 1
+    assert invoke(tmp_path, monkeypatch, candidate, "--verify", dest) == 0
+    receipt = json.loads((dest / "build-receipt.json").read_text())
+    assert receipt["mode"] == "reviewed_subset" and len(receipt["files"]) == 66
+    assert receipt["coverage"]["complete"] is False and receipt["coverage"]["missing_count"] == 1
+    assert receipt["coverage"]["unresolved"] == [] and receipt["coverage"]["excluded_count"] == 1
+    for path, meta in receipt["files"].items():
+        data = (dest / path).read_text()
+        assert digest(dest / path) == meta["sha256"]
+        assert "unchecked" not in data and "retired" not in data
+        assert json.loads(data)["revision"] == manifest["revision"]
+    path = dest / "radio/literary.json"
+    reader = lit.ReferenceIndex(path)
+    video = catalog["videos"][REF]
+    assert reader.resolve("unchecked", video) == (None, "unreviewed")
+    reference, status = reader.resolve(REF, video)
+    assert status == "matched"
+    song = lit.attributed_title(video, reference)
+    payload = f"StreamTitle='{song}';".encode()
+    block = payload.ljust((len(payload) + 15) // 16 * 16, b"\x00")
+    for profile in ("compact", "ascii", "unicode"):
+        wire = icy_proxy.rewrite_metadata(block, profile, kids=False)
+        assert wire[0] * 16 + 1 == len(wire)
+        assert b"[cycle heard] Example Play" in wire and b"Fixture Pianist" in wire
+        assert b"Variation 2" in wire
+    path.rename(tmp_path / "withdrawn.json")
+    assert reader.resolve(REF, video) == (None, "unreviewed")
+    assert invoke(tmp_path, monkeypatch, candidate, "--verify", dest) == 1
+    path.write_bytes(b"{}")
+    assert invoke(tmp_path, monkeypatch, candidate, "--verify", dest) == 1
+
+
+@pytest.mark.parametrize("case", ["empty", "extra", "unknown", "inactive", "held", "changed", "rights",
+                                  "audio", "master", "version", "page", "catalog_hash", "batch_hash", "preview"])
+def test_fail_closed_before_output(tmp_path, monkeypatch, candidate, case):
+    catalog, batch, manifest = candidate
+    video = catalog["videos"][REF]
+    allowed = manifest["recordings"]
+    if case == "empty":
+        allowed.clear()
+    elif case == "extra":
+        allowed["unchecked"] = allowed[REF]
+    elif case == "unknown":
+        batch["results"][0].update(kind="unknown", evidence_status="unresolved")
+    elif case == "inactive":
+        video["tombstone"] = True
+    elif case == "held":
+        video["hold"] = "review"
+    elif case == "changed":
+        video["artist"] = "Different artist"
+    elif case == "rights":
+        video["licence"] = "CC BY"
+    elif case == "audio":
+        (tmp_path / video["src"]).write_bytes(b"replacement")
+    elif case == "master":
+        (tmp_path / "mastered").mkdir()
+        (tmp_path / f"mastered/{REF}.ogg").write_bytes(b"master")
+    elif case == "version":
+        manifest["revision"] = "0" * 64
+    elif case == "page":
+        allowed[REF]["rights_source"] = "https://example.org/other"
+    elif case == "catalog_hash":
+        manifest["catalog_sha256"] = "0" * 64
+        catalog["source_sha256"] = "0" * 64
+    elif case == "batch_hash":
+        manifest["batch_sha256"] = "0" * 64
+    elif case == "preview":
+        manifest["mode"] = "preview"
+    dest = tmp_path / "new"
+    assert invoke(tmp_path, monkeypatch, candidate, "--output", dest) == 1
+    assert not dest.exists()
+
+
+def test_approved_manifest_and_batch_are_consistent():
+    base = ROOT / "data/radio-literary"
+    name = "bach-bwv988-bernhard-01.json"
+    manifest = stage.pinned(base / "releases" / name, "1aaa1ef65e9450e4e31d53d4a43dc6ac8f81c0e2eb0ff5de15ecb6c2e83c134d")
+    batch = stage.pinned(base / "batches" / name, manifest["batch_sha256"])
+    row, = batch["results"]
+    lit.validate_reference(row)
+    assert row["kind"] == "cycle_heard" and row["scope"] == "composition"
+    assert set(row["recording_ids"]) == manifest["recordings"].keys() == batch["recording_identities"].keys()
+    assert len(manifest["recordings"]) == 7
+    with pytest.raises(ValueError, match="duplicate"):
+        json.loads('{"id": 1, "id": 2}', object_pairs_hook=stage.unique)

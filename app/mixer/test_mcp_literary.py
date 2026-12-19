@@ -69,6 +69,9 @@ def test_unscoped_replacement_and_interstitial_cannot_supply_evidence():
     wire = {**FIXTURE, "kind": "work_heard", "recording_id": "gfixture001", "revision": "b" * 64}
     now = {"t": time.time(), "d": 180, "k": "music", "ref": "gfixture001", "scope": "world", "literary_status": "matched", "literary": wire}
     assert mcp_server._radio_literary_reference(now)["kind"] == "work_heard"
+    cycle = {**wire, "kind": "cycle_heard"}
+    assert mcp_server._radio_literary_reference({**now, "literary": cycle})["kind"] == "cycle_heard"
+    assert mcp_server._radio_literary_reference({**now, "literary": {**cycle, "scope": "recording"}}) is None
     for patch in ({"t": time.time() - 191}, {"t": None}, {"t": time.time() + 60}, {"k": "ident"}, {"k": None}, {"scope": None}, {"scope": "kids"}, {"replacement_reason": "hold"},
                   {"literary": {**wire, "kind": "same_recording"}}, {"literary": {**wire, "revision": "bad"}}):
         assert mcp_server._radio_literary_reference({**now, **patch}) is None

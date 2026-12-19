@@ -12,11 +12,11 @@ import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
-KINDS = frozenset({"work_named", "work_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer",
+KINDS = frozenset({"work_named", "work_heard", "cycle_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer",
                    "editorial_scene", "editorial_theme", "unknown"})
 EDITORIAL_KINDS = frozenset({"editorial_scene", "editorial_theme"})
 LABELS = {
-    "same_recording": "same recording", "work_heard": "work heard", "comparison": "comparison",
+    "same_recording": "same recording", "work_heard": "work heard", "cycle_heard": "cycle heard", "comparison": "comparison",
     "work_named": "named work", "text_setting": "text setting", "adaptation": "adaptation",
     "literary_response": "literary response",
     "composer": "named composer", "performer": "named performer",
@@ -63,8 +63,8 @@ def validate_reference(row: dict) -> None:
         raise ValueError(f"invalid relation kind or scope: {row['group_id']}")
     if kind == "same_recording" and (row.get("scope") != "recording" or row.get("confidence") != "high"):
         raise ValueError("same_recording requires high-confidence recording evidence")
-    if kind in {"work_heard", "comparison"} and row.get("scope") != "composition":
-        raise ValueError("work_heard and comparison require composition evidence")
+    if kind in {"work_heard", "cycle_heard", "comparison"} and row.get("scope") != "composition":
+        raise ValueError("work_heard, cycle_heard and comparison require composition evidence")
     expected_status = "unresolved" if kind == "unknown" else "editorial" if kind in EDITORIAL_KINDS else "verified"
     if row.get("evidence_status") != expected_status:
         raise ValueError(f"relation strength/status disagree: {row['group_id']}")
@@ -196,7 +196,12 @@ def attributed_title(recording: dict, reference: dict) -> str:
     book = _field(reference["book_title_en"])
     relation = LABELS[reference["kind"]]
     suffix = f" · [{relation}] {book}"
-    suffix += _credit_suffix(recording)
+    credit = _credit_suffix(recording)
+    if not credit and reference["kind"] != "unknown" and recording.get("licence") == "CC0" and recording.get("artist"):
+        # CC0 catalogue filenames can omit the performer. Keep the actual
+        # recording credit beside the book even on a compact receiver.
+        credit = f" · {CREDITS_MARKER} · " + _field(recording["artist"])
+    suffix += credit
     if len(suffix) >= 1000:
         raise ValueError("literary title and attribution exceed the ICY budget")
     return name[:1000 - len(suffix)] + suffix

@@ -15,6 +15,7 @@ Patefona note, sources and any remaining uncertainty. The validator lives in
 | Kind | What it establishes |
 | --- | --- |
 | `same_recording` | A primary passage and a recording catalogue independently identify this exact recording. Check performer, label, matrix and take. |
+| `cycle_heard` | A performance of the cycle is described. The text does not identify this particular movement, performance or recording. |
 | `work_heard` | Characters hear or perform the work. Identify other performers in the scene and explain how the audio differs. |
 | `comparison` | The writer uses the music in a comparison. This alone gives no evidence of playback. |
 | `work_named` | The musical composition is named in the literary text. |
@@ -93,7 +94,45 @@ reviewed index is rebuilt. An invalid replacement retains the last valid index;
 removing the index retracts its references. Metadata failure does not stop audio. Kids and interstitials do not consult the
 adult literary index.
 
-For a release, stage and verify the complete metadata revision first, then
+## A reviewed subset
+
+A subset has its own manifest and compiler entry point. It is always an
+explicit roster of recordings. The complete build above retains its
+exhaustive coverage requirement. Neither the preview output nor its receipt
+is a release input. The first subset covers seven movements of Bach's
+Goldberg Variations. Bernhard describes Gould playing the cycle. The
+recordings feature Kimiko Ishizaka, and the passage identifies no movement.
+
+Run from the reviewed commit with a read-only snapshot of the radio tree.
+Use the independently reviewed manifest digest. Never derive a new approval
+from changed inputs.
+
+```sh
+name=bach-bwv988-bernhard-01.json
+set -- --catalog "$RADIO/data/catalog.json" --radio-root "$RADIO" \
+  --manifest "data/radio-literary/releases/$name" \
+  --manifest-sha256 1aaa1ef65e9450e4e31d53d4a43dc6ac8f81c0e2eb0ff5de15ecb6c2e83c134d \
+  --batch "data/radio-literary/batches/$name"
+python3 tools/stage_radio_literary_batch.py "$@" --dry-run
+python3 tools/stage_radio_literary_batch.py "$@" --output "$STAGE"
+python3 tools/stage_radio_literary_batch.py "$@" --verify "$STAGE"
+```
+
+Use a new staging directory outside live paths. Verification rebuilds from
+the original inputs and compares every file, including the receipt. The
+subset path checks the exact catalogue, reviewed evidence, allowlist, content
+revision and each audio file selected by playout. This first path only
+accepts original, individually reviewed CC0 recordings with worldwide scope
+and a matching per-file source. A replacement master, changed identity,
+unresolved relation, held member or mismatched hash stops the build.
+Unlisted recordings keep the unverified fallback. The receipt reports
+`mode=reviewed_subset`, the total playable count and the missing count.
+Each release replaces the whole previous set. Carry forward still-approved
+members in the next reviewed batch if they should remain visible.
+
+## Activation and recovery
+
+For either release mode, stage and verify the entire metadata revision first, then
 activate the frontend and the narrowly reviewed runtime changes. Production
 radio and mixer directories may contain private operational changes: compare
 preimages and preserve those changes. The site deployment helper intentionally
@@ -114,3 +153,14 @@ composer against the published credits. Rebuild earlier seven-field indexes
 before staging. Static shards serve the catalogue, not evidence for
 whatever recording currently happens to reuse an ID. An explicit regional deck
 also rejects another region's primary metadata before reading its reference.
+
+Before switching, record the active code versions and exact file hashes for
+both metadata locations. Record absent files too. Keep the previous bundle
+outside the served tree. Verify the candidate again against current inputs
+and stop on any drift or concurrent write. The staging tool never switches
+a service. Use the normal protected release procedure and verify both regions,
+an unlisted recording, children, interstitials and the receiver credit after
+a real transition. If any check fails, restore the prior data pair and
+matching code. On a first activation, withdraw the new index and site shards
+together. Check the next track, credit, audio, search and returning browser.
+A malformed replacement keeps the previous index and is not a rollback.

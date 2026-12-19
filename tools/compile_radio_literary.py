@@ -26,6 +26,17 @@ SUMMARY_KEYS = ("group_id", "kind", "book_title_ru", "book_title_en", "author_ru
 
 
 def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool = False) -> dict:
+    return _compile(catalog, batches, preview=allow_incomplete, subset=None)
+
+
+def compile_subset(catalog: dict, batch: dict, allowlist: set[str]) -> dict:
+    """A reviewed release covers exactly its nonempty, currently playable set."""
+    if not allowlist:
+        raise ValueError("empty release allowlist")
+    return _compile(catalog, [batch], preview=False, subset=allowlist)
+
+
+def _compile(catalog: dict, batches: list[dict], *, preview: bool, subset: set[str] | None) -> dict:
     videos = catalog.get("videos")
     if not isinstance(videos, dict) or catalog.get("station_mode") == "kids":
         raise ValueError("an adult radio catalogue is required")
@@ -88,7 +99,12 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
             raise ValueError(f"reviewed identities and batch membership disagree: {batch_id}")
     missing = sorted(playable - records.keys())
     unresolved = sorted(ref for ref in playable & records.keys() if works[records[ref]["group_id"]]["kind"] == "unknown")
-    if not allow_incomplete and (missing or unresolved):
+    if subset is not None:
+        if subset != records.keys() or not subset <= playable:
+            raise ValueError("release allowlist must match batch and contain only playable IDs")
+        if unresolved:
+            raise ValueError("unresolved release reference")
+    elif not preview and (missing or unresolved):
         raise ValueError(f"literary coverage incomplete: {len(missing)} missing, {len(unresolved)} unresolved; "
                          f"first IDs: {', '.join((missing + unresolved)[:12])}")
     # A title must survive the actual wire/attribution budget for every covered
@@ -110,6 +126,13 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
                           "flagged_playable": len(playable) + len(excluded), "excluded": excluded,
                           "playable_tombstones": [ref for ref, reason in excluded.items() if reason == "tombstone"]},
              **content}
+    if subset is not None:
+        # Keep private exclusions and lists of uncovered IDs out of release payloads.
+        coverage = index["coverage"]
+        coverage["mode"] = "reviewed_subset"
+        coverage["missing_count"] = len(coverage.pop("missing"))
+        coverage["excluded_count"] = len(coverage.pop("excluded"))
+        coverage.pop("playable_tombstones")
     literary.validate_index(index)
     return index
 

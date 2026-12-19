@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Stage or verify one pinned, independently reviewed CC0 subset. Never deploy."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+if __package__:
+    from . import compile_radio_literary as compiler
+else:
+    import compile_radio_literary as compiler
+
+
+def unique(pairs: list[tuple]) -> dict:
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def pinned(path: Path, digest: str) -> dict:
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError(f"SHA-256 mismatch for {path.name}")
+    value = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(value, dict):
+        raise ValueError(f"expected JSON object in {path.name}")
+    return value
+
+
+def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> dict:
+    if manifest.get("schema_version") != 1 or manifest.get("mode") != "reviewed_subset":
+        raise ValueError("expected reviewed_subset manifest v1")
+    allowed = manifest["recordings"]
+    if not isinstance(allowed, dict) or not allowed:
+        raise ValueError("empty or invalid release allowlist")
+    catalog = pinned(catalog_path, manifest["catalog_sha256"])
+    batch = pinned(batch_path, manifest["batch_sha256"])
+    index = compiler.compile_subset(catalog, batch, set(allowed))
+    index["catalog_sha256"] = manifest["catalog_sha256"]
+    if index["revision"] != manifest["revision"]:
+        raise ValueError("wrong content revision")
+    root = radio.resolve(strict=True)
+    for ref, approval in allowed.items():
+        video = catalog["videos"][ref]
+        work = index["works"][index["records"][ref]["group_id"]]
+        sources = {s["url"] for s in work["sources"] if s["kind"] == "catalog"}
+        # This release lane only admits original CC0 files with a per-file
+        # review. A licence string alone is never an approval.
+        if (not isinstance(approval, dict) or approval.get("licence") != "CC0"
+                or video.get("licence") != "CC0" or video.get("rights_scope") != "world"
+                or not video.get("licence_url") or video.get("kids_display")
+                or approval.get("rights_source") != video.get("page") or video.get("page") not in sources):
+            raise ValueError(f"missing or mismatched recording rights: {ref}")
+        selected = compiler.playout.music_src(ref, video, root=root)
+        if (selected is None or selected.resolve(strict=True).parent != root / "library"
+                or selected.resolve().stem != ref or selected.is_symlink()):
+            raise ValueError(f"expected reviewed original audio: {ref}")
+        with selected.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        if digest != approval.get("audio_sha256"):
+            raise ValueError(f"audio SHA-256 mismatch: {ref}")
+    return index
+
+
+def compare(stage: Path, existing: Path) -> None:
+    if existing.is_symlink() or not existing.is_dir():
+        raise ValueError("expected a separate staging directory")
+    expected = {p.relative_to(stage) for p in stage.rglob("*")}
+    actual = {p.relative_to(existing) for p in existing.rglob("*")}
+    if actual != expected:
+        raise ValueError("staged file set changed")
+    for rel in sorted(expected):
+        src, dst = stage / rel, existing / rel
+        if dst.is_symlink() or src.is_dir() != dst.is_dir():
+            raise ValueError(f"invalid staged path: {rel}")
+        if src.is_file() and (not dst.is_file() or src.read_bytes() != dst.read_bytes()):
+            raise ValueError(f"staged content changed: {rel}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("catalog", "batch", "manifest", "radio-root"):
+        parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--manifest-sha256", required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--dry-run", action="store_true")
+    action.add_argument("--output", type=Path, help="a new directory under an existing staging parent")
+    action.add_argument("--verify", type=Path, help="rebuild and compare every byte of a previous stage")
+    args = parser.parse_args()
+    try:
+        manifest = pinned(args.manifest, args.manifest_sha256)
+        index = build(manifest, args.catalog, args.batch, args.radio_root)
+        parent = args.output.parent if args.output else None
+        with tempfile.TemporaryDirectory(dir=parent) as tmp:
+            stage = Path(tmp) / "candidate"
+            receipt = compiler.write_outputs(index, stage)
+            receipt.update(mode="reviewed_subset", manifest_sha256=args.manifest_sha256,
+                           catalog_sha256=manifest["catalog_sha256"], batch_sha256=manifest["batch_sha256"])
+            compiler.write_json(stage / "build-receipt.json", receipt)
+            if args.verify:
+                compare(stage, args.verify)
+            if args.output:
+                if args.output.exists() or args.output.is_symlink():
+                    raise ValueError("refusing to replace existing output")
+                stage.rename(args.output)
+            print(json.dumps({**receipt, "files": len(receipt["files"]),
+                              "action": "stage" if args.output else "verify" if args.verify else "dry-run"}))
+        return 0
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f"radio-literary-batch: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "mode": "reviewed_subset",
+  "catalog_sha256": "4b8d192a0218dd83c0cc467b1fd8bd54764a729cb5e839b2dca9079c09a5b659",
+  "batch_sha256": "cd52125943f7b3c6b36e8d813b3a4179ddf5683a52bf989c2167359d2470b2ed",
+  "revision": "afd9564f4099b17f24abd10520f265e37cb8bce813fb9b5d07ab044fc3e8ba67",
+  "recordings": {
+    "c2b9feb62d1": {
+      "audio_sha256": "401287fcf745149070161b3c3c31f570f26088a55e933994116d2fcdb055c8c0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_03_Variatio_2_a_1_Clav.ogg",
+      "licence": "CC0"
+    },
+    "c4d326ea6cc": {
+      "audio_sha256": "c4b48ef66fe058e614726d5d60911d978c662f928c07cd4d072c7a92578e8029",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_07_Variatio_6_a_1_Clav._Canone_alla_Seconda.ogg",
+      "licence": "CC0"
+    },
+    "cbecdeff112": {
+      "audio_sha256": "0ce746918704301da2cfe99801d6dde0a3d1811105d8df78694b68b2308d17d9",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_04_Variatio_3_a_1_Clav._Canone_all%27Unisuono.ogg",
+      "licence": "CC0"
+    },
+    "cbf9f39eb0d": {
+      "audio_sha256": "8250d3a842e4a336b2b2185111c05f40486eeb2f792ee957394899f292c290a0",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_08_Variatio_7_a_1_ovvero_2_Clav.ogg",
+      "licence": "CC0"
+    },
+    "cd63d929e23": {
+      "audio_sha256": "057ab316aef7de0dd4f4d54a08432e18434f6f3a3d2cae925b75d215321c25a7",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_09_Variatio_8_a_2_Clav.ogg",
+      "licence": "CC0"
+    },
+    "cd89cc3fa17": {
+      "audio_sha256": "3916be3ddba8501024cefe37816fbc61f9b641411238e54e6092392b3c99b419",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_06_Variatio_5_a_1_ovvero_2_Clav.ogg",
+      "licence": "CC0"
+    },
+    "cee1178fc70": {
+      "audio_sha256": "1405d704611bcdeecbe74dfccfe3e60db3b34c55dd858b520f1bbccb33cdff57",
+      "rights_source": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_02_Variatio_1_a_1_Clav.ogg",
+      "licence": "CC0"
+    }
+  }
+}

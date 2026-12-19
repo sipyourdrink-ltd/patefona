@@ -1,6 +1,6 @@
 import type { Lang } from "./usePreferences";
 
-export const RELATION_KINDS = ["work_named", "work_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"] as const;
+export const RELATION_KINDS = ["work_named", "work_heard", "cycle_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"] as const;
 export type RelationKind = typeof RELATION_KINDS[number];
 type Bilingual = { ru: string; en: string };
 export interface LiteraryReference {
@@ -22,6 +22,7 @@ export const literaryLanguage = (lang: Lang) => lang === "ru" ? "ru" : "en";
 export const literaryText = (value: Bilingual, lang: Lang) => value[literaryLanguage(lang)];
 export const relationLabel = (kind: RelationKind, lang: Lang) => ({
   same_recording: ["В тексте указана именно эта запись", "This exact recording is identified in the text"],
+  cycle_heard: ["В сцене звучит цикл. Конкретная часть не указана", "The cycle is heard in the scene. The movement is unspecified."],
   work_heard: ["В сцене звучит это произведение", "The music is heard in the scene"],
   comparison: ["В тексте с этой музыкой что-то сравнивают", "The text uses the music as a comparison"],
   work_named: ["Произведение названо в тексте", "The musical work is named in the text"],
@@ -51,7 +52,7 @@ export function literaryShardPath(ref: string) {
 export function parseLiteraryReference(value: unknown, ref: string): LiteraryReference | undefined {
   if (!object(value) || value.recording_id !== ref || !groupId(value.group_id) || !revision(value.revision) || !isKind(value.kind)) return;
   if (value.kind === "same_recording" && (value.scope !== "recording" || value.confidence !== "high")) return;
-  if ((value.kind === "work_heard" || value.kind === "comparison") && value.scope !== "composition") return;
+  if ((value.kind === "work_heard" || value.kind === "cycle_heard" || value.kind === "comparison") && value.scope !== "composition") return;
   const evidenceStatus = value.kind === "unknown" ? "unresolved" : value.kind.startsWith("editorial_") ? "editorial" : "verified";
   if (value.evidence_status !== evidenceStatus || !["high", "medium", "low"].includes(String(value.confidence))) return;
   const pair = (key: string, limit: number, required = true): Bilingual | undefined => {

@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, renderHook, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import fixture from "../../tests/fixtures/literary-reference.json";
-import { literaryShardPath, parseLiteraryIndex, parseLiteraryReference, referenceFromShard } from "../lib/literary";
+import { literaryShardPath, parseLiteraryIndex, parseLiteraryReference, referenceFromShard, relationLabel } from "../lib/literary";
 import { useNowPlaying } from "../lib/useNowPlaying";
 import { WhyPlaying } from "../components/WhyPlaying";
 import { AboutView } from "../views/AboutView";
@@ -164,6 +164,11 @@ it("lets the credits page search books and loads evidence only when expanded", a
 });
 
 it("distinguishes hearing a composition from identifying the recording", () => {
+  const cycle = { ...wire, kind: "cycle_heard" };
+  expect(parseLiteraryReference(cycle, ref)?.kind).toBe("cycle_heard");
+  expect(parseLiteraryReference({ ...cycle, scope: "recording" }, ref)).toBeUndefined();
+  expect(relationLabel("cycle_heard", "ru")).toContain("Конкретная часть не указана");
+  expect(relationLabel("cycle_heard", "en")).toContain("movement is unspecified");
   expect(parseLiteraryReference({ ...wire, kind: "work_heard" }, ref)?.kind).toBe("work_heard");
   expect(parseLiteraryReference({ ...wire, kind: "comparison" }, ref)?.kind).toBe("comparison");
   expect(parseLiteraryReference({ ...wire, kind: "same_recording" }, ref)).toBeUndefined();

@@ -435,7 +435,7 @@ def _radio_literary_reference(now: dict, now_ts: float | None = None) -> dict | 
     if not _current_radio_slot(now, time.time() if now_ts is None else now_ts):
         return None
     value = now.get("literary")
-    kinds = {"work_named", "work_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"}
+    kinds = {"work_named", "work_heard", "cycle_heard", "same_recording", "comparison", "text_setting", "adaptation", "literary_response", "composer", "performer", "editorial_scene", "editorial_theme", "unknown"}
     if now.get("k") != "music" or now.get("scope") not in ("world", "eu") or now.get("replacement_reason"):
         return None
     if now.get("literary_status") != "matched" or not isinstance(value, dict):
@@ -445,7 +445,7 @@ def _radio_literary_reference(now: dict, now_ts: float | None = None) -> dict | 
     kind = value["kind"]
     if kind == "same_recording" and (value.get("scope") != "recording" or value.get("confidence") != "high"):
         return None
-    if kind in {"work_heard", "comparison"} and value.get("scope") != "composition":
+    if kind in {"work_heard", "cycle_heard", "comparison"} and value.get("scope") != "composition":
         return None
     if not re.fullmatch(r"[a-f0-9]{64}", str(value.get("revision", ""))):
         return None

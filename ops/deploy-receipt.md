@@ -1,6 +1,6 @@
 # Deploy receipt, build id and cache headers
 
-Why: after the 12-19 Dec 2026 listener drop nobody could say which commit was live or whether Icecast had been restarted.
+Why: a manual deploy left no record of which commit was live or whether Icecast had been restarted, so stream interruptions could not be traced to a release.
 
 ## What a deploy now leaves behind
 

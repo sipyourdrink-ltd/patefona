@@ -187,6 +187,35 @@ python3 tools/stage_radio_literary_batch.py "$@" --output "$STAGE"
 python3 tools/stage_radio_literary_batch.py "$@" --verify "$STAGE"
 ```
 
+### Four Seasons, cumulative release 04
+
+Eight performances by John Harrison and the Wichita State University
+Chamber Players join the existing 45. Each sonnet heading names a concerto.
+The references point to the corresponding lines in the Bärenreiter edition.
+The poems are unsigned. They provide no evidence for the performance in 2000.
+
+The v3 manifest also recognises the exact English CC BY-SA 4.0 deed URL.
+It must match in the recording, approval and sources. Both the deed and the
+standard licence remain in the reference. The v1 and v2 checks are unchanged.
+
+For a deed entry, record the reviewed Commons page revision and the SHA-256
+of the file description through the first English deed URL, in addition
+to the full page digest. Extract visible text without scripts or styles,
+decode HTML entities, collapse whitespace and hash UTF-8 from the file's
+Description label through the last character of the URL. Compare that
+excerpt again on the source page before release. Dynamic page content may
+change the whole page digest. Hold any changed rights text for a new review.
+
+```sh
+set -- --catalog "$RADIO/data/catalog.json" --radio-root "$RADIO" \
+  --manifest data/radio-literary/releases/vivaldi-sonnets-04.json \
+  --manifest-sha256 94e5447eef215717bbd46e401ed55a0209a88410418618739d0f1d169c71e32f \
+  --batch data/radio-literary/batches
+python3 tools/stage_radio_literary_batch.py "$@" --dry-run
+python3 tools/stage_radio_literary_batch.py "$@" --output "$STAGE"
+python3 tools/stage_radio_literary_batch.py "$@" --verify "$STAGE"
+```
+
 ## Activation and recovery
 
 For either release mode, stage and verify the entire metadata revision first, then

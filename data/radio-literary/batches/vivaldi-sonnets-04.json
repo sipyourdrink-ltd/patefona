@@ -1,0 +1,504 @@
+{
+ "schema_version": 1,
+ "batch_id": "vivaldi-sonnets-04",
+ "recording_identities": {
+  "c34b6d2318a": "a4b43eea95bc828ea4773883036e9e7ca4254077b09caf635ccd0ee8fbea3766",
+  "c5ad95b1551": "91b588a0bba17481668b70d9710dbe5fc2729a5a7c183c53319422580e861042",
+  "c111f26c1a1": "68c138baefb403539b904934ef8fd5cf1e742121ad8cafd3cac6a6dc5ec768b1",
+  "cb7a654d0cf": "654e83a338f3823f396c8c1de8cc58a8b7edd21b2f023319f23751104e992b27",
+  "cc85870f232": "d481fb4a470c13908940bc7b2d83ec60f3046a4d94084e3c1ebdebe60a150af4",
+  "c4240649165": "8ac32f02760bf119494078a9d867a559e879cce80a17742d790027f132e5b11e",
+  "cf73c0b8264": "848fbc5db077e17f91cc6cc9575ad43ee9672487793e363d4496809eb6953a15",
+  "c69b3f891f4": "0b828f7cbe612b83674ade4da0cc981bdcb223fe333c3e005cb49acd6433850d"
+ },
+ "results": [
+  {
+   "group_id": "w-b768de59f0a7f211",
+   "recording_ids": [
+    "c34b6d2318a"
+   ],
+   "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 1, RV 269, Spring, movement 2",
+   "kind": "work_named",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Автор сонета не установлен",
+   "author_en": "Unidentified poet",
+   "book_title_ru": "Весна (сонет)",
+   "book_title_en": "Spring (sonnet)",
+   "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 9–11, концерт № 1, часть 2",
+   "chapter_en": "Sonnets for The Four Seasons. Heading and lines 9–11, concerto No. 1, movement 2",
+   "basis_ru": "В заголовке сонета назван концерт Вивальди «Весна». Козопас спит на цветущем лугу. Рядом с ним верный пёс, над ними шелестит листва.",
+   "basis_en": "The sonnet’s heading names Vivaldi’s Spring concerto. A goatherd sleeps in a flowering meadow, his faithful dog beside him and leaves rustling overhead.",
+   "editorial_ru": "На лугу спят по очереди. Козопасу досталось всё ларго. Собаке, судя по партии альта, не досталось ни такта.",
+   "editorial_en": "They take turns sleeping in the meadow. The goatherd gets the entire Largo. Judging by the viola part, the dog gets barely a bar.",
+   "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+   "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Bärenreiter, Le quattro stagioni · Spring, sonnet, PDF p. 10",
+     "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=10",
+     "claim": "The heading names the concerto. Lines 9–11 describe this part of the scene.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "scholarship",
+     "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+     "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+     "claim": "The 1725 edition links the poems and music. Rasch discusses the unsigned sonnets and their disputed authorship. A score caption assigns the barking dog to the viola.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Vivaldi - Four Seasons 1 Spring mvt 2 Largo - John Harrison violin.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_2_Largo_-_John_Harrison_violin.oga",
+     "claim": "Vivaldi, RV 269, movement 2. John Harrison, violin, with the Wichita State University Chamber Players conducted by Robert Turizziani, 6 February 2000. Harrison offers CC BY-SA 4.0 for this recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Attribution and share-alike terms for the recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "CC BY-SA 4.0 · English deed",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "claim": "The English deed linked from the recording’s licence notice.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-2dc0b723b46f3616",
+   "recording_ids": [
+    "c5ad95b1551"
+   ],
+   "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 2, RV 315, Summer, movement 1",
+   "kind": "work_named",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Автор сонета не установлен",
+   "author_en": "Unidentified poet",
+   "book_title_ru": "Лето (сонет)",
+   "book_title_en": "Summer (sonnet)",
+   "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 1–8, концерт № 2, часть 1",
+   "chapter_en": "Sonnets for The Four Seasons. Heading and lines 1–8, concerto No. 2, movement 1",
+   "basis_ru": "В заголовке сонета назван концерт Вивальди «Лето». От зноя томятся люди и стада. Кукушка подаёт голос, а пастух уже боится бури.",
+   "basis_en": "The sonnet’s heading names Vivaldi’s Summer concerto. People and flocks wilt in the heat. A cuckoo calls and the shepherd already fears a storm.",
+   "editorial_ru": "Кукушка исправно объявляет время. Пастух предпочёл бы узнать погоду.",
+   "editorial_en": "The cuckoo is quite prepared to tell the time. The shepherd would prefer a weather forecast.",
+   "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+   "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Bärenreiter, Le quattro stagioni · Summer, sonnet, PDF p. 11",
+     "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=11",
+     "claim": "The heading names the concerto. Lines 1–8 describe this part of the scene.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "scholarship",
+     "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+     "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+     "claim": "The 1725 edition links the poems and music. Rasch discusses the unsigned sonnets and their disputed authorship.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Vivaldi - Four Seasons 2 Summer mvt 1 Allegro non molto - John Harrison violin.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga",
+     "claim": "Vivaldi, RV 315, movement 1. John Harrison, violin, with the Wichita State University Chamber Players conducted by Robert Turizziani, 6 February 2000. Harrison offers CC BY-SA 4.0 for this recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Attribution and share-alike terms for the recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "CC BY-SA 4.0 · English deed",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "claim": "The English deed linked from the recording’s licence notice.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-81ee497f642c3d96",
+   "recording_ids": [
+    "c111f26c1a1"
+   ],
+   "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 2, RV 315, Summer, movement 2",
+   "kind": "work_named",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Автор сонета не установлен",
+   "author_en": "Unidentified poet",
+   "book_title_ru": "Лето (сонет)",
+   "book_title_en": "Summer (sonnet)",
+   "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 9–11, концерт № 2, часть 2",
+   "chapter_en": "Sonnets for The Four Seasons. Heading and lines 9–11, concerto No. 2, movement 2",
+   "basis_ru": "В заголовке сонета назван концерт Вивальди «Лето». Усталому пастуху мешают отдохнуть страх перед грозой и рой назойливых насекомых.",
+   "basis_en": "The sonnet’s heading names Vivaldi’s Summer concerto. Fear of the storm and a swarm of insects keep the weary shepherd from resting.",
+   "editorial_ru": "Гроза ещё собирается. Мухи уже прибыли полным составом.",
+   "editorial_en": "The storm is still gathering. The flies are already here in full force.",
+   "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+   "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Bärenreiter, Le quattro stagioni · Summer, sonnet, PDF p. 11",
+     "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=11",
+     "claim": "The heading names the concerto. Lines 9–11 describe this part of the scene.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "scholarship",
+     "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+     "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+     "claim": "The 1725 edition links the poems and music. Rasch discusses the unsigned sonnets and their disputed authorship.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Vivaldi - Four Seasons 2 Summer mvt 2 Adagio - John Harrison violin.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_2_Adagio_-_John_Harrison_violin.oga",
+     "claim": "Vivaldi, RV 315, movement 2. John Harrison, violin, with the Wichita State University Chamber Players conducted by Robert Turizziani, 6 February 2000. Harrison offers CC BY-SA 4.0 for this recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Attribution and share-alike terms for the recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "CC BY-SA 4.0 · English deed",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "claim": "The English deed linked from the recording’s licence notice.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-45e59027f36ecdb9",
+   "recording_ids": [
+    "cb7a654d0cf"
+   ],
+   "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 3, RV 293, Autumn, movement 1",
+   "kind": "work_named",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Автор сонета не установлен",
+   "author_en": "Unidentified poet",
+   "book_title_ru": "Осень (сонет)",
+   "book_title_en": "Autumn (sonnet)",
+   "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 1–4, концерт № 3, часть 1",
+   "chapter_en": "Sonnets for The Four Seasons. Heading and lines 1–4, concerto No. 3, movement 1",
+   "basis_ru": "В заголовке сонета назван концерт Вивальди «Осень». Урожай отмечают песнями, танцами и вином. Праздник заканчивается сном.",
+   "basis_en": "The sonnet’s heading names Vivaldi’s Autumn concerto. The harvest brings songs, dancing and wine. The celebration ends in sleep.",
+   "editorial_ru": "Сначала урожай измеряют мешками. К четвёртой строке считать уже некому.",
+   "editorial_en": "At first they measure the harvest in sacks. By line four there’s nobody awake to count them.",
+   "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+   "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Bärenreiter, Le quattro stagioni · Autumn, sonnet, PDF p. 12",
+     "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=12",
+     "claim": "The heading names the concerto. Lines 1–4 describe this part of the scene.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "scholarship",
+     "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+     "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+     "claim": "The 1725 edition links the poems and music. Rasch discusses the unsigned sonnets and their disputed authorship.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Vivaldi - Four Seasons 3 Autumn mvt 1 Allegro - John Harrison violin.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_1_Allegro_-_John_Harrison_violin.oga",
+     "claim": "Vivaldi, RV 293, movement 1. John Harrison, violin, with the Wichita State University Chamber Players conducted by Robert Turizziani, 6 February 2000. Harrison offers CC BY-SA 4.0 for this recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Attribution and share-alike terms for the recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "CC BY-SA 4.0 · English deed",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "claim": "The English deed linked from the recording’s licence notice.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-6c110bf781ee2414",
+   "recording_ids": [
+    "cc85870f232"
+   ],
+   "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 3, RV 293, Autumn, movement 2",
+   "kind": "work_named",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Автор сонета не установлен",
+   "author_en": "Unidentified poet",
+   "book_title_ru": "Осень (сонет)",
+   "book_title_en": "Autumn (sonnet)",
+   "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 5–8, концерт № 3, часть 2",
+   "chapter_en": "Sonnets for The Four Seasons. Heading and lines 5–8, concerto No. 3, movement 2",
+   "basis_ru": "В заголовке сонета назван концерт Вивальди «Осень». Мягкий воздух и сама осень склоняют гуляющих оставить песни и пляски ради сна.",
+   "basis_en": "The sonnet’s heading names Vivaldi’s Autumn concerto. The mild air and the season tempt the revellers to give up song and dance for sleep.",
+   "editorial_ru": "Осень принимает решение о тихом часе. Возражения из зала поступают в виде ровного сопения.",
+   "editorial_en": "Autumn puts a nap to the vote. An even snore from the floor carries the motion.",
+   "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+   "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Bärenreiter, Le quattro stagioni · Autumn, sonnet, PDF p. 12",
+     "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=12",
+     "claim": "The heading names the concerto. Lines 5–8 describe this part of the scene.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "scholarship",
+     "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+     "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+     "claim": "The 1725 edition links the poems and music. Rasch discusses the unsigned sonnets and their disputed authorship.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Vivaldi - Four Seasons 3 Autumn mvt 2 Adagio molto - John Harrison violin.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_2_Adagio_molto_-_John_Harrison_violin.oga",
+     "claim": "Vivaldi, RV 293, movement 2. John Harrison, violin, with the Wichita State University Chamber Players conducted by Robert Turizziani, 6 February 2000. Harrison offers CC BY-SA 4.0 for this recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Attribution and share-alike terms for the recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "CC BY-SA 4.0 · English deed",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "claim": "The English deed linked from the recording’s licence notice.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-9b73b99544b35ad2",
+   "recording_ids": [
+    "c4240649165"
+   ],
+   "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 4, RV 297, Winter, movement 1",
+   "kind": "work_named",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Автор сонета не установлен",
+   "author_en": "Unidentified poet",
+   "book_title_ru": "Зима (сонет)",
+   "book_title_en": "Winter (sonnet)",
+   "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 1–4, концерт № 4, часть 1",
+   "chapter_en": "Sonnets for The Four Seasons. Heading and lines 1–4, concerto No. 4, movement 1",
+   "basis_ru": "В заголовке сонета назван концерт Вивальди «Зима». На снегу под ледяным ветром люди топают ногами, от мороза стучат зубы.",
+   "basis_en": "The sonnet’s heading names Vivaldi’s Winter concerto. In the snow and icy wind, feet stamp and teeth chatter.",
+   "editorial_ru": "Из музыкальных инструментов у прохожего только зубы. Вивальди и для них нашёл партию.",
+   "editorial_en": "The passer-by has only his teeth to play. Vivaldi found a part for those, too.",
+   "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+   "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Bärenreiter, Le quattro stagioni · Winter, sonnet, PDF p. 13",
+     "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=13",
+     "claim": "The heading names the concerto. Lines 1–4 describe this part of the scene.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "scholarship",
+     "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+     "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+     "claim": "The 1725 edition links the poems and music. Rasch discusses the unsigned sonnets and their disputed authorship.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "Vivaldi - Four Seasons 4 Winter mvt 1 Allegro non molto - John Harrison violin.oga",
+     "url": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_4_Winter_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga",
+     "claim": "Vivaldi, RV 297, movement 1. John Harrison, violin, with the Wichita State University Chamber Players conducted by Robert Turizziani, 6 February 2000. Harrison offers CC BY-SA 4.0 for this recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Attribution and share-alike terms for the recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "CC BY-SA 4.0 · English deed",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "claim": "The English deed linked from the recording’s licence notice.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-a46035682f3bbc15",
+   "recording_ids": [
+    "cf73c0b8264"
+   ],
+   "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 4, RV 297, Winter, movement 2",
+   "kind": "work_named",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Автор сонета не установлен",
+   "author_en": "Unidentified poet",
+   "book_title_ru": "Зима (сонет)",
+   "book_title_en": "Winter (sonnet)",
+   "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 5–6, концерт № 4, часть 2",
+   "chapter_en": "Sonnets for The Four Seasons. Heading and lines 5–6, concerto No. 4, movement 2",
+   "basis_ru": "В заголовке сонета назван концерт Вивальди «Зима». У огня спокойно и тепло. За дверью дождь промочил сотни людей.",
+   "basis_en": "The sonnet’s heading names Vivaldi’s Winter concerto. There is peace by the fire. Outside, the rain soaks hundreds.",
+   "editorial_ru": "У камина дождь звучит превосходно. Несколько сотен рецензентов остались по ту сторону двери.",
+   "editorial_en": "Rain sounds splendid by the fire. Several hundred reviewers were left outside.",
+   "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+   "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Bärenreiter, Le quattro stagioni · Winter, sonnet, PDF p. 13",
+     "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=13",
+     "claim": "The heading names the concerto. Lines 5–6 describe this part of the scene.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "scholarship",
+     "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+     "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+     "claim": "The 1725 edition links the poems and music. Rasch discusses the unsigned sonnets and their disputed authorship.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "11 - Vivaldi Winter mvt 2 Largo - John Harrison violin.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg",
+     "claim": "Vivaldi, RV 297, movement 2. John Harrison, violin, with the Wichita State University Chamber Players conducted by Robert Turizziani, 6 February 2000. Harrison offers CC BY-SA 4.0 for this recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Attribution and share-alike terms for the recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "CC BY-SA 4.0 · English deed",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "claim": "The English deed linked from the recording’s licence notice.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "group_id": "w-f9fb32397d0dc6fa",
+   "recording_ids": [
+    "c69b3f891f4"
+   ],
+   "work_title": "Antonio Vivaldi, The Four Seasons, Op. 8 No. 4, RV 297, Winter, movement 3",
+   "kind": "work_named",
+   "scope": "composition",
+   "confidence": "high",
+   "evidence_status": "verified",
+   "scene_ids": [],
+   "author_ru": "Автор сонета не установлен",
+   "author_en": "Unidentified poet",
+   "book_title_ru": "Зима (сонет)",
+   "book_title_en": "Winter (sonnet)",
+   "chapter_ru": "Сонеты к «Временам года». Заголовок и строки 7–14, концерт № 4, часть 3",
+   "chapter_en": "Sonnets for The Four Seasons. Heading and lines 7–14, concerto No. 4, movement 3",
+   "basis_ru": "В заголовке сонета назван концерт Вивальди «Зима». Сначала по льду ступают осторожно. Потом бегут, падают и снова пускаются бегом. Лёд трескается.",
+   "basis_en": "The sonnet’s heading names Vivaldi’s Winter concerto. First come cautious steps on ice. Then a run, a fall and another run. The ice cracks.",
+   "editorial_ru": "За восемь строк пешеход дважды решается бежать. На второй раз лёд выходит из соглашения.",
+   "editorial_en": "In eight lines the walker decides to run twice. The second time, the ice pulls out of the agreement.",
+   "uncertainty_ru": "Подписи поэта нет. Сонет сопровождает концерт в издании 1725 года. Запись Джона Харрисона сделана в 2000 году.",
+   "uncertainty_en": "The poem is unsigned. It accompanies the concerto in the 1725 edition. John Harrison’s performance was recorded in 2000.",
+   "sources": [
+    {
+     "kind": "primary",
+     "title": "Bärenreiter, Le quattro stagioni · Winter, sonnet, PDF p. 13",
+     "url": "https://www.barenreiter.co.uk/prefaces/9790006204625_Innenansicht.pdf#page=13",
+     "claim": "The heading names the concerto. Lines 7–14 describe this part of the scene.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "scholarship",
+     "title": "Rudolf Rasch, Referential Systems in The Four Seasons · Studi vivaldiani 24 (2024)",
+     "url": "https://www.cini.it/wp-content/uploads/2025/03/Studi-vivaldiani-24-%E2%80%93-2024-Corretto.pdf#page=63",
+     "claim": "The 1725 edition links the poems and music. Rasch discusses the unsigned sonnets and their disputed authorship.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "catalog",
+     "title": "12 - Vivaldi Winter mvt 3 Allegro - John Harrison violin.ogg",
+     "url": "https://commons.wikimedia.org/wiki/File:12_-_Vivaldi_Winter_mvt_3_Allegro_-_John_Harrison_violin.ogg",
+     "claim": "Vivaldi, RV 297, movement 3. John Harrison, violin, with the Wichita State University Chamber Players conducted by Robert Turizziani, 6 February 2000. Harrison offers CC BY-SA 4.0 for this recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "claim": "Attribution and share-alike terms for the recording.",
+     "retrieved": "2026-12-19"
+    },
+    {
+     "kind": "institution",
+     "title": "CC BY-SA 4.0 · English deed",
+     "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+     "claim": "The English deed linked from the recording’s licence notice.",
+     "retrieved": "2026-12-19"
+    }
+   ]
+  }
+ ]
+}

@@ -8326,6 +8326,219 @@
         },
         "remove": {}
       }
+    },
+    {
+      "id": "cb73b42c92a",
+      "mode": "metadata",
+      "reason": "Credit the two concert performers and recording producer, identify the performed voice-and-piano setting, and include the poet in the final writer-death date. The original selected recording and permission remain unchanged.",
+      "sources": [
+        {
+          "url": "https://de.wikisource.org/wiki/Rastlose_Liebe",
+          "claim": "Goethes Schriften VIII, pp. 147–148, contains the three stanzas Schubert sets in German."
+        },
+        {
+          "url": "https://schubert-digital.acdh-dev.oeaw.ac.at/W-00045.html",
+          "claim": "The composer’s setting of Goethe is scored for voice and piano. The work record identifies the first and second versions."
+        },
+        {
+          "url": "https://haab-digital.klassik-stiftung.de/viewer/image/1428067620/5/LOG_0003/",
+          "claim": "Herzogin Anna Amalia Bibliothek F 5459, opening on p. 3, gives Op. 5 No. 1 for voice and piano in E major."
+        },
+        {
+          "url": "https://schubert-digital.acdh-dev.oeaw.ac.at/P-00110.html",
+          "claim": "Goethe died in 1832, later than Schubert’s death in 1828."
+        },
+        {
+          "url": "https://cndm.inaem.gob.es/sites/default/files/2023-02/MH2_22enero23%20Eduardo%20L%C3%B3pez%20Banzo.pdf#page=1",
+          "claim": "The performer is credited as Luna Celemín, soprano."
+        },
+        {
+          "url": "https://www.schubertiada.cat/images/arxiu-schubertiada/programesSV24/AcademiaIvenRieger_SV24.pdf#page=2",
+          "claim": "The organizer spells the pianist’s name Lucas Huber Sierra and credits his instrument."
+        },
+        {
+          "url": "https://commons.wikimedia.org/w/index.php?title=User%3AAssociaci%C3%B3_Franz_Schubert&oldid=858874054",
+          "claim": "The association declares that performers agreed to Commons release and expressly releases its own recordings of the final 2023 concert."
+        },
+        {
+          "url": "https://www.esmuc.cat/nova-edicio-del-curs-internacional-de-lied-de-wolfram-rieger/",
+          "claim": "The event was organized by Associació Franz Schubert at ESMUC on 10 December 2023."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert-Rastlose_liebe-Op_5_n_1_D_138-Luna_Celemin-Lucas_Huber-2023.ogg",
+          "claim": "The file-specific description names the two performers. Its recording producer expressly issued the original and replacement Ogg under CC BY-SA 4.0."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "claim": "The file records the international permission and retains both performer and producer credits."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cb73b42c92a.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert-Rastlose_liebe-Op_5_n_1_D_138-Luna_Celemin-Lucas_Huber-2023.ogg",
+          "work_year": 2023,
+          "credit": "Own work",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Associació Franz Schubert",
+          "title": "Schubert-Rastlose liebe-Op 5 n 1 D 138-Luna Celemin-Lucas Huber-2023.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Associació Franz Schubert",
+          "max_writer_died": 1828
+        },
+        "after": {
+          "artist": "Luna Celemín (soprano), Lucas Huber Sierra (piano), Associació Franz Schubert (recording)",
+          "title": "Schubert — Rastlose Liebe, D 138, first version in E major",
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Luna Celemín (soprano), Lucas Huber Sierra (piano), Associació Franz Schubert (recording)",
+          "max_writer_died": 1832
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "c5b84db5f2d",
+      "mode": "metadata",
+      "reason": "Credit the two concert performers and recording producer, identify the performed voice-and-piano setting, and include the poet in the final writer-death date. The original selected recording and permission remain unchanged.",
+      "sources": [
+        {
+          "url": "https://www.lieder.net/lieder/assemble_texts.html?SongCycleId=130",
+          "claim": "Text of song 26 and its identification as No. 65 in Liebesfrühling, Erster Strauß. Erwacht."
+        },
+        {
+          "url": "https://www.schumann-zwickau.de/media/archiv-sonderausstellungen/2016_Friedrich_Rueckert_und_Robert_Schumann.pdf#page=2",
+          "claim": "Connects the poem to Schumann’s original closing song in Myrthen."
+        },
+        {
+          "url": "https://www.loc.gov/item/2011562433/",
+          "claim": "Catalogue of the 1840 original for voice and piano, and source of Schumann’s dates."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/b/b0/IMSLP624136-PMLP12732-schumann_myrthen_op25_low_voice_peters_9740.pdf#page=57",
+          "claim": "Historical F-major transposition of the German song, with the original composer’s A-flat major identified in the heading."
+        },
+        {
+          "url": "https://www.literaturportal-bayern.de/autorenlexikon?pnd=118603817&task=lpbauthor.default",
+          "claim": "The poet died in 1866, later than Schumann."
+        },
+        {
+          "url": "https://igorijurra.com/es/agenda/auditorio-de-zaragoza-sociedad-filarmonica-de-zaragoza-ein-deutsches-requiem",
+          "claim": "Conductor’s programme gives the singer’s full name and baritone voice."
+        },
+        {
+          "url": "https://commons.wikimedia.org/w/index.php?title=User%3AAssociaci%C3%B3_Franz_Schubert&oldid=858874054",
+          "claim": "The original producer releases its own recording of the final 2023 concert with performer agreement."
+        },
+        {
+          "url": "https://www.esmuc.cat/nova-edicio-del-curs-internacional-de-lied-de-wolfram-rieger/",
+          "claim": "Venue, organizer and 10 December 2023 concert date."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "claim": "Rights terms for the file as granted by its producer."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schumann-Zum_Schlu%C3%9F-Op_25_n_26-Petrica_Ariton-Paloma_Camacho-2023.oga",
+          "claim": "The recorded track, two performers, grant and producer are identified by its recording rights holder."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c5b84db5f2d.oga",
+          "page": "https://commons.wikimedia.org/wiki/File:Schumann-Zum_Schlu%C3%9F-Op_25_n_26-Petrica_Ariton-Paloma_Camacho-2023.oga",
+          "work_year": 2023,
+          "credit": "Own work",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Associació Franz Schubert",
+          "title": "Schumann-Zum Schluß-Op 25 n 26-Petrica Ariton-Paloma Camacho-2023.oga",
+          "max_writer_died": 1856,
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Associació Franz Schubert"
+        },
+        "after": {
+          "artist": "Petrică Ariton Iliuță (baritone), Paloma Camacho (piano), Associació Franz Schubert (recording)",
+          "title": "Schumann — Zum Schluß, Myrthen Opus 25 No 26, F major",
+          "max_writer_died": 1866,
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Petrică Ariton Iliuță (baritone), Paloma Camacho (piano), Associació Franz Schubert (recording)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "c187fae797f",
+      "mode": "metadata",
+      "reason": "Credit the two concert performers and recording producer, identify the performed voice-and-piano setting, and include the poet in the final writer-death date. The original selected recording and permission remain unchanged.",
+      "sources": [
+        {
+          "url": "https://oxfordsong.org/song/die-junge-nonne",
+          "claim": "German poem and Franz Schubert’s D 828 setting."
+        },
+        {
+          "url": "https://schubert-digital.acdh-dev.oeaw.ac.at/W-00861.html",
+          "claim": "Writer, work number, original voice and piano forces and German incipit."
+        },
+        {
+          "url": "https://schubert-digital.acdh-dev.oeaw.ac.at/SP-00210.html",
+          "claim": "The source record identifies plate 136, Vienna, 1825, and the author and composer."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/8/81/IMSLP671425-PMLP39385-schubert_die_junge_nonne_medium_voice_e_minor_peters_8846.pdf",
+          "claim": "Historical voice-and-piano comparator in E minor. The incipit identifies the original F-minor key and the coda changes to E major."
+        },
+        {
+          "url": "https://schubert-digital.acdh-dev.oeaw.ac.at/P-00055.html",
+          "claim": "The poem’s author died in 1855, later than Schubert."
+        },
+        {
+          "url": "https://www.schubertiada.cat/images/arxiu-schubertiada/programesSV24/AcademiaIvenRieger_SV24.pdf#page=1",
+          "claim": "The organizer credits the duo as Inés López, mezzo-soprano, and Jesús López Blanco, piano."
+        },
+        {
+          "url": "https://commons.wikimedia.org/w/index.php?title=User%3AAssociaci%C3%B3_Franz_Schubert&oldid=858874054",
+          "claim": "The original producer releases its own recording of the final 2023 concert with performer agreement."
+        },
+        {
+          "url": "https://www.esmuc.cat/nova-edicio-del-curs-internacional-de-lied-de-wolfram-rieger/",
+          "claim": "Venue, organizer and 10 December 2023 concert date."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "claim": "Rights terms for the file as granted by its producer."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert-Die_junge_Nonne-Op_43_n_1_D_828-Ines_Lopez-Jesus_Lopez-2023.ogg",
+          "claim": "The recorded track, two performers, grant and producer are identified by its recording rights holder."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c187fae797f.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert-Die_junge_Nonne-Op_43_n_1_D_828-Ines_Lopez-Jesus_Lopez-2023.ogg",
+          "work_year": 2023,
+          "credit": "Own work",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Associació Franz Schubert",
+          "title": "Schubert-Die junge Nonne-Op 43 n 1 D 828-Ines Lopez-Jesus Lopez-2023.ogg",
+          "max_writer_died": 1828,
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Associació Franz Schubert"
+        },
+        "after": {
+          "artist": "Inés López (mezzo-soprano), Jesús López Blanco (piano), Associació Franz Schubert (recording)",
+          "title": "Schubert — Die junge Nonne, D 828, E minor",
+          "max_writer_died": 1855,
+          "title_suffix": "ассоциация / association · CC BY-SA 4.0: Inés López (mezzo-soprano), Jesús López Blanco (piano), Associació Franz Schubert (recording)"
+        },
+        "remove": {}
+      }
     }
   ]
 }

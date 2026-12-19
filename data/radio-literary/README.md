@@ -330,3 +330,19 @@ the pianist and recordist from the composer. Publish the cumulative index
 from chopin-liszt-native-08.json with matching corrected catalogue and public
 credits. Rebuilding from original imports and from the preceding corrected
 catalogue must converge on identical metadata, including provenance.
+
+### AFS vocal settings, cumulative release 09
+
+The reviewed v4 subset adds Schubert’s Rastlose Liebe D 138 (first version,
+E major), Schumann’s Zum Schluß from Myrthen Opus 25 No 26 (F major), and
+Schubert’s Die junge Nonne D 828 (E minor). The exact three 2023 concert
+recordings retain the performer names and recording producer supplied by
+AFS and its original CC BY-SA 4.0 permission. The literary links are to the
+German poems by Goethe, Rückert and Craigher de Jachelutta. Original texts,
+score witnesses and recorded tonal centres support each performed setting;
+these sources do not establish a particular modern physical score edition.
+
+The cumulative manifest afs-native-09.json preserves all prior 62 records.
+Matching catalogue and public-credit corrections restore both performers,
+identify each performed version and include the poet’s writer-death date.
+Loreley is excluded until the two late Liszt variants can be distinguished.

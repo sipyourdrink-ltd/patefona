@@ -55,3 +55,13 @@ for their May 2005 performance of Liszt’s Consolation No 3. The original
 Commons upload and VRT ticket 2016032110014115 identify the recording and
 its CC BY-SA 4.0 permission. Audio, composer association and rights scope
 remain bound to their existing source preimages.
+
+## AFS vocal credits and performed versions, 2026-12-19
+
+The corrections for cb73b42c92a, c5b84db5f2d and c187fae797f preserve the
+selected original concert audio and CC BY-SA 4.0 permission. Each renders
+the singer, pianist and Asociación de Fomento Social (AFS) recording credit.
+Paloma Camacho retains the issuer’s supplied name. The work identifier,
+performed key and final writer-death year include the relevant poet.
+Original metadata guards, complete correction provenance and idempotent
+reapplication bind these three corrections to the audited recordings.

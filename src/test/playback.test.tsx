@@ -812,7 +812,7 @@ describe("radio AM without Web Audio", () => {
     expect(result.current).toMatchObject({ status: "playing", lamp: "clean", amFallback: false });
     expect(decks[0].getAttribute("src")).toBe("/radio.mp3");
   });
-  it("announces recovery from an AM failure and alerts if the plain stream also runs out of retries", async () => {
+  it("announces recovery from an AM failure and keeps retrying slowly if the plain stream also runs out of fast retries", async () => {
     vi.useFakeTimers();
     native("iPhone", "iPhone Safari", 1);
     vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new Error("No metadata"))));
@@ -842,9 +842,13 @@ describe("radio AM without Web Audio", () => {
       await act(() => vi.advanceTimersByTimeAsync(1));
     }
     expect(deck.play).toHaveBeenCalledTimes(8);
-    expect(card.getByRole("alert")).toHaveTextContent(s.radioOff);
-    expect(card.getByRole("button", { name: s.tuneIn })).toHaveAttribute("aria-busy", "false");
-    expect(controls.queryByRole("status")).toBeNull();
+    // The fast budget is spent, but the listener never pressed stop: no
+    // "radio off" alert; the player keeps retrying at the slow interval.
+    expect(card.queryByRole("alert")).toBeNull();
+    expect(card.getByText("Подключаемся снова…")).toHaveAttribute("role", "status");
+    await act(() => vi.advanceTimersByTimeAsync(45_000));
+    expect(deck.play.mock.calls.length).toBeGreaterThan(8);
+    expect(card.queryByRole("alert")).toBeNull();
   });
   it("ignores a late native AM playing event while Kids is still buffering", async () => {
     vi.useFakeTimers();

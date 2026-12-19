@@ -59,17 +59,28 @@ def load_batches(manifest: dict, path: Path) -> list[dict]:
 
 BY_SA_4 = "CC BY-SA 4.0"
 BY_SA_4_URL = "https://creativecommons.org/licenses/by-sa/4.0"
+BY_SA_4_EN = BY_SA_4_URL + "/deed.en"
 
 
-def attributed_original(ref: str, video: dict, work: dict, approval: dict) -> None:
+def attributed_original(ref: str, video: dict, work: dict, approval: dict, version: int) -> None:
     """Require the exact source, licence, credited artist and reviewed score."""
     artist = video.get("artist")
     credit = f"{BY_SA_4}: {artist}"
     url = video.get("page")
     died = video.get("max_writer_died")
+    licence_url = video.get("licence_url")
+    # Some original Commons descriptions cite the English deed explicitly.
+    # Preserve that exact URI alongside the standard licence and file credit.
+    if version == 3 and licence_url == BY_SA_4_EN:
+        if (not any(s["kind"] == "institution" and s["url"] == BY_SA_4_EN for s in work["sources"])
+                or not re.fullmatch(r"[1-9][0-9]{0,15}", str(approval.get("commons_revision", "")))
+                or not re.fullmatch(r"[a-f0-9]{64}", str(approval.get("rights_text_sha256", "")))):
+            raise ValueError(f"missing deed evidence for attribution: {ref}")
+    elif licence_url != BY_SA_4_URL:
+        raise ValueError(f"unexpected attribution licence URL: {ref}")
     if (not isinstance(artist, str) or not artist.strip()
             or not isinstance(url, str) or not url.startswith("https://commons.wikimedia.org/wiki/File:")
-            or video.get("licence_url") != BY_SA_4_URL or approval.get("licence_url") != BY_SA_4_URL
+            or approval.get("licence_url") != licence_url
             or not any(s["kind"] == "institution" and s["url"] == BY_SA_4_URL + "/" for s in work["sources"])
             or approval.get("credit") != credit
             or approval.get("arrangement") != "composer_original"
@@ -81,8 +92,8 @@ def attributed_original(ref: str, video: dict, work: dict, approval: dict) -> No
 
 def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> dict:
     version = manifest.get("schema_version")
-    if type(version) is not int or version not in (1, 2) or manifest.get("mode") != "reviewed_subset":
-        raise ValueError("expected reviewed_subset manifest v1 or v2")
+    if type(version) is not int or version not in (1, 2, 3) or manifest.get("mode") != "reviewed_subset":
+        raise ValueError("expected reviewed_subset manifest v1, v2 or v3")
     allowed = manifest["recordings"]
     if not isinstance(allowed, dict) or not allowed:
         raise ValueError("empty or invalid release allowlist")
@@ -97,17 +108,17 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> 
         video = catalog["videos"][ref]
         work = index["works"][index["records"][ref]["group_id"]]
         sources = {s["url"] for s in work["sources"] if s["kind"] == "catalog"}
-        # Keep v1 strictly CC0. The separate v2 profile also requires the
+        # Keep v1 strictly CC0. The v2 and v3 profiles also require the
         # original recording and exact credit for attributed performances.
         licence = video.get("licence")
         if (not isinstance(approval, dict) or approval.get("licence") != licence
-                or licence not in (("CC0", BY_SA_4) if version == 2 else ("CC0",))
+                or licence not in (("CC0", BY_SA_4) if version in (2, 3) else ("CC0",))
                 or video.get("rights_scope") != "world"
                 or not video.get("licence_url") or video.get("kids_display")
                 or approval.get("rights_source") != video.get("page") or video.get("page") not in sources):
             raise ValueError(f"missing or mismatched recording rights: {ref}")
         if licence == BY_SA_4:
-            attributed_original(ref, video, work, approval)
+            attributed_original(ref, video, work, approval, version)
         selected = compiler.playout.music_src(ref, video, root=root)
         if (selected is None or selected.resolve(strict=True).parent != root / "library"
                 or selected.resolve().stem != ref or selected.is_symlink()):

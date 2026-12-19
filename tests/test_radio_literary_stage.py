@@ -202,7 +202,9 @@ def test_cumulative_subset_is_pinned_and_explicit(tmp_path, candidate):
 
 
 @pytest.mark.parametrize("fault", ["none", "v1", "other_licence", "missing_credit", "wrong_credit",
-                                   "wrong_artist", "score", "death", "url", "evidence", "source", "eu"])
+                                   "wrong_artist", "score", "death", "url", "evidence", "source", "eu",
+                                   "deed_ok", "deed_v2", "deed_no_source", "deed_approval",
+                                   "deed_other", "deed_text", "deed_revision", "deed_no_canonical"])
 def test_attributed_originals_have_their_own_profile(tmp_path, candidate, fault):
     catalog, batch, manifest = candidate
     video = catalog["videos"][REF]
@@ -218,6 +220,26 @@ def test_attributed_originals_have_their_own_profile(tmp_path, candidate, fault)
     work["sources"][-1].update(url=url)
     work["sources"].append({**work["sources"][0], "kind": "institution", "url": stage.BY_SA_4_URL + "/"})
     manifest["schema_version"] = 1 if fault == "v1" else 2
+    if fault.startswith("deed_"):
+        manifest["schema_version"] = 2 if fault == "deed_v2" else 3
+        video["artist"] = "Composer credit; Recording copyright Fixture Pianist"
+        credit = stage.BY_SA_4 + ": " + video["artist"]
+        video["title_suffix"] = "association · " + credit
+        video["licence_url"] = stage.BY_SA_4_EN
+        approval.update(credit=credit, licence_url=stage.BY_SA_4_EN, commons_revision="3421",
+                        rights_text_sha256="c" * 64)
+        if fault == "deed_no_canonical":
+            work["sources"].pop()
+        if fault != "deed_no_source":
+            work["sources"].append({**work["sources"][0], "kind": "institution", "url": stage.BY_SA_4_EN})
+        if fault == "deed_approval":
+            approval["licence_url"] = stage.BY_SA_4_URL
+        if fault == "deed_other":
+            video["licence_url"] = approval["licence_url"] = stage.BY_SA_4_EN + "?other"
+        if fault == "deed_text":
+            approval.pop("rights_text_sha256")
+        if fault == "deed_revision":
+            approval["commons_revision"] = "0"
     if fault == "other_licence":
         video["licence"] = approval["licence"] = "CC BY-SA 3.0"
     elif fault == "missing_credit":
@@ -244,7 +266,7 @@ def test_attributed_originals_have_their_own_profile(tmp_path, candidate, fault)
     for path, data in zip(paths, [catalog, batch]):
         compiler.write_json(path, data)
         manifest[path.stem + "_sha256"] = digest(path)
-    if fault != "none":
+    if fault not in ("none", "deed_ok"):
         with pytest.raises(ValueError, match="rights|attribution"):
             stage.build(manifest, *paths, tmp_path)
         return

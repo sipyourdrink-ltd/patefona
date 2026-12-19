@@ -9915,6 +9915,201 @@
           "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/etudes.html"
         }
       ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)",
+          "title": "Bach — Christmas Oratorio, BWV 248, No 1, Jauchzet, frohlocket",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)"
+        },
+        "before": {
+          "artist": "Phiroz Dalal, St Matthew's Concert Choir and Orchestra",
+          "title": "Bach - Christmas Oratorio (Dalal) - 01 Jauchzet, frohlokket.ogg",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal, St Matthew's Concert Choir and Orchestra"
+        },
+        "guards": {
+          "credit": "archive.org",
+          "page": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_01_Jauchzet,_frohlokket.ogg",
+          "rights_scope": "world",
+          "src": "library/c4e4dc31666.ogg",
+          "work_year": 2012
+        },
+        "remove": {}
+      },
+      "id": "c4e4dc31666",
+      "mode": "metadata",
+      "reason": "Identify the original Bach number and record the conductor, ensemble and original recording publisher.",
+      "sources": [
+        {
+          "claim": "The selected master matches the original Commons Ogg, which carries the source recording transfer and credit.",
+          "url": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_01_Jauchzet,_frohlokket.ogg"
+        },
+        {
+          "claim": "The original concert video publisher dates the performance, specifies German, and releases the recording under CC BY 3.0.",
+          "url": "https://archive.org/details/JohannSebastianBach-ChristmasOratorio"
+        },
+        {
+          "claim": "The first file revision credits Phiroz Dalal and the choir and orchestra, names the original release and carries CC BY 3.0.",
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/303746382"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)",
+          "title": "Bach — Christmas Oratorio, BWV 248, No 4, Bereite dich, Zion",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)"
+        },
+        "before": {
+          "artist": "Phiroz Dalal, St Matthew's Concert Choir and Orchestra",
+          "title": "Bach - Christmas Oratorio (Dalal) - 04 Bereite dich, Zion.ogg",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal, St Matthew's Concert Choir and Orchestra"
+        },
+        "guards": {
+          "credit": "archive.org",
+          "page": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_04_Bereite_dich,_Zion.ogg",
+          "rights_scope": "world",
+          "src": "library/c4e93bea5f0.ogg",
+          "work_year": 2012
+        },
+        "remove": {}
+      },
+      "id": "c4e93bea5f0",
+      "mode": "metadata",
+      "reason": "Identify the original Bach number and record the conductor, ensemble and original recording publisher.",
+      "sources": [
+        {
+          "claim": "The selected master matches the original Commons Ogg, which carries the source recording transfer and credit.",
+          "url": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_04_Bereite_dich,_Zion.ogg"
+        },
+        {
+          "claim": "The original concert video publisher dates the performance, specifies German, and releases the recording under CC BY 3.0.",
+          "url": "https://archive.org/details/JohannSebastianBach-ChristmasOratorio"
+        },
+        {
+          "claim": "The first file revision credits Phiroz Dalal and the choir and orchestra, names the original release and carries CC BY 3.0.",
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/303746388"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)",
+          "title": "Bach — Christmas Oratorio, BWV 248, No 7, Er ist auf Erden kommen arm",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)"
+        },
+        "before": {
+          "artist": "Phiroz Dalal, St Matthew's Concert Choir and Orchestra",
+          "title": "Bach - Christmas Oratorio (Dalal) - 07 Er ist auf Erden kommen arm.ogg",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal, St Matthew's Concert Choir and Orchestra"
+        },
+        "guards": {
+          "credit": "archive.org",
+          "page": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_07_Er_ist_auf_Erden_kommen_arm.ogg",
+          "rights_scope": "world",
+          "src": "library/cc4045ff450.ogg",
+          "work_year": 2012
+        },
+        "remove": {}
+      },
+      "id": "cc4045ff450",
+      "mode": "metadata",
+      "reason": "Identify the original Bach number and record the conductor, ensemble and original recording publisher.",
+      "sources": [
+        {
+          "claim": "The selected master matches the original Commons Ogg, which carries the source recording transfer and credit.",
+          "url": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_07_Er_ist_auf_Erden_kommen_arm.ogg"
+        },
+        {
+          "claim": "The original concert video publisher dates the performance, specifies German, and releases the recording under CC BY 3.0.",
+          "url": "https://archive.org/details/JohannSebastianBach-ChristmasOratorio"
+        },
+        {
+          "claim": "The first file revision credits Phiroz Dalal and the choir and orchestra, names the original release and carries CC BY 3.0.",
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/303746391"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)",
+          "title": "Bach — Christmas Oratorio, BWV 248, No 3, Nun wird mein liebster Bräutigam",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)"
+        },
+        "before": {
+          "artist": "Phiroz Dalal, St Matthew's Concert Choir and Orchestra",
+          "title": "Bach - Christmas Oratorio (Dalal) - 03 Nun wird mein liebster Brautigam.ogg",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal, St Matthew's Concert Choir and Orchestra"
+        },
+        "guards": {
+          "credit": "archive.org",
+          "page": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_03_Nun_wird_mein_liebster_Brautigam.ogg",
+          "rights_scope": "world",
+          "src": "library/cc7129dff07.ogg",
+          "work_year": 2012
+        },
+        "remove": {}
+      },
+      "id": "cc7129dff07",
+      "mode": "metadata",
+      "reason": "Identify the original Bach number and record the conductor, ensemble and original recording publisher.",
+      "sources": [
+        {
+          "claim": "The selected master matches the original Commons Ogg, which carries the source recording transfer and credit.",
+          "url": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_03_Nun_wird_mein_liebster_Brautigam.ogg"
+        },
+        {
+          "claim": "The original concert video publisher dates the performance, specifies German, and releases the recording under CC BY 3.0.",
+          "url": "https://archive.org/details/JohannSebastianBach-ChristmasOratorio"
+        },
+        {
+          "claim": "The first file revision credits Phiroz Dalal and the choir and orchestra, names the original release and carries CC BY 3.0.",
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/303746380"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)",
+          "title": "Bach — Christmas Oratorio, BWV 248, No 5, Wie soll ich dich empfangen",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal (conductor), St Matthew's Concert Choir and Orchestra, smce (recording publisher)"
+        },
+        "before": {
+          "artist": "Phiroz Dalal, St Matthew's Concert Choir and Orchestra",
+          "title": "Bach - Christmas Oratorio (Dalal) - 05 Wie soll ich dich empfangen.ogg",
+          "title_suffix": "ассоциация / association · CC BY 3.0: Phiroz Dalal, St Matthew's Concert Choir and Orchestra"
+        },
+        "guards": {
+          "credit": "archive.org",
+          "page": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_05_Wie_soll_ich_dich_empfangen.ogg",
+          "rights_scope": "world",
+          "src": "library/ce81cb7d96e.ogg",
+          "work_year": 2012
+        },
+        "remove": {}
+      },
+      "id": "ce81cb7d96e",
+      "mode": "metadata",
+      "reason": "Identify the original Bach number and record the conductor, ensemble and original recording publisher.",
+      "sources": [
+        {
+          "claim": "The selected master matches the original Commons Ogg, which carries the source recording transfer and credit.",
+          "url": "https://commons.wikimedia.org/wiki/File:Bach_-_Christmas_Oratorio_(Dalal)_-_05_Wie_soll_ich_dich_empfangen.ogg"
+        },
+        {
+          "claim": "The original concert video publisher dates the performance, specifies German, and releases the recording under CC BY 3.0.",
+          "url": "https://archive.org/details/JohannSebastianBach-ChristmasOratorio"
+        },
+        {
+          "claim": "The first file revision credits Phiroz Dalal and the choir and orchestra, names the original release and carries CC BY 3.0.",
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/303746387"
+        }
+      ]
     }
   ]
 }

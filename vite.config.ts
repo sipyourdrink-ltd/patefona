@@ -6,6 +6,7 @@ import path from "node:path";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Agent as HttpsAgent } from "node:https";
+import { resolveBuildId, versionJson } from "./src/build/buildId";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ggwaveLicense = readFileSync(path.resolve(__dirname, "licenses/ggwave.txt"), "utf8");
@@ -44,11 +45,25 @@ function readOnlyPublicResources(): Plugin {
   return { name: "read-only-public-preview", configureServer: install, configurePreviewServer: install };
 }
 
+// /version.json and <meta name="build"> tell an operator which commit a static deploy came from.
+function buildId(): Plugin {
+  const id = resolveBuildId(process.env, JSON.parse(readFileSync(path.resolve(__dirname, "package.json"), "utf8")).version);
+  return {
+    name: "patefona-build-id",
+    apply: "build",
+    transformIndexHtml: () => [{ tag: "meta", attrs: { name: "build", content: id.sha }, injectTo: "head" }],
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "version.json", source: versionJson(id) });
+    },
+  };
+}
+
 export default defineConfig({
   root: ".",
   publicDir: "public",
   plugins: [
     readOnlyPublicResources(),
+    buildId(),
     react(),
     tailwindcss(),
     serwist({

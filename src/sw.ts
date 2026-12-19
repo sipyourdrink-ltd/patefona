@@ -7,7 +7,7 @@ declare const self: ServiceWorkerGlobalScope & { __SW_MANIFEST: (PrecacheEntry |
 // Keep the precache used by clients upgrading from the previous service worker.
 setCacheNameDetails({ prefix: "workbox" });
 
-const livePath = /^\/(?:mcp\/?(?:\?|$)|radio|nowplaying|status-json|media\/|idents\/|jingles\/|api\/|tv-proxy\/|\.well-known\/)/;
+const livePath = /^\/(?:mcp\/?(?:\?|$)|radio|nowplaying|status-json|media\/|idents\/|jingles\/|api\/|version\.json(?:\?|$)|tv-proxy\/|\.well-known\/)/;
 const mediaFile = /\.(mp3|mp4|m3u8?|ts|wav)(?:\?|$)/i;
 
 const worker = new Serwist({

@@ -60,6 +60,14 @@ describe("service worker", () => {
     }
   });
 
+  it("never caches /version.json: network only, not precached, no shell fallback", () => {
+    const options = captured.options as CapturedOptions & { runtimeCaching: { matcher: (ctx: { sameOrigin: boolean; url: URL }) => boolean; handler: object }[] };
+    const url = new URL("https://patefona.com/version.json?x=1");
+    expect(options.runtimeCaching[0].matcher({ sameOrigin: true, url })).toBe(true);
+    expect(usesShell(options, "/version.json")).toBe(false);
+    expect((options as unknown as { precacheEntries: unknown[] }).precacheEntries).toEqual([]);
+  });
+
   it("drops the previous worker's shell cache on activate and leaves the other caches alone", async () => {
     const caches = {
       keys: vi.fn().mockResolvedValue(["patefona-shell-v3-20261204a", "workbox-precache-v2-https://patefona.com/", "patefona-data"]),

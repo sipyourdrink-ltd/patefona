@@ -406,7 +406,7 @@
   .air { padding: var(--s-5) 0; gap: var(--s-5); }
   .air .onair { order: 0; }
   .air .set { order: 1; }
-  .air .onair, .air .why, .air .next, #proof { margin: 0 var(--s-4); }
+  .air .onair, .air .why, .air .next, .air .sleep-timer, #proof { margin: 0 var(--s-4); }
   .tabs {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     background: var(--paper); border-top: 1px solid var(--line);
@@ -438,6 +438,9 @@
 
 .onair__program { font: 700 var(--fs-2xl)/var(--lh-tight) var(--serif); letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
 .onair__actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: var(--s-3); }
+.radio-reading { display: grid; gap: 2px; justify-items: start; padding-block: var(--s-2); font: 400 var(--fs-s)/1.4 var(--sans); }
+.radio-reading strong { font: 700 var(--fs-m)/1.3 var(--serif); }
+.radio-reading a { color: inherit; text-decoration: underline; }
 .onair__now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .onair__music { font: 700 var(--fs-xl)/var(--lh-title) var(--serif); text-wrap: pretty; overflow-wrap: anywhere; }
 .performer { font: 400 var(--fs-m)/1.35 var(--sans); color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }

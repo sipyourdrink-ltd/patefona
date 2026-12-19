@@ -95,10 +95,25 @@ def test_recording_chronology_roles_and_original_attribution(reviewed):
         assert rows[ref]['work_year'] == 1952
         assert rows[ref]['rights_scope'] == 'eu'
     for ref in ('c8e921e002c', 'c544af1aa05', 'c359666ce95', 'c43ec6efb84',
-                'c1a890da385', 'c971129594a', 'ca86c6d829a'):
+                'c1a890da385', 'ca86c6d829a'):
         assert rows[ref]['title_suffix'].endswith('(see credits)')
         for key in ('credit', 'page', 'licence', 'licence_url'):
             assert rows[ref].get(key) == PREIMAGES['catalog'][ref].get(key)
+    carnival = rows['c971129594a']
+    assert carnival['artist'] == ("Neal and Nancy O'Doan (pianos), Seattle Youth Symphony, "
+                                  'Vilem Sokol (conductor), Pandora Records (PAN 116e)')
+    assert carnival['licence'] == 'EFF Open Audio License 1.0.1'
+    assert carnival['licence_url'] == 'https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html'
+    notice = carnival['oal_notice']
+    assert notice['original'] == 'https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116e/Saint-Saens_Carnival.ogg'
+    assert notice['credit'].startswith('(O) Camille Saint-Saëns — Le Carnaval des animaux, No. 2, Poules et coqs.')
+    assert carnival['artist'] in notice['credit']
+    assert 'Movement excerpt trimmed and re-encoded as Ogg Vorbis by Intforce (Wikimedia Commons).' in notice['credit']
+    assert notice['credit'].endswith(carnival['licence'] + '.')
+    assert notice['renditions'] == 'Patefona offers its individual standard and warm radio renditions under this licence.'
+    assert carnival['title_suffix'].endswith(notice['credit'] + ' ' + notice['renditions'])
+    for key in ('credit', 'page'):
+        assert carnival[key] == PREIMAGES['catalog']['c971129594a'][key]
     # A credited publisher/recordist is not replaced with the newly found player.
     for ref in ('cf43e8c4d62', 'c130babe7f4', 'cb00feceec3', 'c8dd9dec33c'):
         assert rows[ref]['title_suffix'] == PREIMAGES['catalog'][ref]['title_suffix']

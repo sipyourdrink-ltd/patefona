@@ -1208,12 +1208,14 @@ def cmd_catalog(a) -> None:
         sc = scene_by_id.get(by_audio[aid], {})
         credits.append({"id": aid, "file": a_["title"], "artist": a_["artist"], "licence": a_["licence"],
                         "licence_url": a_["licence_url"], "page": a_["page"], "work_year": a_["work_year"],
-                        "scene": sc.get("id"), "book": sc.get("book"), "music": sc.get("music")})
+                        "scene": sc.get("id"), "book": sc.get("book"),
+                        "music": a_.get("music") or Path(a_["title"]).stem})
     for sc in assoc_scenes:  # associations come after every direct match
         a_ = audio[sc["vid"]]
         credits.append({"id": sc["vid"], "file": a_["title"], "artist": a_["artist"], "licence": a_["licence"],
                         "licence_url": a_["licence_url"], "page": a_["page"], "work_year": a_["work_year"],
-                        "scene": sc["host"], "book": sc["book"], "music": sc["music"],
+                        "scene": sc["host"], "book": sc["book"],
+                        "music": a_.get("music") or Path(a_["title"]).stem,
                         "association": True, "association_of": a_["of_names"], "association_scenes": sc["of"],
                         "attribution": a_["title_suffix"].split(" · ", 1)[1] if " · " in a_["title_suffix"] else None})
     for gid, a_ in sorted(s78.items()):  # Archival 78 RPM sides last: performer, writers, label / matrix, licence basis

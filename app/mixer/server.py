@@ -16,19 +16,24 @@ Env: MIXER_MODEL (a :free id), MIXER_WIDER=1 to include unverified out-of-catalo
      MIXER_TRUST_CF=1 (take the client IP from CF-Connecting-IP; only behind an edge that enforces Cloudflare).
 """
 import argparse
+import html
+import http.client
 import ipaddress
 import json
 import os
 import sys
 import threading
+import time
 import urllib.parse
+import unicodedata
+from email.utils import parsedate_to_datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from limits import Cache, Limits, Rejected, SingleFlight, client_key, message  # noqa: E402
 from llm_client import Busy  # noqa: E402
-from mcp_server import LEGACY_PROTOCOLS, MCP_MAX_BODY, McpLimiter, handle_mcp_post, render_mcp_landing_html, read_skill_markdown  # noqa: E402
+from mcp_server import LEGACY_PROTOCOLS, MCP_MAX_BODY, PROGRAMS, McpLimiter, handle_mcp_post, render_mcp_landing_html, read_skill_markdown  # noqa: E402
 from mixer import Mixer  # noqa: E402
 from subscribe import SubscribeLimiter, confirm_subscription, request_double_opt_in, unsubscribe_contact  # noqa: E402
 
@@ -108,6 +113,78 @@ def mix_once(key, q, lang, client):
         State.upstream.release()
     State.cache.put(key, out)
     return out, False
+
+
+_BADGE_ROUTES = {f"/nowplaying-{region}.svg": region for region in ("eu", "world", "kids")}
+_KIDS_SHOWS = {"morning_tales": "Morning Playroom", "music_box": "Music Box", "bedtime": "Bedtime Lullabies"}
+_BADGE_READS = threading.BoundedSemaphore(3)
+
+
+def _badge_slot(region):
+    """Only the explicit, uncached regional feed from the station's web container."""
+    if not _BADGE_READS.acquire(blocking=False):
+        return None
+    conn = http.client.HTTPConnection("patefona-web", 8080, timeout=1)
+    try:
+        conn.request("GET", f"/nowplaying-{region}.json")
+        response = conn.getresponse()
+        if response.status != 200:
+            return None
+        payload = response.read(16385)
+        if len(payload) > 16384:
+            return None
+        slot = json.loads(payload)
+        if not isinstance(slot, dict) or slot.get("scope") != region or slot.get("replacement_reason"):
+            return None
+        if slot.get("k") != "music" or not isinstance(slot.get("title"), str):
+            return None
+        # Match Studio's snapshot lifetime. The track itself can last much longer.
+        date = parsedate_to_datetime(response.headers.get("Date", ""))
+        age = int(response.headers.get("Age", "0"))
+        now = time.time()
+        if date.tzinfo is None or not (0 <= now - date.timestamp() < 90 and 0 <= age < 90):
+            return None
+        start, duration = slot.get("t"), slot.get("d")
+        if type(start) not in (int, float) or type(duration) not in (int, float):
+            return None
+        if not (0 < duration <= 3600 and 0 < start <= now < start + duration):
+            return None
+        title = " ".join(slot["title"].split())
+        title = "".join(c for c in title if c.isprintable()).strip()
+        if not title:
+            return None
+        slug = slot.get("p")
+        show = _KIDS_SHOWS.get(slug) if region == "kids" else PROGRAMS.get(slug, {}).get("en")
+        until = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(start + duration))
+        columns = 0
+        for i, char in enumerate(title):
+            columns += 2 if unicodedata.east_asian_width(char) in ("W", "F") else 1
+            if columns > 45:
+                title = title[:i] + "…"
+                break
+        return show or "Radio", title, until
+    except (OSError, http.client.HTTPException, ValueError, TypeError, OverflowError, RecursionError):
+        return None
+    finally:
+        conn.close()
+        _BADGE_READS.release()
+
+
+def _badge_svg(region):
+    show, title, until = _badge_slot(region) or ("Radio", "Unavailable", "")
+    heading = html.escape(f"Patefona  ·  {region.upper()}  ·  {show}")
+    title = html.escape(title)
+    stamp = f"Until {until}" if until else ""
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="88" viewBox="0 0 512 88" role="img">'
+        f'<title>{heading} — {title} {stamp}</title>'
+        '<rect width="512" height="88" rx="8" fill="#182923"/>'
+        '<g font-family="sans-serif" font-size="12" fill="#efc884">'
+        f'<text x="15" y="22" font-weight="bold">{heading}</text>'
+        f'<text x="15" y="74">{stamp}</text>'
+        f'<text x="15" y="49" font-family="monospace" font-size="16" fill="#fdf9ed">{title}</text>'
+        '</g></svg>'
+    ).encode("utf-8")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -227,6 +304,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200, {"ok": True, "model": State.mixer.model if State.mixer else None, "version": State.mixer.version if State.mixer else None, "wider": WIDER})
         elif parsed.path in ("/", "/mcp-landing") and (host.startswith("mcp.") or parsed.path == "/mcp-landing"):
             self.send_html(200, render_mcp_landing_html())
+        elif parsed.path in _BADGE_ROUTES:
+            body = _badge_svg(_BADGE_ROUTES[parsed.path])
+            self.send_response(200)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Security-Policy", "default-src 'none'; sandbox")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Type", "image/svg+xml; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
         elif parsed.path == "/SKILL.md":
             self.send_text(200, read_skill_markdown(), "text/markdown; charset=utf-8")
         elif self.is_mcp_path(parsed.path):

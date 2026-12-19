@@ -93,3 +93,7 @@ Five guarded metadata corrections identify the Bach BWV 248 movement numbers, re
 ### 2026-12-19: Brahms and Dowland original performer credits
 
 Two guarded corrections identify La Pianista (piano) and Makemi (soprano with lute), normalize the work titles, and preserve the file-specific original CC BY-SA 3.0 and CC BY 2.5 grants. The source transfers and selected audio are unchanged.
+
+### 2026-12-19: seven original Pandora recordings
+
+Seven guarded corrections restore the original EFF Open Audio License 1.0.1, named performers, exact work titles and required attribution/rendition notices. The verified original transfers and selected masters stay unchanged. The six WTC entries use Bach’s 1750 death year; one already had that value and retains it. Original score and performance-version evidence is held separately from credit correction.

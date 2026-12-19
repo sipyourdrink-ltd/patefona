@@ -10180,6 +10180,543 @@
         },
         "remove": {}
       }
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1750,
+          "oal_notice": {
+            "credit": "(O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in C major, BWV 846. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/03Efuge_maj.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in C major, BWV 846.ogg",
+          "title_suffix": "ассоциация / association · (O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in C major, BWV 846. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Johann Sebastian Bach",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1890,
+          "oal_notice": null,
+          "title": "Johann Sebastian Bach - The Well-tempered Clavier - Book 1 - 03Efuge maj.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Johann Sebastian Bach"
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_03Efuge_maj.ogg",
+          "rights_scope": "world",
+          "src": "library/c05936e6f21.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "c05936e6f21",
+      "mode": "metadata",
+      "reason": "Identify Bach’s original work, the performer and the original publisher licence of the unchanged selected master.",
+      "sources": [
+        {
+          "claim": "This file is the exact byte-identical mirror of the individually listed original Pandora Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_03Efuge_maj.ogg"
+        },
+        {
+          "claim": "The archive links the EFF Open Audio License governing the recordings.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The Pandora Records owner grants reuse under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The issuer-linked text grants worldwide performance, copying and distribution and specifies original attribution and same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The issue lists this movement individually as 03Efuge_maj.ogg. Its bytes match the selected original.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/index.html"
+        },
+        {
+          "claim": "The custodian identifies Bach’s 1722 original collection for clavier.",
+          "url": "https://blog.staatsbibliothek-berlin.de/de/wohltemperiert-ausgestellt-das-wohltemperierte-klavier-von-bach-in-der-praesentation-der-stabi-schatzkammer"
+        },
+        {
+          "claim": "The issue identifies tracks 2–11 as Book I and describes the Flemish-style instrument built by Al Goldstein.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/Readme.html"
+        },
+        {
+          "claim": "Allen identifies Martha Goldstein as an archive contributor and describes her music files. The original Ogg title tag explicitly names her.",
+          "url": "https://www.ibiblio.org/pandora/NEWS-MAR-20-12.html"
+        },
+        {
+          "claim": "The opening score and exact selected audio agree: C4, D4, E4, F4; continuation E4, A4, D4, G4 and the C-major close.",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/J.S._Bach_-_The_Well-Tempered_Clavier,_Book_1_-_OpenWTC.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1750,
+          "oal_notice": {
+            "credit": "(O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in C minor, BWV 847. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/05Efuge_cmin.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in C minor, BWV 847.ogg",
+          "title_suffix": "ассоциация / association · (O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in C minor, BWV 847. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1890,
+          "oal_notice": null,
+          "title": "Johann Sebastian Bach - The Well-tempered Clavier - Book 1 - 05Efuge cmin.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: The Al Goldstein collection in the Pandora Music repository at ibiblio.org."
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_05Efuge_cmin.ogg",
+          "rights_scope": "world",
+          "src": "library/c0a5702a028.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "c0a5702a028",
+      "mode": "metadata",
+      "reason": "Identify Bach’s original work, the performer and the original publisher licence of the unchanged selected master.",
+      "sources": [
+        {
+          "claim": "This file is the exact byte-identical mirror of the individually listed original Pandora Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_05Efuge_cmin.ogg"
+        },
+        {
+          "claim": "The archive links the EFF Open Audio License governing the recordings.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The Pandora Records owner grants reuse under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The issuer-linked text grants worldwide performance, copying and distribution and specifies original attribution and same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The issue lists this movement individually as 05Efuge_cmin.ogg. Its bytes match the selected original.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/index.html"
+        },
+        {
+          "claim": "The custodian identifies Bach’s 1722 original collection for clavier.",
+          "url": "https://blog.staatsbibliothek-berlin.de/de/wohltemperiert-ausgestellt-das-wohltemperierte-klavier-von-bach-in-der-praesentation-der-stabi-schatzkammer"
+        },
+        {
+          "claim": "The issue identifies tracks 2–11 as Book I and describes the Flemish-style instrument built by Al Goldstein.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/Readme.html"
+        },
+        {
+          "claim": "Allen identifies Martha Goldstein as an archive contributor and describes her music files. The original Ogg title tag explicitly names her.",
+          "url": "https://www.ibiblio.org/pandora/NEWS-MAR-20-12.html"
+        },
+        {
+          "claim": "The opening score and exact selected audio agree: C5, B4, C5, G4, A-flat4, C5, B4, C5, D5; ornaments in a solo-keyboard fugue.",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/J.S._Bach_-_The_Well-Tempered_Clavier,_Book_1_-_OpenWTC.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1750,
+          "oal_notice": {
+            "credit": "(O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in C major, BWV 846. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/02Epre_cmaj.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in C major, BWV 846.ogg",
+          "title_suffix": "ассоциация / association · (O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in C major, BWV 846. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Johann Sebastian Bach",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1890,
+          "oal_notice": null,
+          "title": "Johann Sebastian Bach - The Well-tempered Clavier - Book 1 - 02Epre cmaj.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Johann Sebastian Bach"
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_02Epre_cmaj.ogg",
+          "rights_scope": "world",
+          "src": "library/c14b96d0c21.ogg",
+          "work_year": 1750
+        },
+        "remove": {}
+      },
+      "id": "c14b96d0c21",
+      "mode": "metadata",
+      "reason": "Identify Bach’s original work, the performer and the original publisher licence of the unchanged selected master.",
+      "sources": [
+        {
+          "claim": "This file is the exact byte-identical mirror of the individually listed original Pandora Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_02Epre_cmaj.ogg"
+        },
+        {
+          "claim": "The archive links the EFF Open Audio License governing the recordings.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The Pandora Records owner grants reuse under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The issuer-linked text grants worldwide performance, copying and distribution and specifies original attribution and same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The issue lists this movement individually as 02Epre_cmaj.ogg. Its bytes match the selected original.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/index.html"
+        },
+        {
+          "claim": "The custodian identifies Bach’s 1722 original collection for clavier.",
+          "url": "https://blog.staatsbibliothek-berlin.de/de/wohltemperiert-ausgestellt-das-wohltemperierte-klavier-von-bach-in-der-praesentation-der-stabi-schatzkammer"
+        },
+        {
+          "claim": "The issue identifies tracks 2–11 as Book I and describes the Flemish-style instrument built by Al Goldstein.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/Readme.html"
+        },
+        {
+          "claim": "Allen identifies Martha Goldstein as an archive contributor and describes her music files. The original Ogg title tag explicitly names her.",
+          "url": "https://www.ibiblio.org/pandora/NEWS-MAR-20-12.html"
+        },
+        {
+          "claim": "The opening score and exact selected audio agree: C4, E4, G4, C5, E5; the 35-bar reading at measures 22–24.",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/J.S._Bach_-_The_Well-Tempered_Clavier,_Book_1_-_OpenWTC.pdf#page=2"
+        },
+        {
+          "claim": "The original has 35 bars. The selected track proceeds from the F-sharp bass in measure 22 to the A-flat bass in measure 23, before G in measure 24.",
+          "url": "https://blog.henle.de/en/2012/04/16/on-the-lookout-for-the-lost-measure-bach%e2%80%99s-c-major-prelude-from-the-well-tempered-clavier-i/"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1750,
+          "oal_notice": {
+            "credit": "(O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in D major, BWV 850. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/07Efuge_Dmaj.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in D major, BWV 850.ogg",
+          "title_suffix": "ассоциация / association · (O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Fugue in D major, BWV 850. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1890,
+          "oal_notice": null,
+          "title": "Johann Sebastian Bach - The Well-tempered Clavier - Book 1 - 07Efuge Dmaj.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: The Al Goldstein collection in the Pandora Music repository at ibiblio.org."
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_07Efuge_Dmaj.ogg",
+          "rights_scope": "world",
+          "src": "library/ca41e537a01.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "ca41e537a01",
+      "mode": "metadata",
+      "reason": "Identify Bach’s original work, the performer and the original publisher licence of the unchanged selected master.",
+      "sources": [
+        {
+          "claim": "This file is the exact byte-identical mirror of the individually listed original Pandora Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_07Efuge_Dmaj.ogg"
+        },
+        {
+          "claim": "The archive links the EFF Open Audio License governing the recordings.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The Pandora Records owner grants reuse under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The issuer-linked text grants worldwide performance, copying and distribution and specifies original attribution and same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The issue lists this movement individually as 07Efuge_Dmaj.ogg. Its bytes match the selected original.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/index.html"
+        },
+        {
+          "claim": "The custodian identifies Bach’s 1722 original collection for clavier.",
+          "url": "https://blog.staatsbibliothek-berlin.de/de/wohltemperiert-ausgestellt-das-wohltemperierte-klavier-von-bach-in-der-praesentation-der-stabi-schatzkammer"
+        },
+        {
+          "claim": "The issue identifies tracks 2–11 as Book I and describes the Flemish-style instrument built by Al Goldstein.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/Readme.html"
+        },
+        {
+          "claim": "Allen identifies Martha Goldstein as an archive contributor and describes her music files. The original Ogg title tag explicitly names her.",
+          "url": "https://www.ibiblio.org/pandora/NEWS-MAR-20-12.html"
+        },
+        {
+          "claim": "The opening score and exact selected audio agree: bass subject D3, E3, F-sharp3, G3, F-sharp3, E3, F-sharp3, D3, B3.",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/J.S._Bach_-_The_Well-Tempered_Clavier,_Book_1_-_OpenWTC.pdf#page=41"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1750,
+          "oal_notice": {
+            "credit": "(O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in C minor, BWV 847. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/04Epre_cmin.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in C minor, BWV 847.ogg",
+          "title_suffix": "ассоциация / association · (O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in C minor, BWV 847. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Johann Sebastian Bach",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1750,
+          "oal_notice": null,
+          "title": "Johann Sebastian Bach - The Well-tempered Clavier - Book 1 - 04Epre cmin.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Johann Sebastian Bach"
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_04Epre_cmin.ogg",
+          "rights_scope": "world",
+          "src": "library/cbf66813af9.ogg",
+          "work_year": 1722
+        },
+        "remove": {}
+      },
+      "id": "cbf66813af9",
+      "mode": "metadata",
+      "reason": "Identify Bach’s original work, the performer and the original publisher licence of the unchanged selected master.",
+      "sources": [
+        {
+          "claim": "This file is the exact byte-identical mirror of the individually listed original Pandora Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_04Epre_cmin.ogg"
+        },
+        {
+          "claim": "The archive links the EFF Open Audio License governing the recordings.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The Pandora Records owner grants reuse under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The issuer-linked text grants worldwide performance, copying and distribution and specifies original attribution and same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The issue lists this movement individually as 04Epre_cmin.ogg. Its bytes match the selected original.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/index.html"
+        },
+        {
+          "claim": "The custodian identifies Bach’s 1722 original collection for clavier.",
+          "url": "https://blog.staatsbibliothek-berlin.de/de/wohltemperiert-ausgestellt-das-wohltemperierte-klavier-von-bach-in-der-praesentation-der-stabi-schatzkammer"
+        },
+        {
+          "claim": "The issue identifies tracks 2–11 as Book I and describes the Flemish-style instrument built by Al Goldstein.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/Readme.html"
+        },
+        {
+          "claim": "Allen identifies Martha Goldstein as an archive contributor and describes her music files. The original Ogg title tag explicitly names her.",
+          "url": "https://www.ibiblio.org/pandora/NEWS-MAR-20-12.html"
+        },
+        {
+          "claim": "The opening score and exact selected audio agree: bass C3, G3, F3, G3, E-flat3 against C5, E-flat4, D4, E-flat4, C4.",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/J.S._Bach_-_The_Well-Tempered_Clavier,_Book_1_-_OpenWTC.pdf#page=8"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1750,
+          "oal_notice": {
+            "credit": "(O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in D major, BWV 850. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/06Epre_Dmaj.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in D major, BWV 850.ogg",
+          "title_suffix": "ассоциация / association · (O) Johann Sebastian Bach — The Well-Tempered Clavier, Book I — Prelude in D major, BWV 850. Martha Goldstein (Flemish harpsichord), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1890,
+          "oal_notice": null,
+          "title": "Johann Sebastian Bach - The Well-tempered Clavier - Book 1 - 06Epre Dmaj.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: The Al Goldstein collection in the Pandora Music repository at ibiblio.org."
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_06Epre_Dmaj.ogg",
+          "rights_scope": "world",
+          "src": "library/cdab3e77ed9.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "cdab3e77ed9",
+      "mode": "metadata",
+      "reason": "Identify Bach’s original work, the performer and the original publisher licence of the unchanged selected master.",
+      "sources": [
+        {
+          "claim": "This file is the exact byte-identical mirror of the individually listed original Pandora Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach_-_The_Well-tempered_Clavier_-_Book_1_-_06Epre_Dmaj.ogg"
+        },
+        {
+          "claim": "The archive links the EFF Open Audio License governing the recordings.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The Pandora Records owner grants reuse under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The issuer-linked text grants worldwide performance, copying and distribution and specifies original attribution and same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The issue lists this movement individually as 06Epre_Dmaj.ogg. Its bytes match the selected original.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/index.html"
+        },
+        {
+          "claim": "The custodian identifies Bach’s 1722 original collection for clavier.",
+          "url": "https://blog.staatsbibliothek-berlin.de/de/wohltemperiert-ausgestellt-das-wohltemperierte-klavier-von-bach-in-der-praesentation-der-stabi-schatzkammer"
+        },
+        {
+          "claim": "The issue identifies tracks 2–11 as Book I and describes the Flemish-style instrument built by Al Goldstein.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Flemish_harpsichord/Readme.html"
+        },
+        {
+          "claim": "Allen identifies Martha Goldstein as an archive contributor and describes her music files. The original Ogg title tag explicitly names her.",
+          "url": "https://www.ibiblio.org/pandora/NEWS-MAR-20-12.html"
+        },
+        {
+          "claim": "The opening score and exact selected audio agree: bass D3 and D5, E5, F-sharp5, A4, F-sharp5, E5, D5; bass F-sharp3 against A5.",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/J.S._Bach_-_The_Well-Tempered_Clavier,_Book_1_-_OpenWTC.pdf#page=37"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Advent Chamber Orchestra, Elias Goldstein and Elizabeth Choi (violas), Anna Steinhoff (cello), Pandora Records / Allen A. Goldstein Archive",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1750,
+          "oal_notice": {
+            "credit": "(O) Johann Sebastian Bach — Brandenburg Concerto No. 6 in B-flat major, BWV 1051, II. Adagio ma non tanto. Advent Chamber Orchestra, Elias Goldstein and Elizabeth Choi (violas), Anna Steinhoff (cello), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/chamber_orchestra/MAR-08/2_JS_Bach_Brandenburg6_Adagio.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Johann Sebastian Bach — Brandenburg Concerto No. 6 in B-flat major, BWV 1051, II. Adagio ma non tanto.ogg",
+          "title_suffix": "ассоциация / association · (O) Johann Sebastian Bach — Brandenburg Concerto No. 6 in B-flat major, BWV 1051, II. Adagio ma non tanto. Advent Chamber Orchestra, Elias Goldstein and Elizabeth Choi (violas), Anna Steinhoff (cello), Pandora Records / Allen A. Goldstein Archive. EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Advent Chamber Orchestra with Elias Goldstein &amp; Elizabeth Choi (violas) and Anna Steinhoff (cello)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1750,
+          "oal_notice": null,
+          "title": "Bach - Brandenburg Concerto 6 - 2. Adagio.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Advent Chamber Orchestra with Elias Goldstein &amp; Elizabeth Choi (violas) and Anna Steinhoff (cello)"
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org in the \n\nchamber orchestra section.",
+          "page": "https://commons.wikimedia.org/wiki/File:Bach_-_Brandenburg_Concerto_6_-_2._Adagio.ogg",
+          "rights_scope": "world",
+          "src": "library/c00e398269d.ogg",
+          "work_year": 2008
+        },
+        "remove": {}
+      },
+      "id": "c00e398269d",
+      "mode": "metadata",
+      "reason": "Identify the original score and publisher’s original licensed performance with its complete designated credits.",
+      "sources": [
+        {
+          "claim": "The first archived upload identifies the original Pandora source and uses the same binary. Its licence note derives from Pandora’s source notice.",
+          "url": "https://commons.wikimedia.org/wiki/File:Bach_-_Brandenburg_Concerto_6_-_2._Adagio.ogg"
+        },
+        {
+          "claim": "Pandora specifically names Advent’s archives in its licensed downloading programme.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The issuer-linked grant allows worldwide performance, copying and distribution with original author notice and the same terms.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The Pandora owner declares the EFF Open Audio License for the archive’s openly downloadable original files.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The archive directly issues this exact original Ogg. Its bytes match the mirror and selected original.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/chamber_orchestra/MAR-08/index.html"
+        },
+        {
+          "claim": "This primary source identifies the work and its original instrumentation.",
+          "url": "https://content.staatsbibliothek-berlin.de/dc/PPN779869885/manifest"
+        },
+        {
+          "claim": "The editor specifically thanks Advent founders Elias Goldstein and Roxanna Pavel among the contributors to the licensed recording archive.",
+          "url": "https://www.ibiblio.org/pandora/NEWS-MAR-20-12.html"
+        },
+        {
+          "claim": "The publisher’s February 2008 concert programme names the exact second movement, the two viola soloists, and the cello soloist.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/chamber_orchestra/MAR-08/readme.html"
+        },
+        {
+          "claim": "The programme identifies the 1721 concerto and records the 1850 first publication.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/chamber_orchestra/MAR-08/notes.html"
+        },
+        {
+          "claim": "The archive records the engraved Leipzig Peters first edition in 1850, edited by Siegfried Wilhelm Dehn, and its original score and parts.",
+          "url": "https://www.themorgan.org/music-manuscripts-and-printed-music/112412"
+        },
+        {
+          "claim": "The original slow movement begins with bowed cello and continuo under the second viola entry. The score gives the original forces, and the performed pitches match the opening.",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/c/c8/IMSLP700673-PMLP82084-Bach_Brandenburg_Concerto_No.6%2C_BWV_1051_%28Critical_Edition%29_-_Conductor_Score.pdf#page=18"
+        }
+      ]
     }
   ]
 }

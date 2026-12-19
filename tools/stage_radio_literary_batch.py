@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+from urllib.parse import parse_qs, urlsplit
 
 if __package__:
     from . import compile_radio_literary as compiler
@@ -61,6 +62,17 @@ def load_batches(manifest: dict, path: Path) -> list[dict]:
 BY_SA_4 = "CC BY-SA 4.0"
 BY_SA_4_URL = "https://creativecommons.org/licenses/by-sa/4.0"
 BY_SA_4_EN = BY_SA_4_URL + "/deed.en"
+CC_ATTRIBUTION_URLS = {
+    "CC BY-SA 1.0": "https://creativecommons.org/licenses/by-sa/1.0",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0",
+    "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0",
+    BY_SA_4: BY_SA_4_URL,
+    "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0",
+    "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5",
+    "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0",
+}
 PUBLIC_DOMAIN = "Public domain"
 PUBLIC_DOMAIN_MARK = "https://creativecommons.org/publicdomain/mark/1.0/"
 
@@ -81,29 +93,83 @@ ARCHIVE_EVIDENCE_KINDS = {
 def attributed_original(ref: str, video: dict, work: dict, approval: dict, version: int) -> None:
     """Require the exact source, licence, credited artist and reviewed score."""
     artist = video.get("artist")
-    credit = f"{BY_SA_4}: {artist}"
+    licence = video["licence"] if version == 5 else BY_SA_4
+    canonical_url = CC_ATTRIBUTION_URLS[licence]
+    catalogue_urls = (canonical_url, canonical_url + "/") if version == 5 else (canonical_url,)
+    credit = f"{licence}: {artist}"
     url = video.get("page")
     died = video.get("max_writer_died")
     licence_url = video.get("licence_url")
     # Some original Commons descriptions cite the English deed explicitly.
     # Preserve that exact URI alongside the standard licence and file credit.
-    if version in (3, 4) and licence_url == BY_SA_4_EN:
+    if version in (3, 4, 5) and licence == BY_SA_4 and licence_url == BY_SA_4_EN:
         if (not any(s["kind"] == "institution" and s["url"] == BY_SA_4_EN for s in work["sources"])
                 or not re.fullmatch(r"[1-9][0-9]{0,15}", str(approval.get("commons_revision", "")))
                 or not re.fullmatch(r"[a-f0-9]{64}", str(approval.get("rights_text_sha256", "")))):
             raise ValueError(f"missing deed evidence for attribution: {ref}")
-    elif licence_url != BY_SA_4_URL:
+    elif licence_url not in catalogue_urls:
         raise ValueError(f"unexpected attribution licence URL: {ref}")
     if (not isinstance(artist, str) or not artist.strip()
             or not isinstance(url, str) or not url.startswith("https://commons.wikimedia.org/wiki/File:")
             or approval.get("licence_url") != licence_url
-            or not any(s["kind"] == "institution" and s["url"] == BY_SA_4_URL + "/" for s in work["sources"])
+            or not any(s["kind"] == "institution" and s["url"] == canonical_url + "/" for s in work["sources"])
             or approval.get("credit") != credit
             or approval.get("arrangement") != "composer_original"
             or type(died) is not int or died <= 0 or died > 1900 or approval.get("last_writer_death") != died
             or not re.fullmatch(r"[a-f0-9]{64}", str(approval.get("source_page_sha256", "")))
             or not compiler.literary.attributed_title(video, work).endswith(" · credits / attribution · " + credit)):
         raise ValueError(f"unverified attribution or underlying work: {ref}")
+
+
+def licence_evidence_path(directory: Path | None, digest: object) -> Path:
+    if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+        raise ValueError("invalid licence evidence SHA-256")
+    if directory is None or not directory.is_dir() or directory.is_symlink():
+        raise ValueError("missing licence evidence directory")
+    path = directory / digest
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("missing regular licence evidence file")
+    return path
+
+
+def original_grant(ref: str, work: dict, approval: dict, evidence_dir: Path | None) -> None:
+    """Bind a reviewer-identified original declaration in an immutable source snapshot."""
+    grant = approval.get("original_grant")
+    licence = approval["licence"]
+    canonical_url = CC_ATTRIBUTION_URLS[licence]
+    if (not isinstance(grant, dict) or grant.get("licence") != licence
+            or grant.get("licence_url") not in (canonical_url, canonical_url + "/")):
+        raise ValueError(f"missing or mismatched original licence grant: {ref}")
+
+    source_url = grant.get("url")
+    revision = str(grant.get("revision", ""))
+    if (not re.fullmatch(r"[1-9][0-9]{0,15}", revision)
+            or not any(s["url"] == source_url and s["kind"] in {"catalog", "primary", "institution"}
+                       for s in work["sources"])):
+        raise ValueError(f"unverified original grant source: {ref}")
+    source = urlsplit(source_url)
+    query = parse_qs(source.query)
+    revisions = [source.path.rsplit("/", 1)[-1]]
+    for key in ("oldid", "revid", "revids", "diff"):
+        revisions.extend(part for value in query.get(key, []) for part in value.split("|"))
+    if revision not in revisions:
+        raise ValueError(f"original grant source URL does not pin its revision: {ref}")
+
+    token = grant.get("declaration")
+    allowed_tokens = (licence.casefold(), licence.lower().replace(" ", "-"), canonical_url, canonical_url + "/")
+    if not isinstance(token, str) or token.casefold() not in allowed_tokens:
+        raise ValueError(f"original grant declaration does not identify the exact licence: {ref}")
+    digest = grant.get("snapshot_sha256")
+    evidence = licence_evidence_path(evidence_dir, digest).read_bytes()
+    if hashlib.sha256(evidence).hexdigest() != digest:
+        raise ValueError(f"licence evidence SHA-256 mismatch: {ref}")
+    # Match a whole token. A ported suffix or a different version is another grant.
+    pattern = rb"(?<![A-Za-z0-9_./-])" + re.escape(token.encode("utf-8")) + rb"(?![A-Za-z0-9_./-])"
+    if token.casefold() == licence.casefold():
+        # A label is allowed as an entire field, including in raw HTML or wikitext.
+        pattern += rb"""(?=[ \t]*(?:[\r\n<"'|}\]]|$))"""
+    if not re.search(pattern, evidence):
+        raise ValueError(f"original grant declaration absent from pinned snapshot: {ref}")
 
 
 def require_audio_digest(ref: str, path: Path, expected: str | None) -> None:
@@ -174,10 +240,10 @@ def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: 
 
 
 def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
-          archive_evidence: Path | None = None) -> dict:
+          archive_evidence: Path | None = None, licence_evidence: Path | None = None) -> dict:
     version = manifest.get("schema_version")
-    if type(version) is not int or version not in (1, 2, 3, 4) or manifest.get("mode") != "reviewed_subset":
-        raise ValueError("expected reviewed_subset manifest v1, v2, v3 or v4")
+    if type(version) is not int or version not in (1, 2, 3, 4, 5) or manifest.get("mode") != "reviewed_subset":
+        raise ValueError("expected reviewed_subset manifest v1 through v5")
     allowed = manifest["recordings"]
     if not isinstance(allowed, dict) or not allowed:
         raise ValueError("empty or invalid release allowlist")
@@ -188,6 +254,17 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
     if index["revision"] != manifest["revision"]:
         raise ValueError("wrong content revision")
     root = radio.resolve(strict=True)
+    eligible_licences = ("CC0", BY_SA_4) if version >= 2 else ("CC0",)
+    inherited_version, inherited = 4, {}
+    if version == 5:
+        eligible_licences = ("CC0", *CC_ATTRIBUTION_URLS)
+        if "previous_manifest_sha256" in manifest:
+            digest = manifest["previous_manifest_sha256"]
+            previous = pinned(licence_evidence_path(licence_evidence, digest), digest)
+            inherited_version, inherited = previous.get("schema_version"), previous.get("recordings")
+            if (type(inherited_version) is not int or inherited_version not in (2, 3, 4)
+                    or previous.get("mode") != "reviewed_subset" or not isinstance(inherited, dict)):
+                raise ValueError("invalid previously reviewed manifest")
     for ref, approval in allowed.items():
         video = catalog["videos"][ref]
         work = index["works"][index["records"][ref]["group_id"]]
@@ -197,16 +274,23 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
                 or not video.get("licence_url") or video.get("kids_display")
                 or approval.get("rights_source") != video.get("page") or video.get("page") not in sources):
             raise ValueError(f"missing or mismatched recording rights: {ref}")
-        if licence == PUBLIC_DOMAIN and version == 4:
+        if licence == PUBLIC_DOMAIN and version in (4, 5):
             archival_recording(ref, video, work, approval, root, archive_evidence)
             continue
-        if licence not in (("CC0", BY_SA_4) if version >= 2 else ("CC0",)) or video.get("rights_scope") != "world":
+        if licence not in eligible_licences or video.get("rights_scope") != "world":
             raise ValueError(f"missing or mismatched recording rights: {ref}")
-        if licence == BY_SA_4:
+        if version == 5 and licence != "CC0":
+            if licence == BY_SA_4 and "original_grant" not in approval and inherited.get(ref) == approval:
+                attributed_original(ref, video, work, approval, inherited_version)
+            else:
+                attributed_original(ref, video, work, approval, version)
+                original_grant(ref, work, approval, licence_evidence)
+        elif licence == BY_SA_4:
             attributed_original(ref, video, work, approval, version)
         selected = compiler.playout.music_src(ref, video, root=root)
         if (selected is None or selected.resolve(strict=True).parent != root / "library"
-                or selected.resolve().stem != ref or selected.is_symlink()):
+                or selected.resolve().stem != ref or selected.is_symlink()
+                or (version == 5 and selected.resolve() != root / video["src"])):
             raise ValueError(f"expected reviewed original audio: {ref}")
         require_audio_digest(ref, selected, approval.get("audio_sha256"))
     return index
@@ -233,6 +317,7 @@ def main() -> int:
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--manifest-sha256", required=True)
     parser.add_argument("--archive-evidence", type=Path, help="directory of archive snapshots named by SHA-256")
+    parser.add_argument("--licence-evidence", type=Path, help="directory of v5 licence evidence named by SHA-256")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--dry-run", action="store_true")
     action.add_argument("--output", type=Path, help="a new directory under an existing staging parent")
@@ -241,7 +326,7 @@ def main() -> int:
     try:
         manifest = pinned(args.manifest, args.manifest_sha256)
         index = build(manifest, args.catalog, args.batch, args.radio_root,
-                      archive_evidence=args.archive_evidence)
+                      archive_evidence=args.archive_evidence, licence_evidence=args.licence_evidence)
         parent = args.output.parent if args.output else None
         with tempfile.TemporaryDirectory(dir=parent) as tmp:
             stage = Path(tmp) / "candidate"

@@ -16,9 +16,10 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("radio_literary", ROOT / "app/radio/literary.py")
-literary = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(literary)
+SPEC = importlib.util.spec_from_file_location("radio_playout", ROOT / "app/radio/playout.py")
+playout = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(playout)
+literary = playout.literary
 
 SUMMARY_KEYS = ("group_id", "kind", "book_title_ru", "book_title_en", "author_ru", "author_en",
                 "chapter_ru", "chapter_en", "confidence", "evidence_status", "scope")
@@ -28,6 +29,22 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
     videos = catalog.get("videos")
     if not isinstance(videos, dict) or catalog.get("station_mode") == "kids":
         raise ValueError("an adult radio catalogue is required")
+    # Require the union of both adult regions. Local media availability is
+    # deliberately irrelevant on a build host without the audio library.
+    playable, excluded = set(), {}
+    for ref, video in sorted(videos.items()):
+        if not isinstance(video, dict):
+            raise ValueError(f"invalid catalogue entry: {ref}")
+        if video.get("playable") is not True:
+            continue
+        eu = playout.music_denial(ref, catalog, "eu")
+        world = playout.music_denial(ref, catalog, "world")
+        if eu is None or world is None:
+            playable.add(ref)
+        else:
+            excluded[ref] = eu
+    if not playable:
+        raise ValueError("no eligible adult recordings in catalogue")
     works, records, batch_ids = {}, {}, set()
     for batch in batches:
         batch_id = batch.get("batch_id")
@@ -69,7 +86,6 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
                 batch_members.add(ref)
         if set(reviewed) != batch_members:
             raise ValueError(f"reviewed identities and batch membership disagree: {batch_id}")
-    playable = {ref for ref, video in videos.items() if video.get("playable") is True}
     missing = sorted(playable - records.keys())
     unresolved = sorted(ref for ref in playable & records.keys() if works[records[ref]["group_id"]]["kind"] == "unknown")
     if not allow_incomplete and (missing or unresolved):
@@ -79,6 +95,11 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
     # recording, including inactive members. This never changes eligibility.
     for ref, mapping in records.items():
         literary.attributed_title(videos[ref], works[mapping["group_id"]])
+    # Historical approvals remain auditable in the batches. Retract their
+    # metadata from both the runtime and the site when a recording is held.
+    records = {ref: row for ref, row in records.items() if ref in playable}
+    used = {row["group_id"] for row in records.values()}
+    works = {group: work for group, work in works.items() if group in used}
     content = {"works": works, "records": records}
     index = {"schema_version": 1, "revision": hashlib.sha256(literary.canonical(content)).hexdigest(),
              "catalog_sha256": catalog.get("source_sha256") or hashlib.sha256(literary.canonical(catalog)).hexdigest(),
@@ -86,7 +107,8 @@ def compile_index(catalog: dict, batches: list[dict], *, allow_incomplete: bool 
                           "recordings": len(records), "groups": len(works), "batches": len(batch_ids),
                           "missing": missing, "unresolved": unresolved,
                           "complete": not missing and not unresolved,
-                          "playable_tombstones": sorted(ref for ref in playable if videos[ref].get("tombstone") is True)},
+                          "flagged_playable": len(playable) + len(excluded), "excluded": excluded,
+                          "playable_tombstones": [ref for ref, reason in excluded.items() if reason == "tombstone"]},
              **content}
     literary.validate_index(index)
     return index
@@ -102,7 +124,8 @@ def write_json(path: Path, value: object) -> None:
 def write_outputs(index: dict, output: Path) -> dict:
     generated = [output / "radio/literary.json", output / "site/data/literary/index.json"]
     write_json(output / "radio/literary.json", index)
-    summary = {"schema_version": 1, "revision": index["revision"], "coverage": index["coverage"],
+    public_coverage = {k: v for k, v in index["coverage"].items() if k not in {"excluded", "playable_tombstones"}}
+    summary = {"schema_version": 1, "revision": index["revision"], "coverage": public_coverage,
                "credits": {ref: row["credit"] for ref, row in index["records"].items()},
                "records": {ref: row["group_id"] for ref, row in index["records"].items()},
                "works": {group: {key: row[key] for key in SUMMARY_KEYS} for group, row in index["works"].items()}}

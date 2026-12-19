@@ -66,7 +66,17 @@ python3 tools/compile_radio_literary.py \
   --output /tmp/patefona-literary-build
 ```
 
-The normal build fails on missing playable IDs, unresolved references, duplicate
+Coverage follows the same catalogue decision as playout in either adult
+region. EU-only recordings require references too. A tombstone, hold or
+unreviewed rights scope excludes a flagged recording from both the runtime
+and the public index. The build receipt lists these IDs and denial reasons
+under `coverage.excluded`. `flagged_playable` counts the raw flag while
+`playable` counts eligible IDs. The compiler never consults local audio
+files or modifies a flag. Reinstatement automatically restores the coverage
+requirement, including the identity check on any previous approval.
+
+The normal build fails on an empty eligible set, missing eligible IDs,
+unresolved references, duplicate
 membership, malformed evidence or a title that cannot retain its attribution
 within the ICY budget. `--allow-incomplete` is for a review preview; its coverage
 receipt says that it is incomplete. It is not a complete catalogue release.

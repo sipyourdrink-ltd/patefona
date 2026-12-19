@@ -24,7 +24,7 @@ def source():
     row = json.loads((ROOT / "tests/fixtures/literary-reference.json").read_text())
     video = {"title": "Example performer - Example aria.ogg", "music": "Example aria", "writers": "Example composer",
              "page": "https://example.org/fixture-record", "artist": "Example performer", "work_year": 1920,
-             "playable": True, "association": True, "tombstone": True,
+             "playable": True, "association": True, "rights_scope": "world",
              "title_suffix": "ассоциация / association · CC BY-SA 4.0: Example performer"}
     return row, {"videos": {"gfixture001": video}, "scenes": []}
 
@@ -40,8 +40,8 @@ def test_every_playable_record_needs_a_resolved_specific_reference(source):
     before = copy.deepcopy(catalog)
     index = compiler.compile_index(catalog, [batch(row, catalog)])
     assert index["coverage"]["complete"] is True
-    assert index["coverage"]["playable_tombstones"] == ["gfixture001"]
-    assert catalog == before  # metadata work cannot reactivate a tombstone
+    assert index["coverage"]["playable_tombstones"] == []
+    assert catalog == before
     catalog["videos"]["new-recording"] = dict(catalog["videos"]["gfixture001"])
     with pytest.raises(ValueError, match="1 missing"):
         compiler.compile_index(catalog, [batch(row, catalog)])
@@ -49,6 +49,69 @@ def test_every_playable_record_needs_a_resolved_specific_reference(source):
     assert partial["coverage"]["missing"] == ["new-recording"]
     row.update(kind="unknown", evidence_status="unresolved")
     with pytest.raises(ValueError, match="1 unresolved"):
+        compiler.compile_index(catalog, [batch(row, catalog)])
+
+
+def test_coverage_uses_both_adult_mounts_and_rechecks_reinstatements(source, tmp_path):
+    row, catalog = source
+    videos = catalog["videos"]
+    for ref, flags in {
+        "withdrawn": {"tombstone": True},
+        "held": {"hold": "pending"},
+        "restricted": {"rights_scope": "review"},
+        "europe": {"rights_scope": "eu"},
+        "inactive": {"playable": False},
+    }.items():
+        videos[ref] = {**videos["gfixture001"], **flags}
+    before = copy.deepcopy(catalog)
+    approved = batch(row, catalog)
+    with pytest.raises(ValueError, match="1 missing.*europe"):
+        compiler.compile_index(catalog, [approved])
+    row["recording_ids"].append("europe")
+    approved = batch(row, catalog)
+    index = compiler.compile_index(catalog, [approved])
+    eligible = {ref for ref in videos if any(playout.music_denial(ref, catalog, region) is None
+                                              for region in ("eu", "world"))}
+    assert set(index["records"]) == eligible == {"gfixture001", "europe"}
+    coverage = index["coverage"]
+    assert coverage["playable"] == coverage["covered_playable"] == 2
+    assert coverage["flagged_playable"] == 5
+    assert coverage["playable_tombstones"] == ["withdrawn"]
+    assert coverage["excluded"] == {"withdrawn": "tombstone", "held": "hold", "restricted": "unreviewed_rights"}
+    assert coverage["complete"] and before == catalog
+    receipt = compiler.write_outputs(index, tmp_path)
+    assert receipt["coverage"]["excluded"] == coverage["excluded"]
+    assert "withdrawn" not in (tmp_path / "site/data/literary/index.json").read_text()
+    for ref, change in (("withdrawn", {"tombstone": False}), ("held", {"hold": False}),
+                        ("restricted", {"rights_scope": "eu"}), ("inactive", {"playable": True})):
+        restored = copy.deepcopy(catalog)
+        restored["videos"][ref].update(change)
+        with pytest.raises(ValueError, match="1 missing.*" + ref):
+            compiler.compile_index(restored, [approved])
+
+
+def test_approved_then_withdrawn_rows_are_checked_but_not_published(source, tmp_path):
+    row, catalog = source
+    videos = catalog["videos"]
+    videos["former"] = {**videos["gfixture001"], "title": "Former.ogg"}
+    earlier = {**row, "group_id": "w-1111111111111111", "recording_ids": ["former"]}
+    initial = batch(row, catalog)
+    historical = {**batch(earlier, catalog), "batch_id": "older"}
+    videos["former"]["tombstone"] = True
+    index = compiler.compile_index(catalog, [initial, historical])
+    assert set(index["records"]) == {"gfixture001"}
+    assert set(index["works"]) == {row["group_id"]}
+    compiler.write_outputs(index, tmp_path)
+    assert all('"former"' not in path.read_text() for path in (tmp_path / "site").rglob("*.json"))
+    videos["former"]["matrix"] = "changed"
+    with pytest.raises(ValueError, match="identity changed"):
+        compiler.compile_index(catalog, [initial, historical])
+
+
+def test_empty_eligibility_cannot_be_released(source):
+    row, catalog = source
+    catalog["videos"]["gfixture001"].pop("rights_scope")
+    with pytest.raises(ValueError, match="no eligible"):
         compiler.compile_index(catalog, [batch(row, catalog)])
 
 

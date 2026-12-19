@@ -1225,6 +1225,15 @@ def cmd_catalog(a) -> None:
                         "label": a_["label"], "matrix": a_["matrix"], "catalog_no": a_.get("catalog_no", ""),
                         "licence_basis": a_["licence_basis"], "rights_scope": a_["rights_scope"],
                         "source": a_.get("source") or "Archival 78 RPM Collection"})
+    # Reviewed Commons credits keep contributor provenance separately from
+    # performers, and retain a recording's regional/review classification.
+    for row in credits:
+        recording = audio[row["id"]]
+        if row["id"].startswith("c") and recording.get("metadata_correction"):
+            row["source_credit"] = recording.get("credit", "")
+            row["rights_scope"] = recording["rights_scope"]
+            if "licence_basis" in recording:
+                row["licence_basis"] = recording["licence_basis"]
     site_data = stage if stage else APP / "site/data"
     (site_data / "radio-credits.json").write_text(json.dumps(
         {"cutoff_year": CUTOFF_YEAR, "credits": credits}, ensure_ascii=False, indent=1) + "\n")

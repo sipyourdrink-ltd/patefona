@@ -199,3 +199,58 @@ def test_cumulative_subset_is_pinned_and_explicit(tmp_path, candidate):
         stage.build(manifest, cat, parts, tmp_path)
     with pytest.raises(ValueError, match="duplicate"):
         compiler.compile_subsets(catalog, [batch, batch], {REF})
+
+
+@pytest.mark.parametrize("fault", ["none", "v1", "other_licence", "missing_credit", "wrong_credit",
+                                   "wrong_artist", "score", "death", "url", "evidence", "source", "eu"])
+def test_attributed_originals_have_their_own_profile(tmp_path, candidate, fault):
+    catalog, batch, manifest = candidate
+    video = catalog["videos"][REF]
+    work = batch["results"][0]
+    approval = manifest["recordings"][REF]
+    url = "https://commons.wikimedia.org/wiki/File:Performance.ogg"
+    credit = "CC BY-SA 4.0: Fixture Pianist"
+    video.update(association=True, licence=stage.BY_SA_4, licence_url=stage.BY_SA_4_URL, max_writer_died=1750,
+                 title_suffix="association · " + credit, page=url)
+    approval.update(licence=stage.BY_SA_4, licence_url=stage.BY_SA_4_URL, credit=credit,
+                    rights_source=url, last_writer_death=1750, arrangement="composer_original",
+                    source_page_sha256="a" * 64)
+    work["sources"][-1].update(url=url)
+    work["sources"].append({**work["sources"][0], "kind": "institution", "url": stage.BY_SA_4_URL + "/"})
+    manifest["schema_version"] = 1 if fault == "v1" else 2
+    if fault == "other_licence":
+        video["licence"] = approval["licence"] = "CC BY-SA 3.0"
+    elif fault == "missing_credit":
+        video.pop("title_suffix")
+    elif fault == "wrong_credit":
+        approval["credit"] = "Another performer"
+    elif fault == "wrong_artist":
+        video["artist"] = "Another performer"
+    elif fault == "score":
+        approval["arrangement"] = "unknown"
+    elif fault == "death":
+        video["max_writer_died"] = approval["last_writer_death"] = 2005
+    elif fault == "url":
+        video["licence_url"] = "https://creativecommons.org/licenses/by/4.0"
+    elif fault == "evidence":
+        approval.pop("source_page_sha256")
+    elif fault == "source":
+        work["sources"].pop()
+    elif fault == "eu":
+        video["rights_scope"] = "eu"
+    batch["recording_identities"][REF] = lit.identity(REF, video)
+    manifest["revision"] = compiler.compile_subset(catalog, batch, {REF})["revision"]
+    paths = tmp_path / "catalog.json", tmp_path / "batch.json"
+    for path, data in zip(paths, [catalog, batch]):
+        compiler.write_json(path, data)
+        manifest[path.stem + "_sha256"] = digest(path)
+    if fault != "none":
+        with pytest.raises(ValueError, match="rights|attribution"):
+            stage.build(manifest, *paths, tmp_path)
+        return
+    index = stage.build(manifest, *paths, tmp_path)
+    assert index["coverage"]["unresolved"] == []
+    title = lit.attributed_title(video, work)
+    block = f"StreamTitle='{title}';".encode()
+    for profile in ("compact", "ascii", "unicode"):
+        assert credit.encode() in icy_proxy.rewrite_metadata(block, profile, kids=False)

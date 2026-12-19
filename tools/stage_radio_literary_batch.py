@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage or verify one pinned, independently reviewed CC0 subset. Never deploy."""
+"""Stage or verify one pinned, independently reviewed subset. Never deploy."""
 from __future__ import annotations
 
 import argparse
@@ -57,9 +57,32 @@ def load_batches(manifest: dict, path: Path) -> list[dict]:
     return batches
 
 
+BY_SA_4 = "CC BY-SA 4.0"
+BY_SA_4_URL = "https://creativecommons.org/licenses/by-sa/4.0"
+
+
+def attributed_original(ref: str, video: dict, work: dict, approval: dict) -> None:
+    """Require the exact source, licence, credited artist and reviewed score."""
+    artist = video.get("artist")
+    credit = f"{BY_SA_4}: {artist}"
+    url = video.get("page")
+    died = video.get("max_writer_died")
+    if (not isinstance(artist, str) or not artist.strip()
+            or not isinstance(url, str) or not url.startswith("https://commons.wikimedia.org/wiki/File:")
+            or video.get("licence_url") != BY_SA_4_URL or approval.get("licence_url") != BY_SA_4_URL
+            or not any(s["kind"] == "institution" and s["url"] == BY_SA_4_URL + "/" for s in work["sources"])
+            or approval.get("credit") != credit
+            or approval.get("arrangement") != "composer_original"
+            or type(died) is not int or died <= 0 or died > 1900 or approval.get("last_writer_death") != died
+            or not re.fullmatch(r"[a-f0-9]{64}", str(approval.get("source_page_sha256", "")))
+            or not compiler.literary.attributed_title(video, work).endswith(" · credits / attribution · " + credit)):
+        raise ValueError(f"unverified attribution or underlying work: {ref}")
+
+
 def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> dict:
-    if manifest.get("schema_version") != 1 or manifest.get("mode") != "reviewed_subset":
-        raise ValueError("expected reviewed_subset manifest v1")
+    version = manifest.get("schema_version")
+    if type(version) is not int or version not in (1, 2) or manifest.get("mode") != "reviewed_subset":
+        raise ValueError("expected reviewed_subset manifest v1 or v2")
     allowed = manifest["recordings"]
     if not isinstance(allowed, dict) or not allowed:
         raise ValueError("empty or invalid release allowlist")
@@ -74,13 +97,17 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path) -> 
         video = catalog["videos"][ref]
         work = index["works"][index["records"][ref]["group_id"]]
         sources = {s["url"] for s in work["sources"] if s["kind"] == "catalog"}
-        # This release lane only admits original CC0 files with a per-file
-        # review. A licence string alone is never an approval.
-        if (not isinstance(approval, dict) or approval.get("licence") != "CC0"
-                or video.get("licence") != "CC0" or video.get("rights_scope") != "world"
+        # Keep v1 strictly CC0. The separate v2 profile also requires the
+        # original recording and exact credit for attributed performances.
+        licence = video.get("licence")
+        if (not isinstance(approval, dict) or approval.get("licence") != licence
+                or licence not in (("CC0", BY_SA_4) if version == 2 else ("CC0",))
+                or video.get("rights_scope") != "world"
                 or not video.get("licence_url") or video.get("kids_display")
                 or approval.get("rights_source") != video.get("page") or video.get("page") not in sources):
             raise ValueError(f"missing or mismatched recording rights: {ref}")
+        if licence == BY_SA_4:
+            attributed_original(ref, video, work, approval)
         selected = compiler.playout.music_src(ref, video, root=root)
         if (selected is None or selected.resolve(strict=True).parent != root / "library"
                 or selected.resolve().stem != ref or selected.is_symlink()):

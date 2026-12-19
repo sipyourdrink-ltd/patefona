@@ -9332,6 +9332,589 @@
         },
         "remove": {}
       }
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Neal O'Doan and Nancy O'Doan (pianos), Pandora Records",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Johannes Brahms — Variations on a Theme by Joseph Haydn, Op. 56b — Theme and Variations I–III. Neal O'Doan and Nancy O'Doan (pianos), Pandora Records. EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116d/brahms1.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Johannes Brahms — Variations on a Theme by Joseph Haydn, Op. 56b — Theme and Variations I–III.ogg",
+          "title_suffix": "ассоциация / association · (O) Johannes Brahms — Variations on a Theme by Joseph Haydn, Op. 56b — Theme and Variations I–III. Neal O'Doan and Nancy O'Doan (pianos), Pandora Records. EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Played by Neal and Nancy O'Doan",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Johannes Brahms - Variations on a Theme by Joseph Haydn - Theme and Variations 1-3.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Played by Neal and Nancy O'Doan"
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Johannes_Brahms_-_Variations_on_a_Theme_by_Joseph_Haydn_-_Theme_and_Variations_1-3.ogg",
+          "rights_scope": "world",
+          "src": "library/c2400ba6656.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "c2400ba6656",
+      "mode": "metadata",
+      "reason": "Identify the performance and its original publisher licence. Scope is worldwide. The previously selected library recording is byte-identical to the publisher original.",
+      "sources": [
+        {
+          "claim": "Licensing on this distribution is a historical mirror attribution. The exact binary SHA-1 matches the producer's original Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Johannes_Brahms_-_Variations_on_a_Theme_by_Joseph_Haydn_-_Theme_and_Variations_1-3.ogg"
+        },
+        {
+          "claim": "Pandora's own archive names the EFF licence under which its recordings are offered.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The owner of Pandora Records explicitly offers the archive under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher links this exact licence text, with worldwide performance, copying and distribution and the original author attribution and same-terms duties.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The publisher lists the exact original Ogg, whose SHA-1 and SHA-256 match the selected original. 2_pianos/pan116d/brahms1.ogg.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/2_pianos/pan116d/index.html"
+        },
+        {
+          "claim": "Brahms's own two-piano version, published in 1873. Conventional title names Haydn; actual authorship of the earlier theme is uncertain.",
+          "url": "https://brahmsinstitut.de/Archiv/web/bihl_digital/jb_werkekatalog/op_056b.html"
+        },
+        {
+          "claim": "Release identification and performer credit for Neal O'Doan and Nancy O'Doan (pianos), Pandora Records.",
+          "url": "https://web.archive.org/web/20031019234727/http://hebb.mit.edu/FreeMusic/Pandora/LIST.html"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107)",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1849,
+          "oal_notice": {
+            "credit": "(O) Frédéric Chopin — Étude in E-flat minor, Op. 10 No. 6, Andante. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/etude06.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Frédéric Chopin — Étude in E-flat minor, Op. 10 No. 6, Andante.ogg",
+          "title_suffix": "ассоциация / association · (O) Frédéric Chopin — Étude in E-flat minor, Op. 10 No. 6, Andante. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Frédéric Chopin",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1886,
+          "oal_notice": null,
+          "title": "Frederic Chopin - Opus 10 - Twelve Grand Etudes - e flat minor.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Frédéric Chopin"
+        },
+        "guards": {
+          "credit": "Chopin Études, Book 1 at the Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_e_flat_minor.ogg",
+          "rights_scope": "world",
+          "src": "library/c2fc92a4f0f.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "c2fc92a4f0f",
+      "mode": "metadata",
+      "reason": "Identify the performance and its original publisher licence. Scope is worldwide. The previously selected library recording is byte-identical to the publisher original.",
+      "sources": [
+        {
+          "claim": "Licensing on this distribution is a historical mirror attribution. The exact binary SHA-1 matches the producer's original Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_e_flat_minor.ogg"
+        },
+        {
+          "claim": "Pandora's own archive names the EFF licence under which its recordings are offered.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The owner of Pandora Records explicitly offers the archive under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher links this exact licence text, with worldwide performance, copying and distribution and the original author attribution and same-terms duties.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The publisher lists the exact original Ogg, whose SHA-1 and SHA-256 match the selected original. PAN 107, Book 1, track 6.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/index.html"
+        },
+        {
+          "claim": "Chopin's original solo piano work; dedication carries no compositional credit.",
+          "url": "https://home.uchicago.edu/~gwp/descriptions/10.pdf"
+        },
+        {
+          "claim": "Release identification and performer credit for Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107).",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/etudes.html"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107)",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1849,
+          "oal_notice": {
+            "credit": "(O) Frédéric Chopin — Étude in G-flat major, Op. 10 No. 5, Vivace. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/etude05.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Frédéric Chopin — Étude in G-flat major, Op. 10 No. 5, Vivace.ogg",
+          "title_suffix": "ассоциация / association · (O) Frédéric Chopin — Étude in G-flat major, Op. 10 No. 5, Vivace. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Frédéric Chopin",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1886,
+          "oal_notice": null,
+          "title": "Frederic Chopin - Opus 10 - Twelve Grand Etudes - G Flat Major.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Frédéric Chopin"
+        },
+        "guards": {
+          "credit": "Chopin Études, Book 1 at the Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_G_Flat_Major.ogg",
+          "rights_scope": "world",
+          "src": "library/c59d0834197.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "c59d0834197",
+      "mode": "metadata",
+      "reason": "Identify the performance and its original publisher licence. Scope is worldwide. The previously selected library recording is byte-identical to the publisher original.",
+      "sources": [
+        {
+          "claim": "Licensing on this distribution is a historical mirror attribution. The exact binary SHA-1 matches the producer's original Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_G_Flat_Major.ogg"
+        },
+        {
+          "claim": "Pandora's own archive names the EFF licence under which its recordings are offered.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The owner of Pandora Records explicitly offers the archive under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher links this exact licence text, with worldwide performance, copying and distribution and the original author attribution and same-terms duties.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The publisher lists the exact original Ogg, whose SHA-1 and SHA-256 match the selected original. PAN 107, Book 1, track 5.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/index.html"
+        },
+        {
+          "claim": "Chopin's original solo piano work; dedication carries no compositional credit.",
+          "url": "https://home.uchicago.edu/~gwp/descriptions/10.pdf"
+        },
+        {
+          "claim": "Release identification and performer credit for Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107).",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/etudes.html"
+        }
+      ]
+    },
+    {
+      "id": "c73352e5f8c",
+      "mode": "metadata",
+      "reason": "Name the original piano work and retain the performer and the recording author designated in the original CC BY 4.0 grant.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert,_Scherzo_D.593_No.1.ogg",
+          "claim": "The original audio source credits the performer and date and states CC BY 4.0."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/825818419",
+          "claim": "Fish136 designates the recording as own work under CC BY 4.0 and names Constantin Stephan as pianist."
+        },
+        {
+          "url": "https://imslp.org/wiki/2_Scherzos,_D.593_(Schubert,_Franz)",
+          "claim": "An independently published same-date performance of the original piano work confirms the performer and his rights statement."
+        },
+        {
+          "url": "https://www.henle.de/media/0b/06/6d/1697725832/0489-1697725832-sync.pdf#page=1",
+          "claim": "The source copy dates the two solo piano works to November 1817 and the first is the B-flat scherzo."
+        },
+        {
+          "url": "https://schubert-digital.acdh-dev.oeaw.ac.at/drucke-schubert-online.html",
+          "claim": "SH.Schubert.605 documents Gotthard’s 1871 print of D 593."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "claim": "Terms of the performer’s recording release."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c73352e5f8c.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert,_Scherzo_D.593_No.1.ogg",
+          "work_year": 2023,
+          "credit": "Own work",
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Constantin Stephan, piano",
+          "title": "Schubert, Scherzo D.593 No.1.ogg",
+          "title_suffix": "ассоциация / association · CC BY 4.0: Constantin Stephan, piano"
+        },
+        "after": {
+          "artist": "Constantin Stephan (piano), Fish136 (recording author)",
+          "title": "Schubert — Scherzo No 1 in B-flat major, D 593",
+          "title_suffix": "ассоциация / association · CC BY 4.0: Constantin Stephan (piano), Fish136 (recording author)"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107)",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "oal_notice": {
+            "credit": "(O) Frédéric Chopin — Étude in A minor, Op. 25 No. 4, Agitato. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book2/etude04.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Frédéric Chopin — Étude in A minor, Op. 25 No. 4, Agitato.ogg",
+          "title_suffix": "ассоциация / association · (O) Frédéric Chopin — Étude in A minor, Op. 25 No. 4, Agitato. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Martha Goldstein (musician)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "oal_notice": null,
+          "title": "Frederic Chopin - Opus 25 - Twelve Grand Etudes - a minor (1).ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Martha Goldstein (musician)"
+        },
+        "guards": {
+          "credit": "The Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_25_-_Twelve_Grand_Etudes_-_a_minor_(1).ogg",
+          "rights_scope": "world",
+          "src": "library/c8753da4c4d.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "c8753da4c4d",
+      "mode": "metadata",
+      "reason": "Identify the performance and its original publisher licence. Scope is worldwide. The previously selected library recording is byte-identical to the publisher original.",
+      "sources": [
+        {
+          "claim": "Licensing on this distribution is a historical mirror attribution. The exact binary SHA-1 matches the producer's original Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_25_-_Twelve_Grand_Etudes_-_a_minor_(1).ogg"
+        },
+        {
+          "claim": "Pandora's own archive names the EFF licence under which its recordings are offered.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The owner of Pandora Records explicitly offers the archive under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher links this exact licence text, with worldwide performance, copying and distribution and the original author attribution and same-terms duties.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The publisher lists the exact original Ogg, whose SHA-1 and SHA-256 match the selected original. PAN 107, Book 2, track 4.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book2/index.html"
+        },
+        {
+          "claim": "Chopin's original solo piano work; dedication carries no compositional credit.",
+          "url": "https://home.uchicago.edu/~gwp/descriptions/25.pdf"
+        },
+        {
+          "claim": "Release identification and performer credit for Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107).",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/etudes.html"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107)",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1849,
+          "oal_notice": {
+            "credit": "(O) Frédéric Chopin — Étude in E-flat major, Op. 10 No. 11, Allegretto. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/etude11.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Frédéric Chopin — Étude in E-flat major, Op. 10 No. 11, Allegretto.ogg",
+          "title_suffix": "ассоциация / association · (O) Frédéric Chopin — Étude in E-flat major, Op. 10 No. 11, Allegretto. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Frédéric Chopin",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1886,
+          "oal_notice": null,
+          "title": "Frederic Chopin - Opus 10 - Twelve Grand Etudes - E Flat Major.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Frédéric Chopin"
+        },
+        "guards": {
+          "credit": "Chopin Études, Book 1 at the Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_E_Flat_Major.ogg",
+          "rights_scope": "world",
+          "src": "library/c9134fcea28.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "c9134fcea28",
+      "mode": "metadata",
+      "reason": "Identify the performance and its original publisher licence. Scope is worldwide. The previously selected library recording is byte-identical to the publisher original.",
+      "sources": [
+        {
+          "claim": "Licensing on this distribution is a historical mirror attribution. The exact binary SHA-1 matches the producer's original Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_E_Flat_Major.ogg"
+        },
+        {
+          "claim": "Pandora's own archive names the EFF licence under which its recordings are offered.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The owner of Pandora Records explicitly offers the archive under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher links this exact licence text, with worldwide performance, copying and distribution and the original author attribution and same-terms duties.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The publisher lists the exact original Ogg, whose SHA-1 and SHA-256 match the selected original. PAN 107, Book 1, track 11.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/index.html"
+        },
+        {
+          "claim": "Chopin's original solo piano work; dedication carries no compositional credit.",
+          "url": "https://home.uchicago.edu/~gwp/descriptions/10.pdf"
+        },
+        {
+          "claim": "Release identification and performer credit for Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107).",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/etudes.html"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107)",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1849,
+          "oal_notice": {
+            "credit": "(O) Frédéric Chopin — Étude in C minor, Op. 10 No. 12, Allegro con fuoco. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/etude12.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Frédéric Chopin — Étude in C minor, Op. 10 No. 12, Allegro con fuoco.ogg",
+          "title_suffix": "ассоциация / association · (O) Frédéric Chopin — Étude in C minor, Op. 10 No. 12, Allegro con fuoco. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Martha Goldstein",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1886,
+          "oal_notice": null,
+          "title": "Frederic Chopin - Opus 10 - Twelve Grand Etudes - c minor.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Martha Goldstein"
+        },
+        "guards": {
+          "credit": "Chopin Études, Book 1 at the Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_c_minor.ogg",
+          "rights_scope": "world",
+          "src": "library/c93c4736dc2.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "c93c4736dc2",
+      "mode": "metadata",
+      "reason": "Identify the performance and its original publisher licence. Scope is worldwide. The previously selected library recording is byte-identical to the publisher original.",
+      "sources": [
+        {
+          "claim": "Licensing on this distribution is a historical mirror attribution. The exact binary SHA-1 matches the producer's original Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_c_minor.ogg"
+        },
+        {
+          "claim": "Pandora's own archive names the EFF licence under which its recordings are offered.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The owner of Pandora Records explicitly offers the archive under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher links this exact licence text, with worldwide performance, copying and distribution and the original author attribution and same-terms duties.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The publisher lists the exact original Ogg, whose SHA-1 and SHA-256 match the selected original. PAN 107, Book 1, track 12.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/index.html"
+        },
+        {
+          "claim": "Chopin's original solo piano work; dedication carries no compositional credit.",
+          "url": "https://home.uchicago.edu/~gwp/descriptions/10.pdf"
+        },
+        {
+          "claim": "Release identification and performer credit for Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107).",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/etudes.html"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107)",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1849,
+          "oal_notice": {
+            "credit": "(O) Frédéric Chopin — Étude in F minor, Op. 10 No. 9, Allegro molto agitato. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/etude09.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Frédéric Chopin — Étude in F minor, Op. 10 No. 9, Allegro molto agitato.ogg",
+          "title_suffix": "ассоциация / association · (O) Frédéric Chopin — Étude in F minor, Op. 10 No. 9, Allegro molto agitato. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Frédéric Chopin",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1886,
+          "oal_notice": null,
+          "title": "Frederic Chopin - Opus 10 - Twelve Grand Etudes - f minor.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Frédéric Chopin"
+        },
+        "guards": {
+          "credit": "Chopin Études, Book 1 at the Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_f_minor.ogg",
+          "rights_scope": "world",
+          "src": "library/cee6dfec6ed.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "cee6dfec6ed",
+      "mode": "metadata",
+      "reason": "Identify the performance and its original publisher licence. Scope is worldwide. The previously selected library recording is byte-identical to the publisher original.",
+      "sources": [
+        {
+          "claim": "Licensing on this distribution is a historical mirror attribution. The exact binary SHA-1 matches the producer's original Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_f_minor.ogg"
+        },
+        {
+          "claim": "Pandora's own archive names the EFF licence under which its recordings are offered.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The owner of Pandora Records explicitly offers the archive under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher links this exact licence text, with worldwide performance, copying and distribution and the original author attribution and same-terms duties.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The publisher lists the exact original Ogg, whose SHA-1 and SHA-256 match the selected original. PAN 107, Book 1, track 9.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/index.html"
+        },
+        {
+          "claim": "Chopin's original solo piano work; dedication carries no compositional credit.",
+          "url": "https://home.uchicago.edu/~gwp/descriptions/10.pdf"
+        },
+        {
+          "claim": "Release identification and performer credit for Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107).",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/etudes.html"
+        }
+      ]
+    },
+    {
+      "catalog": {
+        "after": {
+          "artist": "Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107)",
+          "licence": "EFF Open Audio License 1.0.1",
+          "licence_url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html",
+          "max_writer_died": 1849,
+          "oal_notice": {
+            "credit": "(O) Frédéric Chopin — Étude in F major, Op. 10 No. 8, Allegro. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1.",
+            "original": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/etude08.ogg",
+            "renditions": "Patefona offers its individual standard and warm radio renditions under this licence."
+          },
+          "title": "Frédéric Chopin — Étude in F major, Op. 10 No. 8, Allegro.ogg",
+          "title_suffix": "ассоциация / association · (O) Frédéric Chopin — Étude in F major, Op. 10 No. 8, Allegro. Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107). EFF Open Audio License 1.0.1. Patefona offers its individual standard and warm radio renditions under this licence."
+        },
+        "before": {
+          "artist": "Frédéric Chopin",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "max_writer_died": 1886,
+          "oal_notice": null,
+          "title": "Frederic Chopin - Opus 10 - Twelve Grand Etudes - F Major.ogg",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Frédéric Chopin"
+        },
+        "guards": {
+          "credit": "Chopin Études, Book 1 at the Al Goldstein collection in the Pandora Music repository at ibiblio.org.",
+          "page": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_F_Major.ogg",
+          "rights_scope": "world",
+          "src": "library/cff9cb9e670.ogg",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "id": "cff9cb9e670",
+      "mode": "metadata",
+      "reason": "Identify the performance and its original publisher licence. Scope is worldwide. The previously selected library recording is byte-identical to the publisher original.",
+      "sources": [
+        {
+          "claim": "Licensing on this distribution is a historical mirror attribution. The exact binary SHA-1 matches the producer's original Ogg.",
+          "url": "https://commons.wikimedia.org/wiki/File:Frederic_Chopin_-_Opus_10_-_Twelve_Grand_Etudes_-_F_Major.ogg"
+        },
+        {
+          "claim": "Pandora's own archive names the EFF licence under which its recordings are offered.",
+          "url": "https://www.ibiblio.org/pandora/HOMEPAGE.html"
+        },
+        {
+          "claim": "The owner of Pandora Records explicitly offers the archive under the EFF Open Audio License.",
+          "url": "https://lists.xiph.org/pipermail/vorbis/2003-April/022937.html"
+        },
+        {
+          "claim": "The publisher links this exact licence text, with worldwide performance, copying and distribution and the original author attribution and same-terms duties.",
+          "url": "https://web.archive.org/web/20080828055740id_/http://pan.zipcon.net/EFF/oal.html"
+        },
+        {
+          "claim": "The publisher lists the exact original Ogg, whose SHA-1 and SHA-256 match the selected original. PAN 107, Book 1, track 8.",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/Book1/index.html"
+        },
+        {
+          "claim": "Chopin's original solo piano work; dedication carries no compositional credit.",
+          "url": "https://home.uchicago.edu/~gwp/descriptions/10.pdf"
+        },
+        {
+          "claim": "Release identification and performer credit for Martha Goldstein (piano, 1851 Erard), Pandora Records (PAN 107).",
+          "url": "https://www.ibiblio.org/pandora/vorbis/historical_instruments/Chopin_etudes/etudes.html"
+        }
+      ]
     }
   ]
 }

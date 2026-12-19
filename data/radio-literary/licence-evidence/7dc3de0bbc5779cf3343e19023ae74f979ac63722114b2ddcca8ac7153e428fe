@@ -1,0 +1,89 @@
+<!DOCTYPE html
+     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+     "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html><!-- #BeginTemplate "/Templates/bihl_de_katalog.dwt" --><!-- DW6 -->
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<!-- #BeginEditable "doctitle" --> 
+<title>Digitales Archiv &ndash;&nbsp; Brahms-Institut an der Musikhochschule L&uuml;beck</title>
+<!-- #EndEditable -->
+<!-- #BeginEditable "head" -->
+
+<!-- #EndEditable -->
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="revisit-after" content="10 days">
+<meta name="robots" content="follow">
+<script type="text/javascript" src="../../bihl_scripts/seite.js"></script>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:300,300italic,400,400italic,700,700italic&subset=latin,greek,greek-ext,vietnamese,cyrillic-ext,latin-ext,cyrillic' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="https://www.brahmsinstitut.de/application/themes/css/dist/css/lightbox.css">
+<link href="https://www.brahmsinstitut.de/application/themes/css/main_2017.css" rel="stylesheet" type="text/css"  />
+<link href="https://www.brahmsinstitut.de/application/themes/css/nav.css" rel="stylesheet" type="text/css"  />
+</head>
+<body>
+<script type="text/javascript" src="https://www.brahmsinstitut.de/application/themes/css/dist/js/lightbox-plus-jquery.js"></script>
+<script type="text/javascript" src="https://www.brahmsinstitut.de/application/themes/css/dist/js/lightbox-options.js"></script>
+
+
+
+<div id="balken"></div>
+<div id="wrapper">
+  <div id="top-container">  
+    <div class="dots"></div>
+  </div>
+  
+  <div class="header">
+    <a href="https://www.brahmsinstitut.de"><div class="brand"></div></a>
+
+
+<div id="nav"> 
+<ul class="nav">
+  
+  <li class="nav-selected nav-path-selected"><a href="javascript:history.back()">zurück</a></li> 
+</ul>
+</div>
+</div>
+<div id="slider">
+
+  <img src="../../bihl_scripts/10140.jpg" width="1200" height="300" alt=""/> </div>
+  
+  
+  <div id="content">
+  
+      <h2><!-- #BeginEditable "h2" -->Opus 56b, Variationen 
+                            f&uuml;r zwei Klaviere B-Dur &uuml;ber ein Thema von 
+                            Joseph Haydn<!-- #EndEditable --></h2>
+      <div id="text">
+      <p><!-- #BeginEditable "text" --><div id="liste">
+        <div id="genese"><b>Entstehungszeit und -ort</b>: Sommer 1873, Tutzing<br />
+                            <b>Erste Auff&uuml;hrung</b>: 10. Februar 1874, Wien, Soir&eacute;e musicale 
+                            der Klasse Anton Door<br />
+                            <b>Interpretinnen</b>: Malwine von Benfeld und Gabriele Brauner<br />
+                            <b>Autografe</b>: (a) Wien. Musiksammelung der Wienbibliothek 
+                            im Rathaus; (b) Autograf / Abschrift. Stichvorlage. 
+                            Hamburg, Staats- und Universit&auml;tsbibliothek (Brahms-Archiv); 
+        (c) Skizzen. Wien, Gesellschaft der Musikfreunde</span></div></div><div id="liste"><img src="op_056b_b2kl_s_001.jpg" /> 
+                          <div id="listentext"> <b>VARIATIONEN / &uuml;ber ein Thema von Joseph 
+                              Haydn / f&uuml;r / zwei Pianoforte / von / Johannes 
+                              Brahms. / Op. 56b. </b><br />
+                              <br />
+                              Fassung f&uuml;r zwei Klaviere, 29 Seiten<br />
+                              Erstauflage <br />
+                              November/Dezember 1873, Berlin, N. Simrock<br />
+                              Flachdruck, Pl.-Nr.: 7397.<br />
+                              Preis: 4 1/2 Mark.<br />
+                              Inv.-Nr.: ABH 1.7.6.182<br />
+                              Vgl. McCorkle, <i>BraWV</i>, S. 237<br /><br />
+          <a href="javascript:Seite('../jb_erstdrucke/op_056b_b2kl_s_001.html')">zur Ausgabe</a></div></div>
+      <!-- #EndEditable --></p>
+      
+      
+      </div>
+  </div>
+  
+  <div class="clear"></div>
+  <div id="foot"><fn></fn></div>
+</div>
+
+
+</body>
+<!-- #EndTemplate --></html> 

@@ -19,6 +19,9 @@ def load(path):
 
 repair = load(ROOT / 'app/radio/recording_corrections.py')
 PREIMAGES = json.loads((ROOT / 'tests/fixtures/recording-corrections.json').read_text())
+RIGHTS_HOLDS = {'g6432a5a471', 'g6fff7a9e5a', 'g4053cb1d67',
+                'g6b182024f1', 'g20218b09b1', 'gd2558dd166', 'ge5d3a970e6'}
+EU_ONLY_SUITE = {'c3178d1511c', 'caf02472afe', 'c5a76f5d83b', 'c83e999ed82'}
 
 
 @pytest.fixture
@@ -39,9 +42,11 @@ def test_source_corrections_preserve_audio_and_never_readmit(reviewed):
     for ref, row in rows.items():
         for key in ('src', 'dur', 'cue_in', 'fade_start', 'lufs', 'tp', 'ch', 'air_until', 'program'):
             assert row.get(key) == before[ref].get(key)
-        if ref not in ('g6432a5a471', 'g6fff7a9e5a', 'g4053cb1d67'):
-            for key in ('playable', 'hold', 'tombstone', 'rights_scope'):
+        if ref not in RIGHTS_HOLDS:
+            for key in ('playable', 'hold', 'tombstone'):
                 assert row.get(key) == before[ref].get(key)
+        if ref not in RIGHTS_HOLDS | EU_ONLY_SUITE:
+            assert row.get('rights_scope') == before[ref].get('rights_scope')
     assert rows['g6432a5a471']['writers'] == 'Adrian Schubert'
     assert rows['g6432a5a471']['playable'] is False
     assert rows['g6fff7a9e5a']['hold'] is True
@@ -60,6 +65,104 @@ def test_source_corrections_preserve_audio_and_never_readmit(reviewed):
     assert rows['c86e69fca59']['work_year'] is None  # broad 1900–1950 range
     assert rows['c72aa66154c']['work_year'] is None  # upload date is not a recording date
     assert repair.apply(rows, manifest=reviewed) == []
+
+
+def test_recording_chronology_roles_and_original_attribution(reviewed):
+    rows = copy.deepcopy(PREIMAGES['catalog'])
+    repair.apply(rows, manifest=reviewed)
+    assert rows['cdbb85089a2']['artist'] == 'Alisa Weilerstein; Jason Yoder'
+    assert rows['cdbb85089a2']['work_year'] == 2009
+    assert rows['c314eecfc24']['work_year'] == 1978
+    assert rows['cd38e370816']['work_year'] == 1904
+    assert rows['cfff2018beb']['artist'] == 'Brian E. Young'
+    assert rows['cfff2018beb']['work_year'] == 2005
+    assert rows['c9cb35e9914']['work_year'] == 1924
+    assert rows['ca29bd4af3f']['work_year'] == 1911
+    assert rows['c971129594a']['work_year'] is None
+    assert rows['c370fe92c9c']['work_year'] is None
+    assert rows['c8dd9dec33c']['work_year'] is None
+    assert 'performer not identified' in rows['c8dd9dec33c']['artist']
+    assert rows['g604d70042f']['writers'] == 'Erik Satie; Claude Debussy'
+    assert rows['g604d70042f']['music'] == 'GYMNOPÉDIE No. 1'
+    assert 'conductor' in rows['g604d70042f']['artist']
+    assert rows['gc79b05de89']['writers'] == 'Anne Caldwell; Jerome Kern'
+    assert rows['g275bd51966']['max_writer_died'] == 1942
+    assert rows['g275bd51966']['catalog_no'] == '51463-R'
+    assert rows['g275bd51966']['matrix'] == '9804C-1-5'
+    for ref in EU_ONLY_SUITE:
+        assert rows[ref]['work_year'] == 1952
+        assert rows[ref]['rights_scope'] == 'eu'
+    for ref in ('c8e921e002c', 'c544af1aa05', 'c359666ce95', 'c43ec6efb84',
+                'c1a890da385', 'c971129594a', 'ca86c6d829a'):
+        assert rows[ref]['title_suffix'].endswith('(see credits)')
+        for key in ('credit', 'page', 'licence', 'licence_url'):
+            assert rows[ref].get(key) == PREIMAGES['catalog'][ref].get(key)
+    # A credited publisher/recordist is not replaced with the newly found player.
+    for ref in ('cf43e8c4d62', 'c130babe7f4', 'cb00feceec3', 'c8dd9dec33c'):
+        assert rows[ref]['title_suffix'] == PREIMAGES['catalog'][ref]['title_suffix']
+
+
+def test_missing_or_later_coauthors_are_not_silently_cleared(reviewed):
+    rows = copy.deepcopy(PREIMAGES['catalog'])
+    repair.apply(rows, manifest=reviewed)
+    for ref in ('g6b182024f1', 'g20218b09b1', 'gd2558dd166', 'ge5d3a970e6'):
+        assert rows[ref]['playable'] is False
+        assert rows[ref]['hold'] is True
+        assert rows[ref]['rights_scope'] == 'review'
+        assert rows[ref]['licence'] == 'Review required'
+    assert rows['g6b182024f1']['max_writer_died'] == 1960
+    assert rows['g20218b09b1']['max_writer_died'] == 1979
+    assert rows['gd2558dd166']['max_writer_died'] is None
+    assert rows['ge5d3a970e6']['max_writer_died'] is None
+    assert 'Louis Nova' in rows['gd2558dd166']['writers']
+    assert 'lyricist not established' in rows['ge5d3a970e6']['credit']
+
+
+def test_live_computer_realization_tombstone_survives_credit_repair(reviewed):
+    rows = copy.deepcopy(PREIMAGES['live_variants'])
+    before = copy.deepcopy(rows['ca86c6d829a'])
+    repair.apply(rows, manifest=reviewed)
+    row = rows['ca86c6d829a']
+    assert row['artist'] == 'Kevin MacLeod (computer-generated realization)'
+    assert row['work_year'] == 2009
+    assert row['tombstone'] is True
+    for key in ('tombstone_reason', 'playable', 'hold', 'src'):
+        assert row.get(key) == before.get(key)
+
+
+def test_final_new_target_drift_aborts_all_earlier_repairs(reviewed):
+    rows = copy.deepcopy(PREIMAGES['catalog'])
+    rows['g7d05079174']['writers'] = 'A newly researched independent credit'
+    before = copy.deepcopy(rows)
+    with pytest.raises(ValueError, match='review required'):
+        repair.apply(rows, manifest=reviewed)
+    assert rows == before
+
+
+@pytest.mark.parametrize('ref', ['g20218b09b1', 'gd2558dd166'])
+def test_reviewed_import_scope_variant_still_withdraws_the_exact_record(ref, reviewed):
+    rows = {ref: copy.deepcopy(PREIMAGES['catalog'][ref])}
+    rows[ref]['rights_scope'] = 'world'
+    repair.apply(rows, manifest=reviewed)
+    assert rows[ref]['rights_scope'] == 'review'
+    assert rows[ref]['playable'] is False
+    assert rows[ref]['hold'] is True
+
+
+def test_variant_requires_one_whole_preimage_and_keeps_identity_guards(reviewed):
+    for changed in ({'rights_scope': 'us'},
+                    {'rights_scope': 'world', 'writers': 'Arthur Sizemore; Frank Magine; Paul Biese'},
+                    {'rights_scope': 'world', 'src': 'another-audio.mp3'}):
+        rows = copy.deepcopy(PREIMAGES['catalog'])
+        rows['g20218b09b1'].update(changed)
+        before = copy.deepcopy(rows)
+        with pytest.raises(ValueError, match='review required'):
+            repair.apply(rows, manifest=reviewed)
+        assert rows == before
+    item = next(x for x in reviewed['corrections'] if x['id'] == 'g20218b09b1')
+    del item['catalog']['before_variants'][0]['writers']
+    with pytest.raises(ValueError, match='invalid correction fields'):
+        repair.apply(copy.deepcopy(PREIMAGES['catalog']), manifest=reviewed)
 
 
 @pytest.mark.parametrize('field,value', [
@@ -129,6 +232,11 @@ def test_real_catalogue_build_and_credits_keep_corrections(tmp_path, monkeypatch
     assert credits['g6432a5a471']['composer'] == 'Adrian Schubert'
     assert credits['ge95cfba15e']['music'] == 'Three Waltzes from Op. 39'
     assert credits['g8097ea2e7f']['artist'] == 'Anna Case'
+    for ref in ('g6b182024f1', 'g20218b09b1', 'gd2558dd166', 'ge5d3a970e6'):
+        assert catalog['videos'][ref]['playable'] is False
+        assert catalog['videos'][ref]['hold'] is True
+    assert credits['g604d70042f']['composer'] == 'Erik Satie; Claude Debussy'
+    assert credits['g275bd51966']['composer'] == 'Ballard MacDonald; James F. Hanley'
     previous = (stage / 'catalog.json').read_bytes()
     sources.cmd_catalog(SimpleNamespace(stage=stage))
     assert (stage / 'catalog.json').read_bytes() == previous

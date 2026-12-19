@@ -14,7 +14,7 @@ from pathlib import Path
 
 MANIFEST = Path(__file__).with_suffix('.json')
 METADATA_FIELDS = frozenset({
-    'title', 'work_title', 'music', 'artist', 'performer', 'writers', 'writers_credit',
+    'title', 'title_suffix', 'work_title', 'music', 'artist', 'performer', 'writers', 'writers_credit',
     'credit', 'matrix', 'catalog_no', 'max_writer_died', 'traditional',
     'composition_basis', 'licence', 'licence_url', 'licence_basis', 'rights_scope', 'work_year',
 })
@@ -38,8 +38,12 @@ def apply(rows: dict, *, manifest: dict | None = None) -> list[str]:
         if item.get('mode') not in ('metadata', 'rights_review'):
             raise ValueError(f'{ref}: invalid correction mode')
         spec = item['catalog']
+        variants = spec.get('before_variants', [])
         if (not spec.get('guards') or not spec.get('before')
                 or spec['before'].keys() != spec['after'].keys()
+                or not isinstance(variants, list)
+                or any(not isinstance(variant, dict) or variant.keys() != spec['before'].keys()
+                       for variant in variants)
                 or set(spec['after']) - METADATA_FIELDS
                 or set(spec.get('remove', {})) - {'rescue'}):
             raise ValueError(f'{ref}: invalid correction fields')
@@ -54,8 +58,12 @@ def apply(rows: dict, *, manifest: dict | None = None) -> list[str]:
         # builder supplies them. Both projections still require exact audio/page,
         # artist, year and human-readable metadata preimages.
         omitted_derived = {'max_writer_died', 'traditional'}
-        before = all((key not in row and key in omitted_derived) or row.get(key) == value
-                     for key, value in spec['before'].items())
+        # A reviewed import may have a different historical projection from a
+        # live catalogue. Match one complete recorded preimage, never a mixture
+        # of individually permitted field values; exact recording guards still apply.
+        before = any(all((key not in row and key in omitted_derived) or row.get(key) == value
+                         for key, value in previous.items())
+                     for previous in (spec['before'], *variants))
         after = all(row.get(key) == value for key, value in spec['after'].items())
         if not (before or after):
             raise ValueError(f'{ref}: correction preimage changed; review required')

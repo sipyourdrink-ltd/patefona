@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reviewed_on": "2026-12-19",
   "review_status": "approved",
-  "scope": "Retains the five released corrections and adds exact source-backed recording credits. Radio audio descriptions come from the chosen recording; original public YouTube scene prose is preserved. No audio or schedule changes; the Templeton paraphrase requires a separate rights review.",
+  "scope": "Retains the 31 released corrections, adds 46 individually checked Commons recordings and 11 exact Archive sides. Correct performer, recording chronology, work and writer roles; preserve source attribution and original public-video book scenes. Four newly identified writer-rights gaps remain held for review. Four 1952 recordings become EU-only under the existing catalogue policy. No media replacement and no track is readmitted.",
   "corrections": [
     {
       "id": "g6432a5a471",
@@ -1274,6 +1274,2270 @@
       "source_snapshot": {
         "file": "057-commons-metadata.json",
         "sha256": "7695b24827fb9eb83e6c75bf94e806856c099aceff40496c99483e36e63e1d0f"
+      }
+    },
+    {
+      "id": "cdbb85089a2",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The source description dates the White House performance to 4 November 2009; 1886 is the composition year. No instrument is guessed for Jason Yoder.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg",
+          "claim": "The source description dates the White House performance to 4 November 2009; 1886 is the composition year. No instrument is guessed for Jason Yoder."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cdbb85089a2.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg",
+          "title": "20091104 Alisa Weilerstein and Jason Yoder - Saint Saëns' The Swan.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns, Whitehouse.gov",
+          "work_year": 1886
+        },
+        "after": {
+          "artist": "Alisa Weilerstein; Jason Yoder",
+          "work_year": 2009
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "ccda0a3ca14",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The exact source identifies Albert Farrington and the 1915 recording; the previously imported 1914 is not retained as this recording date.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Albert_Farrington_-_It%27s_a_Long_Long_Way_to_Tipperary_-_1915_-_remastered.oga",
+          "claim": "The exact source identifies Albert Farrington and the 1915 recording; the previously imported 1914 is not retained as this recording date."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ccda0a3ca14.oga",
+          "page": "https://commons.wikimedia.org/wiki/File:Albert_Farrington_-_It%27s_a_Long_Long_Way_to_Tipperary_-_1915_-_remastered.oga",
+          "title": "Albert Farrington - It's a Long Long Way to Tipperary - 1915 - remastered.oga"
+        },
+        "before": {
+          "artist": "Written by Jack Judge\nPerformed by Albert Farrington",
+          "work_year": 1914
+        },
+        "after": {
+          "artist": "Albert Farrington",
+          "work_year": 1915
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c8e921e002c",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The contributor explicitly says second, fifth and sixth dances, from Advent Chamber Orchestra’s 2005–2006 season. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Bartok_-_Romanian_Folk_Dances.ogg",
+          "claim": "The contributor explicitly says second, fifth and sixth dances, from Advent Chamber Orchestra’s 2005–2006 season. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c8e921e002c.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Bartok_-_Romanian_Folk_Dances.ogg",
+          "title": "Bartok - Romanian Folk Dances.ogg",
+          "work_year": null
+        },
+        "before": {
+          "artist": "Béla Bartók (1881-1945), composer\n\nPerformers: Advent Chamber Orchestra",
+          "music": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Béla Bartók (1881-1945), composer"
+        },
+        "after": {
+          "artist": "Advent Chamber Orchestra",
+          "music": "Bartók: Romanian Folk Dances, Nos. 2, 5 and 6",
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c544af1aa05",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The description names the Carmel Quartet, Second Quartet Op.17, second movement Allegro molto capriccioso; the date is 2007. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Bartok_Op._17,_Second_Movement.OGG",
+          "claim": "The description names the Carmel Quartet, Second Quartet Op.17, second movement Allegro molto capriccioso; the date is 2007. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c544af1aa05.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Bartok_Op._17,_Second_Movement.OGG",
+          "title": "Bartok Op. 17, Second Movement.OGG",
+          "work_year": 2007
+        },
+        "before": {
+          "artist": "Béla Bartók (1881-1945), composer",
+          "music": null,
+          "title_suffix": "ассоциация / association · CC BY 3.0: Béla Bartók (1881-1945), composer"
+        },
+        "after": {
+          "artist": "Carmel Quartet",
+          "music": "Bartók: String Quartet No. 2, Op. 17, II. Allegro molto capriccioso",
+          "title_suffix": "ассоциация / association · CC BY 3.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c359666ce95",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The source identifies movement II, bars 200–242, but no performer. Its 2011 file date does not establish the recorded session. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Bartok_cordes_percussion_celesta.ogg",
+          "claim": "The source identifies movement II, bars 200–242, but no performer. Its 2011 file date does not establish the recorded session. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c359666ce95.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Bartok_cordes_percussion_celesta.ogg",
+          "title": "Bartok cordes percussion celesta.ogg"
+        },
+        "before": {
+          "music": null,
+          "work_year": 2011,
+          "artist": "Béla Bartók (1881-1945), composer\n\nLITTLEJAZZMAN, uploader",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Béla Bartók (1881-1945), composer"
+        },
+        "after": {
+          "music": "Bartók: Music for Strings, Percussion and Celesta, II, bars 200–242",
+          "work_year": null,
+          "artist": "Performer not identified; LITTLEJAZZMAN (file contributor)",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c3178d1511c",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Full source credit names Orchestre national de la Radiodiffusion française and Louis Fourestier, and dates the session 25 September 1952. The existing commons_rights_scope policy classifies this non-CC 1952 recording as EU-only.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_Suite_Alg%C3%A9rienne_II._Rapsodie_mauresque.flac",
+          "claim": "Full source credit names Orchestre national de la Radiodiffusion française and Louis Fourestier, and dates the session 25 September 1952. The existing commons_rights_scope policy classifies this non-CC 1952 recording as EU-only."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c3178d1511c.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_Suite_Alg%C3%A9rienne_II._Rapsodie_mauresque.flac",
+          "title": "Camille Saint-Saëns - Suite Algérienne II. Rapsodie mauresque.flac"
+        },
+        "before": {
+          "artist": "",
+          "music": null,
+          "work_year": null,
+          "rights_scope": "world"
+        },
+        "after": {
+          "artist": "Orchestre National de la Radiodiffusion Française; Louis Fourestier",
+          "music": "Saint-Saëns: Suite algérienne, Op. 60, II. Rapsodie mauresque",
+          "work_year": 1952,
+          "rights_scope": "eu"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "caf02472afe",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Full source credit names Orchestre national de la Radiodiffusion française and Louis Fourestier, and dates the session 25 September 1952. The existing commons_rights_scope policy classifies this non-CC 1952 recording as EU-only.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_Suite_Alg%C3%A9rienne,_I._Pr%C3%A9lude_(en_vue_d%27Alger).flac",
+          "claim": "Full source credit names Orchestre national de la Radiodiffusion française and Louis Fourestier, and dates the session 25 September 1952. The existing commons_rights_scope policy classifies this non-CC 1952 recording as EU-only."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/caf02472afe.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_Suite_Alg%C3%A9rienne,_I._Pr%C3%A9lude_(en_vue_d%27Alger).flac",
+          "title": "Camille Saint-Saëns - Suite Algérienne, I. Prélude (en vue d'Alger).flac"
+        },
+        "before": {
+          "artist": "",
+          "music": null,
+          "work_year": null,
+          "rights_scope": "world"
+        },
+        "after": {
+          "artist": "Orchestre National de la Radiodiffusion Française; Louis Fourestier",
+          "music": "Saint-Saëns: Suite algérienne, Op. 60, I. Prélude: En vue d’Alger",
+          "work_year": 1952,
+          "rights_scope": "eu"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c5a76f5d83b",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Full source credit names Orchestre national de la Radiodiffusion française and Louis Fourestier, and dates the session 25 September 1952. The existing commons_rights_scope policy classifies this non-CC 1952 recording as EU-only.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_Suite_Alg%C3%A9rienne,_III._R%C3%AAverie_du_soir_(%C3%A0_Blida).flac",
+          "claim": "Full source credit names Orchestre national de la Radiodiffusion française and Louis Fourestier, and dates the session 25 September 1952. The existing commons_rights_scope policy classifies this non-CC 1952 recording as EU-only."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c5a76f5d83b.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_Suite_Alg%C3%A9rienne,_III._R%C3%AAverie_du_soir_(%C3%A0_Blida).flac",
+          "title": "Camille Saint-Saëns - Suite Algérienne, III. Rêverie du soir (à Blida).flac"
+        },
+        "before": {
+          "artist": "",
+          "music": null,
+          "work_year": null,
+          "rights_scope": "world"
+        },
+        "after": {
+          "artist": "Orchestre National de la Radiodiffusion Française; Louis Fourestier",
+          "music": "Saint-Saëns: Suite algérienne, Op. 60, III. Rêverie du soir à Blida",
+          "work_year": 1952,
+          "rights_scope": "eu"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c83e999ed82",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Full source credit names Orchestre national de la Radiodiffusion française and Louis Fourestier, and dates the session 25 September 1952. The existing commons_rights_scope policy classifies this non-CC 1952 recording as EU-only.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_Suite_Alg%C3%A9rienne,_IV._Marche_militaire_fran%C3%A7aise.flac",
+          "claim": "Full source credit names Orchestre national de la Radiodiffusion française and Louis Fourestier, and dates the session 25 September 1952. The existing commons_rights_scope policy classifies this non-CC 1952 recording as EU-only."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c83e999ed82.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_-_Suite_Alg%C3%A9rienne,_IV._Marche_militaire_fran%C3%A7aise.flac",
+          "title": "Camille Saint-Saëns - Suite Algérienne, IV. Marche militaire française.flac"
+        },
+        "before": {
+          "artist": "",
+          "music": null,
+          "work_year": null,
+          "rights_scope": "world"
+        },
+        "after": {
+          "artist": "Orchestre National de la Radiodiffusion Française; Louis Fourestier",
+          "music": "Saint-Saëns: Suite algérienne, Op. 60, IV. Marche militaire française",
+          "work_year": 1952,
+          "rights_scope": "eu"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c43ec6efb84",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The description names Felix Skowronek, flute; Laila Storch, oboe; William McColl, clarinet; Neal O’Doan, piano, February 1977. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Caprice_on_Danish_and_Russian_Airs,_Op.79_(Saint-Sa%C3%ABns,_Camille).mp3",
+          "claim": "The description names Felix Skowronek, flute; Laila Storch, oboe; William McColl, clarinet; Neal O’Doan, piano, February 1977. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c43ec6efb84.mp3",
+          "page": "https://commons.wikimedia.org/wiki/File:Caprice_on_Danish_and_Russian_Airs,_Op.79_(Saint-Sa%C3%ABns,_Camille).mp3",
+          "title": "Caprice on Danish and Russian Airs, Op.79 (Saint-Saëns, Camille).mp3",
+          "work_year": 1977
+        },
+        "before": {
+          "artist": "Score: Saint-Saëns, Camille\n\nRecording: Pandora Records/Al Goldstein Archive",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Score: Saint-Saëns, Camille"
+        },
+        "after": {
+          "artist": "Felix Skowronek; Laila Storch; William McColl; Neal O'Doan",
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cc4ded64d4b",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Commons original-upload prose identifies David Solomons performing I saw my lady weep with alto voice and guitar; original upload was 5 July 2007.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Dowland_I_saw_my_lady_weep_performed_by_David_Solomons.ogg",
+          "claim": "The Commons original-upload prose identifies David Solomons performing I saw my lady weep with alto voice and guitar; original upload was 5 July 2007."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cc4ded64d4b.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Dowland_I_saw_my_lady_weep_performed_by_David_Solomons.ogg",
+          "title": "Dowland I saw my lady weep performed by David Solomons.ogg",
+          "work_year": null
+        },
+        "before": {
+          "artist": ""
+        },
+        "after": {
+          "artist": "David Solomons"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c8993ed93ce",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Both descriptions identify Caruso’s Vois ma misère, hélas!, Victor matrix C-18821, New York, 7 December 1916. One file is explicitly unrestored and the other restored.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Enrico_Caruso,_Camille_Saint-Sa%C3%ABns,_Vois_ma_mis%C3%A8re,_h%C3%A9las_(Samson_et_Dalila)_unrestored.ogg",
+          "claim": "Both descriptions identify Caruso’s Vois ma misère, hélas!, Victor matrix C-18821, New York, 7 December 1916. One file is explicitly unrestored and the other restored."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c8993ed93ce.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Enrico_Caruso,_Camille_Saint-Sa%C3%ABns,_Vois_ma_mis%C3%A8re,_h%C3%A9las_(Samson_et_Dalila)_unrestored.ogg",
+          "title": "Enrico Caruso, Camille Saint-Saëns, Vois ma misère, hélas (Samson et Dalila) unrestored.ogg",
+          "work_year": 1916
+        },
+        "before": {
+          "artist": "Enrico Caruso (1873-1921)\nCamille Saint-Saëns (1835-1921)"
+        },
+        "after": {
+          "artist": "Enrico Caruso"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "ceac4ea28ab",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Both descriptions identify Caruso’s Vois ma misère, hélas!, Victor matrix C-18821, New York, 7 December 1916. One file is explicitly unrestored and the other restored.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Enrico_Caruso,_Camille_Saint-Sa%C3%ABns,_Vois_ma_mis%C3%A8re,_h%C3%A9las_(Samson_et_Dalila).ogg",
+          "claim": "Both descriptions identify Caruso’s Vois ma misère, hélas!, Victor matrix C-18821, New York, 7 December 1916. One file is explicitly unrestored and the other restored."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ceac4ea28ab.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Enrico_Caruso,_Camille_Saint-Sa%C3%ABns,_Vois_ma_mis%C3%A8re,_h%C3%A9las_(Samson_et_Dalila).ogg",
+          "title": "Enrico Caruso, Camille Saint-Saëns, Vois ma misère, hélas (Samson et Dalila).ogg",
+          "work_year": 1916
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Enrico Caruso"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cfff2018beb",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The full contributor file page credits Brian E. Young and explicitly dates the performance 5 March 2005; the compact imageinfo fields omit those details.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Gershwin_Prelude_No_2_Brian_E_Young.ogg",
+          "claim": "The full contributor file page credits Brian E. Young and explicitly dates the performance 5 March 2005; the compact imageinfo fields omit those details."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cfff2018beb.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Gershwin_Prelude_No_2_Brian_E_Young.ogg",
+          "title": "Gershwin Prelude No 2 Brian E Young.ogg"
+        },
+        "before": {
+          "artist": "",
+          "work_year": null
+        },
+        "after": {
+          "artist": "Brian E. Young",
+          "work_year": 2005
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cd38e370816",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The source distinguishes December 1904 recording, 1905 first issue and 2012 digital-file date. Carl Flisch is not the Scala chorus or conductor.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Gramophone-gc-54545-2323l.ogg",
+          "claim": "The source distinguishes December 1904 recording, 1905 first issue and 2012 digital-file date. Carl Flisch is not the Scala chorus or conductor."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cd38e370816.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Gramophone-gc-54545-2323l.ogg",
+          "title": "Gramophone-gc-54545-2323l.ogg"
+        },
+        "before": {
+          "artist": "Carl Flisch",
+          "music": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Cori della Scala; Aristide Venturi",
+          "music": "Saint-Saëns: Samson et Dalila — Coro delle Filistee",
+          "work_year": 1904
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c2a07be67ad",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The source description identifies Yeonju Sarah Kim playing the organ on 3 November 2018; Flo Sorg is the recording contributor. No disputed organ/location detail is added.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Heilig-Geist-Orgel_-_J_S_Bach-_Ich_ruf_zu_dir,_Herr_Jesu_Christ_BWV_639,_gespielt_von_Yeonju_Sarah_Kim,_Registrierung_u_a_Cornet_2_2_3%E2%80%B2_-_Teilausschnitt_aus_STE-015.ogg",
+          "claim": "The source description identifies Yeonju Sarah Kim playing the organ on 3 November 2018; Flo Sorg is the recording contributor. No disputed organ/location detail is added."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c2a07be67ad.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Heilig-Geist-Orgel_-_J_S_Bach-_Ich_ruf_zu_dir,_Herr_Jesu_Christ_BWV_639,_gespielt_von_Yeonju_Sarah_Kim,_Registrierung_u_a_Cornet_2_2_3%E2%80%B2_-_Teilausschnitt_aus_STE-015.ogg",
+          "title": "Heilig-Geist-Orgel - J S Bach- Ich ruf zu dir, Herr Jesu Christ BWV 639, gespielt von Yeonju Sarah Kim, Registrierung u a Cornet 2 2 3′ - Teilausschnitt aus STE-015.ogg"
+        },
+        "before": {
+          "artist": "Flo Sorg",
+          "work_year": null
+        },
+        "after": {
+          "artist": "Yeonju Sarah Kim",
+          "work_year": 2018
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c1a890da385",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. John Michel is the performer identified by the exact file and its linked performer source. The 1886 composition year is removed; the session year remains unknown. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-SAINT_SAENS_CARNIVAL_OF_ANIMALS_THE_SWAN.ogg",
+          "claim": "John Michel is the performer identified by the exact file and its linked performer source. The 1886 composition year is removed; the session year remains unknown. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c1a890da385.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-SAINT_SAENS_CARNIVAL_OF_ANIMALS_THE_SWAN.ogg",
+          "title": "JOHN MICHEL CELLO-SAINT SAENS CARNIVAL OF ANIMALS THE SWAN.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "John Michel",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 3.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cfabeb6c0e8",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The assigned filename and description identify Antonio Paoli, conducted by Carlo Sabajno, in the 1907 complete Pagliacci recording supervised by the composer.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Leoncavallo_-_Pagliacci_-_Vesti_la_giubba_(Antonio_Paoli).flac",
+          "claim": "The assigned filename and description identify Antonio Paoli, conducted by Carlo Sabajno, in the 1907 complete Pagliacci recording supervised by the composer."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cfabeb6c0e8.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Leoncavallo_-_Pagliacci_-_Vesti_la_giubba_(Antonio_Paoli).flac",
+          "title": "Leoncavallo - Pagliacci - Vesti la giubba (Antonio Paoli).flac",
+          "work_year": 1907
+        },
+        "before": {
+          "artist": "The Gramophone Company",
+          "music": null
+        },
+        "after": {
+          "artist": "Antonio Paoli; Carlo Sabajno",
+          "music": "Leoncavallo: Pagliacci — Vesti la giubba"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c4057d79c1e",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Commons description and Gallica provenance identify Marie Delna, 1909.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Mon_coeur_s%27ouvre_%C3%A0_ta_voix.ogg",
+          "claim": "The Commons description and Gallica provenance identify Marie Delna, 1909."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c4057d79c1e.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Mon_coeur_s%27ouvre_%C3%A0_ta_voix.ogg",
+          "title": "Mon coeur s'ouvre à ta voix.ogg",
+          "work_year": 1909
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Marie Delna"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cf43e8c4d62",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The title identifies organist Raphaële Garreau de Labarre and 28 July 2013. Fredamas is the contributor.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABle_Garreau_de_Labarre_-_Bach_-_Wachet_auf,_ruft_uns_die_Stimme_-_28-07-2013.ogg",
+          "claim": "The title identifies organist Raphaële Garreau de Labarre and 28 July 2013. Fredamas is the contributor."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cf43e8c4d62.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Rapha%C3%ABle_Garreau_de_Labarre_-_Bach_-_Wachet_auf,_ruft_uns_die_Stimme_-_28-07-2013.ogg",
+          "title": "Raphaële Garreau de Labarre - Bach - Wachet auf, ruft uns die Stimme - 28-07-2013.ogg",
+          "work_year": 2013
+        },
+        "before": {
+          "artist": "Fredamas"
+        },
+        "after": {
+          "artist": "Raphaële Garreau de Labarre"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cb00feceec3",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The description names Bogyeong Lee, piano, William LaRue Jones, conductor, and the University of Iowa Chamber Orchestra, 5 May 2019.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_Piano_Concerto_No._2_-_I._Andante_sostenuto_-_UI.opus",
+          "claim": "The description names Bogyeong Lee, piano, William LaRue Jones, conductor, and the University of Iowa Chamber Orchestra, 5 May 2019."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cb00feceec3.opus",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_Piano_Concerto_No._2_-_I._Andante_sostenuto_-_UI.opus",
+          "title": "Saint-Saens - Piano Concerto No. 2 - I. Andante sostenuto - UI.opus",
+          "work_year": 2019
+        },
+        "before": {
+          "artist": "University of Iowa School of Music"
+        },
+        "after": {
+          "artist": "Bogyeong Lee; University of Iowa Chamber Orchestra; William LaRue Jones"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c869ed1a3e5",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The description names Bogyeong Lee, piano, William LaRue Jones, conductor, and the University of Iowa Chamber Orchestra, 5 May 2019.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_Piano_Concerto_No._2_-_II._Allegro_scherzando_-_UI.opus",
+          "claim": "The description names Bogyeong Lee, piano, William LaRue Jones, conductor, and the University of Iowa Chamber Orchestra, 5 May 2019."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c869ed1a3e5.opus",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_Piano_Concerto_No._2_-_II._Allegro_scherzando_-_UI.opus",
+          "title": "Saint-Saens - Piano Concerto No. 2 - II. Allegro scherzando - UI.opus",
+          "work_year": 2019
+        },
+        "before": {
+          "artist": "University of Iowa School of Music"
+        },
+        "after": {
+          "artist": "Bogyeong Lee; University of Iowa Chamber Orchestra; William LaRue Jones"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c287d4d4f27",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The description names Bogyeong Lee, piano, William LaRue Jones, conductor, and the University of Iowa Chamber Orchestra, 5 May 2019.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_Piano_Concerto_No._2_-_III._Presto_-_UI.opus",
+          "claim": "The description names Bogyeong Lee, piano, William LaRue Jones, conductor, and the University of Iowa Chamber Orchestra, 5 May 2019."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c287d4d4f27.opus",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_Piano_Concerto_No._2_-_III._Presto_-_UI.opus",
+          "title": "Saint-Saens - Piano Concerto No. 2 - III. Presto - UI.opus",
+          "work_year": 2019
+        },
+        "before": {
+          "artist": "University of Iowa School of Music"
+        },
+        "after": {
+          "artist": "Bogyeong Lee; University of Iowa Chamber Orchestra; William LaRue Jones"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c6ef692f6ed",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The file identifies Magda Tagliaferro, Jean Fournet and Orchestre des Concerts Lamoureux, Salle Apollo in Paris, 1954; it contains Movement III, Molto allegro. The recording year is explicitly identified in the source; no upload year is substituted.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Sa%C3%ABns_-_Concerto_pour_piano_n%C2%B05,_op.103_-_III._Molto_allegro_(Magda_Tagliaferro,_Jean_Fournet_1954).flac",
+          "claim": "The file identifies Magda Tagliaferro, Jean Fournet and Orchestre des Concerts Lamoureux, Salle Apollo in Paris, 1954; it contains Movement III, Molto allegro. The recording year is explicitly identified in the source; no upload year is substituted."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c6ef692f6ed.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Sa%C3%ABns_-_Concerto_pour_piano_n%C2%B05,_op.103_-_III._Molto_allegro_(Magda_Tagliaferro,_Jean_Fournet_1954).flac",
+          "title": "Saint-Saëns - Concerto pour piano n°5, op.103 - III. Molto allegro (Magda Tagliaferro, Jean Fournet 1954).flac"
+        },
+        "before": {
+          "artist": "",
+          "music": null,
+          "work_year": null
+        },
+        "after": {
+          "artist": "Magda Tagliaferro; Orchestre des Concerts Lamoureux; Jean Fournet",
+          "music": "Saint-Saëns: Piano Concerto No. 5, Op. 103, III. Molto allegro",
+          "work_year": 1954
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c130babe7f4",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The contributor credits Robert Pecksmith, organ, New College Oxford, 24 June 2012, playing Saint-Saëns’s Seven Improvisations Op.150 No.7.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Sept_Improvisations_-_7._Allegro_giocoso.ogg",
+          "claim": "The contributor credits Robert Pecksmith, organ, New College Oxford, 24 June 2012, playing Saint-Saëns’s Seven Improvisations Op.150 No.7."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c130babe7f4.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Sept_Improvisations_-_7._Allegro_giocoso.ogg",
+          "title": "Sept Improvisations - 7. Allegro giocoso.ogg",
+          "work_year": 2012
+        },
+        "before": {
+          "artist": "Somerville Music Society",
+          "music": null
+        },
+        "after": {
+          "artist": "Robert Pecksmith",
+          "music": "Saint-Saëns: Seven Improvisations, Op. 150, No. 7, Allegro giocoso"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c8dd9dec33c",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. This is a transformed-theme excerpt, not a full symphony. Aaadir is the file creator; neither the performer nor a recording date is established by the 2018 file date. No MIDI/rendering claim is inferred.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Symphony_No._3_(Saint-Sa%C3%ABns)_-_Transformed_Theme.wav",
+          "claim": "This is a transformed-theme excerpt, not a full symphony. Aaadir is the file creator; neither the performer nor a recording date is established by the 2018 file date. No MIDI/rendering claim is inferred."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c8dd9dec33c.wav",
+          "page": "https://commons.wikimedia.org/wiki/File:Symphony_No._3_(Saint-Sa%C3%ABns)_-_Transformed_Theme.wav",
+          "title": "Symphony No. 3 (Saint-Saëns) - Transformed Theme.wav"
+        },
+        "before": {
+          "music": null,
+          "work_year": 2018,
+          "artist": "Aaadir"
+        },
+        "after": {
+          "music": "Saint-Saëns: Symphony No. 3 — transformed-theme excerpt",
+          "work_year": null,
+          "artist": "Aaadir (file creator; performer not identified)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cdfdeba2136",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The file title and description identify Moscow Russian Orchestra, New York, Columbia, 1928. The cited Foundation Pit passage names only an unnamed brass band. The recording year is explicitly identified in the source; no upload year is substituted.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0_%D1%81%D0%BF%D0%BE%D0%BA%D0%B0%D1%85_%D0%9C%D0%B0%D0%BD%D1%8C%D1%87%D0%B6%D1%83%D1%80%D0%B8%D0%B8,_%D0%B2%D0%B0%D0%BB%D1%8C%D1%81,_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80_%22%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%22_(%D0%9D%D1%8C%D1%8E-%D0%99%D0%BE%D1%80%D0%BA),_Columbia,_1928.ogg",
+          "claim": "The file title and description identify Moscow Russian Orchestra, New York, Columbia, 1928. The cited Foundation Pit passage names only an unnamed brass band. The recording year is explicitly identified in the source; no upload year is substituted."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cdfdeba2136.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0_%D1%81%D0%BF%D0%BE%D0%BA%D0%B0%D1%85_%D0%9C%D0%B0%D0%BD%D1%8C%D1%87%D0%B6%D1%83%D1%80%D0%B8%D0%B8,_%D0%B2%D0%B0%D0%BB%D1%8C%D1%81,_%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D0%BE%D1%80%D0%BA%D0%B5%D1%81%D1%82%D1%80_%22%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%22_(%D0%9D%D1%8C%D1%8E-%D0%99%D0%BE%D1%80%D0%BA),_Columbia,_1928.ogg",
+          "title": "На споках Маньчжурии, вальс, Русский оркестр \"Москва\" (Нью-Йорк), Columbia, 1928.ogg"
+        },
+        "before": {
+          "artist": "Илья Алексеевич Шатров,  Русский оркестр \"Москва\" (Нью-Йорк), Columbia, 1928",
+          "music": null,
+          "work_year": null
+        },
+        "after": {
+          "artist": "Русский оркестр «Москва» (Нью-Йорк)",
+          "music": "Илья Шатров: На сопках Маньчжурии",
+          "work_year": 1928
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c314eecfc24",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The source explicitly distinguishes the 1921 composition from the October 1978 performance by Arthur Grossman and Joseph Levine.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Saens_-_Sonata_for_bassoon_with_piano_accompaniment_(opus_168).ogg",
+          "claim": "The source explicitly distinguishes the 1921 composition from the October 1978 performance by Arthur Grossman and Joseph Levine."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c314eecfc24.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Saens_-_Sonata_for_bassoon_with_piano_accompaniment_(opus_168).ogg",
+          "title": "Camille Saint-Saens - Sonata for bassoon with piano accompaniment (opus 168).ogg",
+          "artist": "Arthur Grossman, bassoon and Joseph Levine, piano"
+        },
+        "before": {
+          "work_year": 1921
+        },
+        "after": {
+          "work_year": 1978
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "ca29bd4af3f",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The source identifies Victor Herbert’s Orchestra and the 1911 Dance of the Priestesses of Dagon recording; 2010 is the uploaded file date.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Victor_Herbert_Orchestra_-_17_-_1911_-_Dance_of_the_Priestesses_of_Dagon_Saint-Sans.ogg",
+          "claim": "The source identifies Victor Herbert’s Orchestra and the 1911 Dance of the Priestesses of Dagon recording; 2010 is the uploaded file date."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ca29bd4af3f.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Victor_Herbert_Orchestra_-_17_-_1911_-_Dance_of_the_Priestesses_of_Dagon_Saint-Sans.ogg",
+          "title": "Victor Herbert Orchestra - 17 - 1911 - Dance of the Priestesses of Dagon Saint-Sans.ogg",
+          "artist": "Victor Herbert Orchestra"
+        },
+        "before": {
+          "work_year": 2010
+        },
+        "after": {
+          "work_year": 1911
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c9cb35e9914",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The source title and description identify the 1924 Whiteman/Gershwin recording. Its contradictory 1920 date field is not used; no precise day or session is inferred.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:1st_recording_of_Rhapsody_In_Blue_-_Paul_Whiteman_Orch._and_George_Gershwin_piano_(1924_version).ogg",
+          "claim": "The source title and description identify the 1924 Whiteman/Gershwin recording. Its contradictory 1920 date field is not used; no precise day or session is inferred."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c9cb35e9914.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:1st_recording_of_Rhapsody_In_Blue_-_Paul_Whiteman_Orch._and_George_Gershwin_piano_(1924_version).ogg",
+          "title": "1st recording of Rhapsody In Blue - Paul Whiteman Orch. and George Gershwin piano (1924 version).ogg",
+          "artist": "George Gershwin and Paul Whiteman Orchestra"
+        },
+        "before": {
+          "work_year": 1920
+        },
+        "after": {
+          "work_year": 1924
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "ca86c6d829a",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The exact file identifies Kevin MacLeod’s computer-generated realization and distinguishes 1874/2009. Preserve the existing tombstone; correcting the credit does not authorize playback. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens,_Camille_-_Danse_macabre_Opus_40_-_Computer_generated,_transcribed_by_MacLeod.ogg",
+          "claim": "The exact file identifies Kevin MacLeod’s computer-generated realization and distinguishes 1874/2009. Preserve the existing tombstone; correcting the credit does not authorize playback. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ca86c6d829a.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens,_Camille_-_Danse_macabre_Opus_40_-_Computer_generated,_transcribed_by_MacLeod.ogg",
+          "title": "Saint-Saens, Camille - Danse macabre Opus 40 - Computer generated, transcribed by MacLeod.ogg"
+        },
+        "before": {
+          "work_year": 1874,
+          "artist": "After Camille Saint-Saëns",
+          "music": null,
+          "title_suffix": "ассоциация / association · CC BY 3.0 us: After Camille Saint-Saëns"
+        },
+        "after": {
+          "work_year": 2009,
+          "artist": "Kevin MacLeod (computer-generated realization)",
+          "music": "Camille Saint-Saëns — Danse macabre, Op. 40 (computer-generated realization)",
+          "title_suffix": "ассоциация / association · CC BY 3.0 us (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c370fe92c9c",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Musopen is the recording source; Saint-Saëns is the composer, not a verified performer. The 1872 composition date is removed and no session year is invented.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Saens_-_cello_concerto_no._1_in_a_minor,_op._33_-_i._allegro_non_troppo.ogg",
+          "claim": "Musopen is the recording source; Saint-Saëns is the composer, not a verified performer. The 1872 composition date is removed and no session year is invented."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c370fe92c9c.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Saens_-_cello_concerto_no._1_in_a_minor,_op._33_-_i._allegro_non_troppo.ogg",
+          "title": "Camille Saint-Saens - cello concerto no. 1 in a minor, op. 33 - i. allegro non troppo.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1872
+        },
+        "after": {
+          "artist": "Performer not identified; source: Musopen",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c4dfa6c4adf",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Musopen is the recording source; Saint-Saëns is the composer, not a verified performer. The 1872 composition date is removed and no session year is invented.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Saens_-_cello_concerto_no._1_in_a_minor,_op._33_-_ii._allegretto_con_mot.ogg",
+          "claim": "Musopen is the recording source; Saint-Saëns is the composer, not a verified performer. The 1872 composition date is removed and no session year is invented."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c4dfa6c4adf.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Saens_-_cello_concerto_no._1_in_a_minor,_op._33_-_ii._allegretto_con_mot.ogg",
+          "title": "Camille Saint-Saens - cello concerto no. 1 in a minor, op. 33 - ii. allegretto con mot.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1872
+        },
+        "after": {
+          "artist": "Performer not identified; source: Musopen",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c30e5202b2b",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. Musopen is the recording source; Saint-Saëns is the composer, not a verified performer. The 1872 composition date is removed and no session year is invented.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Saens_-_cello_concerto_no._1_in_a_minor,_op._33_-_iii._(tempo_primo).ogg",
+          "claim": "Musopen is the recording source; Saint-Saëns is the composer, not a verified performer. The 1872 composition date is removed and no session year is invented."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c30e5202b2b.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Saens_-_cello_concerto_no._1_in_a_minor,_op._33_-_iii._(tempo_primo).ogg",
+          "title": "Camille Saint-Saens - cello concerto no. 1 in a minor, op. 33 - iii. (tempo primo).ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1872
+        },
+        "after": {
+          "artist": "Performer not identified; source: Musopen",
+          "work_year": null
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c971129594a",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c971129594a.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_02_Poules_et_coqs.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 02 Poules et coqs.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "ca9b676836d",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ca9b676836d.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_04_Tortues.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 04 Tortues.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cee74a7913c",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cee74a7913c.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_05_L%27%C3%89l%C3%A9phant.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 05 L'Éléphant.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "ce22ae3580f",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ce22ae3580f.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_06_Kangourous.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 06 Kangourous.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "ce1374a4e92",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ce1374a4e92.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_07_Aquarium.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 07 Aquarium.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c81120f6d9a",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c81120f6d9a.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_08_Personnages_%C3%A0_longues_oreilles.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 08 Personnages à longues oreilles.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c0c6eadfe88",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c0c6eadfe88.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_09_Le_Coucou_au_fond_des_bois.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 09 Le Coucou au fond des bois.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cff52941eb8",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cff52941eb8.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_10_Voli%C3%A8re.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 10 Volière.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "ca5893c994e",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ca5893c994e.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_11_Pianistes.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 11 Pianistes.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cc60334f473",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cc60334f473.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_12_Fossiles.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 12 Fossiles.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "c7b6051a6ee",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c7b6051a6ee.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_13_Le_cygne.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 13 Le cygne.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "cd39f8698d4",
+      "mode": "metadata",
+      "reason": "Describe the selected audio recording accurately. The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg",
+          "claim": "The Al Goldstein/Pandora source supplies the archival recording without naming its players. Its approximate recording chronology is not converted into an exact year, and 1886 is the composition date. Preserve source and licence. The composer-only CC display label now points to the full credits; original source/credit and licence fields remain intact."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cd39f8698d4.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Saint-Saens_-_The_Carnival_of_the_Animals_-_14_Final.ogg",
+          "title": "Saint-Saens - The Carnival of the Animals - 14 Final.ogg"
+        },
+        "before": {
+          "artist": "Camille Saint-Saëns",
+          "work_year": 1886,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Camille Saint-Saëns"
+        },
+        "after": {
+          "artist": "Performers not identified; source: Al Goldstein collection / Pandora Records",
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0 (see credits)"
+        },
+        "remove": {}
+      },
+      "source_snapshot": {
+        "file": "001-commons-metadata.json",
+        "sha256": "57f0e043bb37403ba1c55e12582609d5153d43e9f8f4152dc4595b1d35446085"
+      }
+    },
+    {
+      "id": "g6b182024f1",
+      "mode": "rights_review",
+      "reason": "The exact Edison 76017-R label names Mario Talavera and Amado Nervo. UNAM identifies this song and Talavera’s 1960 death. The old Natalicio-based rights determination is invalid; hold pending an independent clearance review.",
+      "sources": [
+        {
+          "url": "https://archive.org/download/78_la-cancion-de-flor-de-mayo-flower-of-may_jos-mojica-john-f-burckhardt-amado-nervo-a_gbia3021383b/78_la-cancion-de-flor-de-mayo-flower-of-may_jos-mojica-john-f-burckhardt-amado-nervo-a_gbia3021383b.jpg",
+          "claim": "Exact original label visually read: Amado Nervo and Mario Talavera; Edison 76017-R, 11013; José Mojica and John F. Burckhardt. Archive metadata OCR instead says Maria."
+        },
+        {
+          "url": "https://portalacademico.cch.unam.mx/materiales/prof/matdidac/sitpro/hist/mex/mex2/HMII1900-1920/Musica1900-4.htm",
+          "claim": "UNAM independently identifies Mario Talavera (1885–1960), with Flor de Mayo among his settings of Amado Nervo."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g6b182024f1.mp3",
+          "page": "https://archive.org/details/78_la-cancion-de-flor-de-mayo-flower-of-may_jos-mojica-john-f-burckhardt-amado-nervo-a_gbia3021383b",
+          "title": "JOSÉ MOJICA; JOHN F. BURCKHARDT - LA CANCION DE FLOR DE MAYO (FLOWER OF MAY) (1926).mp3",
+          "work_year": 1926,
+          "artist": "JOSÉ MOJICA; JOHN F. BURCKHARDT",
+          "catalog_no": "76017-R",
+          "matrix": "None listed"
+        },
+        "before": {
+          "writers": "Amado Nervo; Natalicio Talavera",
+          "credit": "Amado Nervo; Maria Talavera",
+          "max_writer_died": 1919,
+          "licence_basis": "EU-PD recording: published 1926 <= 1962; composition: writers Amado Nervo d.1919, Natalicio Talavera d.1867",
+          "licence": "Public domain",
+          "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "rights_scope": "eu"
+        },
+        "after": {
+          "writers": "Amado Nervo; Mario Talavera",
+          "credit": "Amado Nervo (words); Mario Talavera (music)",
+          "max_writer_died": 1960,
+          "licence_basis": "Review required: the exact label credits Mario Talavera (d.1960), not Natalicio Talavera (d.1867); the earlier EU-PD calculation used the wrong author.",
+          "licence": "Review required",
+          "licence_url": "",
+          "rights_scope": "review"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g6b182024f1",
+          "ia": "78_la-cancion-de-flor-de-mayo-flower-of-may_jos-mojica-john-f-burckhardt-amado-nervo-a_gbia3021383b",
+          "src": "library78/g6b182024f1.mp3",
+          "page": "https://archive.org/details/78_la-cancion-de-flor-de-mayo-flower-of-may_jos-mojica-john-f-burckhardt-amado-nervo-a_gbia3021383b",
+          "sha1": "7c203c874c4c1982144199b405f851176023aa0b",
+          "size": 8656940,
+          "year": 1926,
+          "performer": "JOSÉ MOJICA; JOHN F. BURCKHARDT"
+        },
+        "before": {
+          "writers": "Amado Nervo; Natalicio Talavera",
+          "writers_credit": "Amado Nervo; Maria Talavera",
+          "licence_basis": "EU-PD recording: published 1926 <= 1962; composition: writers Amado Nervo d.1919, Natalicio Talavera d.1867",
+          "licence": "Public domain",
+          "rights_scope": "eu"
+        },
+        "after": {
+          "writers": "Amado Nervo; Mario Talavera",
+          "writers_credit": "Amado Nervo (words); Mario Talavera (music)",
+          "licence_basis": "Review required: the exact label credits Mario Talavera (d.1960), not Natalicio Talavera (d.1867); the earlier EU-PD calculation used the wrong author.",
+          "licence": "Review required",
+          "rights_scope": "review"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "gc79b05de89",
+      "mode": "metadata",
+      "reason": "The exact recording and original score credit Anne Caldwell, the Kern collaborator (1867–1936), not novelist Anne Marsh Caldwell. Kern’s 1945 death remains the latest verified author date; recording, scope and source attribution stay unchanged.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_ka-lu-a_lewis-james-hawaiian-orch-anne-caldwell-jerome-kern_gbia0467610b",
+          "claim": "Exact recording metadata credits Anne Caldwell and Jerome Kern; the supplied census expanded Caldwell to the different person Anne Marsh Caldwell."
+        },
+        {
+          "url": "https://www.songhall.org/profiles/anne-caldwell",
+          "claim": "Authoritative songwriter biography: Anne Caldwell, born August 30, 1867 and died October 22, 1936; Broadway collaborator of Kern; titles and theatrical context match."
+        },
+        {
+          "url": "https://digitalcommons.conncoll.edu/sheetmusic/784/",
+          "claim": "Complete Ka-Lu-A lyric and Kern/Caldwell credits."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/gc79b05de89.mp3",
+          "page": "https://archive.org/details/78_ka-lu-a_lewis-james-hawaiian-orch-anne-caldwell-jerome-kern_gbia0467610b",
+          "title": "LEWIS JAMES; Hawaiian Orch. - KA-LU-A (1922).mp3",
+          "work_year": 1922,
+          "artist": "LEWIS JAMES; Hawaiian Orch.",
+          "catalog_no": "4550-B",
+          "matrix": "C4550B1"
+        },
+        "before": {
+          "writers": "Anne Marsh Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1922 <= 1925; composition: writers Anne Marsh Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "after": {
+          "writers": "Anne Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1922 <= 1925; composition: writers Anne Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "gc79b05de89",
+          "ia": "78_ka-lu-a_lewis-james-hawaiian-orch-anne-caldwell-jerome-kern_gbia0467610b",
+          "src": "library78/gc79b05de89.mp3",
+          "page": "https://archive.org/details/78_ka-lu-a_lewis-james-hawaiian-orch-anne-caldwell-jerome-kern_gbia0467610b",
+          "sha1": "c11ce906174a3704469cfd67040d8162622b342b",
+          "size": 6977904,
+          "year": 1922,
+          "performer": "LEWIS JAMES; Hawaiian Orch."
+        },
+        "before": {
+          "writers": "Anne Marsh Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1922 <= 1925; composition: writers Anne Marsh Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "after": {
+          "writers": "Anne Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1922 <= 1925; composition: writers Anne Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g28ac3cd427",
+      "mode": "metadata",
+      "reason": "The exact recording and original score credit Anne Caldwell, the Kern collaborator (1867–1936), not novelist Anne Marsh Caldwell. Kern’s 1945 death remains the latest verified author date; recording, scope and source attribution stay unchanged.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_left-all-alone-again-blues_newport-society-orchestra-anne-caldwell-jerome-kern_gbia0080325b",
+          "claim": "Exact recording metadata credits Anne Caldwell and Jerome Kern; the supplied census expanded Caldwell to the different person Anne Marsh Caldwell."
+        },
+        {
+          "url": "https://www.songhall.org/profiles/anne-caldwell",
+          "claim": "Authoritative songwriter biography: Anne Caldwell, born August 30, 1867 and died October 22, 1936; Broadway collaborator of Kern; titles and theatrical context match."
+        },
+        {
+          "url": "https://www.themorgan.org/music-manuscripts-and-printed-music/82734",
+          "claim": "Kern/Caldwell Night Boat score, matching the exact recording title and show."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g28ac3cd427.mp3",
+          "page": "https://archive.org/details/78_left-all-alone-again-blues_newport-society-orchestra-anne-caldwell-jerome-kern_gbia0080325b",
+          "title": "Newport Society Orchestra - Left All Alone Again, Blues (1920).mp3",
+          "work_year": 1920,
+          "artist": "Newport Society Orchestra",
+          "catalog_no": "20013-B",
+          "matrix": "20013B"
+        },
+        "before": {
+          "writers": "Anne Marsh Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Anne Marsh Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "after": {
+          "writers": "Anne Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Anne Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g28ac3cd427",
+          "ia": "78_left-all-alone-again-blues_newport-society-orchestra-anne-caldwell-jerome-kern_gbia0080325b",
+          "src": "library78/g28ac3cd427.mp3",
+          "page": "https://archive.org/details/78_left-all-alone-again-blues_newport-society-orchestra-anne-caldwell-jerome-kern_gbia0080325b",
+          "sha1": "c3b9ce9ae7ef821228b34f659115c1da1a388b7e",
+          "size": 5607324,
+          "year": 1920,
+          "performer": "Newport Society Orchestra"
+        },
+        "before": {
+          "writers": "Anne Marsh Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Anne Marsh Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "after": {
+          "writers": "Anne Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Anne Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g777ce9510c",
+      "mode": "metadata",
+      "reason": "The exact recording and original score credit Anne Caldwell, the Kern collaborator (1867–1936), not novelist Anne Marsh Caldwell. Kern’s 1945 death remains the latest verified author date; recording, scope and source attribution stay unchanged.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_raggedy-ann_imperial-dance-orchestra-anne-caldwell-and-jerome-kern_gbia0406613b",
+          "claim": "Exact recording metadata credits Anne Caldwell and Jerome Kern; the supplied census expanded Caldwell to the different person Anne Marsh Caldwell."
+        },
+        {
+          "url": "https://www.songhall.org/profiles/anne-caldwell",
+          "claim": "Authoritative songwriter biography: Anne Caldwell, born August 30, 1867 and died October 22, 1936; Broadway collaborator of Kern; titles and theatrical context match."
+        },
+        {
+          "url": "https://levysheetmusic.mse.jhu.edu/sites/default/files/collection-pdfs/Levy-203-069.pdf",
+          "claim": "Raggedy Ann score, printed pp. 2–3 visually read, credits Anne Caldwell and Jerome Kern; 1923 copyright."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g777ce9510c.mp3",
+          "page": "https://archive.org/details/78_raggedy-ann_imperial-dance-orchestra-anne-caldwell-and-jerome-kern_gbia0406613b",
+          "title": "IMPERIAL DANCE ORCHESTRA - RAGGEDY ANN (1923).mp3",
+          "work_year": 1923,
+          "artist": "IMPERIAL DANCE ORCHESTRA",
+          "catalog_no": "1294-B",
+          "matrix": "5351"
+        },
+        "before": {
+          "writers": "Anne Marsh Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1923 <= 1925; composition: writers Anne Marsh Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "after": {
+          "writers": "Anne Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1923 <= 1925; composition: writers Anne Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g777ce9510c",
+          "ia": "78_raggedy-ann_imperial-dance-orchestra-anne-caldwell-and-jerome-kern_gbia0406613b",
+          "src": "library78/g777ce9510c.mp3",
+          "page": "https://archive.org/details/78_raggedy-ann_imperial-dance-orchestra-anne-caldwell-and-jerome-kern_gbia0406613b",
+          "sha1": "7dffb5bdeb1a5abc84af33bb15bd0c0217a7bb63",
+          "size": 6688998,
+          "year": 1923,
+          "performer": "IMPERIAL DANCE ORCHESTRA"
+        },
+        "before": {
+          "writers": "Anne Marsh Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1923 <= 1925; composition: writers Anne Marsh Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "after": {
+          "writers": "Anne Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1923 <= 1925; composition: writers Anne Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g6ef7b017e5",
+      "mode": "metadata",
+      "reason": "The exact recording and original score credit Anne Caldwell, the Kern collaborator (1867–1936), not novelist Anne Marsh Caldwell. Kern’s 1945 death remains the latest verified author date; recording, scope and source attribution stay unchanged.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_the-first-rose-of-summer_john-mccormack-anne-caldwell-jerome-kern_gbia0568203a",
+          "claim": "Exact recording metadata credits Anne Caldwell and Jerome Kern; the supplied census expanded Caldwell to the different person Anne Marsh Caldwell."
+        },
+        {
+          "url": "https://www.songhall.org/profiles/anne-caldwell",
+          "claim": "Authoritative songwriter biography: Anne Caldwell, born August 30, 1867 and died October 22, 1936; Broadway collaborator of Kern; titles and theatrical context match."
+        },
+        {
+          "url": "https://www.loc.gov/item/2016760690",
+          "claim": "1919 First Rose score explicitly identifies Anne Caldwell, 1867–1936, as lyricist."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g6ef7b017e5.mp3",
+          "page": "https://archive.org/details/78_the-first-rose-of-summer_john-mccormack-anne-caldwell-jerome-kern_gbia0568203a",
+          "title": "John McCormack - The First Rose of Summer (1919).mp3",
+          "work_year": 1919,
+          "artist": "John McCormack",
+          "catalog_no": "64818",
+          "matrix": "64818"
+        },
+        "before": {
+          "writers": "Anne Marsh Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1919 <= 1925; composition: writers Anne Marsh Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "after": {
+          "writers": "Anne Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1919 <= 1925; composition: writers Anne Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g6ef7b017e5",
+          "ia": "78_the-first-rose-of-summer_john-mccormack-anne-caldwell-jerome-kern_gbia0568203a",
+          "src": "library78/g6ef7b017e5.mp3",
+          "page": "https://archive.org/details/78_the-first-rose-of-summer_john-mccormack-anne-caldwell-jerome-kern_gbia0568203a",
+          "sha1": "15742edf5b9961b2bbad7fa18d183e8c971c2bae",
+          "size": 5554400,
+          "year": 1919,
+          "performer": "John McCormack"
+        },
+        "before": {
+          "writers": "Anne Marsh Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1919 <= 1925; composition: writers Anne Marsh Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "after": {
+          "writers": "Anne Caldwell; Jerome Kern",
+          "licence_basis": "PD: published 1919 <= 1925; composition: writers Anne Caldwell d.1936, Jerome Kern d.1945"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g604d70042f",
+      "mode": "metadata",
+      "reason": "The exact Victrola 7252-B is Satie orchestrated by Debussy and conducted by Koussevitzky. The county archive and original RCA catalogue agree. Preserve the label’s Gymnopédie No. 1 numbering; Debussy’s orchestration renumbers the underlying piano work.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_gymnopdie-no-1_boston-symphony-orchestra-erik-satie-serge-koussevitzky_gbia0295164b",
+          "claim": "Exact Archive metadata writer line credits Erik Satie; the text separately marks orchestration and direction."
+        },
+        {
+          "url": "https://archives.westchestergov.com/images/stories/pdfs/Series139_ForWeb.pdf#page=18",
+          "claim": "Exact Victor/Victrola 7252-B catalogue entry identifies Satie, Debussy orchestration, Boston Symphony Orchestra and Koussevitzky as conductor."
+        },
+        {
+          "url": "https://www.worldradiohistory.com/ARCHIVE-RCA/RCA-Miscellaneous/RCA-Victor-Record-catalog-1948.pdf#page=320",
+          "claim": "Original RCA Victor catalogue: Erik Satie–Debussy, Boston Symphony Orchestra, Serge Koussevitzky, M7251–7252; conductor and orchestrator are different roles."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g604d70042f.mp3",
+          "page": "https://archive.org/details/78_gymnopdie-no-1_boston-symphony-orchestra-erik-satie-serge-koussevitzky_gbia0295164b",
+          "title": "Boston Symphony Orchestra - GYMNOPÉDIE No. 1 (1930).mp3",
+          "work_year": 1930,
+          "catalog_no": "7252-B",
+          "matrix": "7252B"
+        },
+        "before": {
+          "writers": "Alfred Eric Leslie Satie; Serge Koussevitzky",
+          "credit": "Erik Satie; Serge Koussevitzky",
+          "artist": "Boston Symphony Orchestra",
+          "max_writer_died": 1951,
+          "licence_basis": "EU-PD recording: published 1930 <= 1962; composition: writers Alfred Eric Leslie Satie d.1925, Serge Koussevitzky d.1951"
+        },
+        "after": {
+          "writers": "Erik Satie; Claude Debussy",
+          "credit": "Erik Satie (music); Claude Debussy (orchestration); Serge Koussevitzky (conductor)",
+          "artist": "Boston Symphony Orchestra; Serge Koussevitzky (conductor)",
+          "max_writer_died": 1925,
+          "licence_basis": "EU-PD recording: published 1930 <= 1962; composition: Erik Satie d.1925; orchestration: Claude Debussy d.1918. Serge Koussevitzky is the conductor, not a composition writer."
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g604d70042f",
+          "ia": "78_gymnopdie-no-1_boston-symphony-orchestra-erik-satie-serge-koussevitzky_gbia0295164b",
+          "src": "library78/g604d70042f.mp3",
+          "page": "https://archive.org/details/78_gymnopdie-no-1_boston-symphony-orchestra-erik-satie-serge-koussevitzky_gbia0295164b",
+          "sha1": "61141b1a018f4a9eb67e5e74ecdfa37d005c7ed6",
+          "size": 8411402,
+          "year": 1930
+        },
+        "before": {
+          "writers": "Alfred Eric Leslie Satie; Serge Koussevitzky",
+          "writers_credit": "Erik Satie; Serge Koussevitzky",
+          "performer": "Boston Symphony Orchestra",
+          "licence_basis": "EU-PD recording: published 1930 <= 1962; composition: writers Alfred Eric Leslie Satie d.1925, Serge Koussevitzky d.1951"
+        },
+        "after": {
+          "writers": "Erik Satie; Claude Debussy",
+          "writers_credit": "Erik Satie (music); Claude Debussy (orchestration); Serge Koussevitzky (conductor)",
+          "performer": "Boston Symphony Orchestra; Serge Koussevitzky (conductor)",
+          "licence_basis": "EU-PD recording: published 1930 <= 1962; composition: Erik Satie d.1925; orchestration: Claude Debussy d.1918. Serge Koussevitzky is the conductor, not a composition writer."
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g20218b09b1",
+      "mode": "rights_review",
+      "reason": "The complete 1920 Rose score credits Sizemore’s words and Magine/Biese’s music. The New York Public Library author authority identifies Magine as 1888–1979. The old rights calculation based only on Sizemore is insufficient; hold pending clearance review.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_rose_sherbos-mont-martre-orchestra-arthur-sizemore_gbia0101796b",
+          "claim": "Exact Sherbo Mont Martre Orchestra Rose side; Archive names Sizemore alone."
+        },
+        {
+          "url": "https://www.sheetmusicsinger.com/wp-content/uploads/2024/06/Rose-1920.pdf",
+          "claim": "Original 1920 score, OCR pp. 2–5: lyric by Arthur Sizemore; music by Frank Magine and Paul Biese. This is the full Rose score, not the advertisement in All For You."
+        },
+        {
+          "url": "https://www.esm.rochester.edu/sibley/files/US-Sheet-Music_Sub-group-I_Series-5B.pdf#page=585",
+          "claim": "Sibley’s independent sheet-music inventory lists Rose with the same three authors and roles."
+        },
+        {
+          "url": "https://nyplorg-data-archives.s3.amazonaws.com/uploads/collection/pdf_finding_aid/CBS_Dance_Band_JPB_11-23.pdf#page=366",
+          "claim": "New York Public Library, CBS dance-band collection inventory: Frank Magine, 1888–1979; independently corroborated by Indiana University’s In Harmony name authority."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g20218b09b1.mp3",
+          "page": "https://archive.org/details/78_rose_sherbos-mont-martre-orchestra-arthur-sizemore_gbia0101796b",
+          "title": "Sherbo's Mont Martre Orchestra - Rose (1920).mp3",
+          "work_year": 1920,
+          "artist": "Sherbo's Mont Martre Orchestra",
+          "catalog_no": "No. 10319",
+          "matrix": "41568-1"
+        },
+        "before": {
+          "writers": "Arthur Sizemore",
+          "credit": "Arthur Sizemore",
+          "max_writer_died": 1954,
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Arthur Sizemore d.1954",
+          "licence": "Public domain",
+          "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "rights_scope": "eu"
+        },
+        "after": {
+          "writers": "Arthur Sizemore; Frank Magine; Paul Biese",
+          "credit": "Arthur Sizemore (words); Frank Magine and Paul Biese (music)",
+          "max_writer_died": 1979,
+          "licence_basis": "Review required: original Rose score credits Frank Magine (1888–1979) and Paul Biese in addition to Arthur Sizemore; the previous EU-PD calculation omitted both composers.",
+          "licence": "Review required",
+          "licence_url": "",
+          "rights_scope": "review"
+        },
+        "remove": {},
+        "before_variants": [
+          {
+            "writers": "Arthur Sizemore",
+            "credit": "Arthur Sizemore",
+            "max_writer_died": 1954,
+            "licence_basis": "PD: published 1920 <= 1925; composition: writers Arthur Sizemore d.1954",
+            "licence": "Public domain",
+            "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "rights_scope": "world"
+          }
+        ],
+        "before_variant_reason": "The exact original importer labels scope world while both fresh deployed catalogues label eu. Both complete preimages lead to the same rights-review hold; no track is made more permissive."
+      },
+      "manifest": {
+        "guards": {
+          "id": "g20218b09b1",
+          "ia": "78_rose_sherbos-mont-martre-orchestra-arthur-sizemore_gbia0101796b",
+          "src": "library78/g20218b09b1.mp3",
+          "page": "https://archive.org/details/78_rose_sherbos-mont-martre-orchestra-arthur-sizemore_gbia0101796b",
+          "sha1": "bbe14a70a4cbdd0e7b4050b380a5af90c27fb4b1",
+          "size": 7096439,
+          "year": 1920,
+          "performer": "Sherbo's Mont Martre Orchestra"
+        },
+        "before": {
+          "writers": "Arthur Sizemore",
+          "writers_credit": "Arthur Sizemore",
+          "licence_basis": "PD: published 1920 <= 1925; composition: writers Arthur Sizemore d.1954",
+          "licence": "Public domain",
+          "rights_scope": "world"
+        },
+        "after": {
+          "writers": "Arthur Sizemore; Frank Magine; Paul Biese",
+          "writers_credit": "Arthur Sizemore (words); Frank Magine and Paul Biese (music)",
+          "licence_basis": "Review required: original Rose score credits Frank Magine (1888–1979) and Paul Biese in addition to Arthur Sizemore; the previous EU-PD calculation omitted both composers.",
+          "licence": "Review required",
+          "rights_scope": "review"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "ge5d3a970e6",
+      "mode": "rights_review",
+      "reason": "The exact Victor 64991 and publisher’s reissue identify a vocal arrangement of Chopin’s Op. 64 No. 1. The US Copyright Office’s 1919 entry E450826 confirms the arrangement and an English version by Th. Baker, but not authorship of the Italian words sung on this side. Add the verified underlying composer and hold pending completion of the lyric-rights review; do not transfer an English translator’s credit to the Italian recording.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_loves-messenger-waltz-messaggero-amoroso_amelita-galli-curci-a-buzzi-peccia_gbia0232818a",
+          "claim": "Exact Amelita Galli-Curci Victor 64991 metadata says arranged from Chopin’s Waltz op. 64 while the expanded writer list contains Buzzi-Peccia alone."
+        },
+        {
+          "url": "https://www.naxos.com/CatalogueDetail/?id=81003-2",
+          "claim": "Publisher’s reissue catalogue independently identifies Love’s Messenger as the Buzzi-Peccia arrangement of Chopin’s Minute Waltz, op. 64 no. 1."
+        },
+        {
+          "url": "https://adp-assets.library.ucsb.edu/HMVCelebritySeriesDiscography.pdf#page=53",
+          "claim": "UCSB discography corroborates Galli-Curci’s exact Victor 64991 identity, Camden 1919. No 1909 Milan performance is substituted."
+        },
+        {
+          "url": "https://archon.library.wmich.edu/agents/people/1975",
+          "claim": "Holding library authority identifies Arturo Buzzi-Peccia, 1854–1943, and the 1919 Messaggero Amoroso score."
+        },
+        {
+          "url": "https://archive.org/download/catalogofcopyrig143libr/catalogofcopyrig143libr_djvu.txt",
+          "claim": "US Copyright Office, 1919 first-half musical registrations, E450826, 26 April 1919, deposits 1 May: Chopin Op.64, arrangement by A. Buzzi-Peccia and English version by Th. Baker. This does not identify the Italian lyric author."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/ge5d3a970e6.mp3",
+          "page": "https://archive.org/details/78_loves-messenger-waltz-messaggero-amoroso_amelita-galli-curci-a-buzzi-peccia_gbia0232818a",
+          "title": "Amelita Galli-Curci - Love's Messenger Waltz (Messaggero Amoroso) (1919).mp3",
+          "work_year": 1919,
+          "artist": "Amelita Galli-Curci",
+          "catalog_no": "64991",
+          "matrix": "64991"
+        },
+        "before": {
+          "writers": "Arturo Buzzi-Peccia",
+          "credit": "A. Buzzi-Peccia",
+          "licence_basis": "PD: published 1919 <= 1925; composition: writers Arturo Buzzi-Peccia d.1943",
+          "licence": "Public domain",
+          "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "rights_scope": "world",
+          "max_writer_died": 1943
+        },
+        "after": {
+          "writers": "Frédéric Chopin; Arturo Buzzi-Peccia",
+          "credit": "Frédéric Chopin (underlying music); Arturo Buzzi-Peccia (vocal arrangement; lyricist not established)",
+          "licence_basis": "Review required: verified underlying music is by Frédéric Chopin (d.1849), vocal arrangement by Arturo Buzzi-Peccia (d.1943). The author of the Italian words is not established. The 1919 registration names Th. Baker only for an English version, which does not establish the words of this Italian recording.",
+          "licence": "Review required",
+          "licence_url": "",
+          "rights_scope": "review",
+          "max_writer_died": null
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "ge5d3a970e6",
+          "ia": "78_loves-messenger-waltz-messaggero-amoroso_amelita-galli-curci-a-buzzi-peccia_gbia0232818a",
+          "src": "library78/ge5d3a970e6.mp3",
+          "page": "https://archive.org/details/78_loves-messenger-waltz-messaggero-amoroso_amelita-galli-curci-a-buzzi-peccia_gbia0232818a",
+          "sha1": "f7868e3085e0714f2bb730544866e0780e28633d",
+          "size": 5248488,
+          "year": 1919,
+          "performer": "Amelita Galli-Curci"
+        },
+        "before": {
+          "writers": "Arturo Buzzi-Peccia",
+          "writers_credit": "A. Buzzi-Peccia",
+          "licence_basis": "PD: published 1919 <= 1925; composition: writers Arturo Buzzi-Peccia d.1943",
+          "licence": "Public domain",
+          "rights_scope": "world"
+        },
+        "after": {
+          "writers": "Frédéric Chopin; Arturo Buzzi-Peccia",
+          "writers_credit": "Frédéric Chopin (underlying music); Arturo Buzzi-Peccia (vocal arrangement; lyricist not established)",
+          "licence_basis": "Review required: verified underlying music is by Frédéric Chopin (d.1849), vocal arrangement by Arturo Buzzi-Peccia (d.1943). The author of the Italian words is not established. The 1919 registration names Th. Baker only for an English version, which does not establish the words of this Italian recording.",
+          "licence": "Review required",
+          "rights_scope": "review"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g275bd51966",
+      "mode": "metadata",
+      "reason": "The original song score identifies MacDonald’s lyric and Hanley’s music. Songwriters Hall of Fame dates James Frederick Hanley’s death to 8 February 1942; a guessed 1966 date is rejected. Preserve the exact imported side and matrix.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_at-the-end-of-the-road_james-doherty-ballard-macdonald_gbia0195510b",
+          "claim": "Exact James Doherty recording page. Preserve the current 51463-R / 9804C-1-5 catalogue and matrix; a researcher’s proposed L-side shorthand was not verified."
+        },
+        {
+          "url": "https://www.sfsma.org/wp-content/uploads/2025/02/Nadeau_096_MacdonaldHanley_AtTheEndOfTheRoad.pdf",
+          "claim": "Original 1924 score credits Ballard MacDonald’s lyric and James F. Hanley’s music; OCR of music pp. 3–5 retrieved."
+        },
+        {
+          "url": "https://levysheetmusic.mse.jhu.edu/collection/155/020",
+          "claim": "Johns Hopkins independently catalogues the same MacDonald/Hanley song."
+        },
+        {
+          "url": "https://www.songhall.org/profiles/james-f-hanley",
+          "claim": "Songwriters Hall of Fame biography: James Frederick Hanley, born 1892, died 8 February 1942."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g275bd51966.mp3",
+          "page": "https://archive.org/details/78_at-the-end-of-the-road_james-doherty-ballard-macdonald_gbia0195510b",
+          "title": "JAMES DOHERTY - AT THE END OF THE ROAD (1924).mp3",
+          "work_year": 1924,
+          "artist": "JAMES DOHERTY",
+          "catalog_no": "51463-R",
+          "matrix": "9804C-1-5"
+        },
+        "before": {
+          "writers": "Ballard MacDonald",
+          "credit": "Ballard Macdonald",
+          "max_writer_died": 1935,
+          "licence_basis": "PD: published 1924 <= 1925; composition: writers Ballard MacDonald d.1935"
+        },
+        "after": {
+          "writers": "Ballard MacDonald; James F. Hanley",
+          "credit": "Ballard MacDonald (words); James F. Hanley (music)",
+          "max_writer_died": 1942,
+          "licence_basis": "PD: published 1924 <= 1925; composition: Ballard MacDonald d.1935; James F. Hanley d.1942"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g275bd51966",
+          "ia": "78_at-the-end-of-the-road_james-doherty-ballard-macdonald_gbia0195510b",
+          "src": "library78/g275bd51966.mp3",
+          "page": "https://archive.org/details/78_at-the-end-of-the-road_james-doherty-ballard-macdonald_gbia0195510b",
+          "sha1": "34dd8ca1a79d048bcbc7db2647912194f6b93557",
+          "size": 4842657,
+          "year": 1924,
+          "performer": "JAMES DOHERTY"
+        },
+        "before": {
+          "writers": "Ballard MacDonald",
+          "writers_credit": "Ballard Macdonald",
+          "licence_basis": "PD: published 1924 <= 1925; composition: writers Ballard MacDonald d.1935"
+        },
+        "after": {
+          "writers": "Ballard MacDonald; James F. Hanley",
+          "writers_credit": "Ballard MacDonald (words); James F. Hanley (music)",
+          "licence_basis": "PD: published 1924 <= 1925; composition: Ballard MacDonald d.1935; James F. Hanley d.1942"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "gd2558dd166",
+      "mode": "rights_review",
+      "reason": "A contemporary Music Trade Review listing and the government renewal entry both credit Black–Moret–Nova. Add the omitted coauthor without guessing Nova’s life dates or role. Hold the exact recording pending completion of its author-rights review.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_beside-a-silvry-stream_pollas-clover-gardens-orchestra-ben-black-neil-moret_gbia0180287b",
+          "claim": "Exact Polla’s Clover Gardens Orchestra Edison 51585-R side; original metadata names Black and Moret."
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Catalog_of_Copyright_Entries_1952_Renewal_Registrations-Music_Jan-Dec_3D_Ser_Vol_6_Pt_5C_%28IA_catalogofcopyrig365libr%29.pdf#page=18",
+          "claim": "US Copyright Office 1952 music renewal entry identifies Beside a Silv’ry Stream by Black, Moret and Nova."
+        },
+        {
+          "url": "https://elibrary.arcade-museum.com/Music-Trade-Review/1925-81-9/35",
+          "claim": "Contemporary 1925 Music Trade Review roll listing independently credits Beside a Silv’ry Stream (Black-Moret-Nova), matching the renewal entry."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/gd2558dd166.mp3",
+          "page": "https://archive.org/details/78_beside-a-silvry-stream_pollas-clover-gardens-orchestra-ben-black-neil-moret_gbia0180287b",
+          "title": "POLLA'S CLOVER GARDENS ORCHESTRA - BESIDE A SILV'RY STREAM (1925).mp3",
+          "work_year": 1925,
+          "artist": "POLLA'S CLOVER GARDENS ORCHESTRA",
+          "catalog_no": "51585-R",
+          "matrix": "10483-C-1-1"
+        },
+        "before": {
+          "writers": "Ben Black; Neil Moret",
+          "credit": "Ben Black; Neil Moret",
+          "max_writer_died": 1950,
+          "licence_basis": "PD: published 1925 <= 1925; composition: writers Ben Black d.1950, Neil Moret d.1943",
+          "licence": "Public domain",
+          "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "rights_scope": "eu"
+        },
+        "after": {
+          "writers": "Ben Black; Neil Moret; Louis Nova",
+          "credit": "Ben Black; Neil Moret; Louis Nova (coauthors; individual roles not established)",
+          "max_writer_died": null,
+          "licence_basis": "Review required: the original publication and US copyright renewal identify Louis Nova as an additional coauthor. Nova’s identity and death date are not yet established; 1950 cannot represent the latest death of all writers.",
+          "licence": "Review required",
+          "licence_url": "",
+          "rights_scope": "review"
+        },
+        "remove": {},
+        "before_variants": [
+          {
+            "writers": "Ben Black; Neil Moret",
+            "credit": "Ben Black; Neil Moret",
+            "max_writer_died": 1950,
+            "licence_basis": "PD: published 1925 <= 1925; composition: writers Ben Black d.1950, Neil Moret d.1943",
+            "licence": "Public domain",
+            "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "rights_scope": "world"
+          }
+        ],
+        "before_variant_reason": "The exact original importer labels scope world while both fresh deployed catalogues label eu. Both complete preimages lead to the same rights-review hold; no track is made more permissive."
+      },
+      "manifest": {
+        "guards": {
+          "id": "gd2558dd166",
+          "ia": "78_beside-a-silvry-stream_pollas-clover-gardens-orchestra-ben-black-neil-moret_gbia0180287b",
+          "src": "library78/gd2558dd166.mp3",
+          "page": "https://archive.org/details/78_beside-a-silvry-stream_pollas-clover-gardens-orchestra-ben-black-neil-moret_gbia0180287b",
+          "sha1": "c1e3877237cd9bd48dd631e36a38276ab75cdcf3",
+          "size": 6923560,
+          "year": 1925,
+          "performer": "POLLA'S CLOVER GARDENS ORCHESTRA"
+        },
+        "before": {
+          "writers": "Ben Black; Neil Moret",
+          "writers_credit": "Ben Black; Neil Moret",
+          "licence_basis": "PD: published 1925 <= 1925; composition: writers Ben Black d.1950, Neil Moret d.1943",
+          "licence": "Public domain",
+          "rights_scope": "world"
+        },
+        "after": {
+          "writers": "Ben Black; Neil Moret; Louis Nova",
+          "writers_credit": "Ben Black; Neil Moret; Louis Nova (coauthors; individual roles not established)",
+          "licence_basis": "Review required: the original publication and US copyright renewal identify Louis Nova as an additional coauthor. Nova’s identity and death date are not yet established; 1950 cannot represent the latest death of all writers.",
+          "licence": "Review required",
+          "rights_scope": "review"
+        },
+        "remove": {}
+      }
+    },
+    {
+      "id": "g7d05079174",
+      "mode": "metadata",
+      "reason": "The original score explicitly credits a permitted adaptation of Lemare’s Andantino. Add Lemare as the underlying composer; the 1950 latest author death remains unchanged. No recording, asset or scope change.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/78_moonlight-and-roses_frederick-bishop-ben-black-neil-moret_gbia3007299a",
+          "claim": "Exact Frederick Bishop Aco A208 side; current writer line contains Black and Moret but omits Lemare."
+        },
+        {
+          "url": "https://www.sheetmusicsinger.com/wp-content/uploads/2022/07/Moonlight-and-Roses.pdf",
+          "claim": "Original score first page credits all three names and explicitly states adaptation from Lemare’s Andantino in D-flat with his permission."
+        },
+        {
+          "url": "https://scholarsjunction.msstate.edu/cht-sheet-music/8314/",
+          "claim": "Mississippi State sheet-music record independently identifies Lemare together with Black and Moret."
+        },
+        {
+          "url": "https://archon.library.wmich.edu/agents/people/2749",
+          "claim": "Holding-library author authority: Edwin Henry Lemare, 1865–1934, linked to the 1925 Moonlight and Roses score."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library78/g7d05079174.mp3",
+          "page": "https://archive.org/details/78_moonlight-and-roses_frederick-bishop-ben-black-neil-moret_gbia3007299a",
+          "title": "FREDERICK BISHOP - MOONLIGHT AND ROSES (1925).mp3",
+          "work_year": 1925,
+          "artist": "FREDERICK BISHOP",
+          "catalog_no": "A 2081",
+          "matrix": "543-2"
+        },
+        "before": {
+          "writers": "Ben Black; Neil Moret",
+          "credit": "Ben Black; Neil Moret",
+          "licence_basis": "PD: published 1925 <= 1925; composition: writers Ben Black d.1950, Neil Moret d.1943"
+        },
+        "after": {
+          "writers": "Ben Black; Neil Moret; Edwin H. Lemare",
+          "credit": "Ben Black and Neil Moret (song adaptation and words); Edwin H. Lemare (underlying Andantino)",
+          "licence_basis": "PD: published 1925 <= 1925; composition: Ben Black d.1950; Neil Moret d.1943; underlying music: Edwin H. Lemare d.1934"
+        },
+        "remove": {}
+      },
+      "manifest": {
+        "guards": {
+          "id": "g7d05079174",
+          "ia": "78_moonlight-and-roses_frederick-bishop-ben-black-neil-moret_gbia3007299a",
+          "src": "library78/g7d05079174.mp3",
+          "page": "https://archive.org/details/78_moonlight-and-roses_frederick-bishop-ben-black-neil-moret_gbia3007299a",
+          "sha1": "dd7a9be83ec77099c54913ae37512ae98ca52f95",
+          "size": 6537415,
+          "year": 1925,
+          "performer": "FREDERICK BISHOP"
+        },
+        "before": {
+          "writers": "Ben Black; Neil Moret",
+          "writers_credit": "Ben Black; Neil Moret",
+          "licence_basis": "PD: published 1925 <= 1925; composition: writers Ben Black d.1950, Neil Moret d.1943"
+        },
+        "after": {
+          "writers": "Ben Black; Neil Moret; Edwin H. Lemare",
+          "writers_credit": "Ben Black and Neil Moret (song adaptation and words); Edwin H. Lemare (underlying Andantino)",
+          "licence_basis": "PD: published 1925 <= 1925; composition: Ben Black d.1950; Neil Moret d.1943; underlying music: Edwin H. Lemare d.1934"
+        },
+        "remove": {}
       }
     }
   ]

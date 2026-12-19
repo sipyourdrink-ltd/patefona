@@ -30,3 +30,13 @@ Independent review checked all nine cited source URLs, including the publisher
 advertisement and both record-label images, and ran the eleven focused regression tests.
 The tests exercise a real staged catalogue/credits rebuild as well as drift rejection,
 idempotence, preservation of audio fields and existing withdrawals.
+
+## Prati piano credit, 2026-12-19
+
+`c4fe21ccfa4` is Patrizia Prati's performance of Chopin's Nocturne Op. 15 No. 1
+at the Museum of Romanticism in Madrid on 24 November 2015. The exact Commons
+file and VRT permission 2015120610013684 support the pianist credit. Correct
+`artist` and its attribution suffix to `Patrizia Prati (piano)`; retain the
+existing contributor credit, composer association, performance date, licence,
+regional scope and audio. The correction includes exact source/file and
+metadata preimages. Its provenance marker is emitted by the existing helper.

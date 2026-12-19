@@ -286,3 +286,31 @@ to the same catalog used to build the references. The catalog SHA in the
 manifest is for that corrected catalog. Stage and verify both the catalog and
 its public credits with the corrected reference so all surfaces use the same
 identity.
+
+### Prati, Valori and Kolodin, cumulative release 07
+
+This v4 subset retains all 57 previously published references and adds three
+original piano performances with individual CC BY-SA 4.0 grants. The three
+literary passages identify Chopin, Schumann and Mendelssohn respectively;
+they do not establish that the particular recorded compositions occur in the
+books. All three references therefore retain composer scope.
+
+The Prati correction credits the pianist in the catalogue and public credits,
+keeps Chopin as the composer, and preserves the existing performance credit.
+The recording-corrections manifest makes the change survive a catalogue
+rebuild. The cumulative release pins the corrected catalogue including its
+provenance marker and refreshed inputs checksum.
+
+Kolodin's original IMSLP licence was CC BY-NC-ND 4.0. Revision 4036599 records
+a licence change approved by the creator to CC BY-SA 4.0 for the unchanged
+file group, including the first Fantasia, before its Commons import. The
+release evidence retains that revision and its parent; the current Commons
+licence label alone is not the approval basis. Valori's original self-upload
+already granted CC BY-SA 4.0. Prati's file carries VRT permission 2015120610013684.
+
+Stage from `piano-prati-valori-kolodin-07.json` with the full batch directory
+and the exact corrected catalogue. Publish the verified catalogue, public
+credits and cumulative runtime/site metadata together. Playout refreshes
+literary metadata between tracks. A running MCP process can retain older
+cached catalogue credits; verify this surface separately without restarting
+the mixer as part of this metadata release.

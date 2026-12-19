@@ -2,6 +2,11 @@
 
 Each entry describes the [source kit](docs/kit-release.md). See [GitHub Releases](https://github.com/sipyourdrink-ltd/patefona/releases) for published tags and downloads.
 
+## 1.3.0
+
+- **Radio programme badge.** [Embed an SVG snapshot](README.md#embed-the-current-radio-programme) for World, EU or Kids. The badge shows the declared programme, recording title and UTC slot end. It displays “Unavailable” when the matching feed cannot confirm a current music slot. Reload the image to refresh it.
+- **Hour signal check.** [Compare a clocked return recording](ops/streams/README.md#compare-the-hour-signal-with-an-independent-recording) with the scheduled six pips. The offline command reports timing offsets, missed marks and extra patterns. The result applies only to the supplied recording and includes any transport delay.
+
 ## 1.2.0
 
 - **Radio.** See the programme reading next to the track on End of the Line. The link goes to chapter 9 of Ilf and Petrov’s *Little Golden America*. The label identifies an editorial pairing. The chapter does not name the foxtrots.

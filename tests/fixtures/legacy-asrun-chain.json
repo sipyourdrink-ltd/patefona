@@ -1,0 +1,23 @@
+{
+  "baseline_attest_sha256": "c0fc5a7e2113a4c8370b3e702e762b070b6dd1421dabcedf8f77f3c08d076113",
+  "schedule_genesis": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "day_date": "2020-01-01",
+  "item": {
+    "i": 0,
+    "k": "music",
+    "ref": "tone",
+    "t": 1577836800.0,
+    "d": 2,
+    "p": "test",
+    "h": "448b05c2100c5e409b7f5739551a0731b56772ba614aca32bb1ec85fb54543df"
+  },
+  "raw_row": {
+    "date": "2020-01-01",
+    "kind": "music",
+    "ref": "tone",
+    "schedule_h": "448b05c2100c5e409b7f5739551a0731b56772ba614aca32bb1ec85fb54543df",
+    "ts_start": 1577836800.0,
+    "ts_end": 1577836802.0
+  },
+  "expected_chained_bytes": "{\"actual_end\":1577836802,\"actual_start\":1577836800,\"date\":\"2020-01-01\",\"deviation_s\":0,\"h\":\"cc6375ca29002e79e9c24458789c5827e39b2e8e13a10aa1e51fd07c7523ded9\",\"item\":\"448b05c2100c5e409b7f5739551a0731b56772ba614aca32bb1ec85fb54543df\",\"label\":null,\"scheduled_start\":1577836800.0,\"seq\":0}\n"
+}

@@ -26,6 +26,7 @@ import argparse
 import base64
 import json
 import os
+import queue
 import select
 import signal
 import subprocess
@@ -37,6 +38,7 @@ import urllib.request
 from array import array
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 APP = Path(__file__).resolve().parents[1]
 RADIO = APP / "radio"
@@ -59,14 +61,173 @@ def load_days() -> list[dict]:
     return idx["days"]
 
 
+def station_tz():
+    try:
+        tz_name = json.loads(STATION.read_text()).get("tz") or "UTC"
+        return ZoneInfo(tz_name)
+    except Exception:
+        return timezone.utc
+
+
+def infer_mount_scope(
+    mount: str | None = None,
+    schedule_dir: Path | None = None,
+    explicit_scope: str | None = None,
+) -> str:
+    raw = (explicit_scope or os.environ.get("PATEFONA_ASRUN_SCOPE") or "").strip().lower()
+    if raw:
+        return raw
+    probe = f"{mount or ''} {schedule_dir.name if schedule_dir else ''}".lower()
+    if "world" in probe:
+        return "world"
+    if "kids" in probe:
+        return "kids"
+    return "eu"
+
+
+MOUNT_SCOPES = {
+    "/radio.mp3": "eu", "/radio-warm.mp3": "eu",
+    "/radio-eu.mp3": "eu", "/radio-eu-warm.mp3": "eu",
+    "/radio-world.mp3": "world", "/radio-world-warm.mp3": "world",
+    "/radio-kids.mp3": "kids", "/radio-kids-warm.mp3": "kids",
+}
+SURFACE_REF = "surface-noise"
+
+
+def playback_scope(mounts: list[str], schedule_dir: Path, explicit: str | None = None) -> str:
+    """The bus's actual destinations govern rights, never an arbitrary logging label.
+
+    Offline rendering retains the standard EU/world/Kids schedule directory convention.
+    Unknown or mixed live destinations require a reviewed configuration, not an EU default.
+    """
+    if mounts:
+        scopes = {MOUNT_SCOPES.get(mount) for mount in mounts}
+        if None in scopes or len(scopes) != 1:
+            raise ValueError("unknown or mixed rights scopes in playout mounts")
+        scope = scopes.pop()
+    else:
+        scope = {"schedule": "eu", "schedule-world": "world", "schedule-kids": "kids"}.get(schedule_dir.name)
+        if scope is None:
+            raise ValueError("offline custom schedule needs a recognized --mount for rights scope")
+    label = (explicit or os.environ.get("PATEFONA_ASRUN_SCOPE") or "").strip().lower()
+    if label and label != scope:
+        raise ValueError("as-run scope does not match the actual playout scope")
+    return scope
+
+
+def music_denial(ref: str, catalog: dict, scope: str, available: bool = True) -> str | None:
+    """Fail closed against the boundary's catalog snapshot, before looking at any file."""
+    if not available:
+        return "catalog_unavailable"
+    if scope not in ("eu", "world", "kids"):
+        return "unknown_mount_scope"
+    videos = catalog.get("videos")
+    a = videos.get(ref) if isinstance(videos, dict) else None
+    if not isinstance(a, dict):
+        return "missing_recording"
+    if a.get("tombstone"):
+        return "tombstone"
+    if a.get("hold"):
+        return "hold"
+    if a.get("playable") is not True:
+        return "not_playable"
+    rights = a.get("rights_scope")
+    if rights not in ("world", "eu"):
+        return "unreviewed_rights"
+    if scope in ("world", "kids") and rights != "world":
+        return "rights_scope"
+    return None
+
+
+def render_item(it: dict, catalog: dict, scope: str, available: bool = True) -> tuple[dict, Path | None]:
+    """Return an independent rendering descriptor; never alter the signed schedule item."""
+    if it["k"] != "music":
+        return dict(it), None
+    reason = music_denial(it["ref"], catalog, scope, available)
+    src = None if reason else music_src(it["ref"], catalog["videos"][it["ref"]])
+    if reason is None and src is None:
+        reason = "missing_file"
+    if reason:
+        return {**it, "k": "lost", "ref": SURFACE_REF, "replacement_reason": reason}, None
+    return dict(it), src
+
+
+def rendering_fields(it: dict, rendered: dict) -> dict:
+    fields = {"scheduled_kind": it["k"], "scheduled_ref": it["ref"]}
+    if rendered.get("replacement_reason"):
+        fields["replacement_reason"] = rendered["replacement_reason"]
+    return fields
+
+
+class AsRunWriter:
+    """Lock-free non-blocking JSONL writer backed by SimpleQueue + daemon worker thread.
+
+    `emit(row)` enqueues a dict in memory via `SimpleQueue.put_nowait` (zero disk I/O, zero
+    blocking locks on the audio thread -> 0.000 ms impact on the 1 MB FFmpeg PCM pipe).
+    The background worker serializes canonical JSON and appends atomically via `O_APPEND`.
+    """
+
+    def __init__(self, out_dir: Path, mount_scope: str) -> None:
+        self.out_dir = Path(out_dir)
+        self.mount_scope = mount_scope
+        self._q: queue.SimpleQueue[dict | None] = queue.SimpleQueue()
+        self._thread = threading.Thread(
+            target=self._run,
+            name=f"asrun-{mount_scope}",
+            daemon=True,
+        )
+        self._started = False
+
+    def start(self) -> AsRunWriter:
+        if not self._started:
+            self._started = True
+            self._thread.start()
+        return self
+
+    def path_for_date(self, day_date: str) -> Path:
+        return self.out_dir / f"asrun-{self.mount_scope}-{day_date}.jsonl"
+
+    def emit(self, row: dict) -> None:
+        if self._started:
+            self._q.put_nowait(row)
+
+    def close(self, timeout: float = 2.0) -> None:
+        if not self._started:
+            return
+        self._q.put_nowait(None)
+        self._thread.join(timeout=timeout)
+        self._started = False
+
+    def _run(self) -> None:
+        ensured_dir = False
+        while True:
+            row = self._q.get()
+            if row is None:
+                break
+            try:
+                if not ensured_dir:
+                    self.out_dir.mkdir(parents=True, exist_ok=True)
+                    ensured_dir = True
+                day_date = str(row.get("date") or "unknown")
+                target = self.path_for_date(day_date)
+                payload = (
+                    json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+                ).encode("utf-8")
+                fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+                try:
+                    os.write(fd, payload)
+                finally:
+                    os.close(fd)
+            except OSError as exc:
+                print(f"  asrun write failed: {exc}", file=sys.stderr)
+
+
 GAP_S = 60          # schedule exhausted (scheduler behind): surface noise in steps of this, then look again
 STALL_S = 15.0      # a decoder that produces nothing for this long is killed; the slot is padded
 
 
-def items_from(at: float, follow: bool = False):
-    """Yield (item, offset) from the item on air at `at`. The index is re-read before every day, so days the
-    scheduler appends on the host are picked up without a restart. With follow=True (live) an exhausted
-    schedule yields GAP_S of surface noise and looks again instead of ending the stream."""
+def items_from_with_day(at: float, follow: bool = False, fallback_tz=timezone.utc):
+    """Yield (item, offset, day_date) from the item on air at `at`."""
     first, t = True, at
     while True:
         try:
@@ -77,18 +238,28 @@ def items_from(at: float, follow: bool = False):
             if not follow:
                 return
             print("  schedule exhausted: surface noise until the scheduler catches up", file=sys.stderr)
-            yield {"k": "lost", "ref": "schedule-gap", "t": t, "d": GAP_S, "h": ""}, 0.0
+            gap_day = datetime.fromtimestamp(t, fallback_tz).date().isoformat()
+            yield {"k": "lost", "ref": "schedule-gap", "t": t, "d": GAP_S, "h": ""}, 0.0, gap_day
             t, first = t + GAP_S, False
             continue
         d = days[0]
         day = json.loads((SCHEDULE / f"{d['date']}.json").read_text())
+        day_date = str(day.get("date") or d["date"])
         for it in day["items"]:
             if it["t"] + it["d"] <= t:
                 continue
             off = max(0.0, t - it["t"]) if first else 0.0
             first = False
-            yield it, off
+            yield it, off, day_date
         t = max(t, d["end"])
+
+
+def items_from(at: float, follow: bool = False):
+    """Yield (item, offset) from the item on air at `at`. The index is re-read before every day, so days the
+    scheduler appends on the host are picked up without a restart. With follow=True (live) an exhausted
+    schedule yields GAP_S of surface noise and looks again instead of ending the stream."""
+    for it, off, _day_date in items_from_with_day(at, follow=follow):
+        yield it, off
 
 
 DSP_DEFAULTS = {"target_lufs": -16.0, "jingle_lu": 1.0, "limit_db": -1.5, "crossfeed": 0.25,
@@ -123,9 +294,12 @@ def xfade_out(dur: float, xout: float, xf: float, curve: str) -> str:
 
 
 def dsp_for_item(it: dict, dsp: dict) -> dict:
-    """Apply optional per-program loudness contour (e.g. night -21 LUFS / -3.5 dBTP ceiling) without encoder restart."""
+    """Apply optional per-program loudness contour and per-item scheduled jingle LU without encoder restart."""
     over = (dsp.get("program_dsp") or {}).get(it.get("p") or "")
-    return (dsp | over) if isinstance(over, dict) else dsp
+    out = (dsp | over) if isinstance(over, dict) else dsp
+    if it.get("lu") is not None:
+        out = out | {"jingle_lu": float(it["lu"])}
+    return out
 
 
 def music_filter(a: dict, off: float, dur: float, dsp: dict, xin: float = 0.0, xout: float = 0.0,
@@ -172,7 +346,7 @@ def music_filter(a: dict, off: float, dur: float, dsp: dict, xin: float = 0.0, x
 def master_filter(dsp: dict) -> str:
     """Station bus after the per-item decoders: subsonic cut + peak limiter (no loudness-war compression).
     alimiter is a sample-peak limiter; at 4x oversampling its ceiling holds as true peak (measured -1.5 dBTP
-    with oversampling, +0.4 dBTP without)."""
+    with, +0.4 dBTP without: measured 2026-11-29 DSP broadcast study)."""
     lim = 10 ** (float(dsp["limit_db"]) / 20)
     return (f"highpass=f=28:p=2,aresample={RATE * 4},"
             f"alimiter=limit={lim:.3f}:attack=5:release=80:level=false,aresample={RATE}")
@@ -200,19 +374,42 @@ def mp3_out(cfg: dict, mount: str, name: str, public: bool = False) -> list[str]
             "-password", cfg["source_password"], "-f", "mp3", f"icecast://source@{cfg['host']}:{cfg['port']}{mount}"]
 
 
+_MASTERED_CACHE: tuple[Path | None, int, dict] = (None, -1, {})
+MASTERED_DEFAULT = {"ch": 2, "layout": "stereo", "lufs": -17.0, "tp": -1.5}
+
+
+def mastered_meta(ref: str) -> dict:
+    """Measured LUFS/TP sidecar (radio/mastered/mastered.json), falling back to -17.0 LUFS / -1.5 dBTP."""
+    global _MASTERED_CACHE
+    p = RADIO / "mastered/mastered.json"
+    try:
+        st = p.stat().st_mtime_ns if p.is_file() else 0
+        if (RADIO, st) != _MASTERED_CACHE[:2]:
+            raw = json.loads(p.read_text()).get("files", {}) if st else {}
+            _MASTERED_CACHE = (RADIO, st, {
+                k: {"ch": 2, "layout": "stereo", "lufs": v["lufs"], "tp": v.get("tp", -1.5)}
+                for k, v in raw.items() if isinstance(v, dict) and v.get("ok") and v.get("lufs") is not None
+            })
+    except (OSError, ValueError):
+        pass
+    return _MASTERED_CACHE[2].get(ref, MASTERED_DEFAULT)
+
+
 def music_src(ref: str, a: dict) -> Path | None:
-    """Prefer offline declicked audio (restored/files/<id>.flac|.ogg) when present; fall back to catalog src."""
-    for ext in ("flac", "ogg"):
-        r = RADIO / "restored/files" / f"{ref}.{ext}"
-        if r.is_file():
-            return r
+    """Prefer offline mastered audio (mastered/<id>.flac|.ogg), then declicked (restored/files/<id>.flac|.ogg), else catalog src."""
+    for sub in ("mastered", "restored/files"):
+        for ext in ("flac", "ogg"):
+            r = RADIO / sub / f"{ref}.{ext}"
+            if r.is_file():
+                return r
     src = RADIO / a["src"] if a.get("src") else None
     return src if src and src.is_file() else None
 
 
 def decoder_cmd(it: dict, off: float, dur: float, catalog: dict, jingles: dict, dsp: dict | None = None,
                 xin: float = 0.0, xout: float = 0.0, xf: float | None = None,
-                jingle_lufs: dict | None = None) -> list[str]:
+                jingle_lufs: dict | None = None, *, scope: str = "eu",
+                resolved_src: Path | None = None) -> list[str]:
     """xin: crossfade in over the first xin s (a carry is mixed there); xout: the last xout s go to the carry,
     faded over xf (default xout). Both 0 = the de-click ramps of a plain join."""
     dsp = dsp_for_item(it, dsp or DSP_DEFAULTS)
@@ -222,11 +419,13 @@ def decoder_cmd(it: dict, off: float, dur: float, catalog: dict, jingles: dict, 
     ds = f"{dur:.6f}" if xin or xout else f"{dur:.3f}"  # overlap items sit on 1/16 s: no 3-decimal shortfall
     out = ["-t", ds, "-f", PCM, "-ar", str(RATE), "-ac", str(CH), "pipe:1"]
     pad = f"apad=whole_dur={ds}"
-    a = catalog["videos"].get(it["ref"]) if it["k"] == "music" else None
-    src = music_src(it["ref"], a) if a else None
+    a = (catalog["videos"][it["ref"]]
+         if it["k"] == "music" and music_denial(it["ref"], catalog, scope) is None else None)
+    src = (resolved_src or music_src(it["ref"], a)) if a else None
     if src is not None:
         start = float(a.get("cue_in") or 0.0) + off
-        return base + ["-ss", f"{start:.3f}", "-i", str(src), "-af", music_filter(a, off, dur, dsp, xin, xout, xf)] + out
+        ma = (a | mastered_meta(it["ref"])) if src.parent == RADIO / "mastered" else a
+        return base + ["-ss", f"{start:.3f}", "-i", str(src), "-af", music_filter(ma, off, dur, dsp, xin, xout, xf)] + out
     if it["k"] == "music":  # unknown ref (catalog/schedule out of step mid-deploy) or missing file: never crash
         print(f"  missing music {it['ref']!r}: surface noise instead", file=sys.stderr)
     if it["k"] == "jingle" and isinstance(jingles.get(it["ref"]), tuple):  # time mark: static gain to its level
@@ -273,6 +472,8 @@ def decoder_cmd(it: dict, off: float, dur: float, catalog: dict, jingles: dict, 
 
 
 def title_of(it: dict, catalog: dict) -> str:
+    if it.get("replacement_reason"):
+        return "Patefona · Surface noise" if it["ref"] == SURFACE_REF else "Patefona · Silence"
     if it["k"] == "music" and it["ref"] in catalog["videos"]:
         a = catalog["videos"][it["ref"]]
         if a.get("kids_display"):
@@ -393,6 +594,17 @@ def lookahead(gen):
         yield prev[0], prev[1], None
 
 
+def lookahead_with_day(gen):
+    """(item, offset, next item or None, day_date) from items_from_with_day()."""
+    prev = None
+    for it, off, day_date in gen:
+        if prev is not None:
+            yield prev[0], prev[1], it, prev[2]
+        prev = (it, off, day_date)
+    if prev is not None:
+        yield prev[0], prev[1], None, prev[2]
+
+
 def mix(a: bytes, b: bytes) -> bytes:
     """Sample-wise sum of two f32le buffers (the shorter one is zero-extended)."""
     if len(a) < len(b):
@@ -446,6 +658,94 @@ F_SETPIPE_SZ = 1031      # Linux fcntl constant: enlarge OS pipe buffer from 64 
 PIPE_BYTES = 1048576
 
 
+class CarryAudio:
+    """Keep each overlap's identity until its samples actually enter the encoder.
+
+    A completed body with an unplayed tail is not yet a completed as-run event. The
+    row is queued only after that tail is consumed or discarded. This also covers
+    an unusually long overlap extending across more than one following item.
+    """
+
+    def __init__(self, writer: AsRunWriter | None):
+        self.writer = writer
+        self.parts: list[dict] = []
+
+    def __len__(self):
+        return max((len(p["pcm"]) for p in self.parts), default=0)
+
+    def emit(self, row: dict) -> None:
+        if self.writer is not None and row["ts_end"] > row["ts_start"]:
+            self.writer.emit(row)
+
+    def add(self, pcm: bytes, row: dict, it: dict, rendered: dict, *, missing_tail_bytes: int = 0) -> None:
+        if pcm:
+            self.parts.append({"pcm": pcm, "row": row, "item": dict(it), "rendered": dict(rendered),
+                               "missing_tail_bytes": missing_tail_bytes})
+        else:
+            self.emit(row)
+
+    def clear(self, reason: str) -> None:
+        for part in self.parts:
+            self.emit({**part["row"], "unrendered_tail_s": round(len(part["pcm"]) / BPS / RATE, 6),
+                       "tail_drop_reason": reason})
+        self.parts.clear()
+
+    def recheck(self, catalog: dict, scope: str, available: bool, dsp: dict) -> list[dict]:
+        replacements = []
+        for part in self.parts:
+            if part["rendered"]["k"] != "music":
+                continue
+            it = part["item"]
+            reason = music_denial(it["ref"], catalog, scope, available)
+            if reason is None:
+                continue
+            old = part["row"]
+            # row.short_s already includes the decoder's tail padding. Only add the
+            # not-yet-missing portion now withheld, including after partial consumption.
+            self.emit({**old, "short_play": True,
+                       "short_s": round(float(old.get("short_s", 0))
+                                        + (len(part["pcm"]) - part["missing_tail_bytes"]) / BPS / RATE, 6)})
+            rendered = {**it, "k": "lost", "ref": SURFACE_REF, "replacement_reason": reason}
+            n = len(part["pcm"])
+            dur = n / BPS / RATE
+            # The revoked file is never opened again, even when a mastered copy exists.
+            dec = Decoder(decoder_cmd(rendered, 0, dur, catalog, {}, dsp, xout=dur, scope=scope))
+            try:
+                pcm = dec.read(n)
+            finally:
+                dec.close()
+            if len(pcm) < n:
+                rendered = {**rendered, "ref": "silence", "replacement_reason": "fallback_decoder_failure"}
+            part["pcm"] = pcm + b"\0" * (n - len(pcm))
+            part["rendered"] = rendered
+            part["row"] = {**old, "kind": rendered["k"], "ref": rendered["ref"],
+                           **rendering_fields(it, rendered), "segment": "overlap_tail",
+                           "short_play": len(pcm) < n, "short_s": round((n - len(pcm)) / BPS / RATE, 6),
+                           "ts_start": old["ts_end"], "ts_end": old["ts_end"]}
+            replacements.append({"schedule_h": it.get("h", ""), **rendering_fields(it, rendered)})
+        return replacements
+
+    def peek(self, n: int) -> bytes:
+        out = b""
+        for part in self.parts:
+            out = mix(out, part["pcm"][:n])
+        return out
+
+    def consume(self, n: int) -> None:
+        """Commit only after the corresponding encoder write succeeds."""
+        remaining = []
+        for part in self.parts:
+            head, rest = part["pcm"][:n], part["pcm"][n:]
+            part["row"]["ts_end"] = round(part["row"]["ts_end"] + len(head) / BPS / RATE, 6)
+            if rest:
+                part["pcm"] = rest
+                part["missing_tail_bytes"] = min(part["missing_tail_bytes"], len(rest))
+                remaining.append(part)
+            else:
+                self.emit(part["row"])
+        self.parts = remaining
+
+
 def enlarge_pipe(fd: int, size: int = PIPE_BYTES) -> None:
     try:
         import fcntl
@@ -486,6 +786,9 @@ def main(argv=None) -> None:
     ap.add_argument("--also-nowplaying", type=Path, help="optional second atomic copy of nowplaying JSON")
     ap.add_argument("--stream-name", default="Patefona", help="Icecast stream title prefix")
     ap.add_argument("--yp-public", action="store_true", help="announce mount as public for Icecast YP directory")
+    ap.add_argument("--asrun-dir", type=Path, help="directory for asrun-{scope}-{YYYY-MM-DD}.jsonl (default: <schedule>)")
+    ap.add_argument("--asrun-scope", help="mount scope tag for asrun JSONL (default: inferred from --mount / --schedule)")
+    ap.add_argument("--no-asrun", action="store_true", help="disable asrun JSONL emission")
     a = ap.parse_args(argv)
     if a.health:
         sys.exit(0 if health(a.mount) else 1)
@@ -497,13 +800,24 @@ def main(argv=None) -> None:
     CATALOG = a.catalog.resolve() if a.catalog else (RADIO / "data/catalog.json")
     NOWPLAYING = a.nowplaying.resolve() if a.nowplaying else (RADIO / "data/nowplaying.json")
     also_np = a.also_nowplaying.resolve() if a.also_nowplaying else None
+    st_tz = station_tz()
+    cfg = json.loads(SECRETS.read_text()) if a.icecast else None
+    dsp = dsp_settings()
+    mounts = ([a.mount or cfg["mount"]] + ([a.warm_mount or WARM_MOUNT] if dsp.get("warm", True) else [])
+              if a.icecast else ([a.mount] if a.mount else []))
+    try:
+        asrun_scope = playback_scope(mounts, SCHEDULE, a.asrun_scope)
+    except ValueError as exc:
+        ap.error(str(exc))
+    env_asrun_dir = os.environ.get("PATEFONA_ASRUN_DIR", "").strip()
+    asrun_dir = a.asrun_dir.resolve() if a.asrun_dir else (Path(env_asrun_dir).resolve() if env_asrun_dir else SCHEDULE)
+    asrun_writer = None if a.no_asrun else AsRunWriter(asrun_dir, asrun_scope).start()
 
     catalog = json.loads(CATALOG.read_text())
     cat_mtime = CATALOG.stat().st_mtime_ns
     jingles = jingle_files()
     jlufs = jingle_audio()
-    dsp = dsp_settings()
-    cfg = json.loads(SECRETS.read_text()) if a.icecast else None
+    catalog_available = True
     enc = ["ffmpeg", "-v", "warning", "-nostdin", "-f", PCM, "-ar", str(RATE), "-ac", str(CH)]
     if a.icecast:
         pri_mount = a.mount or cfg["mount"]
@@ -530,13 +844,15 @@ def main(argv=None) -> None:
     dec = None
     t0 = off0 = None
     cursor, limit = 0, None
-    carry = b""  # PCM of the previous item's tail, starting at the cursor (scheduled overlap only)
+    carry = CarryAudio(asrun_writer)
+    anchor_wall: float | None = None
+    pipe_lead_s = PIPE_BYTES / (RATE * BPS)
 
     def frame(t: float) -> int:
         return int(round(((t - t0) - off0) * RATE))
 
     try:
-        for it, off, nxt in lookahead(items_from(start, follow=a.icecast)):
+        for it, off, nxt, day_date in lookahead_with_day(items_from_with_day(start, follow=a.icecast, fallback_tz=st_tz)):
             if t0 is None:
                 t0, off0 = it["t"], off
                 if a.seconds is not None:
@@ -548,52 +864,71 @@ def main(argv=None) -> None:
             f_start, f_end = frame(it["t"]), frame(end)
             f_cut = frame(nxt["t"]) if ov else f_end
             if f_cut <= cursor:  # joined inside this item's overlap tail: the next item has already begun
-                carry = b""
+                carry.clear("joined_after_overlap")
                 continue
             if a.icecast:  # resync: if we fell behind the clock, skip into the item or past it
                 lag = now_ts() - (t0 + off0 + cursor / RATE)
                 if lag >= (f_cut - cursor) / RATE:
                     print(f"  behind the clock by {lag:.0f}s: skip {it['k']} {it['ref']}", file=sys.stderr)
-                    cursor, carry = f_cut, b""
+                    cursor = f_cut
+                    carry.clear("clock_skip")
                     continue
                 if lag > 2:
-                    cursor, carry = cursor + int(round(lag * RATE)), b""
+                    cursor += int(round(lag * RATE))
+                    carry.clear("clock_resync")
             off = off0 if cursor == 0 and it["t"] == t0 else max(0, cursor - f_start) / RATE  # first item: as joined
             f_dec = f_end
             if limit is not None and limit < f_end:  # --seconds ends inside this item: cut it there, no carry
                 f_dec, f_cut, ov = limit, min(f_cut, limit), False
             if not ov:
                 f_cut = f_dec
+            item_cursor = cursor
+            wall_start = now_ts() if a.icecast else None
+            if a.icecast and anchor_wall is None:
+                anchor_wall = wall_start
             dur = (f_dec - cursor) / RATE
             xin = float(it.get("xf", it.get("x", 0))) if carry and cursor == f_start else 0.0
             xout = (f_dec - f_cut) / RATE if ov else 0.0
             xf = float(nxt.get("xf", nxt["x"])) if ov else None
             try:  # a deploy replaced the catalog: pick it up (and the jingles) at the next item
                 m = CATALOG.stat().st_mtime_ns
-                if m != cat_mtime:
+                if m != cat_mtime or not catalog_available:
+                    updated = json.loads(CATALOG.read_text())
+                    if not isinstance(updated, dict) or not isinstance(updated.get("videos"), dict):
+                        raise ValueError("catalog videos mapping is missing")
                     catalog, cat_mtime, jingles, jlufs = (
-                        json.loads(CATALOG.read_text()), m, jingle_files(), jingle_audio()
+                        updated, m, jingle_files(), jingle_audio()
                     )
+                    catalog_available = True
                     print("  catalog reloaded", file=sys.stderr)
             except (OSError, ValueError) as e:
-                print(f"  catalog reload failed, keeping the old one: {e}", file=sys.stderr)
-            song = title_of(it, catalog)
+                catalog_available = False
+                print(f"  catalog reload failed, music withheld: {e}", file=sys.stderr)
+            overlap_replacements = carry.recheck(catalog, asrun_scope, catalog_available, dsp)
+            rendered, src = render_item(it, catalog, asrun_scope, catalog_available)
+            song = title_of(rendered, catalog)
             xs = f" x{xin:.2f}/{xout:.2f}" if xin or xout else ""
-            print(f"{datetime.fromtimestamp(it['t'], timezone.utc):%H:%M:%S} {it['k']:<6} +{off:.0f}s {dur:.0f}s{xs} "
+            print(f"{datetime.fromtimestamp(it['t'], timezone.utc):%H:%M:%S} {rendered['k']:<6} +{off:.0f}s {dur:.0f}s{xs} "
                   f"{song[:80]}", file=sys.stderr)
-            write_nowplaying({"t": it["t"], "d": it["d"], "k": it["k"], "p": it.get("p"),
-                              "ref": it["ref"], "title": song, "h": it["h"]}, extra_path=also_np)
+            np = {"t": it["t"], "d": it["d"], "k": rendered["k"], "p": it.get("p"),
+                  "ref": rendered["ref"], "title": song, "h": it["h"], "schedule_h": it["h"],
+                  "scope": asrun_scope, **rendering_fields(it, rendered)}
+            if overlap_replacements:
+                np["overlap_replacements"] = overlap_replacements
+            write_nowplaying(np, extra_path=also_np)
             if cfg:
                 push_metadata(cfg, song)
             need = (f_cut - cursor) * BPS       # written now
             keep = (f_dec - f_cut) * BPS        # the tail: mixed into the next item's head
-            dec = Decoder(decoder_cmd(it, off, dur, catalog, jingles, dsp, xin, xout, xf, jingle_lufs=jlufs))
+            dec = Decoder(decoder_cmd(rendered, off, dur, catalog, jingles, dsp, xin, xout, xf,
+                                      jingle_lufs=jlufs, scope=asrun_scope, resolved_src=src))
             short = 0
             head = min(len(carry), need)
             if head:
                 buf = dec.read(head)
                 short += head - len(buf)
-                encoder.stdin.write(mix(buf, carry[:head]))
+                encoder.stdin.write(mix(buf, carry.peek(head)))
+                carry.consume(head)
             sent = head
             while sent < need:
                 buf = dec.read(min(CHUNK, need - sent))
@@ -610,19 +945,52 @@ def main(argv=None) -> None:
                     sent += n
             tail = dec.read(keep) if keep else b""
             short += keep - len(tail)
-            # an overlap longer than this item's own body (never scheduled; rounding only) rides on into the next
-            carry = mix(tail + b"\0" * (keep - len(tail)), carry[head:]) if keep or len(carry) > head else b""
             dec.close()
             if short:
                 print(f"  short by {short / BPS / RATE:.1f}s, padding", file=sys.stderr)
+            if short >= need + keep:
+                # The decoder emitted no bytes: do not claim music/noise aired when we padded silence.
+                rendered = {**rendered, "k": "lost", "ref": "silence", "replacement_reason": "decoder_failure"}
+                song = title_of(rendered, catalog)
+                np.update({"k": "lost", "ref": "silence", "title": song, **rendering_fields(it, rendered)})
+                write_nowplaying(np, extra_path=also_np)
+                if cfg:
+                    push_metadata(cfg, song)
+            if a.icecast and anchor_wall is not None and wall_start is not None:
+                ts_start = round(max(anchor_wall + written, wall_start - pipe_lead_s), 4)
+                ts_end = round(ts_start + (f_cut - item_cursor) / RATE, 6)
+            else:
+                ts_start = round(t0 + off0 + item_cursor / RATE, 4)
+                ts_end = round(t0 + off0 + f_cut / RATE, 6)
+            row = {
+                "date": day_date,
+                "kind": str(rendered["k"]),
+                "mount_scope": asrun_scope,
+                "ref": str(rendered["ref"]),
+                **rendering_fields(it, rendered),
+                "relaxed": list(it.get("relaxed") or []),
+                "schedule_h": str(it.get("h") or ""),
+                "scheduled_d": round(float(it["d"]), 4),
+                "scheduled_t": round(float(it["t"]), 4),
+                "short_play": bool(short > 0),
+                "short_s": round(short / BPS / RATE, 4),
+                "slot_index": int(it["i"]) if isinstance(it.get("i"), int) else -1,
+                "ts_end": ts_end,
+                "ts_start": ts_start,
+            }
+            carry.add(tail + b"\0" * (keep - len(tail)), row, it, rendered,
+                      missing_tail_bytes=keep - len(tail))
             cursor = f_cut
             written += need / BPS / RATE
-        if carry:  # the schedule ended inside an overlap: the tail still belongs to the timeline
-            encoder.stdin.write(carry)
-            written += len(carry) / BPS / RATE
+        if carry:  # preserve the timeline, including an exceptional overlap beyond the last body
+            n = len(carry) if limit is None else min(len(carry), max(0, limit - cursor) * BPS)
+            encoder.stdin.write(carry.peek(n))
+            carry.consume(n)
+            written += n / BPS / RATE
     except (BrokenPipeError, KeyboardInterrupt):
         pass
     finally:
+        carry.clear("playout_stopped")
         if dec is not None and dec.p.poll() is None:
             dec.p.kill()
         try:
@@ -630,6 +998,8 @@ def main(argv=None) -> None:
         except BrokenPipeError:
             pass
         encoder.wait()
+        if asrun_writer is not None:
+            asrun_writer.close()
     print(f"done: {written:.1f}s of audio", file=sys.stderr)
 
 

@@ -15,8 +15,11 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 
 if __package__:
     from . import compile_radio_literary as compiler
+    from . import mit_archive_witness, mit_handel_case
 else:
     import compile_radio_literary as compiler
+    import mit_archive_witness
+    import mit_handel_case
 
 
 def unique(pairs: list[tuple]) -> dict:
@@ -453,22 +456,35 @@ def archival_recording(ref: str, video: dict, work: dict, approval: dict, root: 
 def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
           archive_evidence: Path | None = None, licence_evidence: Path | None = None) -> dict:
     version = manifest.get("schema_version")
-    if (type(version) is not int or version not in (1, 2, 3, 4, 5, 6, CARNIVAL_SCHEMA_VERSION)
+    if (type(version) is not int or version not in (1, 2, 3, 4, 5, 6, CARNIVAL_SCHEMA_VERSION, mit_handel_case.SCHEMA_VERSION)
             or manifest.get("mode") != "reviewed_subset"):
-        raise ValueError("expected reviewed_subset manifest v1 through v6 or the explicit Carnival v8 case")
+        raise ValueError("expected reviewed_subset manifest v1 through v6, Carnival v8 or MIT Handel v9")
     allowed = manifest["recordings"]
     if not isinstance(allowed, dict) or not allowed:
         raise ValueError("empty or invalid release allowlist")
     excerpt_refs = {ref for ref, approval in allowed.items() if isinstance(approval, dict)
                     and ("pandora_oal_excerpt" in approval or "underlying_work_expiry_sha256" in approval)}
     excerpt_case = None
-    if version == CARNIVAL_SCHEMA_VERSION:
+    if version == CARNIVAL_SCHEMA_VERSION or (version == mit_handel_case.SCHEMA_VERSION and excerpt_refs):
         if not excerpt_refs:
             raise ValueError("Carnival excerpt profile requires an approved excerpt")
         excerpt_case = carnival_review(manifest, licence_evidence)
     elif excerpt_refs or any(key in manifest for key in ("pandora_oal_excerpt_profile", "pandora_oal_excerpt_review_sha256",
                                                           "underlying_work_expiry_sha256")):
         raise ValueError("the Pandora OAL excerpt requires the explicit Carnival v8 case")
+    mit_refs = {ref for ref, approval in allowed.items() if isinstance(approval, dict)
+                and isinstance(approval.get("original_grant"), dict)
+                and approval["original_grant"].get("witness_kind") == mit_archive_witness.KIND}
+    mit_case = None
+    if version == mit_handel_case.SCHEMA_VERSION:
+        if not mit_refs:
+            raise ValueError("MIT Handel v9 requires an explicit archive grant witness")
+        mit_case = mit_handel_case.reviewed_case(manifest, licence_evidence, pinned, licence_evidence_path)
+        if not mit_refs <= mit_case[0]["recordings"].keys():
+            raise ValueError("MIT Handel release contains an unapproved archive-grant recording")
+        mit_handel_case.require_schedule(manifest, mit_refs, licence_evidence, pinned, licence_evidence_path)
+    elif mit_refs or any(key in manifest for key in ("mit_freemusic_handel_profile", "mit_freemusic_handel_review_sha256")):
+        raise ValueError("MIT Handel archive witnesses require explicit v9 approval")
     catalog = pinned(catalog_path, manifest["catalog_sha256"])
     batches = load_batches(manifest, batch_path)
     index = compiler.compile_subsets(catalog, batches, set(allowed))
@@ -508,10 +524,16 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
             continue
         if licence not in eligible_licences or video.get("rights_scope") != "world":
             raise ValueError(f"missing or mismatched recording rights: {ref}")
-        oal_copy = None
-        if licence == OAL_1:
-            oal_copy = pandora_oal(ref, video, work, approval, licence_evidence,
-                                   excerpt_case=excerpt_case if ref in excerpt_refs else None)
+        verified_copy = None
+        if ref in mit_refs:
+            if licence != mit_archive_witness.LICENCE:
+                raise ValueError(f"MIT Handel requires the exact original CC BY-SA 2.0 grant: {ref}")
+            attributed_original(ref, video, work, approval, version)
+            verified_copy = mit_handel_case.check_recording(ref, video, work, approval, licence_evidence, mit_case,
+                                                            compiler.literary.canonical)
+        elif licence == OAL_1:
+            verified_copy = pandora_oal(ref, video, work, approval, licence_evidence,
+                                        excerpt_case=excerpt_case if ref in excerpt_refs else None)
         elif version >= 5 and licence != "CC0":
             if licence == BY_SA_4 and "original_grant" not in approval and inherited.get(ref) == approval:
                 attributed_original(ref, video, work, approval, inherited_version)
@@ -526,9 +548,11 @@ def build(manifest: dict, catalog_path: Path, batch_path: Path, radio: Path, *,
                 or (version >= 5 and selected.resolve() != root / video["src"])):
             raise ValueError(f"expected reviewed original audio: {ref}")
         require_audio_digest(ref, selected, approval.get("audio_sha256"))
-        if oal_copy is not None:
+        if verified_copy is not None:
             with selected.open("rb") as stream:
-                if selected.stat().st_size != oal_copy["bytes"] or hashlib.file_digest(stream, "sha1").hexdigest() != oal_copy["sha1"]:
+                if selected.stat().st_size != verified_copy["bytes"] or hashlib.file_digest(stream, "sha1").hexdigest() != verified_copy["sha1"]:
+                    if ref in mit_refs:
+                        raise ValueError(f"MIT Handel selected audio differs from the reviewed Vorbis copy: {ref}")
                     raise ValueError(f"Pandora {'excerpt' if ref in excerpt_refs else 'publisher'} binary does not match the selected audio: {ref}")
     return index
 

@@ -929,10 +929,12 @@ def build_day(inp: Inputs, d: date, st: dict, prev_head: str, t: int) -> dict:
             raise SystemExit(f"unknown clock slot {kind!r}")
         st["n"] += 1
         oal = item["k"] == "music" and vmeta.get("licence") == "EFF Open Audio License 1.0.1"
+        standalone_cc_sa = (item["k"] == "music" and vmeta.get("licence") == "CC BY-SA 2.0"
+                            and isinstance(vmeta.get("cc_sa_notice"), dict))
         if xf is not None:  # the clock carries the overlap: this item starts x before the previous one ends
             prev = st.get("tail")
-            if oal or (prev and prev.get("oal")):
-                prev = None  # both sides of an OAL track are standalone performances
+            if oal or standalone_cc_sa or (prev and (prev.get("oal") or prev.get("standalone_cc_sa"))):
+                prev = None
             is_day = is_daytime(inp, t)
             if kind == "time_tick" and prev and xf.get("music_tick"):
                 # overlap into the clock tick while keeping item["t"] + item["d"] == mprev + period exact
@@ -956,6 +958,8 @@ def build_day(inp: Inputs, d: date, st: dict, prev_head: str, t: int) -> dict:
             tail = {"k": item["k"], "d": item["d"], "pad": pad}
             if oal:
                 tail["oal"] = True
+            if standalone_cc_sa:
+                tail["standalone_cc_sa"] = True
             if xf.get("outro") and item["k"] == "music":
                 if vmeta.get("outro_type"):
                     tail["outro_type"] = vmeta["outro_type"]

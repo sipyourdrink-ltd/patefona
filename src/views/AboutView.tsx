@@ -26,6 +26,10 @@ interface Credit {
   matrix?: string; catalog_no?: string; label?: string;
   display_title?: { ru?: string; en?: string };
   oal_notice?: { original: string; credit: string; renditions: string };
+  cc_sa_notice?: {
+    original: string; credit: string; renditions: string; track: number;
+    original_tags: Record<string, string>; historic_licence_comment: string;
+  };
 }
 function reviewedWork(index: LiteraryIndex | undefined, credit: Credit) {
   const expected = index?.credits[credit.id];
@@ -129,12 +133,28 @@ function CreditsList({ prefs }: { prefs: Prefs }) {
           const book = relation ? relation[prefs.lang === "ru" ? "book_title_ru" : "book_title_en"] : "";
           const licence = safeUrl(credit.licence_url); const source = safeUrl(credit.page);
           const originalAudio = safeUrl(credit.oal_notice?.original);
+          const ccNotice = credit.licence === "CC BY-SA 2.0" ? credit.cc_sa_notice : undefined;
+          const ccOriginal = safeUrl(ccNotice?.original);
           return <li className="credit" key={`${credit.id}-${index}`}><div><p className="credit__what">{decode(credit.display_title?.[prefs.lang === "ru" ? "ru" : "en"] || credit.music || credit.file)}{relation ? <span className="muted" lang={literaryLanguage(prefs.lang)}> · {relationLabel(relation.kind, prefs.lang)}</span> : null}</p><p className="credit__where">{[book, credit.work_year].filter(Boolean).join(" · ")}</p></div>
             <dl className="facts"><div><dt>{t.artistL}</dt><dd>{decode(credit.artist?.split("\n")[0]) || "—"}</dd></div><div><dt>{t.licence}</dt><dd>{licence ? <a href={licence} rel="noopener noreferrer">{credit.licence}</a> : credit.licence || "—"}</dd></div><div><dt>{t.source}</dt><dd>{source ? <a href={source} rel="noopener noreferrer">{t.source}</a> : "—"}</dd></div>{credit.file && <div><dt>{t.fileL}</dt><dd className="mono">{credit.file}</dd></div>}</dl>
             {credit.oal_notice && <div className="credit__literary">
               <span>{credit.oal_notice.credit}</span>
               <span>{prefs.lang === "ru" ? "Patefona распространяет отдельные записи из обычного и лампового эфира по этой же лицензии." : credit.oal_notice.renditions}</span>
               {originalAudio && <a href={originalAudio} rel="noopener noreferrer">{prefs.lang === "ru" ? "Оригинальная запись (Ogg)" : "Original recording (Ogg)"}</a>}
+            </div>}
+            {ccNotice && <div className="credit__literary">
+              <span>{ccNotice.credit}</span>
+              <span>{ccNotice.renditions}</span>
+              {ccOriginal && <a href={ccOriginal} rel="noopener noreferrer">{prefs.lang === "ru" ? "Запись MIT (MP3)" : "MIT recording (MP3)"}</a>}
+              <details><summary>{prefs.lang === "ru" ? "Исходные теги Ogg" : "Original Ogg tags"}</summary>
+                <dl className="facts">
+                  <div><dt>{prefs.lang === "ru" ? "Дорожка" : "Track"}</dt><dd>{ccNotice.track}</dd></div>
+                  {Object.entries(ccNotice.original_tags).map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
+                </dl>
+                {ccNotice.historic_licence_comment && <p>{prefs.lang === "ru"
+                  ? "Историческая помета сохранена. Архивная лицензия издателя и лицензия выпуска Patefona указаны выше."
+                  : "The historical tag is preserved. The publisher’s archived grant and the Patefona rendition licence are shown above."}</p>}
+              </details>
             </div>}
             {literary && relation && <RadioLiteraryCredit id={credit.id} index={literary} prefs={prefs} />}
             {reading && <div className="credit__literary radio-reading" lang={literaryLanguage(prefs.lang)}>

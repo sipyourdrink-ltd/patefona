@@ -11413,6 +11413,632 @@
           "url": "https://s9.imslp.org/files/imglnks/usimg/c/c8/IMSLP700673-PMLP82084-Bach_Brandenburg_Concerto_No.6%2C_BWV_1051_%28Critical_Edition%29_-_Conductor_Score.pdf#page=18"
         }
       ]
+    },
+    {
+      "id": "c2ca2e1eafa",
+      "mode": "metadata",
+      "reason": "Document the original MIT grant, reviewed movement, concert date and performer and converter credits.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20050204084600id_/http://hebb.mit.edu/FreeMusic/",
+          "claim": "The MIT publisher states the exact Attribution-ShareAlike 2.0 Generic licence and attribution conditions."
+        },
+        {
+          "url": "https://web.archive.org/web/20050206203951id_/http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "claim": "The archive grants the same licence and lists this exact source MP3 as Handel - Messiah - 05 Thus saith the Lord.mp3."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/",
+          "claim": "The original institution names the exact Thus saith the Lord track and offers the full matching audio, and lists the named concert soloists."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-05%20Thus%20saith%20the%20Lord.mp3",
+          "claim": "The official performance matches the selected Vorbis recording across the complete continuous decoded waveform."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_05_thus_saith_the_lord.ogg",
+          "claim": "The original file upload points to the MIT source folder, credits the format conversion, and is byte-identical to Patefona’s selected original."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/0/0b/IMSLP17693-Handel_Messiah.pdf#page=37",
+          "claim": "Original English accompanied bass recitative. The selected opening sustains D and A around 0.4–1.6 seconds before the same turbulent string declamation and bass entry. Compare the lower system on the cited score page."
+        },
+        {
+          "url": "https://www.barenreiter.co.uk/prefaces/BA04012_02_Messias-Part%20indd.pdf#page=3",
+          "claim": "The score catalogue identifies this Part I movement, performing forces and Handel-period alternate forms."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "claim": "The original publisher’s recording licence, linked in its HTTPS form."
+        },
+        {
+          "url": "https://foundling.soutron.net/Portal/Default/en-GB/RecordView/Index/2109",
+          "claim": "The catalogue identifies the original 1742 imprint and Charles Jennens’s compilation of Scripture."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "page": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_05_thus_saith_the_lord.ogg",
+          "src": "library/c2ca2e1eafa.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Composer Georg Friedrich Händel\nOrchestra: MIT Concert Choir, W. Cutter",
+          "cc_sa_notice": null,
+          "credit": "http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "music": null,
+          "title": "Handel - messiah - 05 thus saith the lord.ogg",
+          "writers": null,
+          "max_writer_died": 1759,
+          "work_year": 1741,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Composer Georg Friedrich Händel"
+        },
+        "after": {
+          "artist": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor)",
+          "cc_sa_notice": {
+            "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+            "historic_licence_comment": "(O) EFF Open Audio License  ",
+            "original": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-05%20Thus%20saith%20the%20Lord.mp3",
+            "original_tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "05 Thus saith the Lord"
+            },
+            "renditions": "Patefona offers its individual standard and warm radio renditions under CC BY-SA 2.0.",
+            "track": 5
+          },
+          "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "music": "George Frideric Handel — Messiah, HWV 56 — Thus saith the Lord",
+          "title": "George Frideric Handel — Messiah, HWV 56 — Thus saith the Lord.ogg",
+          "writers": "George Frideric Handel; English Bible text compiled by Charles Jennens",
+          "max_writer_died": 1773,
+          "work_year": 2001,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: MIT Concert Choir and concert instrumentalists, William Cutter (conductor)"
+        }
+      }
+    },
+    {
+      "id": "c42041992ad",
+      "mode": "metadata",
+      "reason": "Document the original MIT grant, reviewed movement, concert date and performer and converter credits.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20050204084600id_/http://hebb.mit.edu/FreeMusic/",
+          "claim": "The MIT publisher states the exact Attribution-ShareAlike 2.0 Generic licence and attribution conditions."
+        },
+        {
+          "url": "https://web.archive.org/web/20050206203951id_/http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "claim": "The archive grants the same licence and lists this exact source MP3 as Handel - Messiah - 09 O thou that tellest good tidings to Zion.mp3."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/",
+          "claim": "The original institution names the exact O thou that tellest good tidings to Zion track and offers the full matching audio, and lists the named concert soloists."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-09%20O%20thou%20that%20tellest%20good%20tidings%20to%20Zion.mp3",
+          "claim": "The official performance matches the selected Vorbis recording across the complete continuous decoded waveform."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_09_o_thou_that_tellest_good_tidings_to_zion.ogg",
+          "claim": "The original file upload points to the MIT source folder, credits the format conversion, and is byte-identical to Patefona’s selected original."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/0/0b/IMSLP17693-Handel_Messiah.pdf#page=67",
+          "claim": "D-major introduction to Handel’s original alto air and chorus. The selected opening establishes D around 0.4 seconds, F-sharp against D around 0.8 seconds, and the upper line proceeds through a G–E–A region before the return to D near 3.2 seconds."
+        },
+        {
+          "url": "https://www.barenreiter.co.uk/prefaces/BA04012_02_Messias-Part%20indd.pdf#page=3",
+          "claim": "The score catalogue identifies this Part I movement, performing forces and Handel-period alternate forms."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "claim": "The original publisher’s recording licence, linked in its HTTPS form."
+        },
+        {
+          "url": "https://foundling.soutron.net/Portal/Default/en-GB/RecordView/Index/2109",
+          "claim": "The catalogue identifies the original 1742 imprint and Charles Jennens’s compilation of Scripture."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "page": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_09_o_thou_that_tellest_good_tidings_to_zion.ogg",
+          "src": "library/c42041992ad.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Composer: Georg Friedrich Händel\nOrchestra: MIT Concert Choir, W. Cutter",
+          "cc_sa_notice": null,
+          "credit": "http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ (no longer online, see archive at https://web.archive.org/web/20050405052109/http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/)",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "music": null,
+          "title": "Handel - messiah - 09 o thou that tellest good tidings to zion.ogg",
+          "writers": null,
+          "max_writer_died": 1759,
+          "work_year": 1741,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Composer: Georg Friedrich Händel"
+        },
+        "after": {
+          "artist": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor)",
+          "cc_sa_notice": {
+            "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+            "historic_licence_comment": "(O) EFF Open Audio License  ",
+            "original": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-09%20O%20thou%20that%20tellest%20good%20tidings%20to%20Zion.mp3",
+            "original_tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "09 O Thou that tellest good tidings to Zion"
+            },
+            "renditions": "Patefona offers its individual standard and warm radio renditions under CC BY-SA 2.0.",
+            "track": 9
+          },
+          "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "music": "George Frideric Handel — Messiah, HWV 56 — O thou that tellest good tidings to Zion",
+          "title": "George Frideric Handel — Messiah, HWV 56 — O thou that tellest good tidings to Zion.ogg",
+          "writers": "George Frideric Handel; English Bible text compiled by Charles Jennens",
+          "max_writer_died": 1773,
+          "work_year": 2001,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: MIT Concert Choir and concert instrumentalists, William Cutter (conductor)"
+        }
+      }
+    },
+    {
+      "id": "ca3497f2596",
+      "mode": "metadata",
+      "reason": "Document the original MIT grant, reviewed movement, concert date and performer and converter credits.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20050204084600id_/http://hebb.mit.edu/FreeMusic/",
+          "claim": "The MIT publisher states the exact Attribution-ShareAlike 2.0 Generic licence and attribution conditions."
+        },
+        {
+          "url": "https://web.archive.org/web/20050206203951id_/http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "claim": "The archive grants the same licence and lists this exact source MP3 as Handel - Messiah - 07 And He shall purify.mp3."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/",
+          "claim": "The original institution names the exact And He shall purify track and offers the full matching audio, and lists the named concert soloists."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-07%20And%20He%20shall%20purify.mp3",
+          "claim": "The official performance matches the selected Vorbis recording across the complete continuous decoded waveform."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_07_and_he_shall_purify.ogg",
+          "claim": "The original file upload points to the MIT source folder, credits the format conversion, and is byte-identical to Patefona’s selected original."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/0/0b/IMSLP17693-Handel_Messiah.pdf#page=60",
+          "claim": "G-minor English four-part chorus. The score opens with a short continuo pickup and the soprano subject. The selected opening emphasizes G with B-flat at about 0.8 seconds, followed by F-sharp around 1.6 seconds. The music is Handel’s adaptation of his own earlier duet, as described by John Tobin."
+        },
+        {
+          "url": "https://www.barenreiter.co.uk/prefaces/BA04012_02_Messias-Part%20indd.pdf#page=3",
+          "claim": "The score catalogue identifies this Part I movement, performing forces and Handel-period alternate forms."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "claim": "The original publisher’s recording licence, linked in its HTTPS form."
+        },
+        {
+          "url": "https://foundling.soutron.net/Portal/Default/en-GB/RecordView/Index/2109",
+          "claim": "The catalogue identifies the original 1742 imprint and Charles Jennens’s compilation of Scripture."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "page": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_07_and_he_shall_purify.ogg",
+          "src": "library/ca3497f2596.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Composer Georg Friedrich Händel\nOrchestra: MIT Concert Choir, W. Cutter",
+          "cc_sa_notice": null,
+          "credit": "http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "music": null,
+          "title": "Handel - messiah - 07 and he shall purify.ogg",
+          "writers": null,
+          "max_writer_died": 1759,
+          "work_year": 1741,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Composer Georg Friedrich Händel"
+        },
+        "after": {
+          "artist": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor)",
+          "cc_sa_notice": {
+            "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+            "historic_licence_comment": "(O) EFF Open Audio License ",
+            "original": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-07%20And%20He%20shall%20purify.mp3",
+            "original_tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License ",
+              "DATE": "2001",
+              "TITLE": "07 And He Shall Purify"
+            },
+            "renditions": "Patefona offers its individual standard and warm radio renditions under CC BY-SA 2.0.",
+            "track": 7
+          },
+          "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "music": "George Frideric Handel — Messiah, HWV 56 — And He shall purify",
+          "title": "George Frideric Handel — Messiah, HWV 56 — And He shall purify.ogg",
+          "writers": "George Frideric Handel; English Bible text compiled by Charles Jennens",
+          "max_writer_died": 1773,
+          "work_year": 2001,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: MIT Concert Choir and concert instrumentalists, William Cutter (conductor)"
+        }
+      }
+    },
+    {
+      "id": "cbc6a988d12",
+      "mode": "metadata",
+      "reason": "Document the original MIT grant, reviewed movement, concert date and performer and converter credits.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20050204084600id_/http://hebb.mit.edu/FreeMusic/",
+          "claim": "The MIT publisher states the exact Attribution-ShareAlike 2.0 Generic licence and attribution conditions."
+        },
+        {
+          "url": "https://web.archive.org/web/20050206203951id_/http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "claim": "The archive grants the same licence and lists this exact source MP3 as Handel - Messiah - 04 And the glory of the Lord.mp3."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/",
+          "claim": "The original institution names the exact And the glory of the Lord track and offers the full matching audio, and lists the named concert soloists."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-04%20And%20the%20glory%20of%20the%20Lord.mp3",
+          "claim": "The official performance matches the selected Vorbis recording across the complete continuous decoded waveform."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_04_and_the_glory_of_the_lord.ogg",
+          "claim": "The original file upload points to the MIT source folder, credits the format conversion, and is byte-identical to Patefona’s selected original."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/0/0b/IMSLP17693-Handel_Messiah.pdf#page=30",
+          "claim": "A-major ensemble introduction before the four-part English chorus. The selected lead-in contains A and C-sharp around 1.2–1.6 seconds and D to E around 2.4–3.6 seconds against the score’s emerging A-major pattern."
+        },
+        {
+          "url": "https://www.barenreiter.co.uk/prefaces/BA04012_02_Messias-Part%20indd.pdf#page=3",
+          "claim": "The score catalogue identifies this Part I movement, performing forces and Handel-period alternate forms."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "claim": "The original publisher’s recording licence, linked in its HTTPS form."
+        },
+        {
+          "url": "https://foundling.soutron.net/Portal/Default/en-GB/RecordView/Index/2109",
+          "claim": "The catalogue identifies the original 1742 imprint and Charles Jennens’s compilation of Scripture."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "page": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_04_and_the_glory_of_the_lord.ogg",
+          "src": "library/cbc6a988d12.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Performed by: MIT Concert Choir, Cutter",
+          "cc_sa_notice": null,
+          "credit": "[1]",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "music": null,
+          "title": "Handel - messiah - 04 and the glory of the lord.ogg",
+          "writers": null,
+          "max_writer_died": 1759,
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Performed by: MIT Concert Choir, Cutter"
+        },
+        "after": {
+          "artist": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor)",
+          "cc_sa_notice": {
+            "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+            "historic_licence_comment": "(O) EFF Open Audio License  ",
+            "original": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-04%20And%20the%20glory%20of%20the%20Lord.mp3",
+            "original_tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "04 And the Glory of the Lord"
+            },
+            "renditions": "Patefona offers its individual standard and warm radio renditions under CC BY-SA 2.0.",
+            "track": 4
+          },
+          "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "music": "George Frideric Handel — Messiah, HWV 56 — And the glory of the Lord",
+          "title": "George Frideric Handel — Messiah, HWV 56 — And the glory of the Lord.ogg",
+          "writers": "George Frideric Handel; English Bible text compiled by Charles Jennens",
+          "max_writer_died": 1773,
+          "work_year": 2001,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: MIT Concert Choir and concert instrumentalists, William Cutter (conductor)"
+        }
+      }
+    },
+    {
+      "id": "cc148b09fec",
+      "mode": "metadata",
+      "reason": "Document the original MIT grant, reviewed movement, concert date and performer and converter credits.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20050204084600id_/http://hebb.mit.edu/FreeMusic/",
+          "claim": "The MIT publisher states the exact Attribution-ShareAlike 2.0 Generic licence and attribution conditions."
+        },
+        {
+          "url": "https://web.archive.org/web/20050206203951id_/http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "claim": "The archive grants the same licence and lists this exact source MP3 as Handel - Messiah - 01 Sinfony.mp3."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/",
+          "claim": "The original institution names the exact Sinfony (Overture) track and offers the full matching audio, and lists the named concert soloists."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-01%20Sinfony%20(Overture).mp3",
+          "claim": "The official performance matches the selected Vorbis recording across the complete continuous decoded waveform."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_01_sinfony.ogg",
+          "claim": "The original file upload points to the MIT source folder, credits the format conversion, and is byte-identical to Patefona’s selected original."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/0/0b/IMSLP17693-Handel_Messiah.pdf#page=17",
+          "claim": "The instrumental score opens in E minor with a dotted Grave and proceeds to an Allegro. The selected audio opens with an exposed E–G–B sonority (E3, G3 and B3 near 3.2 seconds) and the matching slow dotted instrumental opening."
+        },
+        {
+          "url": "https://www.barenreiter.co.uk/prefaces/BA04012_02_Messias-Part%20indd.pdf#page=3",
+          "claim": "The score catalogue identifies this Part I movement, performing forces and Handel-period alternate forms."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "claim": "The original publisher’s recording licence, linked in its HTTPS form."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "page": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_01_sinfony.ogg",
+          "src": "library/cc148b09fec.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Georg Friedrich Händel",
+          "cc_sa_notice": null,
+          "credit": "http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ ([1])",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "music": null,
+          "title": "Handel - messiah - 01 sinfony.ogg",
+          "writers": null,
+          "max_writer_died": 1759,
+          "work_year": null,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Georg Friedrich Händel"
+        },
+        "after": {
+          "artist": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor)",
+          "cc_sa_notice": {
+            "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+            "historic_licence_comment": "(O) EFF Open Audio License  ",
+            "original": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-01%20Sinfony%20(Overture).mp3",
+            "original_tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "01 Sinfony"
+            },
+            "renditions": "Patefona offers its individual standard and warm radio renditions under CC BY-SA 2.0.",
+            "track": 1
+          },
+          "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "music": "George Frideric Handel — Messiah, HWV 56 — Sinfony (Overture)",
+          "title": "George Frideric Handel — Messiah, HWV 56 — Sinfony (Overture).ogg",
+          "writers": "George Frideric Handel",
+          "max_writer_died": 1759,
+          "work_year": 2001,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: MIT Concert Choir and concert instrumentalists, William Cutter (conductor)"
+        }
+      }
+    },
+    {
+      "id": "ce9d05434d9",
+      "mode": "metadata",
+      "reason": "Document the original MIT grant, reviewed movement, concert date and performer and converter credits.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20050204084600id_/http://hebb.mit.edu/FreeMusic/",
+          "claim": "The MIT publisher states the exact Attribution-ShareAlike 2.0 Generic licence and attribution conditions."
+        },
+        {
+          "url": "https://web.archive.org/web/20050206203951id_/http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "claim": "The archive grants the same licence and lists this exact source MP3 as Handel - Messiah - 02 Comfort ye.mp3."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/",
+          "claim": "The original institution names the exact Comfort ye track and offers the full matching audio, and lists the named concert soloists."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-02%20Comfort%20ye.mp3",
+          "claim": "The official performance matches the selected Vorbis recording across the complete continuous decoded waveform."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_02_comfort_ye.ogg",
+          "claim": "The original file upload points to the MIT source folder, credits the format conversion, and is byte-identical to Patefona’s selected original."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/0/0b/IMSLP17693-Handel_Messiah.pdf#page=22",
+          "claim": "Accompanied tenor recitative, with the E-major string introduction, including E and B in the first second and G-sharp against E around 1.2 seconds. The solo entry is set after the written instrumental introduction."
+        },
+        {
+          "url": "https://www.barenreiter.co.uk/prefaces/BA04012_02_Messias-Part%20indd.pdf#page=3",
+          "claim": "The score catalogue identifies this Part I movement, performing forces and Handel-period alternate forms."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "claim": "The original publisher’s recording licence, linked in its HTTPS form."
+        },
+        {
+          "url": "https://foundling.soutron.net/Portal/Default/en-GB/RecordView/Index/2109",
+          "claim": "The catalogue identifies the original 1742 imprint and Charles Jennens’s compilation of Scripture."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "page": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_02_comfort_ye.ogg",
+          "src": "library/ce9d05434d9.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Composer: Georg Friedrich Händel; Performed by: MIT Concert Choir; Directed by William C. Cutter.",
+          "cc_sa_notice": null,
+          "credit": "https://web.archive.org/web/20050206203951/hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "music": null,
+          "title": "Handel - messiah - 02 comfort ye.ogg",
+          "writers": null,
+          "max_writer_died": 1759,
+          "work_year": 2003,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Composer: Georg Friedrich Händel; Performed by: MIT Concert Choir; Directed by William C. Cutter."
+        },
+        "after": {
+          "artist": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor)",
+          "cc_sa_notice": {
+            "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+            "historic_licence_comment": "(O) EFF Open Audio License  ",
+            "original": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-02%20Comfort%20ye.mp3",
+            "original_tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "02 Comfort Ye"
+            },
+            "renditions": "Patefona offers its individual standard and warm radio renditions under CC BY-SA 2.0.",
+            "track": 2
+          },
+          "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "music": "George Frideric Handel — Messiah, HWV 56 — Comfort ye",
+          "title": "George Frideric Handel — Messiah, HWV 56 — Comfort ye.ogg",
+          "writers": "George Frideric Handel; English Bible text compiled by Charles Jennens",
+          "max_writer_died": 1773,
+          "work_year": 2001,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: MIT Concert Choir and concert instrumentalists, William Cutter (conductor)"
+        }
+      }
+    },
+    {
+      "id": "cf167fa3660",
+      "mode": "metadata",
+      "reason": "Document the original MIT grant, reviewed movement, concert date and performer and converter credits.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20050204084600id_/http://hebb.mit.edu/FreeMusic/",
+          "claim": "The MIT publisher states the exact Attribution-ShareAlike 2.0 Generic licence and attribution conditions."
+        },
+        {
+          "url": "https://web.archive.org/web/20050206203951id_/http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "claim": "The archive grants the same licence and lists this exact source MP3 as Handel - Messiah - 03 Ev'ry valley.mp3."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/",
+          "claim": "The original institution names the exact Ev’ry valley track and offers the full matching audio, and lists the named concert soloists."
+        },
+        {
+          "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-03%20Ev%27ry%20valley.mp3",
+          "claim": "The official performance matches the selected Vorbis recording across the complete continuous decoded waveform."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_03_ev%27ry_valley.ogg",
+          "claim": "The original file upload points to the MIT source folder, credits the format conversion, and is byte-identical to Patefona’s selected original."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/0/0b/IMSLP17693-Handel_Messiah.pdf#page=24",
+          "claim": "E-major tenor aria with strings. The early first-violin G-sharp–F-sharp–E figure and E-major tonic/dominant sonorities are consistent with the selected opening’s E, G-sharp and B."
+        },
+        {
+          "url": "https://www.barenreiter.co.uk/prefaces/BA04012_02_Messias-Part%20indd.pdf#page=3",
+          "claim": "The score catalogue identifies this Part I movement, performing forces and Handel-period alternate forms."
+        },
+        {
+          "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "claim": "The original publisher’s recording licence, linked in its HTTPS form."
+        },
+        {
+          "url": "https://foundling.soutron.net/Portal/Default/en-GB/RecordView/Index/2109",
+          "claim": "The catalogue identifies the original 1742 imprint and Charles Jennens’s compilation of Scripture."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "page": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_03_ev%27ry_valley.ogg",
+          "src": "library/cf167fa3660.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Composer Georg Friedrich Händel\nOrchestra: MIT Concert Choir, W. Cutter",
+          "cc_sa_notice": null,
+          "credit": "http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "music": null,
+          "title": "Handel - messiah - 03 ev'ry valley.ogg",
+          "writers": null,
+          "max_writer_died": 1759,
+          "work_year": 1741,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: Composer Georg Friedrich Händel"
+        },
+        "after": {
+          "artist": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor)",
+          "cc_sa_notice": {
+            "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+            "historic_licence_comment": "(O) EFF Open Audio License  ",
+            "original": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-03%20Ev%27ry%20valley.mp3",
+            "original_tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "03 Ev'ry Valley"
+            },
+            "renditions": "Patefona offers its individual standard and warm radio renditions under CC BY-SA 2.0.",
+            "track": 3
+          },
+          "credit": "MIT Concert Choir and concert instrumentalists, William Cutter (conductor). MIT Fall Choral Concert, 1 December 2001. Concert soloists: Kendra Colton (soprano), Lynn Torgove (mezzo-soprano), Rockland Osgood (tenor), Thomas Jones (bass). Original recording issued by MIT FreeMusic. Converted the complete track to Ogg Vorbis by Raul654 (Wikimedia Commons). CC BY-SA 2.0.",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "music": "George Frideric Handel — Messiah, HWV 56 — Ev’ry valley",
+          "title": "George Frideric Handel — Messiah, HWV 56 — Ev’ry valley.ogg",
+          "writers": "George Frideric Handel; English Bible text compiled by Charles Jennens",
+          "max_writer_died": 1773,
+          "work_year": 2001,
+          "title_suffix": "ассоциация / association · CC BY-SA 2.0: MIT Concert Choir and concert instrumentalists, William Cutter (conductor)"
+        }
+      }
     }
   ]
 }

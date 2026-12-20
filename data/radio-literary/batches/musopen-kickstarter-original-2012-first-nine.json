@@ -1,0 +1,944 @@
+{
+  "batch_id": "musopen-kickstarter-original-2012-first-nine",
+  "recording_identities": {
+    "c18eb9fb390": "90b823a56927322470d36dcfd504b7bad5c021e65c175f9100d08c79ab51ce65",
+    "c205d726561": "860be8eee2c07c87ae54d7a90d43ac0f6a08de81c0e33d47bf40344400782dfa",
+    "c42ccbf96f9": "e7d7da023fd36bb7ff5750f431b4b694dd67dc0cca5cc926bcb142954347e3ed",
+    "c59a71782ae": "b4b2caecd0a0a974664da39e5d47a61a1d1e0fe8e6509ae889d56d1eafa9c767",
+    "c7291ee223f": "a21ab54b9e15552787ad66dbbdcc316e6c58a1d39abf01030f5d2801366108d0",
+    "c85ba6e2e79": "1969cbdca1b63e1a54cf2d318260a1c22266bdc69ad563afa2f981298eaa22ec",
+    "c99eab484cd": "4dc028436b40d9629c2de92e0c13717ca2d647a9217c579d77332ed5499ed8a6",
+    "cce1582188b": "24b8013469d5cf896c92c648281dd765673cee5deffe0cc65899645c8b2cd744",
+    "cd1efb82ca8": "46f124a21618b27abf274cec1184e24033b4aaffea32693570a9fd2c053ee43c"
+  },
+  "results": [
+    {
+      "author_en": "Arthur Eaglefield Hull",
+      "author_ru": "Артур Иглфилд Халл",
+      "basis_en": "Hull lists Allegro con brio as the opening movement of the Eroica and starts his discussion of the symphony with it.",
+      "basis_ru": "Халл называет Allegro con brio первой частью «Героической» симфонии и начинает с неё разбор произведения.",
+      "book_title_en": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+      "book_title_ru": "Бетховен Ромена Роллана, аналитические приложения Артура Иглфилда Халла",
+      "chapter_en": "The Nine Symphonies, Eroica, printed p. 112, list of movements and opening analysis",
+      "chapter_ru": "«Девять симфоний», «Героическая», с. 112, первая часть",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-81d3452a45921fe6",
+      "kind": "work_named",
+      "recording_ids": [
+        "c59a71782ae"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "Hull lists Allegro con brio as the opening movement of the Eroica and starts his discussion of the symphony with it.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+          "url": "https://www.gutenberg.org/cache/epub/55941/pg55941-images.html#Page_112"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Symphony%20No%203%20Eroica%2FSymphony%20No.%203%20in%20E%20Flat%20Major%20Eroica%2C%20Op.%2055%20-%20I.%20Allegro%20con%20brio.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg"
+        },
+        {
+          "claim": "London, Cianchettini & Sperati, first full score, 1809, plate 27. Original full orchestra. Opening two distinct forte orchestral E-flat chords and the quieter low-string continuation. Onsets at about 0.28 and 1.40 seconds expose E-flat sonorities, followed by the low-register theme; the 1809 score places the subject in the cello after the two attacks.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/e2/IMSLP46066-PMLP02581-Op.55.pdf#page=3"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — I. Allegro con brio"
+    },
+    {
+      "author_en": "Arthur Eaglefield Hull",
+      "author_ru": "Артур Иглфилд Халл",
+      "basis_en": "Hull discusses the Funeral March and its orchestral writing in the second movement of the Eroica.",
+      "basis_ru": "Халл разбирает траурный марш и его оркестровку во второй части «Героической» симфонии.",
+      "book_title_en": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+      "book_title_ru": "Бетховен Ромена Роллана, аналитические приложения Артура Иглфилда Халла",
+      "chapter_en": "The Nine Symphonies, Eroica, printed pp. 113–114, Funeral March",
+      "chapter_ru": "«Девять симфоний», «Героическая», с. 113–114, траурный марш",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-92fb4272f38de165",
+      "kind": "work_named",
+      "recording_ids": [
+        "c42ccbf96f9"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "Hull discusses the Funeral March and its orchestral writing in the second movement of the Eroica.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+          "url": "https://www.gutenberg.org/cache/epub/55941/pg55941-images.html#Page_113"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Symphony%20No%203%20Eroica%2FSymphony%20No.%203%20in%20E%20Flat%20Major%20Eroica%2C%20Op.%2055%20-%20II.%20Marcia%20funebre%20Adagio%20assai.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg"
+        },
+        {
+          "claim": "London, Cianchettini & Sperati, first full score, 1809, plate 27. Original full orchestra. Quiet G pickup in the first violins before the C-minor string accompaniment; G at approximately 0.56–1.12 seconds and C in the bass from 1.68 seconds match the printed funeral-march opening. Wind staves are initially silent in this score.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/e2/IMSLP46066-PMLP02581-Op.55.pdf#page=50"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — II. Marcia funebre. Adagio assai"
+    },
+    {
+      "author_en": "Arthur Eaglefield Hull",
+      "author_ru": "Артур Иглфилд Халл",
+      "basis_en": "Hull discusses the Scherzo and compares the subject heard on the three horns to a hunting call. The issuer’s title identifies movement III.",
+      "basis_ru": "Халл разбирает скерцо и сравнивает тему трёх валторн с охотничьим сигналом. Издатель называет третью часть симфонии.",
+      "book_title_en": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+      "book_title_ru": "Бетховен Ромена Роллана, аналитические приложения Артура Иглфилда Халла",
+      "chapter_en": "The Nine Symphonies, Eroica, printed p. 114, Scherzo and Trio paragraph",
+      "chapter_ru": "«Девять симфоний», «Героическая», с. 114, скерцо и трио",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-97071a920dfdd437",
+      "kind": "work_named",
+      "recording_ids": [
+        "cce1582188b"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "Hull discusses the Scherzo and compares the subject heard on the three horns to a hunting call. The issuer’s title identifies movement III.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+          "url": "https://www.gutenberg.org/cache/epub/55941/pg55941-images.html#Page_114"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Symphony%20No%203%20Eroica%2FSymphony%20No.%203%20in%20E%20Flat%20Major%20Eroica%2C%20Op.%2055%20-%20III.%20Scherzo%20Allegro%20vivace.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg"
+        },
+        {
+          "claim": "London, Cianchettini & Sperati, first full score, 1809, plate 27. Original full orchestra. In the score the quiet, articulated repeated string notes precede the solo oboe. Selected opening alternates soft E-flat and B-flat spectral components over the repeated articulation, with E-flat in the low register repeatedly between 0.56 and 2.52 seconds.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/e2/IMSLP46066-PMLP02581-Op.55.pdf#page=72"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — III. Scherzo. Allegro vivace"
+    },
+    {
+      "author_en": "Arthur Eaglefield Hull",
+      "author_ru": "Артур Иглфилд Халл",
+      "basis_en": "Hull describes the Finale’s variations, in which the bass is varied before the melody enters. He traces the theme to Beethoven’s earlier Prometheus finale and piano variations, Op. 35. The issuer names movement IV.",
+      "basis_ru": "Халл разбирает вариации финала, где сначала варьируется бас, и связывает тему с финалом «Прометея» и фортепианными вариациями op. 35. Издатель называет четвёртую часть.",
+      "book_title_en": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+      "book_title_ru": "Бетховен Ромена Роллана, аналитические приложения Артура Иглфилда Халла",
+      "chapter_en": "The Nine Symphonies, Eroica, printed pp. 114–115, Finale variations paragraph",
+      "chapter_ru": "«Девять симфоний», «Героическая», с. 114–115, вариации финала",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-cf23e1b099ca304b",
+      "kind": "work_named",
+      "recording_ids": [
+        "c85ba6e2e79"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "Hull describes the Finale’s variations, in which the bass is varied before the melody enters. He traces the theme to Beethoven’s earlier Prometheus finale and piano variations, Op. 35. The issuer names movement IV.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+          "url": "https://www.gutenberg.org/cache/epub/55941/pg55941-images.html#Page_114"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Symphony%20No%203%20Eroica%2FSymphony%20No.%203%20in%20E%20Flat%20Major%20Eroica%2C%20Op.%2055%20-%20IV.%20Finale%20Allegro%20molto.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg"
+        },
+        {
+          "claim": "London, Cianchettini & Sperati, first full score, 1809, plate 27. Original full orchestra. The first-edition finale begins with rapid descending string figures and builds to a B-flat dominant. The exact audio has the quick multi-register descent followed by pronounced B-flat and F with D between about 5 and 12 seconds, matching this opening and its orchestral disposition.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/e2/IMSLP46066-PMLP02581-Op.55.pdf#page=94"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — IV. Finale. Allegro molto"
+    },
+    {
+      "author_en": "Arthur Eaglefield Hull",
+      "author_ru": "Артур Иглфилд Халл",
+      "basis_en": "Hull describes the quartet’s opening Allegro con brio and its light texture.",
+      "basis_ru": "Халл описывает первую часть квартета, Allegro con brio, и её лёгкую фактуру.",
+      "book_title_en": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+      "book_title_ru": "Бетховен Ромена Роллана, аналитические приложения Артура Иглфилда Халла",
+      "chapter_en": "The String Quartets, printed p. 182, Op. 18 No. 6, opening movement",
+      "chapter_ru": "«Струнные квартеты», с. 182, соч. 18 № 6, первая часть",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-0fc6878f8e94428b",
+      "kind": "work_named",
+      "recording_ids": [
+        "c7291ee223f"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "Hull describes the quartet’s opening Allegro con brio and its light texture.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+          "url": "https://www.gutenberg.org/cache/epub/55941/pg55941-images.html#Page_182"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FString%20Quartets%2FBeethoven%20String%20Quartet%20in%20B%20flat%20Major%20Op%2018%2FString%20Quartet%20No.%206%20in%20B%20Flat%20Major%2C%20Op.%2018%2C%20No.%206%20-%20I.%20Allegro%20con%20brio.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg"
+        },
+        {
+          "claim": "Vienna, Mollo, 1801, plate 169. The original four parts call for two violins, viola and cello. The four-string original opens with the B-flat Allegro con brio. The selected ensemble enters with B-flat at about 0.14 seconds and a strong lower B-flat by 0.42 seconds, then the alternating upper and lower string pattern including D.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/7/7a/IMSLP112721-PMLP05023-ViolinI6.pdf#page=2"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — I. Allegro con brio"
+    },
+    {
+      "author_en": "Arthur Eaglefield Hull",
+      "author_ru": "Артур Иглфилд Халл",
+      "basis_en": "Hull describes the melodious first Adagio. The issuer names the second movement, Adagio ma non troppo.",
+      "basis_ru": "Халл описывает мелодичное первое адажио. Издатель указывает вторую часть, Adagio ma non troppo.",
+      "book_title_en": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+      "book_title_ru": "Бетховен Ромена Роллана, аналитические приложения Артура Иглфилда Халла",
+      "chapter_en": "The String Quartets, printed p. 182, Op. 18 No. 6, first Adagio",
+      "chapter_ru": "«Струнные квартеты», с. 182, соч. 18 № 6, первое адажио",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-759797df33ce8743",
+      "kind": "work_named",
+      "recording_ids": [
+        "cd1efb82ca8"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "Hull describes the melodious first Adagio. The issuer names the second movement, Adagio ma non troppo.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+          "url": "https://www.gutenberg.org/cache/epub/55941/pg55941-images.html#Page_182"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FString%20Quartets%2FBeethoven%20String%20Quartet%20in%20B%20flat%20Major%20Op%2018%2FString%20Quartet%20No.%206%20in%20B%20Flat%20Major%2C%20Op.%2018%2C%20No.%206%20-%20II.%20Adagio%20ma%20non%20troppo.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg"
+        },
+        {
+          "claim": "Vienna, Mollo, 1801, plate 169. The original four parts call for two violins, viola and cello. The slow movement opens in E-flat, marked Adagio. The selected low-string part repeats E-flat with exposed B-flat and G above it through the initial three seconds. The first violin’s quiet line and the E-flat accompaniment are shown in the historical parts.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/7/7a/IMSLP112721-PMLP05023-ViolinI6.pdf#page=4"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — II. Adagio ma non troppo"
+    },
+    {
+      "author_en": "Arthur Eaglefield Hull",
+      "author_ru": "Артур Иглфилд Халл",
+      "basis_en": "Hull lists the Scherzo between the first Adagio and La Malinconia, and discusses its expression.",
+      "basis_ru": "Халл помещает скерцо между первым адажио и La Malinconia и пишет о его выразительности.",
+      "book_title_en": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+      "book_title_ru": "Бетховен Ромена Роллана, аналитические приложения Артура Иглфилда Халла",
+      "chapter_en": "The String Quartets, printed p. 182, Op. 18 No. 6, movement list and Scherzo",
+      "chapter_ru": "«Струнные квартеты», с. 182, соч. 18 № 6, скерцо",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-dce90edb117a14f2",
+      "kind": "work_named",
+      "recording_ids": [
+        "c205d726561"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "Hull lists the Scherzo between the first Adagio and La Malinconia, and discusses its expression.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+          "url": "https://www.gutenberg.org/cache/epub/55941/pg55941-images.html#Page_182"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FString%20Quartets%2FBeethoven%20String%20Quartet%20in%20B%20flat%20Major%20Op%2018%2FString%20Quartet%20No.%206%20in%20B%20Flat%20Major%2C%20Op.%2018%2C%20No.%206%20-%20III.%20Scherzo%20Allegro.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg"
+        },
+        {
+          "claim": "Vienna, Mollo, 1801, plate 169. The original four parts call for two violins, viola and cello. The third movement starts part-way down the first violin page with the short off-beat Scherzo figures. The selected beginning has F, then B-flat and D components within a second over the same two-register articulation.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/7/7a/IMSLP112721-PMLP05023-ViolinI6.pdf#page=5"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — III. Scherzo. Allegro"
+    },
+    {
+      "author_en": "Arthur Eaglefield Hull",
+      "author_ru": "Артур Иглфилд Халл",
+      "basis_en": "Hull discusses Beethoven’s title La Malinconia and the contrast with the subsequent Allegretto. The issuer labels this concluding selection IV.",
+      "basis_ru": "Халл разбирает данное Бетховеном название La Malinconia и контраст с последующим Allegretto. Издатель обозначает заключительный фрагмент как IV.",
+      "book_title_en": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+      "book_title_ru": "Бетховен Ромена Роллана, аналитические приложения Артура Иглфилда Халла",
+      "chapter_en": "The String Quartets, printed p. 182, Op. 18 No. 6, La Malinconia paragraph",
+      "chapter_ru": "«Струнные квартеты», с. 182, соч. 18 № 6, La Malinconia",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-58047cc9085d8e61",
+      "kind": "work_named",
+      "recording_ids": [
+        "c18eb9fb390"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "Hull discusses Beethoven’s title La Malinconia and the contrast with the subsequent Allegretto. The issuer labels this concluding selection IV.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Beethoven, by Romain Rolland, analytical appendices by A. Eaglefield Hull",
+          "url": "https://www.gutenberg.org/cache/epub/55941/pg55941-images.html#Page_182"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FString%20Quartets%2FBeethoven%20String%20Quartet%20in%20B%20flat%20Major%20Op%2018%2FString%20Quartet%20No.%206%20in%20B%20Flat%20Major%2C%20Op.%2018%2C%20No.%206%20-%20IV.%20%28Adagio%29%20La%20Malinconia.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg"
+        },
+        {
+          "claim": "Vienna, Mollo, 1801, plate 169. The original four parts call for two violins, viola and cello. The slow La Malinconia begins on the cited page and leads into the Allegretto quasi Allegro printed below. The selected quiet opening contains B-flat and D, with a sustained B-flat component in the first several seconds; the complete publisher and selected streams match for the whole combined finale track.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/7/7a/IMSLP112721-PMLP05023-ViolinI6.pdf#page=6"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — IV. La Malinconia — Allegretto quasi Allegro"
+    },
+    {
+      "author_en": "Alexander Borodin, score with printed programme",
+      "author_ru": "Александр Бородин, партитура с печатной программой",
+      "basis_en": "The printed programme describes a caravan crossing the steppe. Two melodies meet as it recedes and their echoes fade.",
+      "basis_ru": "В печатной программе описан караван, пересекающий степь. По мере его удаления два напева соединяются, а их отголоски замирают.",
+      "book_title_en": "In the Steppes of Central Asia, early orchestral edition",
+      "book_title_ru": "В Средней Азии, раннее издание оркестровой партитуры",
+      "chapter_en": "Early Belaieff issue from Rahter plates, PDF p. 3, Russian ‘Программа’ above German and French versions",
+      "chapter_ru": "Ранний выпуск Беляева с досок Ратера, стр. 3 скана, «Программа» на русском языке",
+      "confidence": "high",
+      "editorial_en": "Musopen issued the recorded performance for the original instrumental forces in 2012.",
+      "editorial_ru": "В издании Musopen 2012 года звучит музыка в оригинальном исполнительском составе.",
+      "evidence_status": "verified",
+      "group_id": "w-c049d72975a022d8",
+      "kind": "work_named",
+      "recording_ids": [
+        "c99eab484cd"
+      ],
+      "scene_ids": [],
+      "scope": "composition",
+      "sources": [
+        {
+          "claim": "The printed programme describes a caravan crossing the steppe. Two melodies meet as it recedes and their echoes fade.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "In the Steppes of Central Asia, early orchestral edition",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/c/c1/IMSLP1043848-PMLP03599-BlfR-2202xm.pdf#page=3"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The original producer campaign states the exact CC0 licensing plan for the recordings commissioned and obtained through this project.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn’s 2010 Musopen campaign, exact CC0 declaration",
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights"
+        },
+        {
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn, Set Chopin Free project FAQ, 6 September 2013",
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D"
+        },
+        {
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Aaron Dunn on commissioning orchestral recordings, 5 November 2010",
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/"
+        },
+        {
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "Musopen Kickstarter Project #1 completion and releases",
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/"
+        },
+        {
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue.",
+          "kind": "publisher",
+          "retrieved": "2026-12-20",
+          "title": "The Musopen DVD by Aaron Dunn, August 2012",
+          "url": "https://archive.org/details/musopen-dvd"
+        },
+        {
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Original 2012 issue, exact artist-credited MP3",
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBorodin%20-%20In%20The%20Steppes%20Of%20Central%20Asia%2FIn%20The%20Steppes%20of%20Central%20Asia.mp3"
+        },
+        {
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Exact Archive Vorbis derivative",
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Borodin_InTheSteppesOfCentralAsia/AlexanderBorodin-InTheSteppesOfCentralAsia.ogg"
+        },
+        {
+          "claim": "Hamburg, D. Rahter, circa 1882, plate 2202; early Belaieff reprint of the original orchestral score, circa 1890. The original orchestral layout shows high sustained violin harmonics under the first A clarinet’s entry. Exact audio opens on a sustained E6 component, with a lower E5 entering around two seconds and the exposed melody proceeding over the continuing harmonic. The historic score prints the literary programme on scan page 3.",
+          "kind": "primary",
+          "retrieved": "2026-12-20",
+          "title": "Historical original musical text",
+          "url": "https://s9.imslp.org/files/imglnks/usimg/c/c1/IMSLP1043848-PMLP03599-BlfR-2202xm.pdf#page=4"
+        },
+        {
+          "claim": "The initial 26 October 2012 upload by Morn identifies the same archive Ogg, with the same SHA-1 and byte count. The primary Musopen release and its recorded rights are separately documented.",
+          "kind": "catalog",
+          "retrieved": "2026-12-20",
+          "title": "Contemporaneous Commons copy of Musopen Ogg",
+          "url": "https://commons.wikimedia.org/wiki/File:Alexander_Borodin_-_In_The_Steppes_Of_Central_Asia.ogg"
+        }
+      ],
+      "uncertainty_en": "",
+      "uncertainty_ru": "",
+      "work_title": "Alexander Borodin — In the Steppes of Central Asia"
+    }
+  ],
+  "schema_version": 1
+}

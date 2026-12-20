@@ -1172,7 +1172,14 @@ def cmd_catalog(a) -> None:
     correction_spec = importlib.util.spec_from_file_location("radio_recording_corrections", correction_path)
     corrections = importlib.util.module_from_spec(correction_spec)
     correction_spec.loader.exec_module(corrections)
-    corrections.apply(audio)
+    correction_manifest = json.loads(corrections.MANIFEST.read_text())
+    corrections.apply(audio, manifest=correction_manifest)
+    # Public literary matching includes the corrected composer and work title.
+    cc0_composer_credits = {
+        entry['id'] for entry in correction_manifest['corrections']
+        if entry['catalog']['after'].get('licence') == 'CC0'
+        and entry['catalog']['after'].get('writers') and entry['catalog']['after'].get('music')
+    }
     by_prog: dict = {}
     for gid, v in sorted(s78.items()):
         if v["program"] != "shelf":
@@ -1236,6 +1243,8 @@ def cmd_catalog(a) -> None:
                 row["licence_basis"] = recording["licence_basis"]
             if recording.get("licence") == "EFF Open Audio License 1.0.1" and "oal_notice" in recording:
                 row["oal_notice"] = recording["oal_notice"]
+            if (row['id'] in cc0_composer_credits and recording.get('licence') == 'CC0'):
+                row['composer'] = recording['writers']
             if recording.get("licence") == "CC BY-SA 2.0" and "cc_sa_notice" in recording:
                 row["composer"] = recording.get("writers")
                 row["cc_sa_notice"] = recording["cc_sa_notice"]

@@ -105,3 +105,7 @@ Replace the twelve earlier incomplete-credit correction slots with exact superse
 ### 2026-12-20: seven original MIT Handel recordings
 
 Append seven exact metadata corrections to the272 existing entries. Record the original MIT CC BY-SA2.0 grant, concert date1December2001, Handel and Jennens attribution, reviewed movements, conductor William Cutter and the concert soloist roster. Preserve Raul654’s whole-track Vorbis conversion credit and every selected-file tag, including the historical EFF comment. The roster describes the concert rather than claiming every soloist performs in each track. Catalog and public-credit fingerprints agree; the7 new corrections are guarded and idempotent. No selected audio is replaced and no service restart is required.
+
+### 2026-12-20 Musopen project recordings
+
+Eight targeted corrections retain the previous attribution stamps and replace incomplete ensemble credits with the issuer’s exact credits. Six further entries record the Musopen publisher, selected audio provenance and known ensemble credits. The new entries carry their own reviewed date. Rebuilding from original imports or reviewed catalogue bytes yields the same corrected title, attribution, composer fingerprint and prior-stamp history. The year 2012 appears in the source credit as the publication year.

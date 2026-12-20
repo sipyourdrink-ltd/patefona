@@ -4272,242 +4272,721 @@
     {
       "id": "c7291ee223f",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Musopen identifies Quartet Op.18 No.6 movement I but supplies no players.",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
       "sources": [
         {
-          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg",
-          "claim": "Musopen identifies Quartet Op.18 No.6 movement I but supplies no players."
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FString%20Quartets%2FBeethoven%20String%20Quartet%20in%20B%20flat%20Major%20Op%2018%2FString%20Quartet%20No.%206%20in%20B%20Flat%20Major%2C%20Op.%2018%2C%20No.%206%20-%20I.%20Allegro%20con%20brio.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/7/7a/IMSLP112721-PMLP05023-ViolinI6.pdf#page=2",
+          "claim": "Vienna, Mollo, 1801, plate 169. The original four parts call for two violins, viola and cello. The four-string original opens with the B-flat Allegro con brio. The selected ensemble enters with B-flat at about 0.14 seconds and a strong lower B-flat by 0.42 seconds, then the alternating upper and lower string pattern including D."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/c7291ee223f.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg",
-          "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg",
-          "work_year": null
+          "rights_scope": "world",
+          "association": true
         },
         "before": {
-          "artist": "Ludwig van Beethoven"
+          "artist": "Performer(s) not identified; source: Musopen",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1589 \nThe Musopen website requires all uploaders to \"represent",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
         },
         "after": {
-          "artist": "Performer(s) not identified; source: Musopen"
+          "artist": "Musopen String Quartet",
+          "credit": "Musopen String Quartet. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — I. Allegro con brio",
+          "title": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — I. Allegro con brio.ogg",
+          "title_suffix": "ассоциация / association · Musopen String Quartet. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Ludwig van Beethoven",
+            "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1589 \nThe Musopen website requires all uploaders to \"represent",
+            "licence": "CC0",
+            "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "music": null,
+            "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg",
+            "title_suffix": "ассоциация / association",
+            "writers": null,
+            "work_year": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "supersedes": {
+        "id": "c7291ee223f",
+        "reason": "Describe the selected recording accurately. Musopen identifies Quartet Op.18 No.6 movement I but supplies no players.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Musopen identifies Quartet Op.18 No.6 movement I but supplies no players.",
+            "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.ogg"
+          }
+        ]
       }
     },
     {
       "id": "cd1efb82ca8",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Musopen identifies Quartet Op.18 No.6 movement II but supplies no players.",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
       "sources": [
         {
-          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg",
-          "claim": "Musopen identifies Quartet Op.18 No.6 movement II but supplies no players."
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FString%20Quartets%2FBeethoven%20String%20Quartet%20in%20B%20flat%20Major%20Op%2018%2FString%20Quartet%20No.%206%20in%20B%20Flat%20Major%2C%20Op.%2018%2C%20No.%206%20-%20II.%20Adagio%20ma%20non%20troppo.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/7/7a/IMSLP112721-PMLP05023-ViolinI6.pdf#page=4",
+          "claim": "Vienna, Mollo, 1801, plate 169. The original four parts call for two violins, viola and cello. The slow movement opens in E-flat, marked Adagio. The selected low-string part repeats E-flat with exposed B-flat and G above it through the initial three seconds. The first violin’s quiet line and the E-flat accompaniment are shown in the historical parts."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/cd1efb82ca8.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg",
-          "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg",
-          "work_year": null
+          "rights_scope": "world",
+          "association": true
         },
         "before": {
-          "artist": "Ludwig van Beethoven"
+          "artist": "Performer(s) not identified; source: Musopen",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1589 \nThe Musopen website requires all uploaders to \"represent",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
         },
         "after": {
-          "artist": "Performer(s) not identified; source: Musopen"
+          "artist": "Musopen String Quartet",
+          "credit": "Musopen String Quartet. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — II. Adagio ma non troppo",
+          "title": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — II. Adagio ma non troppo.ogg",
+          "title_suffix": "ассоциация / association · Musopen String Quartet. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Ludwig van Beethoven",
+            "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1589 \nThe Musopen website requires all uploaders to \"represent",
+            "licence": "CC0",
+            "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "music": null,
+            "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg",
+            "title_suffix": "ассоциация / association",
+            "writers": null,
+            "work_year": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "supersedes": {
+        "id": "cd1efb82ca8",
+        "reason": "Describe the selected recording accurately. Musopen identifies Quartet Op.18 No.6 movement II but supplies no players.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Musopen identifies Quartet Op.18 No.6 movement II but supplies no players.",
+            "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-02-AdagioMaNonTroppo.ogg"
+          }
+        ]
       }
     },
     {
       "id": "c205d726561",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Musopen identifies Quartet Op.18 No.6 movement III but supplies no players. The historical date 1801 is not a recording date. Session chronology is distinguished from composition, upload and issue dates; no unidentified session year is invented.",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
       "sources": [
         {
-          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg",
-          "claim": "Musopen identifies Quartet Op.18 No.6 movement III but supplies no players. The historical date 1801 is not a recording date. Session chronology is distinguished from composition, upload and issue dates; no unidentified session year is invented."
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FString%20Quartets%2FBeethoven%20String%20Quartet%20in%20B%20flat%20Major%20Op%2018%2FString%20Quartet%20No.%206%20in%20B%20Flat%20Major%2C%20Op.%2018%2C%20No.%206%20-%20III.%20Scherzo%20Allegro.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/7/7a/IMSLP112721-PMLP05023-ViolinI6.pdf#page=5",
+          "claim": "Vienna, Mollo, 1801, plate 169. The original four parts call for two violins, viola and cello. The third movement starts part-way down the first violin page with the short off-beat Scherzo figures. The selected beginning has F, then B-flat and D components within a second over the same two-register articulation."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/c205d726561.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg",
-          "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg"
+          "rights_scope": "world",
+          "association": true
         },
         "before": {
-          "artist": "Ludwig van Beethoven",
-          "work_year": 1801
-        },
-        "after": {
           "artist": "Performer(s) not identified; source: Musopen",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1589 \nThe Musopen website requires all uploaders to \"represent",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
           "work_year": null
         },
-        "remove": {}
+        "after": {
+          "artist": "Musopen String Quartet",
+          "credit": "Musopen String Quartet. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — III. Scherzo. Allegro",
+          "title": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — III. Scherzo. Allegro.ogg",
+          "title_suffix": "ассоциация / association · Musopen String Quartet. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
+        },
+        "before_variants": [
+          {
+            "artist": "Ludwig van Beethoven",
+            "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1589 \nThe Musopen website requires all uploaders to \"represent",
+            "licence": "CC0",
+            "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "music": null,
+            "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg",
+            "title_suffix": "ассоциация / association",
+            "writers": null,
+            "work_year": 1801
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "supersedes": {
+        "id": "c205d726561",
+        "reason": "Describe the selected recording accurately. Musopen identifies Quartet Op.18 No.6 movement III but supplies no players. The historical date 1801 is not a recording date. Session chronology is distinguished from composition, upload and issue dates; no unidentified session year is invented.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Musopen identifies Quartet Op.18 No.6 movement III but supplies no players. The historical date 1801 is not a recording date. Session chronology is distinguished from composition, upload and issue dates; no unidentified session year is invented.",
+            "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-03-ScherzoAllegro.ogg"
+          }
+        ]
       }
     },
     {
       "id": "c18eb9fb390",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Musopen identifies Quartet Op.18 No.6 movement IV but supplies no players.",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
       "sources": [
         {
-          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg",
-          "claim": "Musopen identifies Quartet Op.18 No.6 movement IV but supplies no players."
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FString%20Quartets%2FBeethoven%20String%20Quartet%20in%20B%20flat%20Major%20Op%2018%2FString%20Quartet%20No.%206%20in%20B%20Flat%20Major%2C%20Op.%2018%2C%20No.%206%20-%20IV.%20%28Adagio%29%20La%20Malinconia.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/7/7a/IMSLP112721-PMLP05023-ViolinI6.pdf#page=6",
+          "claim": "Vienna, Mollo, 1801, plate 169. The original four parts call for two violins, viola and cello. The slow La Malinconia begins on the cited page and leads into the Allegretto quasi Allegro printed below. The selected quiet opening contains B-flat and D, with a sustained B-flat component in the first several seconds; the complete publisher and selected streams match for the whole combined finale track."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/c18eb9fb390.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg",
-          "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg",
-          "work_year": null
+          "rights_scope": "world",
+          "association": true
         },
         "before": {
-          "artist": "Ludwig van Beethoven"
+          "artist": "Performer(s) not identified; source: Musopen",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1589 \nThe Musopen website requires all uploaders to \"represent",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
         },
         "after": {
-          "artist": "Performer(s) not identified; source: Musopen"
+          "artist": "Musopen String Quartet",
+          "credit": "Musopen String Quartet. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — IV. La Malinconia — Allegretto quasi Allegro",
+          "title": "Ludwig van Beethoven — String Quartet No. 6 in B-flat major, Op. 18 No. 6 — IV. La Malinconia — Allegretto quasi Allegro.ogg",
+          "title_suffix": "ассоциация / association · Musopen String Quartet. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Ludwig van Beethoven",
+            "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1589 \nThe Musopen website requires all uploaders to \"represent",
+            "licence": "CC0",
+            "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "music": null,
+            "title": "Beethoven StringQuartetNo.6inBFlatMajorOp.18 LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg",
+            "title_suffix": "ассоциация / association",
+            "writers": null,
+            "work_year": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "supersedes": {
+        "id": "c18eb9fb390",
+        "reason": "Describe the selected recording accurately. Musopen identifies Quartet Op.18 No.6 movement IV but supplies no players.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Musopen identifies Quartet Op.18 No.6 movement IV but supplies no players.",
+            "url": "https://commons.wikimedia.org/wiki/File:Beethoven_StringQuartetNo.6inBFlatMajorOp.18_LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-04-adagioLaMalinconia.ogg"
+          }
+        ]
       }
     },
     {
       "id": "c59a71782ae",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Musopen identifies Eroica movement I but supplies no conductor or orchestra.",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
       "sources": [
         {
-          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg",
-          "claim": "Musopen identifies Eroica movement I but supplies no conductor or orchestra."
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Symphony%20No%203%20Eroica%2FSymphony%20No.%203%20in%20E%20Flat%20Major%20Eroica%2C%20Op.%2055%20-%20I.%20Allegro%20con%20brio.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/e2/IMSLP46066-PMLP02581-Op.55.pdf#page=3",
+          "claim": "London, Cianchettini & Sperati, first full score, 1809, plate 27. Original full orchestra. Opening two distinct forte orchestral E-flat chords and the quieter low-string continuation. Onsets at about 0.28 and 1.40 seconds expose E-flat sonorities, followed by the low-register theme; the 1809 score places the subject in the cello after the two attacks."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/c59a71782ae.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg",
-          "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg",
-          "work_year": null
+          "rights_scope": "world",
+          "association": true
         },
         "before": {
-          "artist": "Ludwig van Beethoven"
+          "artist": "Performer(s) not identified; source: Musopen",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1562 \nThe Musopen website requires all uploaders to \"represent",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
         },
         "after": {
-          "artist": "Performer(s) not identified; source: Musopen"
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — I. Allegro con brio",
+          "title": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — I. Allegro con brio.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Ludwig van Beethoven",
+            "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1562 \nThe Musopen website requires all uploaders to \"represent",
+            "licence": "CC0",
+            "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "music": null,
+            "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg",
+            "title_suffix": "ассоциация / association",
+            "writers": null,
+            "work_year": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "supersedes": {
+        "id": "c59a71782ae",
+        "reason": "Describe the selected recording accurately. Musopen identifies Eroica movement I but supplies no conductor or orchestra.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Musopen identifies Eroica movement I but supplies no conductor or orchestra.",
+            "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.ogg"
+          }
+        ]
       }
     },
     {
       "id": "c42ccbf96f9",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Musopen identifies Eroica movement II but supplies no conductor or orchestra.",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
       "sources": [
         {
-          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg",
-          "claim": "Musopen identifies Eroica movement II but supplies no conductor or orchestra."
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Symphony%20No%203%20Eroica%2FSymphony%20No.%203%20in%20E%20Flat%20Major%20Eroica%2C%20Op.%2055%20-%20II.%20Marcia%20funebre%20Adagio%20assai.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/e2/IMSLP46066-PMLP02581-Op.55.pdf#page=50",
+          "claim": "London, Cianchettini & Sperati, first full score, 1809, plate 27. Original full orchestra. Quiet G pickup in the first violins before the C-minor string accompaniment; G at approximately 0.56–1.12 seconds and C in the bass from 1.68 seconds match the printed funeral-march opening. Wind staves are initially silent in this score."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/c42ccbf96f9.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg",
-          "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg",
-          "work_year": null
+          "rights_scope": "world",
+          "association": true
         },
         "before": {
-          "artist": "Ludwig van Beethoven"
+          "artist": "Performer(s) not identified; source: Musopen",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1562 \nThe Musopen website requires all uploaders to \"represent",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
         },
         "after": {
-          "artist": "Performer(s) not identified; source: Musopen"
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — II. Marcia funebre. Adagio assai",
+          "title": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — II. Marcia funebre. Adagio assai.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Ludwig van Beethoven",
+            "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1562 \nThe Musopen website requires all uploaders to \"represent",
+            "licence": "CC0",
+            "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "music": null,
+            "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg",
+            "title_suffix": "ассоциация / association",
+            "writers": null,
+            "work_year": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "supersedes": {
+        "id": "c42ccbf96f9",
+        "reason": "Describe the selected recording accurately. Musopen identifies Eroica movement II but supplies no conductor or orchestra.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Musopen identifies Eroica movement II but supplies no conductor or orchestra.",
+            "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.ogg"
+          }
+        ]
       }
     },
     {
       "id": "cce1582188b",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Musopen identifies Eroica movement III but supplies no conductor or orchestra.",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
       "sources": [
         {
-          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg",
-          "claim": "Musopen identifies Eroica movement III but supplies no conductor or orchestra."
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Symphony%20No%203%20Eroica%2FSymphony%20No.%203%20in%20E%20Flat%20Major%20Eroica%2C%20Op.%2055%20-%20III.%20Scherzo%20Allegro%20vivace.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/e2/IMSLP46066-PMLP02581-Op.55.pdf#page=72",
+          "claim": "London, Cianchettini & Sperati, first full score, 1809, plate 27. Original full orchestra. In the score the quiet, articulated repeated string notes precede the solo oboe. Selected opening alternates soft E-flat and B-flat spectral components over the repeated articulation, with E-flat in the low register repeatedly between 0.56 and 2.52 seconds."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/cce1582188b.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg",
-          "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg",
-          "work_year": null
+          "rights_scope": "world",
+          "association": true
         },
         "before": {
-          "artist": "Ludwig van Beethoven"
+          "artist": "Performer(s) not identified; source: Musopen",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1562 \nThe Musopen website requires all uploaders to \"represent",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
         },
         "after": {
-          "artist": "Performer(s) not identified; source: Musopen"
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — III. Scherzo. Allegro vivace",
+          "title": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — III. Scherzo. Allegro vivace.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Ludwig van Beethoven",
+            "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1562 \nThe Musopen website requires all uploaders to \"represent",
+            "licence": "CC0",
+            "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "music": null,
+            "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg",
+            "title_suffix": "ассоциация / association",
+            "writers": null,
+            "work_year": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "supersedes": {
+        "id": "cce1582188b",
+        "reason": "Describe the selected recording accurately. Musopen identifies Eroica movement III but supplies no conductor or orchestra.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Musopen identifies Eroica movement III but supplies no conductor or orchestra.",
+            "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.ogg"
+          }
+        ]
       }
     },
     {
       "id": "c85ba6e2e79",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Musopen identifies Eroica movement IV but supplies no conductor or orchestra.",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
       "sources": [
         {
-          "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
-          "claim": "Musopen identifies Eroica movement IV but supplies no conductor or orchestra."
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Symphony%20No%203%20Eroica%2FSymphony%20No.%203%20in%20E%20Flat%20Major%20Eroica%2C%20Op.%2055%20-%20IV.%20Finale%20Allegro%20molto.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/e2/IMSLP46066-PMLP02581-Op.55.pdf#page=94",
+          "claim": "London, Cianchettini & Sperati, first full score, 1809, plate 27. Original full orchestra. The first-edition finale begins with rapid descending string figures and builds to a B-flat dominant. The exact audio has the quick multi-register descent followed by pronounced B-flat and F with D between about 5 and 12 seconds, matching this opening and its orchestral disposition."
         }
       ],
       "catalog": {
         "guards": {
           "src": "library/c85ba6e2e79.ogg",
           "page": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
-          "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
-          "work_year": null
+          "rights_scope": "world",
+          "association": true
         },
         "before": {
-          "artist": "Ludwig van Beethoven"
+          "artist": "Performer(s) not identified; source: Musopen",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1562 \nThe Musopen website requires all uploaders to \"represent",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
         },
         "after": {
-          "artist": "Performer(s) not identified; source: Musopen"
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — IV. Finale. Allegro molto",
+          "title": "Ludwig van Beethoven — Symphony No. 3 in E-flat major, Op. 55, Eroica — IV. Finale. Allegro molto.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Ludwig van Beethoven",
+            "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://musopen.org/music/piece/1562 \nThe Musopen website requires all uploaders to \"represent",
+            "licence": "CC0",
+            "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "music": null,
+            "title": "Beethoven SymphonyNo.3Eroica LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg",
+            "title_suffix": "ассоциация / association",
+            "writers": null,
+            "work_year": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "supersedes": {
+        "id": "c85ba6e2e79",
+        "reason": "Describe the selected recording accurately. Musopen identifies Eroica movement IV but supplies no conductor or orchestra.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Musopen identifies Eroica movement IV but supplies no conductor or orchestra.",
+            "url": "https://commons.wikimedia.org/wiki/File:Beethoven_SymphonyNo.3Eroica_LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.ogg"
+          }
+        ]
       }
     },
     {
@@ -12037,6 +12516,446 @@
           "max_writer_died": 1773,
           "work_year": 2001,
           "title_suffix": "ассоциация / association · CC BY-SA 2.0: MIT Concert Choir and concert instrumentalists, William Cutter (conductor)"
+        }
+      }
+    },
+    {
+      "id": "c99eab484cd",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
+      "sources": [
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The founder confirms that Musopen had released the music it previously issued using the exact CC0 1.0 dedication."
+        },
+        {
+          "url": "https://blog.okfn.org/2010/11/05/how-we-crowdfunded-70k-to-make-public-domain-recordings-of-public-domain-works/",
+          "claim": "The founder identifies the project as raising funds to hire performers and create recording rights for public release."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies the initiative as its own recording project and lists these works and the exact Archive distributions."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The release label and archive catalogue document the completed project’s purchased recording rights and public issue."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBorodin%20-%20In%20The%20Steppes%20Of%20Central%20Asia%2FIn%20The%20Steppes%20of%20Central%20Asia.mp3",
+          "claim": "This exact MP3 in the publisher’s archive has complete embedded composer, ensemble and work-version credits and the same performance as the live Ogg."
+        },
+        {
+          "url": "https://archive.org/download/MusopenCollectionAsFlac/Borodin_InTheSteppesOfCentralAsia/AlexanderBorodin-InTheSteppesOfCentralAsia.ogg",
+          "claim": "The Internet Archive format derivative has the same SHA-1, SHA-256 and byte count as the actual selected/original Patefona asset."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/c/c1/IMSLP1043848-PMLP03599-BlfR-2202xm.pdf#page=4",
+          "claim": "Hamburg, D. Rahter, circa 1882, plate 2202; early Belaieff reprint of the original orchestral score, circa 1890. The original orchestral layout shows high sustained violin harmonics under the first A clarinet’s entry. Exact audio opens on a sustained E6 component, with a lower E5 entering around two seconds and the exposed melody proceeding over the continuing harmonic. The historic score prints the literary programme on scan page 3."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c99eab484cd.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Alexander_Borodin_-_In_The_Steppes_Of_Central_Asia.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Musopen Symphony Orchestra",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/681-in-the-steppes-of-central-asia/ \nThe Musopen website requires a",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Alexander Borodin - In The Steppes Of Central Asia.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
+        },
+        "after": {
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Alexander Borodin — In the Steppes of Central Asia",
+          "title": "Alexander Borodin — In the Steppes of Central Asia.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Internet Archive Ogg Vorbis rendition of the project recording.",
+          "writers": "Alexander Borodin",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c229e006b66",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/40644/pg40644-images.html#Page_149",
+          "claim": "May discusses the Allegretto and its contrasting trio in her account of the First Symphony."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/6/69/IMSLP23098-PMLP01662-BraWV%2C_S._292.pdf#page=35",
+          "claim": "Berlin, N. Simrock, 1877, first full score, Plate 7957. Composer’s original orchestral work. The comparative first score’s opening with clarinet above cello figuration is in A-flat. The recording gives A-flat, C and D-flat as the clarinet-led figure passes through its first bars, with low A-flat and G supporting the melody."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "The publisher identifies this as its own project recording and links the exact archive release."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The original institution lists this performance in its project issue."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The issuer supplies the exact canonical dedication of the original recordings."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBrahms%20-%20Symphony%20No%201%20in%20C%20Major%2FSymphony%20No.%201%20in%20C%20Minor%2C%20Op.%2068%20-%20III.%20Un%20poco%20allegretto%20e%20grazioso.mp3",
+          "claim": "The named original archive member and its embedded credits identify the performance matched in the selected Ogg."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_III._Un_poco_allegretto_e_grazioso.ogg",
+          "claim": "Original file and actual selected master SHA-1, SHA-256 and bytes match."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c229e006b66.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_III._Un_poco_allegretto_e_grazioso.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Musopen Symphony Orchestra",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://www.musopen.org/music/piece/1564 \nThe Musopen website requires all uploaders to \"repre",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Brahms, Symphony No. 1 in C Minor, Op. 68 - III. Un poco allegretto e grazioso.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
+        },
+        "after": {
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Morn on Wikimedia Commons.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Johannes Brahms — Symphony No. 1 in C minor, Op. 68 — III. Un poco allegretto e grazioso",
+          "title": "Johannes Brahms — Symphony No. 1 in C minor, Op. 68 — III. Un poco allegretto e grazioso.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Morn on Wikimedia Commons.",
+          "writers": "Johannes Brahms",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c5e95896588",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
+      "sources": [
+        {
+          "url": "https://dracor.org/ger/collin-coriolan",
+          "claim": "The historic Simrock score names Collin’s tragedy. Beethoven’s Op. 62 is the instrumental overture written for that play."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/5/59/IMSLP683540-PMLP3046-C751-2_999001-converted-compressed.pdf#page=2",
+          "claim": "Historic N. Simrock orchestral full score, Bonn, plate 4615. The cover names Collin’s tragedy and the printed opening specifies Beethoven’s orchestral scoring. The first printed music page shows the sustained octave C in the strings alone before the separated full-orchestra strikes. The exact selection has the same lone C across registers at about 0.4–2.9 s and then the forte orchestral chord."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "The publisher identifies this as its own project recording and links the exact archive release."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The original institution lists this performance in its project issue."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The issuer supplies the exact canonical dedication of the original recordings."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Coriolan%20Overture%2FCoriolan%20Overture.mp3",
+          "claim": "The named original archive member and its embedded credits identify the performance matched in the selected Ogg."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Ouvert%C3%BCre_%22Coriolan%22_(c-moll,_op._62).ogg",
+          "claim": "Original file and actual selected master SHA-1, SHA-256 and bytes match."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        },
+        {
+          "url": "https://catalogue.bnf.fr/ark:/12148/cb44833844k",
+          "claim": "The BnF catalogue identifies circa-1808 orchestral parts published by N. Simrock in Bonn, whose title names Collin’s tragedy as the source of Beethoven’s Op. 62 overture."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c5e95896588.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Ouvert%C3%BCre_%22Coriolan%22_(c-moll,_op._62).ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Ludwig van Beethoven",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://archive.org/details/MusopenCollectionAsFlac \nThe Musopen website requires all uploade",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Ouvertüre \"Coriolan\" (c-moll, op. 62).ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
+        },
+        "after": {
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Isacdaavid on Wikimedia Commons.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Ludwig van Beethoven — Coriolan Overture in C minor, Op. 62",
+          "title": "Ludwig van Beethoven — Coriolan Overture in C minor, Op. 62.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Isacdaavid on Wikimedia Commons.",
+          "writers": "Ludwig van Beethoven",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "ca40765776e",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/40644/pg40644-images.html#Page_149",
+          "claim": "May describes the first movement’s slow, dissonant introduction and the allegro built from a few recurring motifs."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/6/69/IMSLP23098-PMLP01662-BraWV%2C_S._292.pdf#page=3",
+          "claim": "Berlin, N. Simrock, 1877, first full score, Plate 7957. Composer’s original orchestral work. At the printed start of the slow introduction, the upper and lower strings move against repeated low C. Recorded low C and upper C dominate 0.5–2.5 s before B-flat and G emerge. The opening uses the surviving published orchestral disposition."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "The publisher identifies this as its own project recording and links the exact archive release."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The original institution lists this performance in its project issue."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The issuer supplies the exact canonical dedication of the original recordings."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBrahms%20-%20Symphony%20No%201%20in%20C%20Major%2FSymphony%20No.%201%20in%20C%20Minor%2C%20Op.%2068%20-%20I.%20Un%20poco%20sostenuto%20-%20Allegro.mp3",
+          "claim": "The named original archive member and its embedded credits identify the performance matched in the selected Ogg."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_I._Un_poco_sostenuto_-_Allegro.ogg",
+          "claim": "Original file and actual selected master SHA-1, SHA-256 and bytes match."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ca40765776e.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_I._Un_poco_sostenuto_-_Allegro.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Musopen Symphony Orchestra",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://www.musopen.org/music/piece/1564 \nThe Musopen website requires all uploaders to \"repre",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Brahms, Symphony No. 1 in C Minor, Op. 68 - I. Un poco sostenuto - Allegro.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
+        },
+        "after": {
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Morn on Wikimedia Commons.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Johannes Brahms — Symphony No. 1 in C minor, Op. 68 — I. Un poco sostenuto — Allegro",
+          "title": "Johannes Brahms — Symphony No. 1 in C minor, Op. 68 — I. Un poco sostenuto — Allegro.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Morn on Wikimedia Commons.",
+          "writers": "Johannes Brahms",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "ce5ebf18978",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/40644/pg40644-images.html#Page_149",
+          "claim": "May identifies the second movement by its Andante sostenuto heading and describes its change of tone after the first movement."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/6/69/IMSLP23098-PMLP01662-BraWV%2C_S._292.pdf#page=27",
+          "claim": "Berlin, N. Simrock, 1877, first full score, Plate 7957. Composer’s original orchestral work. The first printed score gives Andante sostenuto in E major. At the selected opening, E and G-sharp are strong before the C-sharp bass and A-major-region string harmonies at about 1.3–3.6 s. The score shows the corresponding strings and solo woodwind entries."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "The publisher identifies this as its own project recording and links the exact archive release."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The original institution lists this performance in its project issue."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The issuer supplies the exact canonical dedication of the original recordings."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBrahms%20-%20Symphony%20No%201%20in%20C%20Major%2FSymphony%20No.%201%20in%20C%20Minor%2C%20Op.%2068%20-%20II.%20Andante%20sostenuto.mp3",
+          "claim": "The named original archive member and its embedded credits identify the performance matched in the selected Ogg."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_II._Andante_sostenuto.ogg",
+          "claim": "Original file and actual selected master SHA-1, SHA-256 and bytes match."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/ce5ebf18978.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_II._Andante_sostenuto.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Musopen Symphony Orchestra",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://www.musopen.org/music/piece/1564 \nThe Musopen website requires all uploaders to \"repre",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Brahms, Symphony No. 1 in C Minor, Op. 68 - II. Andante sostenuto.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
+        },
+        "after": {
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Morn on Wikimedia Commons.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Johannes Brahms — Symphony No. 1 in C minor, Op. 68 — II. Andante sostenuto",
+          "title": "Johannes Brahms — Symphony No. 1 in C minor, Op. 68 — II. Andante sostenuto.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Morn on Wikimedia Commons.",
+          "writers": "Johannes Brahms",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "cf050f464ba",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the ensemble and original Musopen project recording, its original CC0 grant and the issued and selected formats.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/cache/epub/40644/pg40644-images.html#Page_149",
+          "claim": "May discusses the finale’s Adagio introduction, the horn call and its transition to the Allegro."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/6/69/IMSLP23098-PMLP01662-BraWV%2C_S._292.pdf#page=43",
+          "claim": "Berlin, N. Simrock, 1877, first full score, Plate 7957. Composer’s original orchestral work. The printed fourth movement starts Adagio with the string/bass introduction before the horn call. The selection begins quietly on low C with E and G above it. Its next harmonies show B-flat with F and then A-flat with C in the first roughly four seconds, consistent with the printed opening."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "The publisher identifies this as its own project recording and links the exact archive release."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The original institution lists this performance in its project issue."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The issuer supplies the exact canonical dedication of the original recordings."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FBrahms%20-%20Symphony%20No%201%20in%20C%20Major%2FSymphony%20No.%201%20in%20C%20Minor%2C%20Op.%2068%20-%20IV.%20Adagio%20-%20Piu%CC%80%20andante%20-%20Allegro%20non%20troppo%2C%20ma%20con%20brio.mp3",
+          "claim": "The named original archive member and its embedded credits identify the performance matched in the selected Ogg."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_IV._Adagio_-_Pi%C3%B9_andante_-_Allegro_non_troppo,_ma_con_brio.ogg",
+          "claim": "Original file and actual selected master SHA-1, SHA-256 and bytes match."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cf050f464ba.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Brahms,_Symphony_No._1_in_C_Minor,_Op._68_-_IV._Adagio_-_Pi%C3%B9_andante_-_Allegro_non_troppo,_ma_con_brio.ogg",
+          "rights_scope": "world",
+          "association": true
+        },
+        "before": {
+          "artist": "Musopen Symphony Orchestra",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://www.musopen.org/music/piece/1564 \nThe Musopen website requires all uploaders to \"repre",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "music": null,
+          "title": "Brahms, Symphony No. 1 in C Minor, Op. 68 - IV. Adagio - Più andante - Allegro non troppo, ma con brio.ogg",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": null
+        },
+        "after": {
+          "artist": "Czech National Symphony Orchestra",
+          "credit": "Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Morn on Wikimedia Commons.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Johannes Brahms — Symphony No. 1 in C minor, Op. 68 — IV. Adagio — Più andante — Allegro non troppo, ma con brio",
+          "title": "Johannes Brahms — Symphony No. 1 in C minor, Op. 68 — IV. Adagio — Più andante — Allegro non troppo, ma con brio.ogg",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra. Musopen Kickstarter Project, published by Aaron Dunn / Musopen in 2012. CC0 1.0 Universal. Ogg Vorbis copy uploaded by Morn on Wikimedia Commons.",
+          "writers": "Johannes Brahms",
+          "work_year": null
         }
       }
     }

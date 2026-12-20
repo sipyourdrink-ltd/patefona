@@ -435,3 +435,11 @@ The native replay covers 23 future days in each scope and retains all 27 OAL and
 The 147-card release adds fifteen original solo-piano selections from the 2012 Musopen Kickstarter issue. Each selected FLAC matches its credited publisher track across the full recording. The original CC0 dedication, historical piano scores, Frost's Schubert references, and independent source review are pinned in the release packet. The credits retain 2012 as the issue date. The source catalogue's 2012 composition-year values have been cleared.
 
 The 132 predecessor approvals, unrelated catalogue and credit rows, 27 standalone OAL recordings, and seven standalone MIT recordings retain their approved values. The 20 December calendars and earlier day files are pinned. The rebuilt 21 December through 12 January calendars exchange 46 existing days and two indexes. The actual-media Mac stage and verify precede publication.
+
+### Fourteen Set Chopin Free recordings and the Russian Easter Festival Overture
+
+The 162-card release adds fourteen piano recordings from Musopen’s Set Chopin Free project and the Czech National Symphony Orchestra’s 2012 Musopen issue of Rimsky-Korsakov’s Russian Easter Festival Overture. Each recording has an exact selected-master witness, an original CC0 grant, credited performers, and an independently reviewed historical musical version.
+
+Rimsky-Korsakov’s original 1890 orchestral score carries a separately reviewed expiry determination. The preserved Vorbis credit identifies its Wikimedia contributor. The Chopin credits name the four pianists and identify Julian Fontana as historical editor where supported.
+
+The 147 predecessor approvals and their catalogue and public credits stay pinned. The 20 December loaded day and its frozen prefix are byte-exact in both schedules. Publication uses 46 rebuilt future days and two reviewed index exchanges, with the existing standalone notices retained.

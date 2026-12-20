@@ -6278,97 +6278,259 @@
     {
       "id": "c0b3a3bf387",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. The exact filename and description identify Edward Neeman. The date is only circa2014, not an exact session. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._10_-_No._1_in_C_major_%27Waterfall%27_(Edward_Neeman).flac",
-          "claim": "The exact filename and description identify Edward Neeman. The date is only circa2014, not an exact session. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c0b3a3bf387.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._10_-_No._1_in_C_major_%27Waterfall%27_(Edward_Neeman).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._10_-_No._1_in_C_major_%27Waterfall%27_(Edward_Neeman).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - 12 Études, Op. 10 - No. 1 in C major 'Waterfall' (Edward Neeman).flac",
-          "work_year": 2014
+          "artist": "Edward Neeman",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin - 12 Études, Op. 10 - No. 1 in C major 'Waterfall' (Edward Neeman) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Edward Neeman",
-          "title": "Chopin - 12 Études, Op. 10 - No. 1 in C major 'Waterfall' (Edward Neeman) — recording c. 2014",
-          "work_year": null
+          "credit": "Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Étude in C major, Op. 10 No. 1 (“Waterfall”)",
+          "title": "Frédéric Chopin — Étude in C major, Op. 10 No. 1 (“Waterfall”).flac",
+          "title_suffix": "ассоциация / association · Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - 12 Études, Op. 10 - No. 1 in C major 'Waterfall' (Edward Neeman).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._10_-_No._1_in_C_major_%27Waterfall%27_(Edward_Neeman).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/cache/epub/4939/pg4939-images.html#chap06",
+          "claim": "Huneker discusses the individual studies in Op. 10 and Op. 25. The source identifies the study by its opus and number or the key and musical description of the issued track."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93069657584",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/etudes-opus-10/101-sm/",
+          "claim": "Paris, Maurice Schlesinger, 1833, plate M.S. 1399, printed pp. 1–5. Original piano étude from the first set."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.10 no.1: C-major 'Waterfall' credits Edward Neeman."
+        }
+      ],
+      "supersedes": {
+        "id": "c0b3a3bf387",
+        "reason": "Describe the selected recording accurately. The exact filename and description identify Edward Neeman. The date is only circa2014, not an exact session. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "The exact filename and description identify Edward Neeman. The date is only circa2014, not an exact session. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._10_-_No._1_in_C_major_%27Waterfall%27_(Edward_Neeman).flac"
+          }
+        ]
       }
     },
     {
       "id": "c120cc03e66",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. The exact filename and description identify Edward Neeman. The date is only circa2014, not an exact session. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._1_in_A-Flat_major_%27Harp_Study%27_(Edward_Neeman).flac",
-          "claim": "The exact filename and description identify Edward Neeman. The date is only circa2014, not an exact session. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c120cc03e66.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._1_in_A-Flat_major_%27Harp_Study%27_(Edward_Neeman).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._1_in_A-Flat_major_%27Harp_Study%27_(Edward_Neeman).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - 12 Études, Op. 25 - No. 1 in A-Flat major 'Harp Study' (Edward Neeman).flac",
-          "work_year": 2014
+          "artist": "Edward Neeman",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin - 12 Études, Op. 25 - No. 1 in A-Flat major 'Harp Study' (Edward Neeman) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Edward Neeman",
-          "title": "Chopin - 12 Études, Op. 25 - No. 1 in A-Flat major 'Harp Study' (Edward Neeman) — recording c. 2014",
-          "work_year": null
+          "credit": "Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Étude in A-flat major, Op. 25 No. 1 (“Aeolian Harp”)",
+          "title": "Frédéric Chopin — Étude in A-flat major, Op. 25 No. 1 (“Aeolian Harp”).flac",
+          "title_suffix": "ассоциация / association · Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - 12 Études, Op. 25 - No. 1 in A-Flat major 'Harp Study' (Edward Neeman).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "059-commons-metadata.json",
-        "sha256": "19071451790e5190d2cb0b34238062e8afad216c0a556eda06ae27d0d9e36f5d"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._1_in_A-Flat_major_%27Harp_Study%27_(Edward_Neeman).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/cache/epub/4939/pg4939-images.html#chap06",
+          "claim": "Huneker discusses the individual studies in Op. 10 and Op. 25. The source identifies the study by its opus and number or the key and musical description of the issued track."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93069291392",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/etudes-opus-25/251-sm/",
+          "claim": "Paris, Maurice Schlesinger, 1837, plate M.S. 2427, printed pp. 1–5. Original piano étude in the second set."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.25 no.1: Ab-major 'Aeolian harp' credits Edward Neeman."
+        }
+      ],
+      "supersedes": {
+        "id": "c120cc03e66",
+        "reason": "Describe the selected recording accurately. The exact filename and description identify Edward Neeman. The date is only circa2014, not an exact session. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "The exact filename and description identify Edward Neeman. The date is only circa2014, not an exact session. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._1_in_A-Flat_major_%27Harp_Study%27_(Edward_Neeman).flac"
+          }
+        ]
       }
     },
     {
       "id": "c48e916f9c6",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._4_in_A_minor_%27Paganini%27_(Edward_Neeman).flac",
-          "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c48e916f9c6.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._4_in_A_minor_%27Paganini%27_(Edward_Neeman).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._4_in_A_minor_%27Paganini%27_(Edward_Neeman).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - 12 Études, Op. 25 - No. 4 in A minor 'Paganini' (Edward Neeman).flac",
-          "work_year": 2014
+          "artist": "Edward Neeman",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Étude in A minor, Op. 25 No. 4 (Edward Neeman) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Edward Neeman",
-          "title": "Chopin: Étude in A minor, Op. 25 No. 4 (Edward Neeman) — recording c. 2014",
-          "work_year": null
+          "credit": "Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Étude in A minor, Op. 25 No. 4",
+          "title": "Frédéric Chopin — Étude in A minor, Op. 25 No. 4.flac",
+          "title_suffix": "ассоциация / association · Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - 12 Études, Op. 25 - No. 4 in A minor 'Paganini' (Edward Neeman).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._4_in_A_minor_%27Paganini%27_(Edward_Neeman).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/cache/epub/4939/pg4939-images.html#chap06",
+          "claim": "Huneker discusses the individual studies in Op. 10 and Op. 25. The source identifies the study by its opus and number or the key and musical description of the issued track."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93075420679",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/etudes-opus-25/251-sm/",
+          "claim": "Paris, Maurice Schlesinger, 1837, plate M.S. 2427, printed pp. 13–15. The publisher's work list identifies the unarranged solo-piano étude by opus, number and key."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.25 no.4: A-minor credits Edward Neeman."
+        }
+      ],
+      "supersedes": {
+        "id": "c48e916f9c6",
+        "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_12_%C3%89tudes,_Op._25_-_No._4_in_A_minor_%27Paganini%27_(Edward_Neeman).flac"
+          }
+        ]
       }
     },
     {
@@ -6429,97 +6591,259 @@
     {
       "id": "cbe4c3b8880",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._10_in_B-flat_major,_Op._17_No._1_(Edward_Neeman).flac",
-          "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/cbe4c3b8880.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._10_in_B-flat_major,_Op._17_No._1_(Edward_Neeman).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._10_in_B-flat_major,_Op._17_No._1_(Edward_Neeman).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Mazurka No. 10 in B-flat major, Op. 17 No. 1 (Edward Neeman).flac",
-          "work_year": 2014
+          "artist": "Edward Neeman",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Mazurka in B-flat major, Op. 17 No. 1 (Edward Neeman) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Edward Neeman",
-          "title": "Chopin: Mazurka in B-flat major, Op. 17 No. 1 (Edward Neeman) — recording c. 2014",
-          "work_year": null
+          "credit": "Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Mazurka in B-flat major, Op. 17 No. 1",
+          "title": "Frédéric Chopin — Mazurka in B-flat major, Op. 17 No. 1.flac",
+          "title_suffix": "ассоциация / association · Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Mazurka No. 10 in B-flat major, Op. 17 No. 1 (Edward Neeman).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._10_in_B-flat_major,_Op._17_No._1_(Edward_Neeman).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/files/174/174-h/174-h.htm#chap19",
+          "claim": "Lord Henry asks Dorian to play Chopin, and Dorian sits at the piano. This passage names the composer and leaves the piece unidentified."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93072656970",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/mazurkas-opus-17/171-pl/",
+          "claim": "Paris, Pleyel, 1834, first mazurka beginning on printed p. 2, Number 1. Original solo-piano setting."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.17 no.1: Bb-major  credits Edward Neeman."
+        }
+      ],
+      "supersedes": {
+        "id": "cbe4c3b8880",
+        "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._10_in_B-flat_major,_Op._17_No._1_(Edward_Neeman).flac"
+          }
+        ]
       }
     },
     {
       "id": "ce5dae0c824",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._18_in_C_minor,_Op._30_No._1_(Edward_Neeman).flac",
-          "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/ce5dae0c824.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._18_in_C_minor,_Op._30_No._1_(Edward_Neeman).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._18_in_C_minor,_Op._30_No._1_(Edward_Neeman).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Mazurka No. 18 in C minor, Op. 30 No. 1 (Edward Neeman).flac",
-          "work_year": 2014
+          "artist": "Edward Neeman",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Mazurka in C minor, Op. 30 No. 1 (Edward Neeman) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Edward Neeman",
-          "title": "Chopin: Mazurka in C minor, Op. 30 No. 1 (Edward Neeman) — recording c. 2014",
-          "work_year": null
+          "credit": "Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Mazurka in C minor, Op. 30 No. 1",
+          "title": "Frédéric Chopin — Mazurka in C minor, Op. 30 No. 1.flac",
+          "title_suffix": "ассоциация / association · Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Mazurka No. 18 in C minor, Op. 30 No. 1 (Edward Neeman).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._18_in_C_minor,_Op._30_No._1_(Edward_Neeman).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/files/174/174-h/174-h.htm#chap19",
+          "claim": "Lord Henry asks Dorian to play Chopin, and Dorian sits at the piano. This passage names the composer and leaves the piece unidentified."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93060855380",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/mazurkas-opus-30/301-sm/",
+          "claim": "Paris, Maurice Schlesinger, 1837, printed pp. 2–3, original C-minor solo-piano mazurka, No. 1."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.30 no.1: C-minor credits Edward Neeman."
+        }
+      ],
+      "supersedes": {
+        "id": "ce5dae0c824",
+        "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._18_in_C_minor,_Op._30_No._1_(Edward_Neeman).flac"
+          }
+        ]
       }
     },
     {
       "id": "c8e8f389dc8",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._26_in_C-sharp_minor,_Op._41_No._1_(Edward_Neeman).flac",
-          "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c8e8f389dc8.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._26_in_C-sharp_minor,_Op._41_No._1_(Edward_Neeman).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._26_in_C-sharp_minor,_Op._41_No._1_(Edward_Neeman).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Mazurka No. 26 in C-sharp minor, Op. 41 No. 1 (Edward Neeman).flac",
-          "work_year": 2014
+          "artist": "Edward Neeman",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Mazurka in C-sharp minor, Op. 41 (Edward Neeman) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Edward Neeman",
-          "title": "Chopin: Mazurka in C-sharp minor, Op. 41 (Edward Neeman) — recording c. 2014",
-          "work_year": null
+          "credit": "Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Mazurka in C-sharp minor, Op. 41 No. 1 (Leipzig order)",
+          "title": "Frédéric Chopin — Mazurka in C-sharp minor, Op. 41 No. 1 (Leipzig order).flac",
+          "title_suffix": "ассоциация / association · Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Mazurka No. 26 in C-sharp minor, Op. 41 No. 1 (Edward Neeman).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._26_in_C-sharp_minor,_Op._41_No._1_(Edward_Neeman).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/files/174/174-h/174-h.htm#chap19",
+          "claim": "Lord Henry asks Dorian to play Chopin, and Dorian sits at the piano. This passage names the composer and leaves the piece unidentified."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93069632595",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/mazurkas-opus-41/411-tr/",
+          "claim": "Published in Leipzig as the first mazurka, with the same work placed last in the Paris edition. Use the C-sharp-minor key together with the opus and numbering convention."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.41 no.1: C#-minor credits Edward Neeman."
+        }
+      ],
+      "supersedes": {
+        "id": "c8e8f389dc8",
+        "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_No._26_in_C-sharp_minor,_Op._41_No._1_(Edward_Neeman).flac"
+          }
+        ]
       }
     },
     {
@@ -6559,97 +6883,270 @@
     {
       "id": "c87959e5788",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_in_G_major,_B._16_No._1_(Edward_Neeman).flac",
-          "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c87959e5788.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_in_G_major,_B._16_No._1_(Edward_Neeman).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_in_G_major,_B._16_No._1_(Edward_Neeman).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Mazurka in G major, B. 16 No. 1 (Edward Neeman).flac",
-          "work_year": 2014
+          "artist": "Edward Neeman",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Mazurka in G major, B.16 No. 1 (Edward Neeman) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Edward Neeman",
-          "title": "Chopin: Mazurka in G major, B.16 No. 1 (Edward Neeman) — recording c. 2014",
-          "work_year": null
+          "credit": "Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Mazurka in G major, B. 16 No. 1 / WN 8",
+          "title": "Frédéric Chopin — Mazurka in G major, B. 16 No. 1 / WN 8.flac",
+          "title_suffix": "ассоциация / association · Edward Neeman (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Mazurka in G major, B. 16 No. 1 (Edward Neeman).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_in_G_major,_B._16_No._1_(Edward_Neeman).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/files/174/174-h/174-h.htm#chap19",
+          "claim": "Lord Henry asks Dorian to play Chopin, and Dorian sits at the piano. This passage names the composer and leaves the piece unidentified."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93062506705",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/mazurka-in-g-major-mazurka-in-b-major/mazg1-kol/",
+          "claim": "Warsaw lithograph, probably Wilhelm Kolberg, 1826. National Edition Source Commentary pp. 4–6 discusses the extant 32-bar lithograph, its ink corrections and the 1851 Friedlein text of this same mazurka."
+        },
+        {
+          "url": "https://www.chopin-nationaledition.com/wp-content/uploads/2013/05/mazurkas_b_commentaries.pdf#page=5",
+          "claim": "Warsaw lithograph, probably Wilhelm Kolberg, 1826. National Edition Source Commentary pp. 4–6 discusses the extant 32-bar lithograph, its ink corrections and the 1851 Friedlein text of this same mazurka."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "B.16/1: G major  credits Edward Neeman."
+        }
+      ],
+      "supersedes": {
+        "id": "c87959e5788",
+        "reason": "Describe the selected recording accurately. Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename and description name the pianist; the date is explicitly circa 2014. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Mazurka_in_G_major,_B._16_No._1_(Edward_Neeman).flac"
+          }
+        ]
       }
     },
     {
       "id": "c89533945a2",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._17_in_B_major,_Op._62_No._1_(Olga_Gurevich).flac",
-          "claim": "Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c89533945a2.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._17_in_B_major,_Op._62_No._1_(Olga_Gurevich).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._17_in_B_major,_Op._62_No._1_(Olga_Gurevich).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Nocturne No. 17 in B major, Op. 62 No. 1 (Olga Gurevich).flac",
-          "work_year": 2014
+          "artist": "Olga Gurevich",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Nocturne in B major, Op. 62 No. 1 (Olga Gurevich) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Olga Gurevich",
-          "title": "Chopin: Nocturne in B major, Op. 62 No. 1 (Olga Gurevich) — recording c. 2014",
-          "work_year": null
+          "credit": "Olga Gurevich (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Nocturne in B major, Op. 62 No. 1",
+          "title": "Frédéric Chopin — Nocturne in B major, Op. 62 No. 1.flac",
+          "title_suffix": "ассоциация / association · Olga Gurevich (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Nocturne No. 17 in B major, Op. 62 No. 1 (Olga Gurevich).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._17_in_B_major,_Op._62_No._1_(Olga_Gurevich).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/cache/epub/4939/pg4939-images.html#chap09",
+          "claim": "Huneker identifies the nocturne by its key and discussion or opus group. Source opus numbering is preserved where historical editions number the posthumous piece differently."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93061777138",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/nocturnes-opus-62/621-br/",
+          "claim": "Paris, Brandus et Cie, 1846, printed pp. 2–7, original piano nocturne. The FLAC DATE tag is 2016-07-08 without a defined session meaning."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.62 no.1: B-major  credits Olga Gurevich."
+        }
+      ],
+      "supersedes": {
+        "id": "c89533945a2",
+        "reason": "Describe the selected recording accurately. Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._17_in_B_major,_Op._62_No._1_(Olga_Gurevich).flac"
+          }
+        ]
       }
     },
     {
       "id": "cc8ad5dcdfb",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. The performer appears in both title and Artist alongside the composer; keep those roles distinct. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac",
-          "claim": "The performer appears in both title and Artist alongside the composer; keep those roles distinct. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/cc8ad5dcdfb.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin / Luke Faulkner",
-          "title": "Chopin - Nocturne No. 19 in E minor, Op. 72 No. 1 (Luke Faulkner).flac",
-          "work_year": 2014
+          "artist": "Luke Faulkner",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "max_writer_died": 1849,
+          "music": null,
+          "title": "Chopin: Nocturne in E minor, Op. 72 No. 1 (Luke Faulkner) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Luke Faulkner",
-          "title": "Chopin: Nocturne in E minor, Op. 72 No. 1 (Luke Faulkner) — recording c. 2014",
-          "work_year": null
+          "credit": "Luke Faulkner (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). Julian Fontana (historical edition). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "max_writer_died": 1869,
+          "music": "Frédéric Chopin — Nocturne in E minor, Op. posth. 72 No. 1 / WN 23",
+          "title": "Frédéric Chopin — Nocturne in E minor, Op. posth. 72 No. 1 / WN 23.flac",
+          "title_suffix": "ассоциация / association · Luke Faulkner (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). Julian Fontana (historical edition). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin / Luke Faulkner",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "max_writer_died": 1849,
+            "music": null,
+            "title": "Chopin - Nocturne No. 19 in E minor, Op. 72 No. 1 (Luke Faulkner).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/cache/epub/4939/pg4939-images.html#chap09",
+          "claim": "Huneker identifies the nocturne by its key and discussion or opus group. Source opus numbering is preserved where historical editions number the posthumous piece differently."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93066962417",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/nocturne-funeral-march-3-ecossaises-opus-72/721-meif/",
+          "claim": "The performance is assigned to the historical solo-piano text tradition published posthumously by Fontana in 1855, with Paris Meissonnier fils and Berlin A. M. Schlesinger witnesses. This establishes the E-minor Nocturne, Op. 72 No. 1, without assigning the performer’s physical edition, individual editorial markings, fingering or pedalling."
+        },
+        {
+          "url": "https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/comment.-Various-compositions_2022.pdf#page=8",
+          "claim": "The performance is assigned to the historical solo-piano text tradition published posthumously by Fontana in 1855, with Paris Meissonnier fils and Berlin A. M. Schlesinger witnesses. This establishes the E-minor Nocturne, Op. 72 No. 1, without assigning the performer’s physical edition, individual editorial markings, fingering or pedalling."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op posth. 72: E-minor credits Luke Faulkner."
+        }
+      ],
+      "supersedes": {
+        "id": "cc8ad5dcdfb",
+        "reason": "Describe the selected recording accurately. The performer appears in both title and Artist alongside the composer; keep those roles distinct. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "The performer appears in both title and Artist alongside the composer; keep those roles distinct. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac"
+          }
+        ]
       }
     },
     {
@@ -6783,65 +7280,177 @@
     {
       "id": "c5f74ca7039",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Title explicitly identifies Xuan He; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._1_in_C-sharp_minor,_Op._26_No._1_(Xuan_He).flac",
-          "claim": "Title explicitly identifies Xuan He; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c5f74ca7039.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._1_in_C-sharp_minor,_Op._26_No._1_(Xuan_He).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._1_in_C-sharp_minor,_Op._26_No._1_(Xuan_He).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Polonaise No. 1 in C-sharp minor, Op. 26 No. 1 (Xuan He).flac",
-          "work_year": 2014
+          "artist": "Xuan He",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Polonaise in C-sharp minor, Op. 26 No. 1 (Xuan He) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Xuan He",
-          "title": "Chopin: Polonaise in C-sharp minor, Op. 26 No. 1 (Xuan He) — recording c. 2014",
-          "work_year": null
+          "credit": "Xuan He (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Polonaise in C-sharp minor, Op. 26 No. 1",
+          "title": "Frédéric Chopin — Polonaise in C-sharp minor, Op. 26 No. 1.flac",
+          "title_suffix": "ассоциация / association · Xuan He (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Polonaise No. 1 in C-sharp minor, Op. 26 No. 1 (Xuan He).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._1_in_C-sharp_minor,_Op._26_No._1_(Xuan_He).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/cache/epub/4939/pg4939-images.html#chap12",
+          "claim": "Huneker identifies and discusses the corresponding polonaise by key and group. The literary connection concerns the identified solo-piano work, independently of this recorded performance."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93065612506",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/polonaises-opus-26/261-sm/",
+          "claim": "Paris, Maurice Schlesinger, 1836, printed pp. 1–5. The first polonaise, in C-sharp minor, is for solo piano."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.26 no.1: C#-minor  credits Xuan He."
+        }
+      ],
+      "supersedes": {
+        "id": "c5f74ca7039",
+        "reason": "Describe the selected recording accurately. Title explicitly identifies Xuan He; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Title explicitly identifies Xuan He; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._1_in_C-sharp_minor,_Op._26_No._1_(Xuan_He).flac"
+          }
+        ]
       }
     },
     {
       "id": "c7f5fd0b991",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. The performer appears in both title and Artist alongside the composer; keep those roles distinct. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._11_in_G_minor,_B._1_(Luke_Faulkner).flac",
-          "claim": "The performer appears in both title and Artist alongside the composer; keep those roles distinct. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c7f5fd0b991.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._11_in_G_minor,_B._1_(Luke_Faulkner).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._11_in_G_minor,_B._1_(Luke_Faulkner).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin / Luke Faulkner",
-          "title": "Chopin - Polonaise No. 11 in G minor, B. 1 (Luke Faulkner).flac",
-          "work_year": 2014
+          "artist": "Luke Faulkner",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Polonaise in G minor, B.1 / WN 2 (Luke Faulkner) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Luke Faulkner",
-          "title": "Chopin: Polonaise in G minor, B.1 / WN 2 (Luke Faulkner) — recording c. 2014",
-          "work_year": null
+          "credit": "Luke Faulkner (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Polonaise in G minor, B. 1 / WN 2",
+          "title": "Frédéric Chopin — Polonaise in G minor, B. 1 / WN 2.flac",
+          "title_suffix": "ассоциация / association · Luke Faulkner (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin / Luke Faulkner",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Polonaise No. 11 in G minor, B. 1 (Luke Faulkner).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._11_in_G_minor,_B._1_(Luke_Faulkner).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/Polonaises-B_commentaries.pdf#page=5",
+          "claim": "The national edition’s commentary identifies Chopin’s G minor polonaise as WN 2 and discusses its printed sources."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93068964759",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/polonaise-in-g-minor/polgm1-cy/",
+          "claim": "Warsaw, Józef Cybulski, 1817, printed pp. 2–3, bars 1–38, original solo-piano version. B. 1 and WN 2 identify the same work."
+        },
+        {
+          "url": "https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/Polonaises-B_commentaries.pdf#page=5",
+          "claim": "Warsaw, Józef Cybulski, 1817, printed pp. 2–3, bars 1–38, original solo-piano version. B. 1 and WN 2 identify the same work."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "B. 1 posth: G-minor  credits Luke Faulkner."
+        }
+      ],
+      "supersedes": {
+        "id": "c7f5fd0b991",
+        "reason": "Describe the selected recording accurately. The performer appears in both title and Artist alongside the composer; keep those roles distinct. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "The performer appears in both title and Artist alongside the composer; keep those roles distinct. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Polonaise_No._11_in_G_minor,_B._1_(Luke_Faulkner).flac"
+          }
+        ]
       }
     },
     {
@@ -6911,97 +7520,270 @@
     {
       "id": "c4fe67d6db6",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Variations_in_A_major,_B._37_%27Souvenir_de_Paganini%27_(Olga_Gurevich).flac",
-          "claim": "Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c4fe67d6db6.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Variations_in_A_major,_B._37_%27Souvenir_de_Paganini%27_(Olga_Gurevich).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Variations_in_A_major,_B._37_%27Souvenir_de_Paganini%27_(Olga_Gurevich).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Variations in A major, B. 37 'Souvenir de Paganini' (Olga Gurevich).flac",
-          "work_year": 2014
+          "artist": "Olga Gurevich",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Souvenir de Paganini, B.37 (Olga Gurevich) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Olga Gurevich",
-          "title": "Chopin: Souvenir de Paganini, B.37 (Olga Gurevich) — recording c. 2014",
-          "work_year": null
+          "credit": "Olga Gurevich (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Variants in A major, B. 37 / WN 16 (“Souvenir de Paganini”)",
+          "title": "Frédéric Chopin — Variants in A major, B. 37 / WN 16 (“Souvenir de Paganini”).flac",
+          "title_suffix": "ассоциация / association · Olga Gurevich (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Variations in A major, B. 37 'Souvenir de Paganini' (Olga Gurevich).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Variations_in_A_major,_B._37_%27Souvenir_de_Paganini%27_(Olga_Gurevich).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/files/174/174-h/174-h.htm#chap19",
+          "claim": "Lord Henry asks Dorian to play Chopin, and Dorian sits at the piano. This passage names the composer and leaves the piece unidentified."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93070620203",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/appendices/iv-uncatalogued-works/",
+          "claim": "The performance includes the three-bar introduction found in the 1881 Echo Muzyczne publication (no. 5, music supplement pp. 33–40). The National Edition treats Chopin’s authorship of that introduction as uncertain and omits it from its main text. The musical form is identified without authenticating the physical score used."
+        },
+        {
+          "url": "https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/comment.-Various-compositions_2022.pdf#page=7",
+          "claim": "The performance includes the three-bar introduction found in the 1881 Echo Muzyczne publication (no. 5, music supplement pp. 33–40). The National Edition treats Chopin’s authorship of that introduction as uncertain and omits it from its main text. The musical form is identified without authenticating the physical score used."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "B. 37 posth: A-major ''Sur souvenir de Paganini'' credits Olga Gurevich."
+        }
+      ],
+      "supersedes": {
+        "id": "c4fe67d6db6",
+        "reason": "Describe the selected recording accurately. Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Variations_in_A_major,_B._37_%27Souvenir_de_Paganini%27_(Olga_Gurevich).flac"
+          }
+        ]
       }
     },
     {
       "id": "cb59b1aa6fc",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._11_in_G-flat_major,_Op._70_No._1_(Olga_Gurevich).flac",
-          "claim": "Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/cb59b1aa6fc.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._11_in_G-flat_major,_Op._70_No._1_(Olga_Gurevich).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._11_in_G-flat_major,_Op._70_No._1_(Olga_Gurevich).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Waltz No. 11 in G-flat major, Op. 70 No. 1 (Olga Gurevich).flac",
-          "work_year": 2014
+          "artist": "Olga Gurevich",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "max_writer_died": 1849,
+          "music": null,
+          "title": "Chopin: Waltz in G-flat major, Op. 70 No. 1 (Olga Gurevich) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Olga Gurevich",
-          "title": "Chopin: Waltz in G-flat major, Op. 70 No. 1 (Olga Gurevich) — recording c. 2014",
-          "work_year": null
+          "credit": "Olga Gurevich (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). Julian Fontana (historical edition). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "max_writer_died": 1869,
+          "music": "Frédéric Chopin — Waltz in G-flat major, Op. 70 No. 1 / WN 42",
+          "title": "Frédéric Chopin — Waltz in G-flat major, Op. 70 No. 1 / WN 42.flac",
+          "title_suffix": "ассоциация / association · Olga Gurevich (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). Julian Fontana (historical edition). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "max_writer_died": 1849,
+            "music": null,
+            "title": "Chopin - Waltz No. 11 in G-flat major, Op. 70 No. 1 (Olga Gurevich).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._11_in_G-flat_major,_Op._70_No._1_(Olga_Gurevich).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/cache/epub/4939/pg4939-images.html#chap08",
+          "claim": "Huneker discusses the corresponding Chopin waltz. The literary connection concerns the identified solo-piano composition, independently of this recorded performance."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93061364589",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/waltzes-opus-70/701-meif/",
+          "claim": "The selected performance’s two-note grace pickup and D-flat 5 in bar 4 support the historical Fontana/later-autograph text family published in 1855. The National Edition discusses the distinguishing earlier manuscript readings on printed p. 11. This comparison does not authenticate the physical score used or every Fontana marking."
+        },
+        {
+          "url": "https://www.chopin-nationaledition.com/wp-content/uploads/2022/06/waltzes-B_commentaries_poprawka2020.pdf#page=10",
+          "claim": "The selected performance’s two-note grace pickup and D-flat 5 in bar 4 support the historical Fontana/later-autograph text family published in 1855. The National Edition discusses the distinguishing earlier manuscript readings on printed p. 11. This comparison does not authenticate the physical score used or every Fontana marking."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.70 no.1: Gb-major  credits Olga Gurevich."
+        }
+      ],
+      "supersedes": {
+        "id": "cb59b1aa6fc",
+        "reason": "Describe the selected recording accurately. Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._11_in_G-flat_major,_Op._70_No._1_(Olga_Gurevich).flac"
+          }
+        ]
       }
     },
     {
       "id": "c706bc5337a",
       "mode": "metadata",
-      "reason": "Describe the selected recording accurately. Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
-      "sources": [
-        {
-          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._2_in_A-flat_major,_Op._34_No._1_(Olga_Gurevich).flac",
-          "claim": "Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted."
-        }
-      ],
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the issued Set Chopin Free performance and original-publisher CC0 grant. Preserve the proved solo-piano work and credit.",
       "catalog": {
         "guards": {
           "src": "library/c706bc5337a.flac",
-          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._2_in_A-flat_major,_Op._34_No._1_(Olga_Gurevich).flac"
+          "page": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._2_in_A-flat_major,_Op._34_No._1_(Olga_Gurevich).flac",
+          "association": true,
+          "rights_scope": "world"
         },
         "before": {
-          "artist": "Frédéric Chopin",
-          "title": "Chopin - Waltz No. 2 in A-flat major, Op. 34 No. 1 (Olga Gurevich).flac",
-          "work_year": 2014
+          "artist": "Olga Gurevich",
+          "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Chopin: Waltz in A-flat major, Op. 34 No. 1 (Olga Gurevich) — recording c. 2014",
+          "title_suffix": "ассоциация / association",
+          "work_year": null,
+          "writers": null
         },
         "after": {
           "artist": "Olga Gurevich",
-          "title": "Chopin: Waltz in A-flat major, Op. 34 No. 1 (Olga Gurevich) — recording c. 2014",
-          "work_year": null
+          "credit": "Olga Gurevich (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Frédéric Chopin — Waltz in A-flat major, Op. 34 No. 1",
+          "title": "Frédéric Chopin — Waltz in A-flat major, Op. 34 No. 1.flac",
+          "title_suffix": "ассоциация / association · Olga Gurevich (piano). Musopen / Aaron Dunn, Set Chopin Free (producer). CC0 1.0 Universal.",
+          "work_year": null,
+          "writers": "Frédéric Chopin"
         },
-        "remove": {}
+        "before_variants": [
+          {
+            "artist": "Frédéric Chopin",
+            "credit": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/posts/1193714",
+            "licence": "Public domain",
+            "licence_url": "",
+            "music": null,
+            "title": "Chopin - Waltz No. 2 in A-flat major, Op. 34 No. 1 (Olga Gurevich).flac",
+            "title_suffix": "ассоциация / association",
+            "work_year": 2014,
+            "writers": null
+          }
+        ]
       },
-      "source_snapshot": {
-        "file": "060-commons-metadata.json",
-        "sha256": "ccc57aee074389148e7e744f6a70641de2fc3015a689004d52070463372d9d91"
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._2_in_A-flat_major,_Op._34_No._1_(Olga_Gurevich).flac",
+          "claim": "This exact Commons body matches the selected original library master."
+        },
+        {
+          "url": "https://www.gutenberg.org/cache/epub/17617/pg17617-images.html#Page_314",
+          "claim": "The narrator identifies the evening piano performance as Chopin’s Op. 34 No. 1."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Aaron Dunn states that the project recording releases use CC0 1.0."
+        },
+        {
+          "url": "https://app.box.com/v/mo-chopin/file/93070652324",
+          "claim": "The complete issued stereo and the selected exact original match, with the pianist identified by the issued file and work list."
+        },
+        {
+          "url": "https://chopinonline.ac.uk/aco/catalogue/waltz-opus-34-no-1/3411-sm/",
+          "claim": "French first edition, Schlesinger, 1838, and contemporary Leipzig first edition 34/1–1-B&H, opening p. 2 through closing p. 11. Original A-flat solo-piano waltz. The FLAC DATE tag is 2016-07-25 without a defined session meaning."
+        },
+        {
+          "url": "https://app.box.com/s/xjti3obics0kuhzjht3o66dgbx8tcoul",
+          "claim": "Op.34 no.1: Ab-major  credits Olga Gurevich."
+        }
+      ],
+      "supersedes": {
+        "id": "c706bc5337a",
+        "reason": "Describe the selected recording accurately. Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+        "reviewed_on": "2026-12-19",
+        "sources": [
+          {
+            "claim": "Exact filename identifies Gurevich; circa 2014 is approximate. The source explicitly says circa 2014; that qualifier is retained in the display title and no exact session year is asserted.",
+            "url": "https://commons.wikimedia.org/wiki/File:Chopin_-_Waltz_No._2_in_A-flat_major,_Op._34_No._1_(Olga_Gurevich).flac"
+          }
+        ]
       }
     },
     {
@@ -14068,6 +14850,80 @@
           "work_year": null
         }
       }
+    },
+    {
+      "id": "c932f26b38f",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Credit the orchestra, original 2012 Musopen issue and verified Vorbis conversion of the original orchestral overture.",
+      "catalog": {
+        "guards": {
+          "src": "library/c932f26b38f.ogg",
+          "page": "https://commons.wikimedia.org/wiki/File:Rimsky-Korsakov,_Russian_Easter_Festival_Overture,_Op._36.ogg",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Nikolai Rimsky-Korsakov",
+          "writers": null,
+          "title": "Rimsky-Korsakov, Russian Easter Festival Overture, Op. 36.ogg",
+          "music": null,
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: http://www.musopen.org/music/piece/1579 \nThe Musopen website requires all uploaders to \"repre",
+          "title_suffix": "ассоциация / association",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "work_year": null
+        },
+        "after": {
+          "artist": "Czech National Symphony Orchestra",
+          "writers": "Nikolai Rimsky-Korsakov",
+          "title": "Nikolai Rimsky-Korsakov — Russian Easter Festival Overture, Op. 36.ogg",
+          "music": "Nikolai Rimsky-Korsakov — Russian Easter Festival Overture, Op. 36",
+          "credit": "Czech National Symphony Orchestra (orchestra). Aaron Dunn / Musopen (producer, issued 2012). Morn, Wikimedia Commons, 2012-10-23 (Vorbis conversion). CC0 1.0 Universal.",
+          "title_suffix": "ассоциация / association · Czech National Symphony Orchestra (orchestra). Aaron Dunn / Musopen (producer, issued 2012). Morn, Wikimedia Commons, 2012-10-23 (Vorbis conversion). CC0 1.0 Universal.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "work_year": null
+        }
+      },
+      "sources": [
+        {
+          "url": "https://litresp.ru/chitat/ru/%D0%A0/rimskij-korsakov-nikolaj-andreevich/letopisj-moej-muzikaljnoj-zhizni/1",
+          "claim": "Rimsky-Korsakov names the Easter Overture and describes its slow introduction and liturgical melodies."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/e/ea/IMSLP32586-PMLP26401-Rimsky-Op36FSbel.pdf#page=3",
+          "claim": "Leipzig, M. P. Belaieff, 1890, plate 245. Original orchestral full score. The cover explicitly dates the edition and identifies themes of the Russian church. The opening of the first edition calls for the slow 5/2 liturgical phrase in the appropriate original wind scoring before the later solos and orchestral episodes. The exact selected recording exposes the descending initial F–E–D across octaves with the same long values."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "The publisher identifies this as its own project recording and links the exact archive release."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The original institution lists this performance in its project issue."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "The issuer supplies the exact canonical dedication of the original recordings."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FRimsky%20Korsakov%20-%20Russian%20Overture%2FRussian%20Easter%20Festival%20Overture%2C%20Op.%2036.mp3",
+          "claim": "The named original archive member and its embedded credits identify the performance matched in the selected Ogg."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Rimsky-Korsakov,_Russian_Easter_Festival_Overture,_Op._36.ogg",
+          "claim": "The original Commons Ogg and actual selected Ogg share SHA-1, SHA-256 and length. The2012 issuer MP3 is the same performance with Vorbis conversion,47ms silent prefix and1.4095-second near-silent tail omission."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The original campaign documents commissioning the performers and using the exact CC0 dedication."
+        }
+      ]
     }
   ]
 }

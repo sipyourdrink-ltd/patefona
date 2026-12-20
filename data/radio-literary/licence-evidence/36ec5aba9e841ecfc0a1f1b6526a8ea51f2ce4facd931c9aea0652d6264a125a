@@ -1,0 +1,285 @@
+{
+  "approved_reference": {
+    "path": "rights16-musopen-review/root-rimsky-reference.json",
+    "sha256": "8288b276669d5e522c986d982f0b96bca37299cb3bfcd3c7ad016b9ef89e0b30"
+  },
+  "at_utc": "2026-12-20T01:52:34.392805+00:00",
+  "catalog_preimage_sha256": "6d7f182f84eef472ff89aaee3b6585435fc2f89cddcaa16d9a40e704dffa8716",
+  "credits": {
+    "composer": "Nikolai Rimsky-Korsakov",
+    "converter": "Morn, Wikimedia Commons, 2012-10-23",
+    "issue_year": 2012,
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "performer": "Czech National Symphony Orchestra",
+    "producer": "Aaron Dunn / Musopen",
+    "recording_session_date": null
+  },
+  "decision": "approved exact original version, underlying-work expiry, producer CC0, selected converted master, full credits and direct literary relation; strict cumulative build and guarded publication remain required",
+  "edition": {
+    "bytes": 7817239,
+    "edition": "Leipzig, M. P. Belaieff, 1890, plate 245. Original orchestral full score. The cover explicitly dates the edition and identifies themes of the Russian church.",
+    "path": "rights13-native/musopen-kickstarter/sources/rimsky-easter-first-score.pdf",
+    "scan_page": 3,
+    "sha256": "19191d7a1662f5f8326d6851fda2f4baa20f57b13ff2993f25d1f4964db5aacb",
+    "url": "https://s9.imslp.org/files/imglnks/usimg/e/ea/IMSLP32586-PMLP26401-Rimsky-Op36FSbel.pdf"
+  },
+  "input_files_rehashed": {
+    "rights13-native/expiry-cohorts/sources/carnival-eu-duration.html": {
+      "bytes": 283741,
+      "sha256": "8ab3a1652397dc251e554ef054cd8e54a7c850a721a36b49115ed15a6f4d99e9"
+    },
+    "rights13-native/expiry-cohorts/sources/carnival-mexico-2026-inegi.pdf": {
+      "bytes": 969098,
+      "sha256": "1844f4e56b279c17061db90f4ab7970df3794e3a5ae10d74a0aec1f12641e7a5"
+    },
+    "rights13-native/expiry-cohorts/sources/carnival-us-duration.pdf": {
+      "bytes": 273867,
+      "sha256": "6ff3c5612e1cd56469b3eb7d35eba7fd3374843d82744c63ab909225f53b7aef"
+    },
+    "rights13-native/expiry-cohorts/sources/carnival-us-uraa.html": {
+      "bytes": 642177,
+      "sha256": "47bd52068ce0b6a8323b87cbeff806ed957125747d600c7d05ff0de4641a3f3e"
+    },
+    "rights13-native/musopen-kickstarter/audio/c932f26b38f-2012-official.mp3": {
+      "bytes": 37652006,
+      "sha256": "fb81fa38ee2ba2a93890675bc138cec1f7be9461b0982593d24d65447f3076c4"
+    },
+    "rights13-native/musopen-kickstarter/audio/c932f26b38f-commons.ogg": {
+      "bytes": 24384947,
+      "sha256": "a2be4e9ddc121a20d7473ee4b43a3a8e8c29ab209add57cf646a41d193b8ec3b"
+    },
+    "rights13-native/musopen-kickstarter/first-nine/issuer-authority-addendum.json": {
+      "bytes": 2737,
+      "sha256": "4033c96d3b3a4f66b1af5f2dd2813ae22f6e775b732d280e4437096d346308fd"
+    },
+    "rights13-native/musopen-kickstarter/second-six/references-coriolan-source-corrected.json": {
+      "bytes": 32511,
+      "sha256": "345cf8e48fe4d29b26d9218c849f2ee47ad4f404068e5335a329a5446d4c3372"
+    },
+    "rights13-native/musopen-kickstarter/second-six/rimsky-1890-underlying-work-expiry-addendum.json": {
+      "bytes": 4695,
+      "sha256": "e6615d5c203e6f559b8cca382a4b5089c87bf9951a214a7d983c51b579003c59"
+    },
+    "rights13-native/musopen-kickstarter/second-six/source-and-version-proof.json": {
+      "bytes": 48895,
+      "sha256": "a5b5c9aa8121520ff8558165c925dd1017f4ddc9452b26bc0b5f0dca1966d6a9"
+    },
+    "rights13-native/musopen-kickstarter/sources/commons-six-current.json": {
+      "bytes": 14793,
+      "sha256": "093d2f50936c083179027f93031fb719342a50bf8d5e637edf9002f2f6c4e4c6"
+    },
+    "rights13-native/musopen-kickstarter/sources/rimsky-autobiography-russian.html": {
+      "bytes": 1375341,
+      "sha256": "cc8aff14da75ec43e45cab0c4f66713c50537ba490a4eb7c2363cfb9e2221b90"
+    },
+    "rights13-native/musopen-kickstarter/sources/rimsky-easter-first-score.pdf": {
+      "bytes": 7817239,
+      "sha256": "19191d7a1662f5f8326d6851fda2f4baa20f57b13ff2993f25d1f4964db5aacb"
+    },
+    "rights13-native/musopen-kickstarter/sources/rimsky-easter-stereo-proof.json": {
+      "bytes": 30400,
+      "sha256": "faf99c81b718ad928cdc1a219cd9e0bc3895babbf0f1679ebd92491aa9c6180f"
+    },
+    "rights13-native/musopen-kickstarter/sources/rimsky-easter-tail-witness.json": {
+      "bytes": 1025,
+      "sha256": "e99945ee03472d440217602cee22990a8031cdc7e5ce471bd6e831b47c1ba568"
+    },
+    "rights13-native/musopen-kickstarter/sources/rimsky-russia-civil-code-2025.pdf": {
+      "bytes": 2951414,
+      "sha256": "86b261af0f265be112baf1c025c3c61e0d33942b554c209f57a3596e7207f3bb"
+    },
+    "rights13-native/musopen-kickstarter/sources/rimsky-russia-law231-application-wipo.html": {
+      "bytes": 116842,
+      "sha256": "2c16e1e95d92b153a49a513006891c43b8a3fd550e161d23a394fa2096349d22"
+    },
+    "rights13-native/musopen-kickstarter/sources/rimsky-title-and-opening.jpg": {
+      "bytes": 134842,
+      "sha256": "62821d533855681e6f0f6d6ad8a502e0a7f8fd0af959f59a6f8720084fe9de52"
+    },
+    "rights13-native/musopen-kickstarter/sources/second-six-incipit-peaks.json": {
+      "bytes": 305324,
+      "sha256": "f8a4000e9e5cf9b6e2b3ec8f5e994aab00d2d90bae7209bc2c026b253e2e5a78"
+    },
+    "rights16-candidate147/candidate/catalog.json": {
+      "bytes": 7386654,
+      "sha256": "be036447441db348f7f7caf5936c98bb9ce68cd5064f1048a86e977e4bf1fa20"
+    },
+    "rights16-musopen-review/independent-six-stereo-comparison.json": {
+      "bytes": 392277,
+      "sha256": "7b400bdde82ddac36dc1607ff3ccd03ff2af2534a9083a4e98cc4c45b159847a"
+    },
+    "rights16-musopen-review/rimsky-bnf-author.html": {
+      "bytes": 63467,
+      "sha256": "3aa49048103c38c02fe73cae424d3010d98090d4ace255af6ea5e42ffd25d9ac"
+    },
+    "rights16-musopen-review/rimsky-law231-wipo-text.html": {
+      "bytes": 146173,
+      "sha256": "3261a67d382ef35428a03c7236ef7a2b40c1b875029e803f7be23dbfdc7ebfbe"
+    },
+    "rights16-musopen-review/root-five-source-review.json": {
+      "bytes": 43432,
+      "sha256": "3e41bed01ee4d59ec7f2b95c178a98e328409aa6de5875783c2838cd252776aa"
+    },
+    "rights16-musopen-review/root-source-review.json": {
+      "bytes": 32038,
+      "sha256": "5e482835a8e2e86a007aa4cc67e21ac87ecc6f64055d329afb8a232f330b16d0"
+    },
+    "rights16-musopen-review/schubert-issuer-completion-web.json": {
+      "bytes": 4450,
+      "sha256": "ea3ccb311592263928ad7aea6958a3798c5bb90cb9330378d4854506b4e724e4"
+    }
+  },
+  "manifest_binding": "Use descriptive source_and_version_review_sha256 with receipt bytes in licence-evidence. Preserve max_writer_died1908. Existing CC0 path suffices; do not use reserved underlying_work_expiry_sha256 or alter generic admission.",
+  "master_qualification": "Same musical performance with documented Vorbis conversion and near-silent tail shortening; not a claim of identical files or an untrimmed transfer.",
+  "master_review": {
+    "anchors": [
+      {
+        "at_seconds": 27.88925,
+        "selected_delay_samples": 376
+      },
+      {
+        "at_seconds": 130.15025,
+        "selected_delay_samples": 376
+      },
+      {
+        "at_seconds": 251.004,
+        "selected_delay_samples": 376
+      },
+      {
+        "at_seconds": 362.5615,
+        "selected_delay_samples": 376
+      },
+      {
+        "at_seconds": 474.118875,
+        "selected_delay_samples": 376
+      },
+      {
+        "at_seconds": 604.269125,
+        "selected_delay_samples": 376
+      },
+      {
+        "at_seconds": 734.419375,
+        "selected_delay_samples": 376
+      },
+      {
+        "at_seconds": 873.866125,
+        "selected_delay_samples": 376
+      }
+    ],
+    "continuous_samples": 7476783,
+    "full_channel_correlations": [
+      0.9877144762307778,
+      0.9876854359483598
+    ],
+    "minimum_window_correlation": 0.9516119187235962,
+    "original_after": {
+      "peak": 0.0011918311938643456,
+      "rms": 0.00023516546519273526,
+      "samples": 11276,
+      "seconds": 1.4095
+    },
+    "selected_before": {
+      "peak": 0.0,
+      "rms": 0.0,
+      "samples": 376,
+      "seconds": 0.047
+    }
+  },
+  "max_writer_died": 1908,
+  "producer_original": {
+    "at_utc": "2026-12-20T00:14:56.754137+00:00",
+    "bytes": 37652006,
+    "final_url": "https://dn601702.us.archive.org/view_archive.php?archive=/0/items/musopen-dvd/Musopen-DVD.zip&file=Musopen%20DVD%2FRimsky%20Korsakov%20-%20Russian%20Overture%2FRussian%20Easter%20Festival%20Overture%2C%20Op.%2036.mp3",
+    "path": "rights13-native/musopen-kickstarter/audio/c932f26b38f-2012-official.mp3",
+    "returncode": 0,
+    "sha1": "fda87718c1bad90cba84bea30965c0a0411c9906",
+    "sha256": "fb81fa38ee2ba2a93890675bc138cec1f7be9461b0982593d24d65447f3076c4",
+    "status": 200,
+    "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FRimsky%20Korsakov%20-%20Russian%20Overture%2FRussian%20Easter%20Festival%20Overture%2C%20Op.%2036.mp3"
+  },
+  "publication_effect": {
+    "published_by_this_review": 0,
+    "strict_delta_after_full_release": 1
+  },
+  "reading_and_visual_review": [
+    "Actual Belaieff1890 plate245 cover and orchestral opening inspected;5/2 wind phrase descending F-E-D matches original musical version. No physical modern parts identified.",
+    "Memoir ChapterXX paragraphs625,626,629 actually read: summer1888 completion, traditional Obikhod tunes and own prose programme. No Golenishchev-Kutuzov poem attribution.",
+    "Read Russian Civil Code1281/1282, actual231-FZ Article6, EU duration Articles1/7/8/10, Mexico Article29, US95-year maximum and104A remaining-term limits. Actual Article6 replaces the proposed catalogue-only page.",
+    "Commissioner2010 CC0 declarations and founder2013 clarification are pinned through the previously approved grant case. Actual issuer completion-page retrieval names Russian Overture and links project issue."
+  ],
+  "recording_id": "c932f26b38f",
+  "research_effect": "Existing supported composer relation upgraded to composition; zero new researched IDs.",
+  "reviewer": "/root",
+  "schema": "patefona.root-musopen-source-version-review/1",
+  "scope": "world",
+  "selected_master": {
+    "bytes": 24384947,
+    "path": "library/c932f26b38f.ogg",
+    "sha1": "588e03a16be7275aecbe70a17fc7cdadbb1088d2",
+    "sha256": "a2be4e9ddc121a20d7473ee4b43a3a8e8c29ab209add57cf646a41d193b8ec3b"
+  },
+  "underlying_work_review": {
+    "authorities": [
+      {
+        "bytes": 2951414,
+        "path": "rights13-native/musopen-kickstarter/sources/rimsky-russia-civil-code-2025.pdf",
+        "provision": "Articles 1281 and 1282, duration and public domain in the consolidated Russian Civil Code",
+        "sha256": "86b261af0f265be112baf1c025c3c61e0d33942b554c209f57a3596e7207f3bb",
+        "url": "https://www.wipo.int/wipolex/en/legislation/details/23256"
+      },
+      {
+        "bytes": 283741,
+        "path": "rights13-native/expiry-cohorts/sources/carnival-eu-duration.html",
+        "provision": "Article 1(1), life plus 70 years",
+        "sha256": "8ab3a1652397dc251e554ef054cd8e54a7c850a721a36b49115ed15a6f4d99e9",
+        "url": "https://eur-lex.europa.eu/eli/dir/2006/116/2011-10-31/eng"
+      },
+      {
+        "bytes": 969098,
+        "path": "rights13-native/expiry-cohorts/sources/carnival-mexico-2026-inegi.pdf",
+        "provision": "Ley Federal del Derecho de Autor, Article 29(I), life plus 100 years",
+        "sha256": "1844f4e56b279c17061db90f4ab7970df3794e3a5ae10d74a0aec1f12641e7a5",
+        "url": "https://sc.inegi.org.mx/repositorioNormateca/LFDA.pdf"
+      },
+      {
+        "bytes": 273867,
+        "path": "rights13-native/expiry-cohorts/sources/carnival-us-duration.pdf",
+        "provision": "U.S. Copyright Office, Circular 15A, duration of works first published under earlier regime",
+        "sha256": "6ff3c5612e1cd56469b3eb7d35eba7fd3374843d82744c63ab909225f53b7aef",
+        "url": "https://www.copyright.gov/circs/circ15a.pdf"
+      },
+      {
+        "bytes": 642177,
+        "path": "rights13-native/expiry-cohorts/sources/carnival-us-uraa.html",
+        "provision": "U.S. Copyright Office URAA restoration conditions and term",
+        "sha256": "47bd52068ce0b6a8323b87cbeff806ed957125747d600c7d05ff0de4641a3f3e",
+        "url": "https://www.copyright.gov/title17/92chap1.html#104a"
+      },
+      {
+        "bytes": 146173,
+        "path": "rights16-musopen-review/rimsky-law231-wipo-text.html",
+        "provision": "Actual Federal Law231-FZ Article6, earlier50-year term and1January1993",
+        "sha256": "3261a67d382ef35428a03c7236ef7a2b40c1b875029e803f7be23dbfdc7ebfbe",
+        "url": "https://www.wipo.int/wipolex/es/text/443442"
+      }
+    ],
+    "composer_death_date": "1908-06-21",
+    "composer_identity_url": "http://ark.bnf.fr/ark:/12148/cb11922003s",
+    "excluded_catalogue_landing_page": {
+      "bytes": 116842,
+      "path": "rights13-native/musopen-kickstarter/sources/rimsky-russia-law231-application-wipo.html",
+      "provision": "Federal Law 231-FZ Article 6, older 50-year terms and 1 January 1993",
+      "sha256": "2c16e1e95d92b153a49a513006891c43b8a3fd550e161d23a394fa2096349d22",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/23334"
+    },
+    "findings": {
+      "EU": "On the life-plus-70 duration in Article 1, economic rights expired at the end of 1978.",
+      "Mexico": "Even applying the current life-plus-100 provision directly to this sole composer, the period ended in 2008.",
+      "Russia": "The composer died in 1908. Even the modern life-plus-70 term expired at the end of 1978. The transitional law limits its application where the earlier 50-year term had expired by 1 January 1993. The music was already published during his lifetime. The author died before the wartime extension could apply.",
+      "US": "The first published orchestral score is dated 1890. A 95-year term measured from that first issue would already have expired by 1986. Any restoration is limited to the remaining term that corresponds to the historical work."
+    },
+    "first_issue_year": 1890,
+    "scope_limit": "Original1890 orchestral work and historical Obikhod material. No permission inferred for later arrangements, translations or modern editorial additions. Attribution and integrity retained."
+  }
+}

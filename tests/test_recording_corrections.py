@@ -186,7 +186,14 @@ def test_ambiguous_sessions_do_not_become_exact_dates_or_clearance(reviewed):
     repair.apply(rows, manifest=reviewed)
     for ref in ('c48e916f9c6', 'c0b3a3bf387', 'c120cc03e66'):
         assert rows[ref]['work_year'] is None
-        assert 'c. 2014' in rows[ref]['title']
+        # A separately reviewed issuer grant supersedes the old display title,
+        # but it does not turn the uncertain session date into an exact year.
+        assert '2014' not in rows[ref]['title']
+        previous = rows[ref]['metadata_correction']['supersedes']
+        assert previous['id'] == ref
+        assert 'circa 2014' in previous['reason']
+        assert rows[ref]['licence'] == 'CC0'
+        assert rows[ref]['licence_url'] == 'https://creativecommons.org/publicdomain/zero/1.0/'
     for ref in ('c42f95cbc9b', 'c9b6d30e170', 'cd394c1bc89', 'c35fa72d379',
                 'ca5f388fedb', 'c9bbac23b60', 'c2fc0661a8e'):
         assert rows[ref]['work_year'] is None

@@ -64,6 +64,14 @@ def apply(rows: dict, *, manifest: dict | None = None) -> list[str]:
         seen.add(ref)
         if item.get('mode') not in ('metadata', 'rights_review'):
             raise ValueError(f'{ref}: invalid correction mode')
+        reviewed_on = document['reviewed_on']
+        if 'reviewed_on' in item:
+            reviewed_on = item['reviewed_on']
+            try:
+                if date.fromisoformat(reviewed_on).isoformat() != reviewed_on:
+                    raise ValueError('expected the canonical date')
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f'{ref}: invalid recording correction review date') from exc
         predecessor = item.get('supersedes')
         if 'supersedes' in item:
             _validate_predecessor(ref, predecessor)
@@ -109,7 +117,7 @@ def apply(rows: dict, *, manifest: dict | None = None) -> list[str]:
             replacement['playable'] = False
             replacement['hold'] = True
         stamp = {
-            'id': ref, 'reviewed_on': document['reviewed_on'],
+            'id': ref, 'reviewed_on': reviewed_on,
             'reason': item['reason'], 'sources': copy.deepcopy(item['sources']),
         }
         if predecessor is not None:

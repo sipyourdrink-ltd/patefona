@@ -1236,6 +1236,9 @@ def cmd_catalog(a) -> None:
                 row["licence_basis"] = recording["licence_basis"]
             if recording.get("licence") == "EFF Open Audio License 1.0.1" and "oal_notice" in recording:
                 row["oal_notice"] = recording["oal_notice"]
+            if recording.get("licence") == "CC BY-SA 2.0" and "cc_sa_notice" in recording:
+                row["composer"] = recording.get("writers")
+                row["cc_sa_notice"] = recording["cc_sa_notice"]
     site_data = stage if stage else APP / "site/data"
     (site_data / "radio-credits.json").write_text(json.dumps(
         {"cutoff_year": CUTOFF_YEAR, "credits": credits}, ensure_ascii=False, indent=1) + "\n")

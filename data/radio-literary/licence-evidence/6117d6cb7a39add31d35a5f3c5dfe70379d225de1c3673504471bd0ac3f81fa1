@@ -1,0 +1,4106 @@
+{
+  "records": {
+    "c2ca2e1eafa": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.971344,
+          "album_seconds": 5.01575,
+          "low_band_normalized_corr": 0.8092905,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 5.0
+        },
+        {
+          "8k_waveform_corr": 0.9683088,
+          "album_seconds": 16.01575,
+          "low_band_normalized_corr": 0.8733826,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 16.0
+        },
+        {
+          "8k_waveform_corr": 0.9625415,
+          "album_seconds": 28.01575,
+          "low_band_normalized_corr": 0.7899849,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 28.0
+        },
+        {
+          "8k_waveform_corr": 0.9739679,
+          "album_seconds": 46.01575,
+          "low_band_normalized_corr": 0.8433321,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 46.0
+        },
+        {
+          "8k_waveform_corr": 0.9779913,
+          "album_seconds": 51.01575,
+          "low_band_normalized_corr": 0.8484105,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 51.0
+        },
+        {
+          "8k_waveform_corr": 0.9737621,
+          "album_seconds": 70.01575,
+          "low_band_normalized_corr": 0.8012025,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 70.0
+        },
+        {
+          "8k_waveform_corr": 0.9737621,
+          "album_seconds": 70.01575,
+          "low_band_normalized_corr": 0.8012025,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 70.0
+        }
+      ],
+      "commons_current": 969654289,
+      "commons_upload": {
+        "comment": "Handel's Messiah. Source: http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ {{Cc-by-sa}} Converted to ogg by Raul654",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55797",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_05_thus_saith_the_lord.ogg",
+        "duration": 77.71428571428571,
+        "height": 0,
+        "sha1": "c7da6c4e9aa6714d18639239cd12fb78b0b2974d",
+        "size": 1123309,
+        "timestamp": "2005-02-08T19:34:48Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Handel_-_messiah_-_05_thus_saith_the_lord.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Raul654",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 621715,
+        "modal_window_offset_samples": 126,
+        "whole_overlap_score": 0.966868,
+        "windows": [
+          {
+            "corr": 0.972605,
+            "offset_samples": 126,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.01575
+          },
+          {
+            "corr": 0.979648,
+            "offset_samples": 126,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.01575
+          },
+          {
+            "corr": 0.966436,
+            "offset_samples": 126,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.01575
+          },
+          {
+            "corr": 0.962948,
+            "offset_samples": 126,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.01575
+          },
+          {
+            "corr": 0.965837,
+            "offset_samples": 126,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.01575
+          },
+          {
+            "corr": 0.963165,
+            "offset_samples": 126,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.01575
+          },
+          {
+            "corr": 0.953941,
+            "offset_samples": 126,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.01575
+          },
+          {
+            "corr": 0.966032,
+            "offset_samples": 126,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.01575
+          },
+          {
+            "corr": 0.949115,
+            "offset_samples": 126,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.01575
+          },
+          {
+            "corr": 0.960324,
+            "offset_samples": 126,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.01575
+          },
+          {
+            "corr": 0.953108,
+            "offset_samples": 126,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.01575
+          },
+          {
+            "corr": 0.9751,
+            "offset_samples": 126,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.01575
+          },
+          {
+            "corr": 0.974341,
+            "offset_samples": 126,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.01575
+          },
+          {
+            "corr": 0.978485,
+            "offset_samples": 126,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.01575
+          },
+          {
+            "corr": 0.95901,
+            "offset_samples": 126,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.01575
+          },
+          {
+            "corr": 0.961149,
+            "offset_samples": 126,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.01575
+          },
+          {
+            "corr": 0.979389,
+            "offset_samples": 126,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.01575
+          },
+          {
+            "corr": 0.973732,
+            "offset_samples": 126,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.01575
+          },
+          {
+            "corr": 0.973735,
+            "offset_samples": 126,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.01575
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "77.766542",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 0000007A 0000003B 000006F3 000002E1 00006AD6 00006AD6 000027AA 00002255 00006F05 00000772",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000A8C 00000000003447E4 00000000 001C6706 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "Thus saith the Lord",
+            "track": "5/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "77.714286"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "05 Thus saith the Lord"
+            }
+          }
+        ]
+      },
+      "movement": 5,
+      "official": {
+        "at_utc": "2026-12-19T23:33:56.572484+00:00",
+        "bytes": 1868678,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-05%20Thus%20saith%20the%20Lord.mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-05-institution.mp3",
+        "sha1": "c9c0a71018fa7079c6b615b0bab1dc01b7e9663d",
+        "sha256": "6a52792f5b8ec9c7af978d824ebd37ebaabe8db5b2b4bf85c614b74daab24d11",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-05%20Thus%20saith%20the%20Lord.mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:33:22.271688+00:00",
+        "bytes": 1123309,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Handel_-_messiah_-_05_thus_saith_the_lord.ogg",
+        "path": "rights13-native/wave4-native/audio/c2ca2e1eafa-commons.ogg",
+        "sha1": "c7da6c4e9aa6714d18639239cd12fb78b0b2974d",
+        "sha256": "041f42bb49f4f585bb5ae7834ef1ac20f8d73d93166e63d8b6e3f84c9b151cd6",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Handel_-_messiah_-_05_thus_saith_the_lord.ogg"
+      },
+      "vps_exact": {
+        "bytes": 1123309,
+        "path": "library/c2ca2e1eafa.ogg",
+        "sha1": "c7da6c4e9aa6714d18639239cd12fb78b0b2974d",
+        "sha256": "041f42bb49f4f585bb5ae7834ef1ac20f8d73d93166e63d8b6e3f84c9b151cd6"
+      }
+    },
+    "c35eb9efd57": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.967117,
+          "album_seconds": 28.01575,
+          "low_band_normalized_corr": 0.8460451,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 28.0
+        },
+        {
+          "8k_waveform_corr": 0.9741691,
+          "album_seconds": 66.01575,
+          "low_band_normalized_corr": 0.8967568,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 66.0
+        },
+        {
+          "8k_waveform_corr": 0.9652569,
+          "album_seconds": 99.01575,
+          "low_band_normalized_corr": 0.8471917,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 99.0
+        },
+        {
+          "8k_waveform_corr": 0.9834315,
+          "album_seconds": 143.01575,
+          "low_band_normalized_corr": 0.8493389,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 143.0
+        },
+        {
+          "8k_waveform_corr": 0.9714513,
+          "album_seconds": 176.01575,
+          "low_band_normalized_corr": 0.8902615,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 176.0
+        },
+        {
+          "8k_waveform_corr": 0.9702079,
+          "album_seconds": 220.01575,
+          "low_band_normalized_corr": 0.8414012,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 220.0
+        },
+        {
+          "8k_waveform_corr": 0.9775819,
+          "album_seconds": 236.01575,
+          "low_band_normalized_corr": 0.8695509,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 236.0
+        }
+      ],
+      "commons_current": 1291673489,
+      "commons_upload": {
+        "comment": "Handel's Messiah. Source: http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ {{Cc-by-sa}} Converted to ogg by Raul654",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55806",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_06_but_who_may_abide.ogg",
+        "duration": 256,
+        "height": 0,
+        "sha1": "7ca9673d3c84d15bb5e458113de7821d3a3071a1",
+        "size": 3654125,
+        "timestamp": "2005-02-08T19:44:58Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Handel_-_messiah_-_06_but_who_may_abide.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Raul654",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 2048000,
+        "modal_window_offset_samples": 126,
+        "whole_overlap_score": 0.9715745,
+        "windows": [
+          {
+            "corr": 0.976041,
+            "offset_samples": 126,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.01575
+          },
+          {
+            "corr": 0.978042,
+            "offset_samples": 126,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.01575
+          },
+          {
+            "corr": 0.983153,
+            "offset_samples": 126,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.01575
+          },
+          {
+            "corr": 0.990051,
+            "offset_samples": 126,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.01575
+          },
+          {
+            "corr": 0.976916,
+            "offset_samples": 126,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.01575
+          },
+          {
+            "corr": 0.974255,
+            "offset_samples": 126,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.01575
+          },
+          {
+            "corr": 0.970274,
+            "offset_samples": 126,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.01575
+          },
+          {
+            "corr": 0.965777,
+            "offset_samples": 126,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.01575
+          },
+          {
+            "corr": 0.962157,
+            "offset_samples": 126,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.01575
+          },
+          {
+            "corr": 0.97012,
+            "offset_samples": 126,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.01575
+          },
+          {
+            "corr": 0.982973,
+            "offset_samples": 126,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.01575
+          },
+          {
+            "corr": 0.96994,
+            "offset_samples": 126,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.01575
+          },
+          {
+            "corr": 0.973782,
+            "offset_samples": 126,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.01575
+          },
+          {
+            "corr": 0.975579,
+            "offset_samples": 126,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.01575
+          },
+          {
+            "corr": 0.967354,
+            "offset_samples": 126,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.01575
+          },
+          {
+            "corr": 0.973337,
+            "offset_samples": 126,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.01575
+          },
+          {
+            "corr": 0.973416,
+            "offset_samples": 126,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.01575
+          },
+          {
+            "corr": 0.975158,
+            "offset_samples": 126,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.01575
+          },
+          {
+            "corr": 0.980099,
+            "offset_samples": 126,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.01575
+          },
+          {
+            "corr": 0.966544,
+            "offset_samples": 126,
+            "retained_start_seconds": 77.0,
+            "source_seconds": 77.01575
+          },
+          {
+            "corr": 0.962383,
+            "offset_samples": 126,
+            "retained_start_seconds": 81.0,
+            "source_seconds": 81.01575
+          },
+          {
+            "corr": 0.9721,
+            "offset_samples": 126,
+            "retained_start_seconds": 85.0,
+            "source_seconds": 85.01575
+          },
+          {
+            "corr": 0.986025,
+            "offset_samples": 126,
+            "retained_start_seconds": 89.0,
+            "source_seconds": 89.01575
+          },
+          {
+            "corr": 0.959002,
+            "offset_samples": 126,
+            "retained_start_seconds": 93.0,
+            "source_seconds": 93.01575
+          },
+          {
+            "corr": 0.961583,
+            "offset_samples": 126,
+            "retained_start_seconds": 97.0,
+            "source_seconds": 97.01575
+          },
+          {
+            "corr": 0.968567,
+            "offset_samples": 126,
+            "retained_start_seconds": 101.0,
+            "source_seconds": 101.01575
+          },
+          {
+            "corr": 0.967067,
+            "offset_samples": 126,
+            "retained_start_seconds": 105.0,
+            "source_seconds": 105.01575
+          },
+          {
+            "corr": 0.963132,
+            "offset_samples": 126,
+            "retained_start_seconds": 109.0,
+            "source_seconds": 109.01575
+          },
+          {
+            "corr": 0.972586,
+            "offset_samples": 126,
+            "retained_start_seconds": 113.0,
+            "source_seconds": 113.01575
+          },
+          {
+            "corr": 0.968691,
+            "offset_samples": 126,
+            "retained_start_seconds": 117.0,
+            "source_seconds": 117.01575
+          },
+          {
+            "corr": 0.970343,
+            "offset_samples": 126,
+            "retained_start_seconds": 121.0,
+            "source_seconds": 121.01575
+          },
+          {
+            "corr": 0.964878,
+            "offset_samples": 126,
+            "retained_start_seconds": 125.0,
+            "source_seconds": 125.01575
+          },
+          {
+            "corr": 0.973567,
+            "offset_samples": 126,
+            "retained_start_seconds": 129.0,
+            "source_seconds": 129.01575
+          },
+          {
+            "corr": 0.965266,
+            "offset_samples": 126,
+            "retained_start_seconds": 133.0,
+            "source_seconds": 133.01575
+          },
+          {
+            "corr": 0.982652,
+            "offset_samples": 126,
+            "retained_start_seconds": 137.0,
+            "source_seconds": 137.01575
+          },
+          {
+            "corr": 0.976058,
+            "offset_samples": 126,
+            "retained_start_seconds": 141.0,
+            "source_seconds": 141.01575
+          },
+          {
+            "corr": 0.988506,
+            "offset_samples": 126,
+            "retained_start_seconds": 145.0,
+            "source_seconds": 145.01575
+          },
+          {
+            "corr": 0.980171,
+            "offset_samples": 126,
+            "retained_start_seconds": 149.0,
+            "source_seconds": 149.01575
+          },
+          {
+            "corr": 0.972537,
+            "offset_samples": 126,
+            "retained_start_seconds": 153.0,
+            "source_seconds": 153.01575
+          },
+          {
+            "corr": 0.974296,
+            "offset_samples": 126,
+            "retained_start_seconds": 157.0,
+            "source_seconds": 157.01575
+          },
+          {
+            "corr": 0.984907,
+            "offset_samples": 126,
+            "retained_start_seconds": 161.0,
+            "source_seconds": 161.01575
+          },
+          {
+            "corr": 0.966396,
+            "offset_samples": 126,
+            "retained_start_seconds": 165.0,
+            "source_seconds": 165.01575
+          },
+          {
+            "corr": 0.976266,
+            "offset_samples": 126,
+            "retained_start_seconds": 169.0,
+            "source_seconds": 169.01575
+          },
+          {
+            "corr": 0.988727,
+            "offset_samples": 126,
+            "retained_start_seconds": 173.0,
+            "source_seconds": 173.01575
+          },
+          {
+            "corr": 0.969968,
+            "offset_samples": 126,
+            "retained_start_seconds": 177.0,
+            "source_seconds": 177.01575
+          },
+          {
+            "corr": 0.967227,
+            "offset_samples": 126,
+            "retained_start_seconds": 181.0,
+            "source_seconds": 181.01575
+          },
+          {
+            "corr": 0.965377,
+            "offset_samples": 126,
+            "retained_start_seconds": 185.0,
+            "source_seconds": 185.01575
+          },
+          {
+            "corr": 0.971582,
+            "offset_samples": 126,
+            "retained_start_seconds": 189.0,
+            "source_seconds": 189.01575
+          },
+          {
+            "corr": 0.963608,
+            "offset_samples": 126,
+            "retained_start_seconds": 193.0,
+            "source_seconds": 193.01575
+          },
+          {
+            "corr": 0.966234,
+            "offset_samples": 126,
+            "retained_start_seconds": 197.0,
+            "source_seconds": 197.01575
+          },
+          {
+            "corr": 0.971324,
+            "offset_samples": 126,
+            "retained_start_seconds": 201.0,
+            "source_seconds": 201.01575
+          },
+          {
+            "corr": 0.971474,
+            "offset_samples": 126,
+            "retained_start_seconds": 205.0,
+            "source_seconds": 205.01575
+          },
+          {
+            "corr": 0.966805,
+            "offset_samples": 126,
+            "retained_start_seconds": 209.0,
+            "source_seconds": 209.01575
+          },
+          {
+            "corr": 0.972421,
+            "offset_samples": 126,
+            "retained_start_seconds": 213.0,
+            "source_seconds": 213.01575
+          },
+          {
+            "corr": 0.97593,
+            "offset_samples": 126,
+            "retained_start_seconds": 217.0,
+            "source_seconds": 217.01575
+          },
+          {
+            "corr": 0.970108,
+            "offset_samples": 126,
+            "retained_start_seconds": 221.0,
+            "source_seconds": 221.01575
+          },
+          {
+            "corr": 0.966914,
+            "offset_samples": 126,
+            "retained_start_seconds": 225.0,
+            "source_seconds": 225.01575
+          },
+          {
+            "corr": 0.970208,
+            "offset_samples": 126,
+            "retained_start_seconds": 229.0,
+            "source_seconds": 229.01575
+          },
+          {
+            "corr": 0.973533,
+            "offset_samples": 126,
+            "retained_start_seconds": 233.0,
+            "source_seconds": 233.01575
+          },
+          {
+            "corr": 0.977038,
+            "offset_samples": 126,
+            "retained_start_seconds": 237.0,
+            "source_seconds": 237.01575
+          },
+          {
+            "corr": 0.982479,
+            "offset_samples": 126,
+            "retained_start_seconds": 241.0,
+            "source_seconds": 241.01575
+          },
+          {
+            "corr": 0.979024,
+            "offset_samples": 126,
+            "retained_start_seconds": 245.0,
+            "source_seconds": 245.01575
+          },
+          {
+            "corr": 0.964749,
+            "offset_samples": 126,
+            "retained_start_seconds": 249.0,
+            "source_seconds": 249.01575
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "256.026125",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 00000048 00000023 00000625 000002BA 00037A00 000379E5 000023F6 00001E63 0001D5B1 0001FD49",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000708 0000000000AC3F68 00000000 005DAEDC 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "But who may abide",
+            "track": "6/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "256.000000"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "06 But who may Abide"
+            }
+          }
+        ]
+      },
+      "movement": 6,
+      "official": {
+        "at_utc": "2026-12-19T23:34:05.508799+00:00",
+        "bytes": 6146906,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-06%20But%20who%20may%20abide.mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-06-institution.mp3",
+        "sha1": "31c7baef6253cb2725e27d7a0995b903c21313eb",
+        "sha256": "115e747238add73543c719e983d54586e8304bd54bf79f790f0221bc12c83b33",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-06%20But%20who%20may%20abide.mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:33:27.109942+00:00",
+        "bytes": 3654125,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Handel_-_messiah_-_06_but_who_may_abide.ogg",
+        "path": "rights13-native/wave4-native/audio/c35eb9efd57-commons.ogg",
+        "sha1": "7ca9673d3c84d15bb5e458113de7821d3a3071a1",
+        "sha256": "43371e1ab467d68de4eb8e9df4d95165ffdf12da96e778760d303fcca68e0be3",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Handel_-_messiah_-_06_but_who_may_abide.ogg"
+      },
+      "vps_exact": {
+        "bytes": 3654125,
+        "path": "library/c35eb9efd57.ogg",
+        "sha1": "7ca9673d3c84d15bb5e458113de7821d3a3071a1",
+        "sha256": "43371e1ab467d68de4eb8e9df4d95165ffdf12da96e778760d303fcca68e0be3"
+      }
+    },
+    "c42041992ad": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.9889657,
+          "album_seconds": 32.01575,
+          "low_band_normalized_corr": 0.9223333,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 32.0
+        },
+        {
+          "8k_waveform_corr": 0.9877188,
+          "album_seconds": 84.01575,
+          "low_band_normalized_corr": 0.9261721,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 84.0
+        },
+        {
+          "8k_waveform_corr": 0.9870788,
+          "album_seconds": 142.01575,
+          "low_band_normalized_corr": 0.9187157,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 142.0
+        },
+        {
+          "8k_waveform_corr": 0.9875354,
+          "album_seconds": 193.01575,
+          "low_band_normalized_corr": 0.9083445,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 193.0
+        },
+        {
+          "8k_waveform_corr": 0.9791886,
+          "album_seconds": 240.01575,
+          "low_band_normalized_corr": 0.8229066,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 240.0
+        },
+        {
+          "8k_waveform_corr": 0.9783527,
+          "album_seconds": 300.01575,
+          "low_band_normalized_corr": 0.8621753,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 300.0
+        },
+        {
+          "8k_waveform_corr": 0.9870807,
+          "album_seconds": 317.01575,
+          "low_band_normalized_corr": 0.9091307,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 317.0
+        }
+      ],
+      "commons_current": 1291673495,
+      "commons_upload": {
+        "comment": "Handel's Messiah. Source: http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ {{Cc-by-sa}} Converted to ogg by Raul654",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55808",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_09_o_thou_that_tellest_good_tidings_to_zion.ogg",
+        "duration": 348.4212244897959,
+        "height": 0,
+        "sha1": "f418bf96942fdc08cd71c55f797ee86924a5c114",
+        "size": 5084083,
+        "timestamp": "2005-02-08T19:45:06Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Handel_-_messiah_-_09_o_thou_that_tellest_good_tidings_to_zion.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Raul654",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 2787370,
+        "modal_window_offset_samples": 126,
+        "whole_overlap_score": 0.9782749,
+        "windows": [
+          {
+            "corr": 0.984703,
+            "offset_samples": 126,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.01575
+          },
+          {
+            "corr": 0.985686,
+            "offset_samples": 126,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.01575
+          },
+          {
+            "corr": 0.987373,
+            "offset_samples": 126,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.01575
+          },
+          {
+            "corr": 0.990908,
+            "offset_samples": 126,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.01575
+          },
+          {
+            "corr": 0.986375,
+            "offset_samples": 126,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.01575
+          },
+          {
+            "corr": 0.992113,
+            "offset_samples": 126,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.01575
+          },
+          {
+            "corr": 0.991057,
+            "offset_samples": 126,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.01575
+          },
+          {
+            "corr": 0.983528,
+            "offset_samples": 126,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.01575
+          },
+          {
+            "corr": 0.990472,
+            "offset_samples": 126,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.01575
+          },
+          {
+            "corr": 0.987589,
+            "offset_samples": 126,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.01575
+          },
+          {
+            "corr": 0.98891,
+            "offset_samples": 126,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.01575
+          },
+          {
+            "corr": 0.989763,
+            "offset_samples": 126,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.01575
+          },
+          {
+            "corr": 0.987726,
+            "offset_samples": 126,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.01575
+          },
+          {
+            "corr": 0.989625,
+            "offset_samples": 126,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.01575
+          },
+          {
+            "corr": 0.988558,
+            "offset_samples": 126,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.01575
+          },
+          {
+            "corr": 0.988483,
+            "offset_samples": 126,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.01575
+          },
+          {
+            "corr": 0.989512,
+            "offset_samples": 126,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.01575
+          },
+          {
+            "corr": 0.988543,
+            "offset_samples": 126,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.01575
+          },
+          {
+            "corr": 0.982497,
+            "offset_samples": 126,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.01575
+          },
+          {
+            "corr": 0.987858,
+            "offset_samples": 126,
+            "retained_start_seconds": 77.0,
+            "source_seconds": 77.01575
+          },
+          {
+            "corr": 0.990325,
+            "offset_samples": 126,
+            "retained_start_seconds": 81.0,
+            "source_seconds": 81.01575
+          },
+          {
+            "corr": 0.98643,
+            "offset_samples": 126,
+            "retained_start_seconds": 85.0,
+            "source_seconds": 85.01575
+          },
+          {
+            "corr": 0.988283,
+            "offset_samples": 126,
+            "retained_start_seconds": 89.0,
+            "source_seconds": 89.01575
+          },
+          {
+            "corr": 0.989211,
+            "offset_samples": 126,
+            "retained_start_seconds": 93.0,
+            "source_seconds": 93.01575
+          },
+          {
+            "corr": 0.990571,
+            "offset_samples": 126,
+            "retained_start_seconds": 97.0,
+            "source_seconds": 97.01575
+          },
+          {
+            "corr": 0.984627,
+            "offset_samples": 126,
+            "retained_start_seconds": 101.0,
+            "source_seconds": 101.01575
+          },
+          {
+            "corr": 0.972881,
+            "offset_samples": 126,
+            "retained_start_seconds": 105.0,
+            "source_seconds": 105.01575
+          },
+          {
+            "corr": 0.989331,
+            "offset_samples": 126,
+            "retained_start_seconds": 109.0,
+            "source_seconds": 109.01575
+          },
+          {
+            "corr": 0.985543,
+            "offset_samples": 126,
+            "retained_start_seconds": 113.0,
+            "source_seconds": 113.01575
+          },
+          {
+            "corr": 0.982292,
+            "offset_samples": 126,
+            "retained_start_seconds": 117.0,
+            "source_seconds": 117.01575
+          },
+          {
+            "corr": 0.98672,
+            "offset_samples": 126,
+            "retained_start_seconds": 121.0,
+            "source_seconds": 121.01575
+          },
+          {
+            "corr": 0.98763,
+            "offset_samples": 126,
+            "retained_start_seconds": 125.0,
+            "source_seconds": 125.01575
+          },
+          {
+            "corr": 0.98847,
+            "offset_samples": 126,
+            "retained_start_seconds": 129.0,
+            "source_seconds": 129.01575
+          },
+          {
+            "corr": 0.986872,
+            "offset_samples": 126,
+            "retained_start_seconds": 133.0,
+            "source_seconds": 133.01575
+          },
+          {
+            "corr": 0.984263,
+            "offset_samples": 126,
+            "retained_start_seconds": 137.0,
+            "source_seconds": 137.01575
+          },
+          {
+            "corr": 0.987927,
+            "offset_samples": 126,
+            "retained_start_seconds": 141.0,
+            "source_seconds": 141.01575
+          },
+          {
+            "corr": 0.979238,
+            "offset_samples": 126,
+            "retained_start_seconds": 145.0,
+            "source_seconds": 145.01575
+          },
+          {
+            "corr": 0.985885,
+            "offset_samples": 126,
+            "retained_start_seconds": 149.0,
+            "source_seconds": 149.01575
+          },
+          {
+            "corr": 0.989727,
+            "offset_samples": 126,
+            "retained_start_seconds": 153.0,
+            "source_seconds": 153.01575
+          },
+          {
+            "corr": 0.987719,
+            "offset_samples": 126,
+            "retained_start_seconds": 157.0,
+            "source_seconds": 157.01575
+          },
+          {
+            "corr": 0.988694,
+            "offset_samples": 126,
+            "retained_start_seconds": 161.0,
+            "source_seconds": 161.01575
+          },
+          {
+            "corr": 0.983199,
+            "offset_samples": 126,
+            "retained_start_seconds": 165.0,
+            "source_seconds": 165.01575
+          },
+          {
+            "corr": 0.984887,
+            "offset_samples": 126,
+            "retained_start_seconds": 169.0,
+            "source_seconds": 169.01575
+          },
+          {
+            "corr": 0.984401,
+            "offset_samples": 126,
+            "retained_start_seconds": 173.0,
+            "source_seconds": 173.01575
+          },
+          {
+            "corr": 0.983661,
+            "offset_samples": 126,
+            "retained_start_seconds": 177.0,
+            "source_seconds": 177.01575
+          },
+          {
+            "corr": 0.970687,
+            "offset_samples": 126,
+            "retained_start_seconds": 181.0,
+            "source_seconds": 181.01575
+          },
+          {
+            "corr": 0.969442,
+            "offset_samples": 126,
+            "retained_start_seconds": 185.0,
+            "source_seconds": 185.01575
+          },
+          {
+            "corr": 0.983464,
+            "offset_samples": 126,
+            "retained_start_seconds": 189.0,
+            "source_seconds": 189.01575
+          },
+          {
+            "corr": 0.986827,
+            "offset_samples": 126,
+            "retained_start_seconds": 193.0,
+            "source_seconds": 193.01575
+          },
+          {
+            "corr": 0.98206,
+            "offset_samples": 126,
+            "retained_start_seconds": 197.0,
+            "source_seconds": 197.01575
+          },
+          {
+            "corr": 0.984228,
+            "offset_samples": 126,
+            "retained_start_seconds": 201.0,
+            "source_seconds": 201.01575
+          },
+          {
+            "corr": 0.990634,
+            "offset_samples": 126,
+            "retained_start_seconds": 205.0,
+            "source_seconds": 205.01575
+          },
+          {
+            "corr": 0.978426,
+            "offset_samples": 126,
+            "retained_start_seconds": 209.0,
+            "source_seconds": 209.01575
+          },
+          {
+            "corr": 0.988381,
+            "offset_samples": 126,
+            "retained_start_seconds": 213.0,
+            "source_seconds": 213.01575
+          },
+          {
+            "corr": 0.986766,
+            "offset_samples": 126,
+            "retained_start_seconds": 217.0,
+            "source_seconds": 217.01575
+          },
+          {
+            "corr": 0.978997,
+            "offset_samples": 126,
+            "retained_start_seconds": 221.0,
+            "source_seconds": 221.01575
+          },
+          {
+            "corr": 0.987941,
+            "offset_samples": 126,
+            "retained_start_seconds": 225.0,
+            "source_seconds": 225.01575
+          },
+          {
+            "corr": 0.987494,
+            "offset_samples": 126,
+            "retained_start_seconds": 229.0,
+            "source_seconds": 229.01575
+          },
+          {
+            "corr": 0.963302,
+            "offset_samples": 126,
+            "retained_start_seconds": 233.0,
+            "source_seconds": 233.01575
+          },
+          {
+            "corr": 0.972855,
+            "offset_samples": 126,
+            "retained_start_seconds": 237.0,
+            "source_seconds": 237.01575
+          },
+          {
+            "corr": 0.978675,
+            "offset_samples": 126,
+            "retained_start_seconds": 241.0,
+            "source_seconds": 241.01575
+          },
+          {
+            "corr": 0.980013,
+            "offset_samples": 126,
+            "retained_start_seconds": 245.0,
+            "source_seconds": 245.01575
+          },
+          {
+            "corr": 0.972781,
+            "offset_samples": 126,
+            "retained_start_seconds": 249.0,
+            "source_seconds": 249.01575
+          },
+          {
+            "corr": 0.967855,
+            "offset_samples": 126,
+            "retained_start_seconds": 253.0,
+            "source_seconds": 253.01575
+          },
+          {
+            "corr": 0.978164,
+            "offset_samples": 126,
+            "retained_start_seconds": 257.0,
+            "source_seconds": 257.01575
+          },
+          {
+            "corr": 0.972495,
+            "offset_samples": 126,
+            "retained_start_seconds": 261.0,
+            "source_seconds": 261.01575
+          },
+          {
+            "corr": 0.97407,
+            "offset_samples": 126,
+            "retained_start_seconds": 265.0,
+            "source_seconds": 265.01575
+          },
+          {
+            "corr": 0.978024,
+            "offset_samples": 126,
+            "retained_start_seconds": 269.0,
+            "source_seconds": 269.01575
+          },
+          {
+            "corr": 0.977557,
+            "offset_samples": 126,
+            "retained_start_seconds": 273.0,
+            "source_seconds": 273.01575
+          },
+          {
+            "corr": 0.972385,
+            "offset_samples": 126,
+            "retained_start_seconds": 277.0,
+            "source_seconds": 277.01575
+          },
+          {
+            "corr": 0.977171,
+            "offset_samples": 126,
+            "retained_start_seconds": 281.0,
+            "source_seconds": 281.01575
+          },
+          {
+            "corr": 0.973315,
+            "offset_samples": 126,
+            "retained_start_seconds": 285.0,
+            "source_seconds": 285.01575
+          },
+          {
+            "corr": 0.977823,
+            "offset_samples": 126,
+            "retained_start_seconds": 289.0,
+            "source_seconds": 289.01575
+          },
+          {
+            "corr": 0.980133,
+            "offset_samples": 126,
+            "retained_start_seconds": 293.0,
+            "source_seconds": 293.01575
+          },
+          {
+            "corr": 0.986596,
+            "offset_samples": 126,
+            "retained_start_seconds": 297.0,
+            "source_seconds": 297.01575
+          },
+          {
+            "corr": 0.977901,
+            "offset_samples": 126,
+            "retained_start_seconds": 301.0,
+            "source_seconds": 301.01575
+          },
+          {
+            "corr": 0.977534,
+            "offset_samples": 126,
+            "retained_start_seconds": 305.0,
+            "source_seconds": 305.01575
+          },
+          {
+            "corr": 0.979359,
+            "offset_samples": 126,
+            "retained_start_seconds": 309.0,
+            "source_seconds": 309.01575
+          },
+          {
+            "corr": 0.97876,
+            "offset_samples": 126,
+            "retained_start_seconds": 313.0,
+            "source_seconds": 313.01575
+          },
+          {
+            "corr": 0.986857,
+            "offset_samples": 126,
+            "retained_start_seconds": 317.0,
+            "source_seconds": 317.01575
+          },
+          {
+            "corr": 0.976914,
+            "offset_samples": 126,
+            "retained_start_seconds": 321.0,
+            "source_seconds": 321.01575
+          },
+          {
+            "corr": 0.982139,
+            "offset_samples": 126,
+            "retained_start_seconds": 325.0,
+            "source_seconds": 325.01575
+          },
+          {
+            "corr": 0.985086,
+            "offset_samples": 126,
+            "retained_start_seconds": 329.0,
+            "source_seconds": 329.01575
+          },
+          {
+            "corr": 0.95953,
+            "offset_samples": 126,
+            "retained_start_seconds": 333.0,
+            "source_seconds": 333.01575
+          },
+          {
+            "corr": 0.966939,
+            "offset_samples": 126,
+            "retained_start_seconds": 337.0,
+            "source_seconds": 337.01575
+          },
+          {
+            "corr": 0.969964,
+            "offset_samples": 126,
+            "retained_start_seconds": 341.0,
+            "source_seconds": 341.01575
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "348.473500",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 0000008E 0000005D 00001CDA 00000BEE 0004033E 0003DFF0 000066B9 00004479 0003E91F 0003E8D0",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000A98 0000000000EA7158 00000000 007F89CC 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "O thou that tellest good tidings to Zion",
+            "track": "9/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "348.421224"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "09 O Thou that tellest good tidings to Zion"
+            }
+          }
+        ]
+      },
+      "movement": 9,
+      "official": {
+        "at_utc": "2026-12-19T23:34:17.369139+00:00",
+        "bytes": 8365666,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-09%20O%20thou%20that%20tellest%20good%20tidings%20to%20Zion.mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-09-institution.mp3",
+        "sha1": "d96265e5fc2b187cd85692a505ed774dd807ce2e",
+        "sha256": "2fd149749a61e8b950fe47890a89c77f115c1721a3d933a9ea49f58f6d00d3d3",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-09%20O%20thou%20that%20tellest%20good%20tidings%20to%20Zion.mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:33:35.151385+00:00",
+        "bytes": 5084083,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Handel_-_messiah_-_09_o_thou_that_tellest_good_tidings_to_zion.ogg",
+        "path": "rights13-native/wave4-native/audio/c42041992ad-commons.ogg",
+        "sha1": "f418bf96942fdc08cd71c55f797ee86924a5c114",
+        "sha256": "cc3f19b79db76265305f69ff0ee787719735bc47e20ad7cb3804ef164d988e9c",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Handel_-_messiah_-_09_o_thou_that_tellest_good_tidings_to_zion.ogg"
+      },
+      "vps_exact": {
+        "bytes": 5084083,
+        "path": "library/c42041992ad.ogg",
+        "sha1": "f418bf96942fdc08cd71c55f797ee86924a5c114",
+        "sha256": "cc3f19b79db76265305f69ff0ee787719735bc47e20ad7cb3804ef164d988e9c"
+      }
+    },
+    "c92c4ffbd2c": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.9975516,
+          "album_seconds": 26.022375,
+          "low_band_normalized_corr": 0.7374945,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 26.0
+        },
+        {
+          "8k_waveform_corr": 0.9962151,
+          "album_seconds": 54.022375,
+          "low_band_normalized_corr": 0.8786039,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 54.0
+        },
+        {
+          "8k_waveform_corr": 0.9922918,
+          "album_seconds": 92.022375,
+          "low_band_normalized_corr": 0.8616163,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 92.0
+        },
+        {
+          "8k_waveform_corr": 0.9971987,
+          "album_seconds": 124.022375,
+          "low_band_normalized_corr": 0.8650388,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 124.0
+        },
+        {
+          "8k_waveform_corr": 0.99684,
+          "album_seconds": 152.022375,
+          "low_band_normalized_corr": 0.8670073,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 152.0
+        },
+        {
+          "8k_waveform_corr": 0.9974659,
+          "album_seconds": 190.022375,
+          "low_band_normalized_corr": 0.7895172,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 190.0
+        },
+        {
+          "8k_waveform_corr": 0.9935075,
+          "album_seconds": 205.022375,
+          "low_band_normalized_corr": 0.8093186,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 205.0
+        }
+      ],
+      "commons_current": 1234048417,
+      "commons_upload": {
+        "comment": "Uploaded a work by New version (deleted 3 coughs)\n{{Information\n|Description=Handel's Messiah, 1st movement. Performed by the MIT Concert Choir, Cutter\n{{cs| Oratorium {{w|Mesiáš (Händel)|Mesiáš|cs}} skladatele {{w|Georg Friedrich Händell|Friedricha Händella|cs}}, první část. }}\n{{en|{{c|Georg Friedrich Händel|Handel's}} [[Messiah]], {{w|Structure of Handel's Messiah|1st movement}}. Performed by the MIT Concert Choir, conductor William Cutter.}}\n{{mk|{{w|Structure of Handel's Messiah|I став}}...",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/106684889",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_01_sinfony_-_New_version_(deleted_3_coughs).ogg",
+        "duration": 221.7534693877551,
+        "height": 0,
+        "sha1": "5e136d071f44ba19aad5bfa4d97d57c9b68c51dd",
+        "size": 8955325,
+        "timestamp": "2021-06-17T22:29:52Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Handel_-_messiah_-_01_sinfony_-_New_version_%28deleted_3_coughs%29.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Vuvueffino",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 1774028,
+        "modal_window_offset_samples": 179,
+        "whole_overlap_score": 0.9945292,
+        "windows": [
+          {
+            "corr": 0.996933,
+            "offset_samples": 179,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.022375
+          },
+          {
+            "corr": 0.996778,
+            "offset_samples": 179,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.022375
+          },
+          {
+            "corr": 0.997473,
+            "offset_samples": 179,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.022375
+          },
+          {
+            "corr": 0.996546,
+            "offset_samples": 179,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.022375
+          },
+          {
+            "corr": 0.996733,
+            "offset_samples": 179,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.022375
+          },
+          {
+            "corr": 0.996511,
+            "offset_samples": 179,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.022375
+          },
+          {
+            "corr": 0.997184,
+            "offset_samples": 179,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.022375
+          },
+          {
+            "corr": 0.998005,
+            "offset_samples": 179,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.022375
+          },
+          {
+            "corr": 0.996758,
+            "offset_samples": 179,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.022375
+          },
+          {
+            "corr": 0.997541,
+            "offset_samples": 179,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.022375
+          },
+          {
+            "corr": 0.994746,
+            "offset_samples": 179,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.022375
+          },
+          {
+            "corr": 0.996547,
+            "offset_samples": 179,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.022375
+          },
+          {
+            "corr": 0.751546,
+            "offset_samples": 179,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.022375
+          },
+          {
+            "corr": 0.995719,
+            "offset_samples": 179,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.022375
+          },
+          {
+            "corr": 0.996967,
+            "offset_samples": 179,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.022375
+          },
+          {
+            "corr": 0.995698,
+            "offset_samples": 179,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.022375
+          },
+          {
+            "corr": 0.995576,
+            "offset_samples": 179,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.022375
+          },
+          {
+            "corr": 0.995186,
+            "offset_samples": 179,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.022375
+          },
+          {
+            "corr": 0.99491,
+            "offset_samples": 179,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.022375
+          },
+          {
+            "corr": 0.996369,
+            "offset_samples": 179,
+            "retained_start_seconds": 77.0,
+            "source_seconds": 77.022375
+          },
+          {
+            "corr": 0.9971,
+            "offset_samples": 179,
+            "retained_start_seconds": 81.0,
+            "source_seconds": 81.022375
+          },
+          {
+            "corr": 0.996367,
+            "offset_samples": 179,
+            "retained_start_seconds": 85.0,
+            "source_seconds": 85.022375
+          },
+          {
+            "corr": 0.825443,
+            "offset_samples": 179,
+            "retained_start_seconds": 89.0,
+            "source_seconds": 89.022375
+          },
+          {
+            "corr": 0.995623,
+            "offset_samples": 179,
+            "retained_start_seconds": 93.0,
+            "source_seconds": 93.022375
+          },
+          {
+            "corr": 0.991465,
+            "offset_samples": 179,
+            "retained_start_seconds": 97.0,
+            "source_seconds": 97.022375
+          },
+          {
+            "corr": 0.994785,
+            "offset_samples": 179,
+            "retained_start_seconds": 101.0,
+            "source_seconds": 101.022375
+          },
+          {
+            "corr": 0.996272,
+            "offset_samples": 179,
+            "retained_start_seconds": 105.0,
+            "source_seconds": 105.022375
+          },
+          {
+            "corr": 0.996786,
+            "offset_samples": 179,
+            "retained_start_seconds": 109.0,
+            "source_seconds": 109.022375
+          },
+          {
+            "corr": 0.997222,
+            "offset_samples": 179,
+            "retained_start_seconds": 113.0,
+            "source_seconds": 113.022375
+          },
+          {
+            "corr": 0.997505,
+            "offset_samples": 179,
+            "retained_start_seconds": 117.0,
+            "source_seconds": 117.022375
+          },
+          {
+            "corr": 0.996733,
+            "offset_samples": 179,
+            "retained_start_seconds": 121.0,
+            "source_seconds": 121.022375
+          },
+          {
+            "corr": 0.997109,
+            "offset_samples": 179,
+            "retained_start_seconds": 125.0,
+            "source_seconds": 125.022375
+          },
+          {
+            "corr": 0.9973,
+            "offset_samples": 179,
+            "retained_start_seconds": 129.0,
+            "source_seconds": 129.022375
+          },
+          {
+            "corr": 0.996109,
+            "offset_samples": 179,
+            "retained_start_seconds": 133.0,
+            "source_seconds": 133.022375
+          },
+          {
+            "corr": 0.99674,
+            "offset_samples": 179,
+            "retained_start_seconds": 137.0,
+            "source_seconds": 137.022375
+          },
+          {
+            "corr": 0.996776,
+            "offset_samples": 179,
+            "retained_start_seconds": 141.0,
+            "source_seconds": 141.022375
+          },
+          {
+            "corr": 0.996789,
+            "offset_samples": 179,
+            "retained_start_seconds": 145.0,
+            "source_seconds": 145.022375
+          },
+          {
+            "corr": 0.996984,
+            "offset_samples": 179,
+            "retained_start_seconds": 149.0,
+            "source_seconds": 149.022375
+          },
+          {
+            "corr": 0.996911,
+            "offset_samples": 179,
+            "retained_start_seconds": 153.0,
+            "source_seconds": 153.022375
+          },
+          {
+            "corr": 0.995501,
+            "offset_samples": 179,
+            "retained_start_seconds": 157.0,
+            "source_seconds": 157.022375
+          },
+          {
+            "corr": 0.996264,
+            "offset_samples": 179,
+            "retained_start_seconds": 161.0,
+            "source_seconds": 161.022375
+          },
+          {
+            "corr": 0.996037,
+            "offset_samples": 179,
+            "retained_start_seconds": 165.0,
+            "source_seconds": 165.022375
+          },
+          {
+            "corr": 0.997077,
+            "offset_samples": 179,
+            "retained_start_seconds": 169.0,
+            "source_seconds": 169.022375
+          },
+          {
+            "corr": 0.996994,
+            "offset_samples": 179,
+            "retained_start_seconds": 173.0,
+            "source_seconds": 173.022375
+          },
+          {
+            "corr": 0.996825,
+            "offset_samples": 179,
+            "retained_start_seconds": 177.0,
+            "source_seconds": 177.022375
+          },
+          {
+            "corr": 0.997082,
+            "offset_samples": 179,
+            "retained_start_seconds": 181.0,
+            "source_seconds": 181.022375
+          },
+          {
+            "corr": 0.997078,
+            "offset_samples": 179,
+            "retained_start_seconds": 185.0,
+            "source_seconds": 185.022375
+          },
+          {
+            "corr": 0.997836,
+            "offset_samples": 179,
+            "retained_start_seconds": 189.0,
+            "source_seconds": 189.022375
+          },
+          {
+            "corr": 0.997087,
+            "offset_samples": 179,
+            "retained_start_seconds": 193.0,
+            "source_seconds": 193.022375
+          },
+          {
+            "corr": 0.99723,
+            "offset_samples": 179,
+            "retained_start_seconds": 197.0,
+            "source_seconds": 197.022375
+          },
+          {
+            "corr": 0.996439,
+            "offset_samples": 179,
+            "retained_start_seconds": 201.0,
+            "source_seconds": 201.022375
+          },
+          {
+            "corr": 0.996222,
+            "offset_samples": 179,
+            "retained_start_seconds": 205.0,
+            "source_seconds": 205.022375
+          },
+          {
+            "corr": 0.993751,
+            "offset_samples": 179,
+            "retained_start_seconds": 209.0,
+            "source_seconds": 209.022375
+          },
+          {
+            "corr": 0.996206,
+            "offset_samples": 179,
+            "retained_start_seconds": 213.0,
+            "source_seconds": 213.022375
+          },
+          {
+            "corr": 0.965846,
+            "offset_samples": 179,
+            "retained_start_seconds": 217.0,
+            "source_seconds": 217.022375
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "221.805750",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 0000006A 00000041 00000529 00000442 0001EA68 0003363E 00001F0F 00003129 00033278 00033624",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000A68 0000000000953508 00000000 005126B2 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "Sinfony (Overture)",
+            "track": "1/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "221.753469"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "01 Sinfony"
+            }
+          }
+        ]
+      },
+      "movement": 1,
+      "official": {
+        "at_utc": "2026-12-19T23:33:27.350600+00:00",
+        "bytes": 5325618,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-01%20Sinfony%20(Overture).mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-01-institution.mp3",
+        "sha1": "aeaa6e22cf2e29a2278fe6631bbe09d147f5d08c",
+        "sha256": "09369228b299a6bd04aefbe1d07d35da7a5424494b6eda6ebda4218275e224de",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-01%20Sinfony%20(Overture).mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:33:41.192262+00:00",
+        "bytes": 8955325,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Handel_-_messiah_-_01_sinfony_-_New_version_%28deleted_3_coughs%29.ogg",
+        "path": "rights13-native/wave4-native/audio/c92c4ffbd2c-commons.ogg",
+        "sha1": "5e136d071f44ba19aad5bfa4d97d57c9b68c51dd",
+        "sha256": "49423d20f416c54b8a94b1de90935193029071f82104b60649b3a84189e06d57",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Handel_-_messiah_-_01_sinfony_-_New_version_%28deleted_3_coughs%29.ogg"
+      },
+      "vps_exact": {
+        "bytes": 8955325,
+        "path": "library/c92c4ffbd2c.ogg",
+        "sha1": "5e136d071f44ba19aad5bfa4d97d57c9b68c51dd",
+        "sha256": "49423d20f416c54b8a94b1de90935193029071f82104b60649b3a84189e06d57"
+      }
+    },
+    "ca3497f2596": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.9843255,
+          "album_seconds": 14.01575,
+          "low_band_normalized_corr": 0.8612531,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 14.0
+        },
+        {
+          "8k_waveform_corr": 0.9740263,
+          "album_seconds": 44.01575,
+          "low_band_normalized_corr": 0.8240679,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 44.0
+        },
+        {
+          "8k_waveform_corr": 0.9679439,
+          "album_seconds": 66.01575,
+          "low_band_normalized_corr": 0.8321313,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 66.0
+        },
+        {
+          "8k_waveform_corr": 0.9782337,
+          "album_seconds": 94.01575,
+          "low_band_normalized_corr": 0.8349706,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 94.0
+        },
+        {
+          "8k_waveform_corr": 0.9766952,
+          "album_seconds": 125.01575,
+          "low_band_normalized_corr": 0.8619098,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 125.0
+        },
+        {
+          "8k_waveform_corr": 0.9697525,
+          "album_seconds": 144.01575,
+          "low_band_normalized_corr": 0.8352327,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 144.0
+        },
+        {
+          "8k_waveform_corr": 0.9727743,
+          "album_seconds": 154.01575,
+          "low_band_normalized_corr": 0.8560878,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 154.0
+        }
+      ],
+      "commons_current": 967860092,
+      "commons_upload": {
+        "comment": "Handel's Messiah. Source: http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ {{Cc-by-sa}} Converted to ogg by Raul654",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55801",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_07_and_he_shall_purify.ogg",
+        "duration": 173.32244897959183,
+        "height": 0,
+        "sha1": "635935c9c8a763c9bdd9590b6ce36cbebbecdbc8",
+        "size": 2493930,
+        "timestamp": "2005-02-08T19:35:08Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Handel_-_messiah_-_07_and_he_shall_purify.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Raul654",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 1386580,
+        "modal_window_offset_samples": 126,
+        "whole_overlap_score": 0.97388,
+        "windows": [
+          {
+            "corr": 0.986203,
+            "offset_samples": 126,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.01575
+          },
+          {
+            "corr": 0.976242,
+            "offset_samples": 126,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.01575
+          },
+          {
+            "corr": 0.97878,
+            "offset_samples": 126,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.01575
+          },
+          {
+            "corr": 0.983385,
+            "offset_samples": 126,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.01575
+          },
+          {
+            "corr": 0.988485,
+            "offset_samples": 126,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.01575
+          },
+          {
+            "corr": 0.98857,
+            "offset_samples": 126,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.01575
+          },
+          {
+            "corr": 0.988733,
+            "offset_samples": 126,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.01575
+          },
+          {
+            "corr": 0.986647,
+            "offset_samples": 126,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.01575
+          },
+          {
+            "corr": 0.985921,
+            "offset_samples": 126,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.01575
+          },
+          {
+            "corr": 0.986032,
+            "offset_samples": 126,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.01575
+          },
+          {
+            "corr": 0.974334,
+            "offset_samples": 126,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.01575
+          },
+          {
+            "corr": 0.973973,
+            "offset_samples": 126,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.01575
+          },
+          {
+            "corr": 0.977015,
+            "offset_samples": 126,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.01575
+          },
+          {
+            "corr": 0.975463,
+            "offset_samples": 126,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.01575
+          },
+          {
+            "corr": 0.97142,
+            "offset_samples": 126,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.01575
+          },
+          {
+            "corr": 0.971317,
+            "offset_samples": 126,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.01575
+          },
+          {
+            "corr": 0.967305,
+            "offset_samples": 126,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.01575
+          },
+          {
+            "corr": 0.971786,
+            "offset_samples": 126,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.01575
+          },
+          {
+            "corr": 0.977619,
+            "offset_samples": 126,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.01575
+          },
+          {
+            "corr": 0.988119,
+            "offset_samples": 126,
+            "retained_start_seconds": 77.0,
+            "source_seconds": 77.01575
+          },
+          {
+            "corr": 0.979977,
+            "offset_samples": 126,
+            "retained_start_seconds": 81.0,
+            "source_seconds": 81.01575
+          },
+          {
+            "corr": 0.97868,
+            "offset_samples": 126,
+            "retained_start_seconds": 85.0,
+            "source_seconds": 85.01575
+          },
+          {
+            "corr": 0.980916,
+            "offset_samples": 126,
+            "retained_start_seconds": 89.0,
+            "source_seconds": 89.01575
+          },
+          {
+            "corr": 0.978971,
+            "offset_samples": 126,
+            "retained_start_seconds": 93.0,
+            "source_seconds": 93.01575
+          },
+          {
+            "corr": 0.977644,
+            "offset_samples": 126,
+            "retained_start_seconds": 97.0,
+            "source_seconds": 97.01575
+          },
+          {
+            "corr": 0.979707,
+            "offset_samples": 126,
+            "retained_start_seconds": 101.0,
+            "source_seconds": 101.01575
+          },
+          {
+            "corr": 0.979178,
+            "offset_samples": 126,
+            "retained_start_seconds": 105.0,
+            "source_seconds": 105.01575
+          },
+          {
+            "corr": 0.976556,
+            "offset_samples": 126,
+            "retained_start_seconds": 109.0,
+            "source_seconds": 109.01575
+          },
+          {
+            "corr": 0.97795,
+            "offset_samples": 126,
+            "retained_start_seconds": 113.0,
+            "source_seconds": 113.01575
+          },
+          {
+            "corr": 0.979435,
+            "offset_samples": 126,
+            "retained_start_seconds": 117.0,
+            "source_seconds": 117.01575
+          },
+          {
+            "corr": 0.973839,
+            "offset_samples": 126,
+            "retained_start_seconds": 121.0,
+            "source_seconds": 121.01575
+          },
+          {
+            "corr": 0.975266,
+            "offset_samples": 126,
+            "retained_start_seconds": 125.0,
+            "source_seconds": 125.01575
+          },
+          {
+            "corr": 0.977697,
+            "offset_samples": 126,
+            "retained_start_seconds": 129.0,
+            "source_seconds": 129.01575
+          },
+          {
+            "corr": 0.972279,
+            "offset_samples": 126,
+            "retained_start_seconds": 133.0,
+            "source_seconds": 133.01575
+          },
+          {
+            "corr": 0.97317,
+            "offset_samples": 126,
+            "retained_start_seconds": 137.0,
+            "source_seconds": 137.01575
+          },
+          {
+            "corr": 0.971999,
+            "offset_samples": 126,
+            "retained_start_seconds": 141.0,
+            "source_seconds": 141.01575
+          },
+          {
+            "corr": 0.96947,
+            "offset_samples": 126,
+            "retained_start_seconds": 145.0,
+            "source_seconds": 145.01575
+          },
+          {
+            "corr": 0.970237,
+            "offset_samples": 126,
+            "retained_start_seconds": 149.0,
+            "source_seconds": 149.01575
+          },
+          {
+            "corr": 0.969226,
+            "offset_samples": 126,
+            "retained_start_seconds": 153.0,
+            "source_seconds": 153.01575
+          },
+          {
+            "corr": 0.979647,
+            "offset_samples": 126,
+            "retained_start_seconds": 157.0,
+            "source_seconds": 157.01575
+          },
+          {
+            "corr": 0.986222,
+            "offset_samples": 126,
+            "retained_start_seconds": 161.0,
+            "source_seconds": 161.01575
+          },
+          {
+            "corr": 0.98714,
+            "offset_samples": 126,
+            "retained_start_seconds": 165.0,
+            "source_seconds": 165.01575
+          },
+          {
+            "corr": 0.866963,
+            "offset_samples": 126,
+            "retained_start_seconds": 169.0,
+            "source_seconds": 169.01575
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "173.348583",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 0000010F 0000009E 000027A6 00001353 0002456D 00024AF0 0000688D 000048A8 00024553 00024AD6",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000774 0000000000749C7C 00000000 003F67D7 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "And He shall purify",
+            "track": "7/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "173.322449"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License ",
+              "DATE": "2001",
+              "TITLE": "07 And He Shall Purify"
+            }
+          }
+        ]
+      },
+      "movement": 7,
+      "official": {
+        "at_utc": "2026-12-19T23:34:12.849495+00:00",
+        "bytes": 4162647,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-07%20And%20He%20shall%20purify.mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-07-institution.mp3",
+        "sha1": "6f15149022821436cb48dd9de80152d9eff9285d",
+        "sha256": "bbfb945f826c5814730e7822ee2c0a6c616ca573f98a25d1f28b55b404e721a9",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-07%20And%20He%20shall%20purify.mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:33:46.457566+00:00",
+        "bytes": 2493930,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Handel_-_messiah_-_07_and_he_shall_purify.ogg",
+        "path": "rights13-native/wave4-native/audio/ca3497f2596-commons.ogg",
+        "sha1": "635935c9c8a763c9bdd9590b6ce36cbebbecdbc8",
+        "sha256": "e9f7f934910a3f5359178d0cbb0fe673c7c02cee0199a6a8f7ebd8c5ebd052c0",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Handel_-_messiah_-_07_and_he_shall_purify.ogg"
+      },
+      "vps_exact": {
+        "bytes": 2493930,
+        "path": "library/ca3497f2596.ogg",
+        "sha1": "635935c9c8a763c9bdd9590b6ce36cbebbecdbc8",
+        "sha256": "e9f7f934910a3f5359178d0cbb0fe673c7c02cee0199a6a8f7ebd8c5ebd052c0"
+      }
+    },
+    "cbc6a988d12": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.9758671,
+          "album_seconds": 15.01575,
+          "low_band_normalized_corr": 0.8508875,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 15.0
+        },
+        {
+          "8k_waveform_corr": 0.9730012,
+          "album_seconds": 36.01575,
+          "low_band_normalized_corr": 0.8375552,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 36.0
+        },
+        {
+          "8k_waveform_corr": 0.9740395,
+          "album_seconds": 64.01575,
+          "low_band_normalized_corr": 0.8768825,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 64.0
+        },
+        {
+          "8k_waveform_corr": 0.9740144,
+          "album_seconds": 83.01575,
+          "low_band_normalized_corr": 0.8246312,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 83.0
+        },
+        {
+          "8k_waveform_corr": 0.976602,
+          "album_seconds": 108.01575,
+          "low_band_normalized_corr": 0.8784411,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 108.0
+        },
+        {
+          "8k_waveform_corr": 0.9757727,
+          "album_seconds": 130.01575,
+          "low_band_normalized_corr": 0.8682247,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 130.0
+        },
+        {
+          "8k_waveform_corr": 0.976307,
+          "album_seconds": 146.01575,
+          "low_band_normalized_corr": 0.7730698,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 146.0
+        }
+      ],
+      "commons_current": 991773718,
+      "commons_upload": {
+        "comment": "Handel's Messiah. Source: http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ {{Cc-by-sa}} Converted to ogg by Raul654",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55799",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_04_and_the_glory_of_the_lord.ogg",
+        "duration": 157.02204081632652,
+        "height": 0,
+        "sha1": "29e05dfc8ebbc2f8ca1987d7e9f25e646925163c",
+        "size": 2330546,
+        "timestamp": "2005-02-08T19:34:51Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Handel_-_messiah_-_04_and_the_glory_of_the_lord.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Raul654",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 1256177,
+        "modal_window_offset_samples": 126,
+        "whole_overlap_score": 0.9753252,
+        "windows": [
+          {
+            "corr": 0.973103,
+            "offset_samples": 126,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.01575
+          },
+          {
+            "corr": 0.982806,
+            "offset_samples": 126,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.01575
+          },
+          {
+            "corr": 0.983621,
+            "offset_samples": 126,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.01575
+          },
+          {
+            "corr": 0.97759,
+            "offset_samples": 126,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.01575
+          },
+          {
+            "corr": 0.9754,
+            "offset_samples": 126,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.01575
+          },
+          {
+            "corr": 0.985686,
+            "offset_samples": 126,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.01575
+          },
+          {
+            "corr": 0.980528,
+            "offset_samples": 126,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.01575
+          },
+          {
+            "corr": 0.978613,
+            "offset_samples": 126,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.01575
+          },
+          {
+            "corr": 0.977917,
+            "offset_samples": 126,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.01575
+          },
+          {
+            "corr": 0.97281,
+            "offset_samples": 126,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.01575
+          },
+          {
+            "corr": 0.974077,
+            "offset_samples": 126,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.01575
+          },
+          {
+            "corr": 0.975879,
+            "offset_samples": 126,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.01575
+          },
+          {
+            "corr": 0.987395,
+            "offset_samples": 126,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.01575
+          },
+          {
+            "corr": 0.982795,
+            "offset_samples": 126,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.01575
+          },
+          {
+            "corr": 0.97162,
+            "offset_samples": 126,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.01575
+          },
+          {
+            "corr": 0.973428,
+            "offset_samples": 126,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.01575
+          },
+          {
+            "corr": 0.973433,
+            "offset_samples": 126,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.01575
+          },
+          {
+            "corr": 0.981675,
+            "offset_samples": 126,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.01575
+          },
+          {
+            "corr": 0.977325,
+            "offset_samples": 126,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.01575
+          },
+          {
+            "corr": 0.975727,
+            "offset_samples": 126,
+            "retained_start_seconds": 77.0,
+            "source_seconds": 77.01575
+          },
+          {
+            "corr": 0.97353,
+            "offset_samples": 126,
+            "retained_start_seconds": 81.0,
+            "source_seconds": 81.01575
+          },
+          {
+            "corr": 0.973846,
+            "offset_samples": 126,
+            "retained_start_seconds": 85.0,
+            "source_seconds": 85.01575
+          },
+          {
+            "corr": 0.972197,
+            "offset_samples": 126,
+            "retained_start_seconds": 89.0,
+            "source_seconds": 89.01575
+          },
+          {
+            "corr": 0.973501,
+            "offset_samples": 126,
+            "retained_start_seconds": 93.0,
+            "source_seconds": 93.01575
+          },
+          {
+            "corr": 0.983218,
+            "offset_samples": 126,
+            "retained_start_seconds": 97.0,
+            "source_seconds": 97.01575
+          },
+          {
+            "corr": 0.975151,
+            "offset_samples": 126,
+            "retained_start_seconds": 101.0,
+            "source_seconds": 101.01575
+          },
+          {
+            "corr": 0.974812,
+            "offset_samples": 126,
+            "retained_start_seconds": 105.0,
+            "source_seconds": 105.01575
+          },
+          {
+            "corr": 0.976604,
+            "offset_samples": 126,
+            "retained_start_seconds": 109.0,
+            "source_seconds": 109.01575
+          },
+          {
+            "corr": 0.975293,
+            "offset_samples": 126,
+            "retained_start_seconds": 113.0,
+            "source_seconds": 113.01575
+          },
+          {
+            "corr": 0.9732,
+            "offset_samples": 126,
+            "retained_start_seconds": 117.0,
+            "source_seconds": 117.01575
+          },
+          {
+            "corr": 0.981525,
+            "offset_samples": 126,
+            "retained_start_seconds": 121.0,
+            "source_seconds": 121.01575
+          },
+          {
+            "corr": 0.979016,
+            "offset_samples": 126,
+            "retained_start_seconds": 125.0,
+            "source_seconds": 125.01575
+          },
+          {
+            "corr": 0.97517,
+            "offset_samples": 126,
+            "retained_start_seconds": 129.0,
+            "source_seconds": 129.01575
+          },
+          {
+            "corr": 0.976345,
+            "offset_samples": 126,
+            "retained_start_seconds": 133.0,
+            "source_seconds": 133.01575
+          },
+          {
+            "corr": 0.973923,
+            "offset_samples": 126,
+            "retained_start_seconds": 137.0,
+            "source_seconds": 137.01575
+          },
+          {
+            "corr": 0.974529,
+            "offset_samples": 126,
+            "retained_start_seconds": 141.0,
+            "source_seconds": 141.01575
+          },
+          {
+            "corr": 0.975812,
+            "offset_samples": 126,
+            "retained_start_seconds": 145.0,
+            "source_seconds": 145.01575
+          },
+          {
+            "corr": 0.976804,
+            "offset_samples": 126,
+            "retained_start_seconds": 149.0,
+            "source_seconds": 149.01575
+          },
+          {
+            "corr": 0.918375,
+            "offset_samples": 125,
+            "retained_start_seconds": 153.0,
+            "source_seconds": 153.015625
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "157.074292",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 0000022B 0000012F 0000284E 00001668 0000A258 00009182 00006EEC 00005AE4 00009478 000090E5",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000ABC 000000000069A5B4 00000000 00397220 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "And the glory of the Lord",
+            "track": "4/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "157.022041"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "04 And the Glory of the Lord"
+            }
+          }
+        ]
+      },
+      "movement": 4,
+      "official": {
+        "at_utc": "2026-12-19T23:33:51.085615+00:00",
+        "bytes": 3772070,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-04%20And%20the%20glory%20of%20the%20Lord.mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-04-institution.mp3",
+        "sha1": "ea371de79a5ae2c2b56aa36d439fcef56503410d",
+        "sha256": "57917faa230c13cb9f9caab0b760a56816a376a02fdb155b9e5eaa8b5d6d3d22",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-04%20And%20the%20glory%20of%20the%20Lord.mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:33:50.987373+00:00",
+        "bytes": 2330546,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Handel_-_messiah_-_04_and_the_glory_of_the_lord.ogg",
+        "path": "rights13-native/wave4-native/audio/cbc6a988d12-commons.ogg",
+        "sha1": "29e05dfc8ebbc2f8ca1987d7e9f25e646925163c",
+        "sha256": "a73a9d11b63048d0515c28d5b0e48062d0ccbdce0a24db964381b22f18773fc7",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Handel_-_messiah_-_04_and_the_glory_of_the_lord.ogg"
+      },
+      "vps_exact": {
+        "bytes": 2330546,
+        "path": "library/cbc6a988d12.ogg",
+        "sha1": "29e05dfc8ebbc2f8ca1987d7e9f25e646925163c",
+        "sha256": "a73a9d11b63048d0515c28d5b0e48062d0ccbdce0a24db964381b22f18773fc7"
+      }
+    },
+    "cc148b09fec": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.9982658,
+          "album_seconds": 26.022375,
+          "low_band_normalized_corr": 0.7399036,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 26.0
+        },
+        {
+          "8k_waveform_corr": 0.9978085,
+          "album_seconds": 54.022375,
+          "low_band_normalized_corr": 0.8815139,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 54.0
+        },
+        {
+          "8k_waveform_corr": 0.9972935,
+          "album_seconds": 92.022375,
+          "low_band_normalized_corr": 0.8678522,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 92.0
+        },
+        {
+          "8k_waveform_corr": 0.9977058,
+          "album_seconds": 124.022375,
+          "low_band_normalized_corr": 0.8659623,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 124.0
+        },
+        {
+          "8k_waveform_corr": 0.9973242,
+          "album_seconds": 152.022375,
+          "low_band_normalized_corr": 0.8682948,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 152.0
+        },
+        {
+          "8k_waveform_corr": 0.9978381,
+          "album_seconds": 190.022375,
+          "low_band_normalized_corr": 0.7914636,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 190.0
+        },
+        {
+          "8k_waveform_corr": 0.9974732,
+          "album_seconds": 205.022375,
+          "low_band_normalized_corr": 0.8133883,
+          "relative_album_minus_selected_seconds": 0.022375,
+          "selected_seconds": 205.0
+        }
+      ],
+      "commons_current": 1291673468,
+      "commons_upload": {
+        "comment": "Handel's Messiah. Source: http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ {{Cc-by-sa}} Converted to ogg by Raul654",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55798",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_01_sinfony.ogg",
+        "duration": 221.7534693877551,
+        "height": 0,
+        "sha1": "e360859ee3396bb60f8b4393e7b1d4b253942f56",
+        "size": 3396414,
+        "timestamp": "2005-02-08T19:34:49Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Handel_-_messiah_-_01_sinfony.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Raul654",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 1774028,
+        "modal_window_offset_samples": 179,
+        "whole_overlap_score": 0.9976247,
+        "windows": [
+          {
+            "corr": 0.997845,
+            "offset_samples": 179,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.022375
+          },
+          {
+            "corr": 0.997766,
+            "offset_samples": 179,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.022375
+          },
+          {
+            "corr": 0.997763,
+            "offset_samples": 179,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.022375
+          },
+          {
+            "corr": 0.99749,
+            "offset_samples": 179,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.022375
+          },
+          {
+            "corr": 0.997583,
+            "offset_samples": 179,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.022375
+          },
+          {
+            "corr": 0.997722,
+            "offset_samples": 179,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.022375
+          },
+          {
+            "corr": 0.998158,
+            "offset_samples": 179,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.022375
+          },
+          {
+            "corr": 0.998374,
+            "offset_samples": 179,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.022375
+          },
+          {
+            "corr": 0.99761,
+            "offset_samples": 179,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.022375
+          },
+          {
+            "corr": 0.998156,
+            "offset_samples": 179,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.022375
+          },
+          {
+            "corr": 0.996779,
+            "offset_samples": 179,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.022375
+          },
+          {
+            "corr": 0.997863,
+            "offset_samples": 179,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.022375
+          },
+          {
+            "corr": 0.997936,
+            "offset_samples": 179,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.022375
+          },
+          {
+            "corr": 0.997837,
+            "offset_samples": 179,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.022375
+          },
+          {
+            "corr": 0.998089,
+            "offset_samples": 179,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.022375
+          },
+          {
+            "corr": 0.99765,
+            "offset_samples": 179,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.022375
+          },
+          {
+            "corr": 0.997485,
+            "offset_samples": 179,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.022375
+          },
+          {
+            "corr": 0.997558,
+            "offset_samples": 179,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.022375
+          },
+          {
+            "corr": 0.997755,
+            "offset_samples": 179,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.022375
+          },
+          {
+            "corr": 0.998156,
+            "offset_samples": 179,
+            "retained_start_seconds": 77.0,
+            "source_seconds": 77.022375
+          },
+          {
+            "corr": 0.998011,
+            "offset_samples": 179,
+            "retained_start_seconds": 81.0,
+            "source_seconds": 81.022375
+          },
+          {
+            "corr": 0.997957,
+            "offset_samples": 179,
+            "retained_start_seconds": 85.0,
+            "source_seconds": 85.022375
+          },
+          {
+            "corr": 0.998366,
+            "offset_samples": 179,
+            "retained_start_seconds": 89.0,
+            "source_seconds": 89.022375
+          },
+          {
+            "corr": 0.997351,
+            "offset_samples": 179,
+            "retained_start_seconds": 93.0,
+            "source_seconds": 93.022375
+          },
+          {
+            "corr": 0.996857,
+            "offset_samples": 179,
+            "retained_start_seconds": 97.0,
+            "source_seconds": 97.022375
+          },
+          {
+            "corr": 0.997224,
+            "offset_samples": 179,
+            "retained_start_seconds": 101.0,
+            "source_seconds": 101.022375
+          },
+          {
+            "corr": 0.996998,
+            "offset_samples": 179,
+            "retained_start_seconds": 105.0,
+            "source_seconds": 105.022375
+          },
+          {
+            "corr": 0.99752,
+            "offset_samples": 179,
+            "retained_start_seconds": 109.0,
+            "source_seconds": 109.022375
+          },
+          {
+            "corr": 0.997683,
+            "offset_samples": 179,
+            "retained_start_seconds": 113.0,
+            "source_seconds": 113.022375
+          },
+          {
+            "corr": 0.99843,
+            "offset_samples": 179,
+            "retained_start_seconds": 117.0,
+            "source_seconds": 117.022375
+          },
+          {
+            "corr": 0.99756,
+            "offset_samples": 179,
+            "retained_start_seconds": 121.0,
+            "source_seconds": 121.022375
+          },
+          {
+            "corr": 0.997595,
+            "offset_samples": 179,
+            "retained_start_seconds": 125.0,
+            "source_seconds": 125.022375
+          },
+          {
+            "corr": 0.997825,
+            "offset_samples": 179,
+            "retained_start_seconds": 129.0,
+            "source_seconds": 129.022375
+          },
+          {
+            "corr": 0.997582,
+            "offset_samples": 179,
+            "retained_start_seconds": 133.0,
+            "source_seconds": 133.022375
+          },
+          {
+            "corr": 0.997462,
+            "offset_samples": 179,
+            "retained_start_seconds": 137.0,
+            "source_seconds": 137.022375
+          },
+          {
+            "corr": 0.997182,
+            "offset_samples": 179,
+            "retained_start_seconds": 141.0,
+            "source_seconds": 141.022375
+          },
+          {
+            "corr": 0.997714,
+            "offset_samples": 179,
+            "retained_start_seconds": 145.0,
+            "source_seconds": 145.022375
+          },
+          {
+            "corr": 0.997402,
+            "offset_samples": 179,
+            "retained_start_seconds": 149.0,
+            "source_seconds": 149.022375
+          },
+          {
+            "corr": 0.997432,
+            "offset_samples": 179,
+            "retained_start_seconds": 153.0,
+            "source_seconds": 153.022375
+          },
+          {
+            "corr": 0.996839,
+            "offset_samples": 179,
+            "retained_start_seconds": 157.0,
+            "source_seconds": 157.022375
+          },
+          {
+            "corr": 0.997173,
+            "offset_samples": 179,
+            "retained_start_seconds": 161.0,
+            "source_seconds": 161.022375
+          },
+          {
+            "corr": 0.997639,
+            "offset_samples": 179,
+            "retained_start_seconds": 165.0,
+            "source_seconds": 165.022375
+          },
+          {
+            "corr": 0.9978,
+            "offset_samples": 179,
+            "retained_start_seconds": 169.0,
+            "source_seconds": 169.022375
+          },
+          {
+            "corr": 0.997584,
+            "offset_samples": 179,
+            "retained_start_seconds": 173.0,
+            "source_seconds": 173.022375
+          },
+          {
+            "corr": 0.997542,
+            "offset_samples": 179,
+            "retained_start_seconds": 177.0,
+            "source_seconds": 177.022375
+          },
+          {
+            "corr": 0.997788,
+            "offset_samples": 179,
+            "retained_start_seconds": 181.0,
+            "source_seconds": 181.022375
+          },
+          {
+            "corr": 0.997555,
+            "offset_samples": 179,
+            "retained_start_seconds": 185.0,
+            "source_seconds": 185.022375
+          },
+          {
+            "corr": 0.998129,
+            "offset_samples": 179,
+            "retained_start_seconds": 189.0,
+            "source_seconds": 189.022375
+          },
+          {
+            "corr": 0.997572,
+            "offset_samples": 179,
+            "retained_start_seconds": 193.0,
+            "source_seconds": 193.022375
+          },
+          {
+            "corr": 0.997731,
+            "offset_samples": 179,
+            "retained_start_seconds": 197.0,
+            "source_seconds": 197.022375
+          },
+          {
+            "corr": 0.997115,
+            "offset_samples": 179,
+            "retained_start_seconds": 201.0,
+            "source_seconds": 201.022375
+          },
+          {
+            "corr": 0.997118,
+            "offset_samples": 179,
+            "retained_start_seconds": 205.0,
+            "source_seconds": 205.022375
+          },
+          {
+            "corr": 0.997525,
+            "offset_samples": 179,
+            "retained_start_seconds": 209.0,
+            "source_seconds": 209.022375
+          },
+          {
+            "corr": 0.997181,
+            "offset_samples": 179,
+            "retained_start_seconds": 213.0,
+            "source_seconds": 213.022375
+          },
+          {
+            "corr": 0.991385,
+            "offset_samples": 179,
+            "retained_start_seconds": 217.0,
+            "source_seconds": 217.022375
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "221.805750",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 0000006A 00000041 00000529 00000442 0001EA68 0003363E 00001F0F 00003129 00033278 00033624",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000A68 0000000000953508 00000000 005126B2 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "Sinfony (Overture)",
+            "track": "1/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "221.753469"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "01 Sinfony"
+            }
+          }
+        ]
+      },
+      "movement": 1,
+      "official": {
+        "at_utc": "2026-12-19T23:33:27.350600+00:00",
+        "bytes": 5325618,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-01%20Sinfony%20(Overture).mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-01-institution.mp3",
+        "sha1": "aeaa6e22cf2e29a2278fe6631bbe09d147f5d08c",
+        "sha256": "09369228b299a6bd04aefbe1d07d35da7a5424494b6eda6ebda4218275e224de",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-01%20Sinfony%20(Overture).mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:33:55.786351+00:00",
+        "bytes": 3396414,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Handel_-_messiah_-_01_sinfony.ogg",
+        "path": "rights13-native/wave4-native/audio/cc148b09fec-commons.ogg",
+        "sha1": "e360859ee3396bb60f8b4393e7b1d4b253942f56",
+        "sha256": "f02f0b63781a23954f464367ccb8e451c6be25eddc0fc0b94d45fb647f6856ad",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Handel_-_messiah_-_01_sinfony.ogg"
+      },
+      "vps_exact": {
+        "bytes": 3396414,
+        "path": "library/cc148b09fec.ogg",
+        "sha1": "e360859ee3396bb60f8b4393e7b1d4b253942f56",
+        "sha256": "f02f0b63781a23954f464367ccb8e451c6be25eddc0fc0b94d45fb647f6856ad"
+      }
+    },
+    "ce9d05434d9": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.9811224,
+          "album_seconds": 21.01575,
+          "low_band_normalized_corr": 0.8660227,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 21.0
+        },
+        {
+          "8k_waveform_corr": 0.9604851,
+          "album_seconds": 39.01575,
+          "low_band_normalized_corr": -0.86155,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 39.0
+        },
+        {
+          "8k_waveform_corr": 0.9694946,
+          "album_seconds": 65.01575,
+          "low_band_normalized_corr": 0.8618082,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 65.0
+        },
+        {
+          "8k_waveform_corr": 0.9688968,
+          "album_seconds": 91.01575,
+          "low_band_normalized_corr": 0.8676094,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 91.0
+        },
+        {
+          "8k_waveform_corr": 0.9433833,
+          "album_seconds": 121.01575,
+          "low_band_normalized_corr": 0.8532676,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 121.0
+        },
+        {
+          "8k_waveform_corr": 0.9720142,
+          "album_seconds": 145.01575,
+          "low_band_normalized_corr": 0.8636264,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 145.0
+        },
+        {
+          "8k_waveform_corr": 0.9566933,
+          "album_seconds": 159.01575,
+          "low_band_normalized_corr": 0.8409951,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 159.0
+        }
+      ],
+      "commons_current": 1302600106,
+      "commons_upload": {
+        "comment": "Handel's Messiah. Source: http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ {{Cc-by-sa}} Converted to ogg by Raul654",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55796",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_02_comfort_ye.ogg",
+        "duration": 171.10204081632654,
+        "height": 0,
+        "sha1": "173d5f3c1c347bde4e9cba6481073aaaf6a6db18",
+        "size": 2481808,
+        "timestamp": "2005-02-08T19:34:44Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Handel_-_messiah_-_02_comfort_ye.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Raul654",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 1368817,
+        "modal_window_offset_samples": 126,
+        "whole_overlap_score": 0.9619873,
+        "windows": [
+          {
+            "corr": 0.989159,
+            "offset_samples": 126,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.01575
+          },
+          {
+            "corr": 0.990868,
+            "offset_samples": 126,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.01575
+          },
+          {
+            "corr": 0.990056,
+            "offset_samples": 126,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.01575
+          },
+          {
+            "corr": 0.974859,
+            "offset_samples": 126,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.01575
+          },
+          {
+            "corr": 0.962584,
+            "offset_samples": 126,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.01575
+          },
+          {
+            "corr": 0.991968,
+            "offset_samples": 126,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.01575
+          },
+          {
+            "corr": 0.966794,
+            "offset_samples": 126,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.01575
+          },
+          {
+            "corr": 0.96467,
+            "offset_samples": 126,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.01575
+          },
+          {
+            "corr": 0.985169,
+            "offset_samples": 126,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.01575
+          },
+          {
+            "corr": 0.949241,
+            "offset_samples": 126,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.01575
+          },
+          {
+            "corr": 0.960791,
+            "offset_samples": 126,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.01575
+          },
+          {
+            "corr": 0.977718,
+            "offset_samples": 126,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.01575
+          },
+          {
+            "corr": 0.989571,
+            "offset_samples": 126,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.01575
+          },
+          {
+            "corr": 0.967906,
+            "offset_samples": 126,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.01575
+          },
+          {
+            "corr": 0.947083,
+            "offset_samples": 126,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.01575
+          },
+          {
+            "corr": 0.970818,
+            "offset_samples": 126,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.01575
+          },
+          {
+            "corr": 0.973894,
+            "offset_samples": 126,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.01575
+          },
+          {
+            "corr": 0.964947,
+            "offset_samples": 126,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.01575
+          },
+          {
+            "corr": 0.971931,
+            "offset_samples": 126,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.01575
+          },
+          {
+            "corr": 0.980021,
+            "offset_samples": 126,
+            "retained_start_seconds": 77.0,
+            "source_seconds": 77.01575
+          },
+          {
+            "corr": 0.963532,
+            "offset_samples": 126,
+            "retained_start_seconds": 81.0,
+            "source_seconds": 81.01575
+          },
+          {
+            "corr": 0.973006,
+            "offset_samples": 126,
+            "retained_start_seconds": 85.0,
+            "source_seconds": 85.01575
+          },
+          {
+            "corr": 0.966095,
+            "offset_samples": 126,
+            "retained_start_seconds": 89.0,
+            "source_seconds": 89.01575
+          },
+          {
+            "corr": 0.969418,
+            "offset_samples": 126,
+            "retained_start_seconds": 93.0,
+            "source_seconds": 93.01575
+          },
+          {
+            "corr": 0.970639,
+            "offset_samples": 126,
+            "retained_start_seconds": 97.0,
+            "source_seconds": 97.01575
+          },
+          {
+            "corr": 0.964591,
+            "offset_samples": 126,
+            "retained_start_seconds": 101.0,
+            "source_seconds": 101.01575
+          },
+          {
+            "corr": 0.970589,
+            "offset_samples": 126,
+            "retained_start_seconds": 105.0,
+            "source_seconds": 105.01575
+          },
+          {
+            "corr": 0.970656,
+            "offset_samples": 126,
+            "retained_start_seconds": 109.0,
+            "source_seconds": 109.01575
+          },
+          {
+            "corr": 0.961345,
+            "offset_samples": 126,
+            "retained_start_seconds": 113.0,
+            "source_seconds": 113.01575
+          },
+          {
+            "corr": 0.956775,
+            "offset_samples": 126,
+            "retained_start_seconds": 117.0,
+            "source_seconds": 117.01575
+          },
+          {
+            "corr": 0.927583,
+            "offset_samples": 126,
+            "retained_start_seconds": 121.0,
+            "source_seconds": 121.01575
+          },
+          {
+            "corr": 0.962223,
+            "offset_samples": 126,
+            "retained_start_seconds": 125.0,
+            "source_seconds": 125.01575
+          },
+          {
+            "corr": 0.947199,
+            "offset_samples": 126,
+            "retained_start_seconds": 129.0,
+            "source_seconds": 129.01575
+          },
+          {
+            "corr": 0.978786,
+            "offset_samples": 126,
+            "retained_start_seconds": 133.0,
+            "source_seconds": 133.01575
+          },
+          {
+            "corr": 0.987154,
+            "offset_samples": 126,
+            "retained_start_seconds": 137.0,
+            "source_seconds": 137.01575
+          },
+          {
+            "corr": 0.984667,
+            "offset_samples": 126,
+            "retained_start_seconds": 141.0,
+            "source_seconds": 141.01575
+          },
+          {
+            "corr": 0.98703,
+            "offset_samples": 126,
+            "retained_start_seconds": 145.0,
+            "source_seconds": 145.01575
+          },
+          {
+            "corr": 0.961685,
+            "offset_samples": 126,
+            "retained_start_seconds": 149.0,
+            "source_seconds": 149.01575
+          },
+          {
+            "corr": 0.94411,
+            "offset_samples": 126,
+            "retained_start_seconds": 153.0,
+            "source_seconds": 153.01575
+          },
+          {
+            "corr": 0.952549,
+            "offset_samples": 126,
+            "retained_start_seconds": 157.0,
+            "source_seconds": 157.01575
+          },
+          {
+            "corr": 0.957817,
+            "offset_samples": 126,
+            "retained_start_seconds": 161.0,
+            "source_seconds": 161.01575
+          },
+          {
+            "corr": 0.95214,
+            "offset_samples": 126,
+            "retained_start_seconds": 165.0,
+            "source_seconds": 165.01575
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "171.128167",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 00000157 0000007B 00002A2B 00000DA7 0002510F 00028463 000051BB 000031F6 0002510F 000280B6",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000888 0000000000731CE8 00000000 003E97AD 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "Comfort ye",
+            "track": "2/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "171.102041"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "02 Comfort Ye"
+            }
+          }
+        ]
+      },
+      "movement": 2,
+      "official": {
+        "at_utc": "2026-12-19T23:33:35.646487+00:00",
+        "bytes": 4109348,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-02%20Comfort%20ye.mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-02-institution.mp3",
+        "sha1": "b399d8973660cd27c523c1cd586c934b2af9c3ff",
+        "sha256": "89485c5c77f5440fe8a0f2c2c72450077744c28f406a8373702616c8c7743063",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-02%20Comfort%20ye.mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:34:00.194897+00:00",
+        "bytes": 2481808,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Handel_-_messiah_-_02_comfort_ye.ogg",
+        "path": "rights13-native/wave4-native/audio/ce9d05434d9-commons.ogg",
+        "sha1": "173d5f3c1c347bde4e9cba6481073aaaf6a6db18",
+        "sha256": "929d5598bf8e3fa07b87d1a2db8a4a1e7490accef52b8add556fadf0e0328ed7",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Handel_-_messiah_-_02_comfort_ye.ogg"
+      },
+      "vps_exact": {
+        "bytes": 2481808,
+        "path": "library/ce9d05434d9.ogg",
+        "sha1": "173d5f3c1c347bde4e9cba6481073aaaf6a6db18",
+        "sha256": "929d5598bf8e3fa07b87d1a2db8a4a1e7490accef52b8add556fadf0e0328ed7"
+      }
+    },
+    "cf167fa3660": {
+      "audio_match_anchors": [
+        {
+          "8k_waveform_corr": 0.9530618,
+          "album_seconds": 23.01575,
+          "low_band_normalized_corr": 0.886885,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 23.0
+        },
+        {
+          "8k_waveform_corr": 0.9642899,
+          "album_seconds": 50.01575,
+          "low_band_normalized_corr": 0.8699057,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 50.0
+        },
+        {
+          "8k_waveform_corr": 0.958364,
+          "album_seconds": 86.01575,
+          "low_band_normalized_corr": 0.8832858,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 86.0
+        },
+        {
+          "8k_waveform_corr": 0.9702146,
+          "album_seconds": 115.01575,
+          "low_band_normalized_corr": 0.8635933,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 115.0
+        },
+        {
+          "8k_waveform_corr": 0.963679,
+          "album_seconds": 146.01575,
+          "low_band_normalized_corr": 0.8045559,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 146.0
+        },
+        {
+          "8k_waveform_corr": 0.9683572,
+          "album_seconds": 183.01575,
+          "low_band_normalized_corr": 0.9048727,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 183.0
+        },
+        {
+          "8k_waveform_corr": 0.9764419,
+          "album_seconds": 196.01575,
+          "low_band_normalized_corr": 0.8549789,
+          "relative_album_minus_selected_seconds": 0.01575,
+          "selected_seconds": 196.0
+        }
+      ],
+      "commons_current": 1028243055,
+      "commons_upload": {
+        "comment": "Handel's Messiah. Source: http://hebb.mit.edu/FreeMusic/MIT_Music/Handel/ {{Cc-by-sa}} Converted to ogg by Raul654",
+        "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/55800",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Handel_-_messiah_-_03_ev%27ry_valley.ogg",
+        "duration": 212.4277551020408,
+        "height": 0,
+        "sha1": "46ae9afa3e519e4d34bacc05246b86660678f337",
+        "size": 3121397,
+        "timestamp": "2005-02-08T19:34:55Z",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Handel_-_messiah_-_03_ev%27ry_valley.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "user": "Raul654",
+        "width": 0
+      },
+      "comparison": {
+        "audio_overlapped_samples": 1699422,
+        "modal_window_offset_samples": 126,
+        "whole_overlap_score": 0.9593147,
+        "windows": [
+          {
+            "corr": 0.9813,
+            "offset_samples": 126,
+            "retained_start_seconds": 1.0,
+            "source_seconds": 1.01575
+          },
+          {
+            "corr": 0.987269,
+            "offset_samples": 126,
+            "retained_start_seconds": 5.0,
+            "source_seconds": 5.01575
+          },
+          {
+            "corr": 0.983736,
+            "offset_samples": 126,
+            "retained_start_seconds": 9.0,
+            "source_seconds": 9.01575
+          },
+          {
+            "corr": 0.977116,
+            "offset_samples": 126,
+            "retained_start_seconds": 13.0,
+            "source_seconds": 13.01575
+          },
+          {
+            "corr": 0.9816,
+            "offset_samples": 126,
+            "retained_start_seconds": 17.0,
+            "source_seconds": 17.01575
+          },
+          {
+            "corr": 0.955064,
+            "offset_samples": 126,
+            "retained_start_seconds": 21.0,
+            "source_seconds": 21.01575
+          },
+          {
+            "corr": 0.94783,
+            "offset_samples": 126,
+            "retained_start_seconds": 25.0,
+            "source_seconds": 25.01575
+          },
+          {
+            "corr": 0.948465,
+            "offset_samples": 126,
+            "retained_start_seconds": 29.0,
+            "source_seconds": 29.01575
+          },
+          {
+            "corr": 0.975326,
+            "offset_samples": 126,
+            "retained_start_seconds": 33.0,
+            "source_seconds": 33.01575
+          },
+          {
+            "corr": 0.966097,
+            "offset_samples": 126,
+            "retained_start_seconds": 37.0,
+            "source_seconds": 37.01575
+          },
+          {
+            "corr": 0.954868,
+            "offset_samples": 126,
+            "retained_start_seconds": 41.0,
+            "source_seconds": 41.01575
+          },
+          {
+            "corr": 0.971141,
+            "offset_samples": 126,
+            "retained_start_seconds": 45.0,
+            "source_seconds": 45.01575
+          },
+          {
+            "corr": 0.967748,
+            "offset_samples": 126,
+            "retained_start_seconds": 49.0,
+            "source_seconds": 49.01575
+          },
+          {
+            "corr": 0.963792,
+            "offset_samples": 126,
+            "retained_start_seconds": 53.0,
+            "source_seconds": 53.01575
+          },
+          {
+            "corr": 0.985215,
+            "offset_samples": 126,
+            "retained_start_seconds": 57.0,
+            "source_seconds": 57.01575
+          },
+          {
+            "corr": 0.962428,
+            "offset_samples": 126,
+            "retained_start_seconds": 61.0,
+            "source_seconds": 61.01575
+          },
+          {
+            "corr": 0.947338,
+            "offset_samples": 126,
+            "retained_start_seconds": 65.0,
+            "source_seconds": 65.01575
+          },
+          {
+            "corr": 0.94811,
+            "offset_samples": 126,
+            "retained_start_seconds": 69.0,
+            "source_seconds": 69.01575
+          },
+          {
+            "corr": 0.960968,
+            "offset_samples": 126,
+            "retained_start_seconds": 73.0,
+            "source_seconds": 73.01575
+          },
+          {
+            "corr": 0.969559,
+            "offset_samples": 126,
+            "retained_start_seconds": 77.0,
+            "source_seconds": 77.01575
+          },
+          {
+            "corr": 0.946835,
+            "offset_samples": 126,
+            "retained_start_seconds": 81.0,
+            "source_seconds": 81.01575
+          },
+          {
+            "corr": 0.949537,
+            "offset_samples": 126,
+            "retained_start_seconds": 85.0,
+            "source_seconds": 85.01575
+          },
+          {
+            "corr": 0.969125,
+            "offset_samples": 126,
+            "retained_start_seconds": 89.0,
+            "source_seconds": 89.01575
+          },
+          {
+            "corr": 0.981349,
+            "offset_samples": 126,
+            "retained_start_seconds": 93.0,
+            "source_seconds": 93.01575
+          },
+          {
+            "corr": 0.953519,
+            "offset_samples": 126,
+            "retained_start_seconds": 97.0,
+            "source_seconds": 97.01575
+          },
+          {
+            "corr": 0.941848,
+            "offset_samples": 126,
+            "retained_start_seconds": 101.0,
+            "source_seconds": 101.01575
+          },
+          {
+            "corr": 0.964758,
+            "offset_samples": 126,
+            "retained_start_seconds": 105.0,
+            "source_seconds": 105.01575
+          },
+          {
+            "corr": 0.975051,
+            "offset_samples": 126,
+            "retained_start_seconds": 109.0,
+            "source_seconds": 109.01575
+          },
+          {
+            "corr": 0.960976,
+            "offset_samples": 126,
+            "retained_start_seconds": 113.0,
+            "source_seconds": 113.01575
+          },
+          {
+            "corr": 0.961366,
+            "offset_samples": 126,
+            "retained_start_seconds": 117.0,
+            "source_seconds": 117.01575
+          },
+          {
+            "corr": 0.940332,
+            "offset_samples": 126,
+            "retained_start_seconds": 121.0,
+            "source_seconds": 121.01575
+          },
+          {
+            "corr": 0.962879,
+            "offset_samples": 126,
+            "retained_start_seconds": 125.0,
+            "source_seconds": 125.01575
+          },
+          {
+            "corr": 0.959385,
+            "offset_samples": 126,
+            "retained_start_seconds": 129.0,
+            "source_seconds": 129.01575
+          },
+          {
+            "corr": 0.953124,
+            "offset_samples": 126,
+            "retained_start_seconds": 133.0,
+            "source_seconds": 133.01575
+          },
+          {
+            "corr": 0.969351,
+            "offset_samples": 126,
+            "retained_start_seconds": 137.0,
+            "source_seconds": 137.01575
+          },
+          {
+            "corr": 0.976028,
+            "offset_samples": 126,
+            "retained_start_seconds": 141.0,
+            "source_seconds": 141.01575
+          },
+          {
+            "corr": 0.970053,
+            "offset_samples": 126,
+            "retained_start_seconds": 145.0,
+            "source_seconds": 145.01575
+          },
+          {
+            "corr": 0.959751,
+            "offset_samples": 126,
+            "retained_start_seconds": 149.0,
+            "source_seconds": 149.01575
+          },
+          {
+            "corr": 0.973682,
+            "offset_samples": 126,
+            "retained_start_seconds": 153.0,
+            "source_seconds": 153.01575
+          },
+          {
+            "corr": 0.971729,
+            "offset_samples": 126,
+            "retained_start_seconds": 157.0,
+            "source_seconds": 157.01575
+          },
+          {
+            "corr": 0.970596,
+            "offset_samples": 126,
+            "retained_start_seconds": 161.0,
+            "source_seconds": 161.01575
+          },
+          {
+            "corr": 0.954989,
+            "offset_samples": 126,
+            "retained_start_seconds": 165.0,
+            "source_seconds": 165.01575
+          },
+          {
+            "corr": 0.959414,
+            "offset_samples": 126,
+            "retained_start_seconds": 169.0,
+            "source_seconds": 169.01575
+          },
+          {
+            "corr": 0.924828,
+            "offset_samples": 126,
+            "retained_start_seconds": 173.0,
+            "source_seconds": 173.01575
+          },
+          {
+            "corr": 0.945689,
+            "offset_samples": 126,
+            "retained_start_seconds": 177.0,
+            "source_seconds": 177.01575
+          },
+          {
+            "corr": 0.946908,
+            "offset_samples": 126,
+            "retained_start_seconds": 181.0,
+            "source_seconds": 181.01575
+          },
+          {
+            "corr": 0.980723,
+            "offset_samples": 126,
+            "retained_start_seconds": 185.0,
+            "source_seconds": 185.01575
+          },
+          {
+            "corr": 0.981617,
+            "offset_samples": 126,
+            "retained_start_seconds": 189.0,
+            "source_seconds": 189.01575
+          },
+          {
+            "corr": 0.958206,
+            "offset_samples": 126,
+            "retained_start_seconds": 193.0,
+            "source_seconds": 193.01575
+          },
+          {
+            "corr": 0.981707,
+            "offset_samples": 126,
+            "retained_start_seconds": 197.0,
+            "source_seconds": 197.01575
+          },
+          {
+            "corr": 0.986205,
+            "offset_samples": 126,
+            "retained_start_seconds": 201.0,
+            "source_seconds": 201.01575
+          },
+          {
+            "corr": 0.912262,
+            "offset_samples": 126,
+            "retained_start_seconds": 205.0,
+            "source_seconds": 205.01575
+          }
+        ]
+      },
+      "format_mit": {
+        "format": {
+          "duration": "212.453917",
+          "tags": {
+            "TCM": "Handel, Georg Frideric (1685-1759)",
+            "TPA": "1/2",
+            "album": "Handel: Messiah",
+            "album_artist": "MIT Concert Choir",
+            "artist": "MIT Concert Choir, Cutter",
+            "compilation": "1",
+            "date": "2001",
+            "encoded_by": "iTunes 9.0.2",
+            "genre": "Classical",
+            "iTunNORM": " 00000105 0000006A 0000286E 00000C57 0001BFDB 0001BFDB 00004756 00002D52 0001BFDB 0001BF3E",
+            "iTunPGAP": "0",
+            "iTunSMPB": " 00000000 00000210 00000738 00000000008EED38 00000000 004DB9F6 00000000 00000000 00000000 00000000 00000000 00000000",
+            "iTunes_CDDB_IDs": "22+E4D49DDC699C44BDF6AD5DEDDFFB8521+1894895",
+            "title": "Ev'ry valley",
+            "track": "3/22"
+          }
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "mp3",
+            "sample_rate": "44100"
+          }
+        ]
+      },
+      "format_selected": {
+        "format": {
+          "duration": "212.427755"
+        },
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "channels": 2,
+            "codec_name": "vorbis",
+            "sample_rate": "44100",
+            "tags": {
+              "ALBUM": "Händel: Messiah",
+              "ARTIST": "MIT Concert Choir, Cutter",
+              "COMMENT": "(O) EFF Open Audio License  ",
+              "DATE": "2001",
+              "TITLE": "03 Ev'ry Valley"
+            }
+          }
+        ]
+      },
+      "movement": 3,
+      "official": {
+        "at_utc": "2026-12-19T23:33:45.148512+00:00",
+        "bytes": 5101168,
+        "final_url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-03%20Ev%27ry%20valley.mp3",
+        "path": "rights13-native/wave4-native/audio/mit-handel-03-institution.mp3",
+        "sha1": "6fac6e962bfb8a68b464f0f0200599751de86664",
+        "sha256": "8c258d8e0c23bdccaa58cb4c64e30c13777e794dbc2a7d750c7b26a15af1bf53",
+        "status": 200,
+        "url": "https://www.mit.edu/~21m401/history/2001-fall/Recordings/1-03%20Ev%27ry%20valley.mp3"
+      },
+      "selected": {
+        "at_utc": "2026-12-19T23:34:04.870468+00:00",
+        "bytes": 3121397,
+        "final_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Handel_-_messiah_-_03_ev%27ry_valley.ogg",
+        "path": "rights13-native/wave4-native/audio/cf167fa3660-commons.ogg",
+        "sha1": "46ae9afa3e519e4d34bacc05246b86660678f337",
+        "sha256": "54b593b093c153fbbe40b4b315e97d9067257fb0a2359e5d8886c536e8d91ea2",
+        "status": 200,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Handel_-_messiah_-_03_ev%27ry_valley.ogg"
+      },
+      "vps_exact": {
+        "bytes": 3121397,
+        "path": "library/cf167fa3660.ogg",
+        "sha1": "46ae9afa3e519e4d34bacc05246b86660678f337",
+        "sha256": "54b593b093c153fbbe40b4b315e97d9067257fb0a2359e5d8886c536e8d91ea2"
+      }
+    }
+  },
+  "sample_rate": 8000
+}

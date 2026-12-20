@@ -101,3 +101,7 @@ Seven guarded corrections restore the original EFF Open Audio License 1.0.1, nam
 ### 2026-12-19: twelve original Carnival excerpts
 
 Replace the twelve earlier incomplete-credit correction slots with exact superseding stamps, preserving every other registry row. The original Pandora README now establishes Neal and Nancy O’Doan, Seattle Youth Symphony and Vilem Sokol. Keep Intforce’s trim/re-encode notice and the original EFF OAL1.0.1 grant. Preserve source chronology separately from the1886 composition and1922 first complete score publication. Raw imports and the exact currently corrected catalogue are both guarded; application is idempotent. Selected audio and playback runtime code remain unchanged.
+
+### 2026-12-20: seven original MIT Handel recordings
+
+Append seven exact metadata corrections to the272 existing entries. Record the original MIT CC BY-SA2.0 grant, concert date1December2001, Handel and Jennens attribution, reviewed movements, conductor William Cutter and the concert soloist roster. Preserve Raul654’s whole-track Vorbis conversion credit and every selected-file tag, including the historical EFF comment. The roster describes the concert rather than claiming every soloist performs in each track. Catalog and public-credit fingerprints agree; the7 new corrections are guarded and idempotent. No selected audio is replaced and no service restart is required.

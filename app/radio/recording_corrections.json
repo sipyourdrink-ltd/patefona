@@ -12958,6 +12958,1116 @@
           "work_year": null
         }
       }
+    },
+    {
+      "id": "c1409ffda0c",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/117/mode/1up",
+          "claim": "The works catalogue lists the E-flat piano sonata as Op. 122."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/d/d2/IMSLP55374-PMLP02042-Schubert_Werke_Breitkopf_Serie_10_No_99_Op_122.pdf#page=13",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 99. The finale opens with a short C to B-flat gesture and the characteristic E-flat and G support. The upper B-flat persists while the left hand changes."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20E%20Flat%20Major%2C%20D.%20568%20-%20IV.%20Allegro%20moderato.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._8_in_E_flat_major,_D568_-_IV._Allegro_moderato_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c1409ffda0c.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._8_in_E_flat_major,_D568_-_IV._Allegro_moderato_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7264-piano-sonata-no-7-in-e-flat-major-d-568/ \nThe Musopen website ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 8 in E flat major, D568 - IV. Allegro moderato (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — IV. Allegro moderato",
+          "title": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — IV. Allegro moderato.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c3187e70fe8",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/123/mode/1up",
+          "claim": "The works catalogue identifies the A-minor sonata Op. 42 and gives its 1826 publication."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/9/9f/IMSLP55378-PMLP02036-Schubert_Werke_Breitkopf_Serie_10_No_101_Op_42.pdf#page=17",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 101. The quiet running upper voice exposes E, F, C and B with the separated bass line. This is the Rondo system after the Scherzo and Trio."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20A%20Minor%2C%20D.%20845%20-%20IV.%20Rondo.%20Allegro%20vivace.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._16_in_A_minor,_D845_-_IV._Rondo_(Allegro_vivace)_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c3187e70fe8.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._16_in_A_minor,_D845_-_IV._Rondo_(Allegro_vivace)_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7272-piano-sonata-no-16-in-a-minor-d-845/ \nThe Musopen website requ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 16 in A minor, D845 - IV. Rondo (Allegro vivace) (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A minor, D. 845 — IV. Rondo. Allegro vivace",
+          "title": "Franz Schubert — Piano Sonata in A minor, D. 845 — IV. Rondo. Allegro vivace.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c4245227372",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/94/mode/1up",
+          "claim": "Frost identifies the A-major sonata among the three last piano sonatas and discusses its proportions."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/c/c3/IMSLP55386-PMLP02037-Schubert_Werke_Breitkopf_Serie_10_No_106_D_959.pdf#page=17",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 106. High A, C-sharp and E with displaced octave responses match the rapid attacks of the A-major Scherzo."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20A%20Minor%2C%20D.%20959%20-%20III.%20Scherzo.%20Allegro%20vivace.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._20_in_A_major,_D959_-_III._Scherzo_(Allegro_vivace)_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c4245227372.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._20_in_A_major,_D959_-_III._Scherzo_(Allegro_vivace)_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7276-piano-sonata-no-20-in-a-major-d-959/ \nThe Musopen website requ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 20 in A major, D959 - III. Scherzo (Allegro vivace) (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A major, D. 959 — III. Scherzo. Allegro vivace",
+          "title": "Franz Schubert — Piano Sonata in A major, D. 959 — III. Scherzo. Allegro vivace.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c44b3cb02f5",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/62/mode/1up",
+          "claim": "Frost discusses the A-minor sonata, Op. 143, and singles out its slow movement."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/1/15/IMSLP55376-PMLP02035-Schubert_Werke_Breitkopf_Serie_10_No_100_Op_143.pdf#page=8",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 100. The F-major movement begins with held upper C over F, A and C. The melody moves through the lower F and A and then up to D."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20A%20Minor%2C%20D.%20784%20-%20II.%20Andante.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._14_in_A_minor,_D784_-_II._Andante_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c44b3cb02f5.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._14_in_A_minor,_D784_-_II._Andante_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7270-piano-sonata-no-14-in-a-minor-d-784/ \nThe Musopen website requ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 14 in A minor, D784 - II. Andante (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A minor, D. 784 — II. Andante",
+          "title": "Franz Schubert — Piano Sonata in A minor, D. 784 — II. Andante.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c56f1833378",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/94/mode/1up",
+          "claim": "Frost identifies the A-major sonata among the three last piano sonatas and discusses its proportions."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/c/c3/IMSLP55386-PMLP02037-Schubert_Werke_Breitkopf_Serie_10_No_106_D_959.pdf#page=11",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 106. Sustained A over the F-sharp bass and repeated broken accompaniment identify the F-sharp-minor Andantino in the A-major sonata."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20A%20Minor%2C%20D.%20959%20-%20II.%20Andantino.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._20_in_A_major,_D959_-_II._Andantino_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c56f1833378.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._20_in_A_major,_D959_-_II._Andantino_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7276-piano-sonata-no-20-in-a-major-d-959/ \nThe Musopen website requ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 20 in A major, D959 - II. Andantino (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A major, D. 959 — II. Andantino",
+          "title": "Franz Schubert — Piano Sonata in A major, D. 959 — II. Andantino.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c5997dbccd8",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/62/mode/1up",
+          "claim": "Frost discusses the A-minor sonata, Op. 143, and singles out its slow movement."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/1/15/IMSLP55376-PMLP02035-Schubert_Werke_Breitkopf_Serie_10_No_100_Op_143.pdf#page=10",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 100. Quick treble figures starting on A give B, C and D before the E response. The score begins with the right hand alone and adds its lower answer."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20A%20Minor%2C%20D.%20784%20-%20III.%20Allegro%20vivace.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._14_in_A_minor,_D784_-_III._Allegro_vivace_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c5997dbccd8.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._14_in_A_minor,_D784_-_III._Allegro_vivace_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7270-piano-sonata-no-14-in-a-minor-d-784/ \nThe Musopen website requ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 14 in A minor, D784 - III. Allegro vivace (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A minor, D. 784 — III. Allegro vivace",
+          "title": "Franz Schubert — Piano Sonata in A minor, D. 784 — III. Allegro vivace.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c66c359b8ed",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/123/mode/1up",
+          "claim": "The works catalogue identifies the A-minor sonata Op. 42 and gives its 1826 publication."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/9/9f/IMSLP55378-PMLP02036-Schubert_Werke_Breitkopf_Serie_10_No_101_Op_42.pdf#page=15",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 101. Brief A attacks and exposed E and B responses recur in the spare opening before fuller piano chords. The score names the later Trio on scan page 17."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20A%20Minor%2C%20D.%20845%20-%20III.%20Scherzo.%20Allegro%20vivace%20-%20Trio.%20Un%20poco%20piu%20lento.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._16_in_A_minor,_D845_-_III._Scherzo_(Allegro_vivace)_-_Trio_(Un_poco_pi%C3%B9_lento)_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c66c359b8ed.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._16_in_A_minor,_D845_-_III._Scherzo_(Allegro_vivace)_-_Trio_(Un_poco_pi%C3%B9_lento)_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7272-piano-sonata-no-16-in-a-minor-d-845/ \nThe Musopen website requ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 16 in A minor, D845 - III. Scherzo (Allegro vivace) - Trio (Un poco più lento) (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A minor, D. 845 — III. Scherzo. Allegro vivace — Trio. Un poco più lento",
+          "title": "Franz Schubert — Piano Sonata in A minor, D. 845 — III. Scherzo. Allegro vivace — Trio. Un poco più lento.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c671c3e1560",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/94/mode/1up",
+          "claim": "Frost identifies the C-minor sonata among the three last piano sonatas and discusses its opening movements."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/a/a9/IMSLP55384-PMLP02045-Schubert_Werke_Breitkopf_Serie_10_No_105_D_958.pdf#page=13",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 105. An upper E-flat with lower C opens the minuet, followed by the G and F figures over the moving left hand."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20C%20Minor%2C%20D.%20958%20-%20III.%20Menuetto%20Allegro.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._19_in_C_minor,_D958_-_III._Menuetto._Allegro_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c671c3e1560.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._19_in_C_minor,_D958_-_III._Menuetto._Allegro_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7275-piano-sonata-no-19-in-c-minor-d-958/ \nThe Musopen website requ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 19 in C minor, D958 - III. Menuetto. Allegro (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in C minor, D. 958 — III. Menuetto. Allegro",
+          "title": "Franz Schubert — Piano Sonata in C minor, D. 958 — III. Menuetto. Allegro.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c6ed65a4d11",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/117/mode/1up",
+          "claim": "The works catalogue lists the E-flat piano sonata as Op. 122."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/d/d2/IMSLP55374-PMLP02042-Schubert_Werke_Breitkopf_Serie_10_No_99_Op_122.pdf#page=8",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 99. The soft G-minor entrance gives G and D with B-flat. The right hand then moves into the B-flat figure above the changing left-hand accompaniment."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20E%20Flat%20Major%2C%20D.%20568%20-%20II.%20Andante%20molto.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._8_in_E_flat_major,_D568_-_II._Andante_molto_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c6ed65a4d11.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._8_in_E_flat_major,_D568_-_II._Andante_molto_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7264-piano-sonata-no-7-in-e-flat-major-d-568/ \nThe Musopen website ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 8 in E flat major, D568 - II. Andante molto (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — II. Andante molto",
+          "title": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — II. Andante molto.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c76358ae9e4",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/117/mode/1up",
+          "claim": "The works catalogue lists the E-flat piano sonata as Op. 122."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/d/d2/IMSLP55374-PMLP02042-Schubert_Werke_Breitkopf_Serie_10_No_99_Op_122.pdf#page=11",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 99. The quiet minuet opens with B-flat above G. Its upper line moves through C and D to E-flat."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20E%20Flat%20Major%2C%20D.%20568%20-%20III.%20Menuetto%20Allegretto.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._8_in_E_flat_major,_D568_-_III._Menuetto_(Allegretto)_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c76358ae9e4.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._8_in_E_flat_major,_D568_-_III._Menuetto_(Allegretto)_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7264-piano-sonata-no-7-in-e-flat-major-d-568/ \nThe Musopen website ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 8 in E flat major, D568 - III. Menuetto (Allegretto) (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — III. Menuetto. Allegretto",
+          "title": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — III. Menuetto. Allegretto.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c8f0de52472",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/76/mode/1up",
+          "claim": "Frost names the A-major sonata, Op. 120, in his discussion of Schubert’s piano writing."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/d/d3/IMSLP1057567-PMLP2034-schubert_sonata664_czerny.pdf#page=2",
+          "claim": "Vienna, Joseph Czerny. Early engraved piano edition of Op. 120. Plate J. Cz. 2656. C-sharp rises to D before the A-major support appears. The exposed melody and broken accompaniment follow the early score’s opening."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20A%20Major%2C%20D.%20664%20-%20I.%20Allegro%20moderato.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_I._Allegro_moderato_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c8f0de52472.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_I._Allegro_moderato_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7269-piano-sonata-in-a-major-d-664/ \nThe Musopen website requires a",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 13 in A major, D664 - I. Allegro moderato (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A major, D. 664 — I. Allegro moderato",
+          "title": "Franz Schubert — Piano Sonata in A major, D. 664 — I. Allegro moderato.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "c9103c93d62",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/76/mode/1up",
+          "claim": "Frost names the A-major sonata, Op. 120, in his discussion of Schubert’s piano writing."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/d/d3/IMSLP1057567-PMLP2034-schubert_sonata664_czerny.pdf#page=10",
+          "claim": "Vienna, Joseph Czerny. Early engraved piano edition of Op. 120. Plate J. Cz. 2656. The upper-register descending run drops to the A-major response. The opening rapid treble figure precedes the spaced chordal and bass entry as in the early piano score."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20A%20Major%2C%20D.%20664%20-%20III.%20Allegro.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_III._Allegro_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/c9103c93d62.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_III._Allegro_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7269-piano-sonata-in-a-major-d-664/ \nThe Musopen website requires a",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 13 in A major, D664 - III. Allegro (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A major, D. 664 — III. Allegro",
+          "title": "Franz Schubert — Piano Sonata in A major, D. 664 — III. Allegro.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "caef3dbdba2",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/76/mode/1up",
+          "claim": "Frost names the A-major sonata, Op. 120, in his discussion of Schubert’s piano writing."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/d/d3/IMSLP1057567-PMLP2034-schubert_sonata664_czerny.pdf#page=7",
+          "claim": "Vienna, Joseph Czerny. Early engraved piano edition of Op. 120. Plate J. Cz. 2656. The sustained upper B and repeating F-sharp and D sonority lead through A. The quiet repeated chord accompaniment distinguishes the Andante from the adjacent movements."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20A%20Major%2C%20D.%20664%20-%20II.%20Andante.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_II._Andante_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/caef3dbdba2.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_II._Andante_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7269-piano-sonata-in-a-major-d-664/ \nThe Musopen website requires a",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 13 in A major, D664 - II. Andante (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in A major, D. 664 — II. Andante",
+          "title": "Franz Schubert — Piano Sonata in A major, D. 664 — II. Andante.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "cd957197363",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/94/mode/1up",
+          "claim": "Frost identifies the C-minor sonata among the three last piano sonatas and discusses its opening movements."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/a/a9/IMSLP55384-PMLP02045-Schubert_Werke_Breitkopf_Serie_10_No_105_D_958.pdf#page=9",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 105. Held A-flat in the upper voice with E-flat and C below matches the printed A-flat-major Adagio entrance."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20C%20Minor%2C%20D.%20958%20-%20II.%20Adagio.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._19_in_C_minor,_D958_-_II._Adagio_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cd957197363.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._19_in_C_minor,_D958_-_II._Adagio_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7275-piano-sonata-no-19-in-c-minor-d-958/ \nThe Musopen website requ",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 19 in C minor, D958 - II. Adagio (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in C minor, D. 958 — II. Adagio",
+          "title": "Franz Schubert — Piano Sonata in C minor, D. 958 — II. Adagio.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
+    },
+    {
+      "id": "cde3ba1e212",
+      "mode": "metadata",
+      "reviewed_on": "2026-12-20",
+      "reason": "Identify the original solo-piano movement, Paul Pitman, the exact Musopen CC0 grant, and the 2012 issue credit.",
+      "sources": [
+        {
+          "url": "https://archive.org/details/schubert00fros_0/page/76/mode/1up",
+          "claim": "Frost names the D-major sonata Op. 53 and discusses it alongside Op. 120."
+        },
+        {
+          "url": "https://s9.imslp.org/files/imglnks/usimg/0/09/IMSLP55381-PMLP02040-Schubert_Werke_Breitkopf_Serie_10_No_103_Op_53.pdf#page=23",
+          "claim": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 103. The score’s solo left-hand introduction gives repeated D and F-sharp with A responses before the tune enters. The issued MP3 title’s V is a numbering error."
+        },
+        {
+          "url": "https://musopen.org/blog/musopen-kickstarter-project-1-complete/",
+          "claim": "Musopen identifies Schubert’s piano sonatas in its in-house release and links the exact archive issue."
+        },
+        {
+          "url": "https://archive.org/details/musopen-dvd",
+          "claim": "The publisher’s released project includes Schubert’s piano sonatas."
+        },
+        {
+          "url": "https://www.kickstarter.com/projects/Musopen/set-chopin-free/faqs?comment=Q29tbWVudC0xNDMzMjI5Mg%3D%3D",
+          "claim": "Musopen’s founder identifies the canonical CC0 1.0 dedication its previous issues used."
+        },
+        {
+          "url": "https://archive.org/download/musopen-dvd/Musopen-DVD.zip/Musopen%20DVD%2FSchubert%20-%20The%20Piano%20Sonatas%2FSonata%20in%20D%20Major%2C%20D.%20850%20-%20V.%20Rondo.%20Allegro%20moderato.mp3",
+          "claim": "The full-length archived track credits Paul Pitman and matches both channels of the selected FLAC."
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._17_in_D_major,_D850_-_IV._Rondo_(Allegro_moderato)_(Paul_Pitman).flac",
+          "claim": "Artist, source binary SHA-1 and bytes match the selected original and the FLAC mirror."
+        },
+        {
+          "url": "https://web.archive.org/web/20100913082456id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        },
+        {
+          "url": "https://web.archive.org/web/20101203161529id_/http://www.kickstarter.com/projects/Musopen/record-and-release-free-music-without-copyrights",
+          "claim": "The archived issuer campaign documents its plan to acquire recording rights and use the CC0 dedication."
+        }
+      ],
+      "catalog": {
+        "guards": {
+          "src": "library/cde3ba1e212.flac",
+          "page": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._17_in_D_major,_D850_-_IV._Rondo_(Allegro_moderato)_(Paul_Pitman).flac",
+          "association": true,
+          "rights_scope": "world"
+        },
+        "before": {
+          "artist": "Franz Schubert",
+          "credit": "This work comes from the non profit U.S. organization Musopen where it is available at the following link: https://musopen.org/music/7273-piano-sonata-no-17-in-d-major-gasteiner-d-850/ \nThe Musopen we",
+          "licence": "Public domain",
+          "licence_url": "",
+          "music": null,
+          "title": "Schubert - Piano Sonata No. 17 in D major, D850 - IV. Rondo (Allegro moderato) (Paul Pitman).flac",
+          "title_suffix": "ассоциация / association",
+          "writers": null,
+          "work_year": 2012
+        },
+        "after": {
+          "artist": "Paul Pitman",
+          "credit": "Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "licence": "CC0",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "music": "Franz Schubert — Piano Sonata in D major, D. 850 — IV. Rondo. Allegro moderato",
+          "title": "Franz Schubert — Piano Sonata in D major, D. 850 — IV. Rondo. Allegro moderato.flac",
+          "title_suffix": "ассоциация / association · Paul Pitman, piano. Published by Aaron Dunn / Musopen in 2012 in the Musopen Kickstarter Project. CC0 1.0 Universal. Exact project FLAC copy uploaded to Wikimedia Commons by Kcx36.",
+          "writers": "Franz Schubert",
+          "work_year": null
+        }
+      }
     }
   ]
 }

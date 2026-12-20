@@ -429,3 +429,9 @@ The schedule proof retains all27 OAL recordings and includes all seven MIT recor
 The independent source reviews are retained under their SHA-256 names `5e482835a8e2e86a007aa4cc67e21ac87ecc6f64055d329afb8a232f330b16d0` and `3e41bed01ee4d59ec7f2b95c178a98e328409aa6de5875783c2838cd252776aa`. The Coriolan relation uses Collin’s play, the historical full-score comparator and the BnF record of Simrock’s orchestral parts.
 
 The native replay covers 23 future days in each scope and retains all 27 OAL and seven CC BY-SA 2.0 recordings as standalone performances. It pins the installed rotator and the 44 frozen day files. The future cutover uses 46 existing day files and both existing indexes.
+
+### Fifteen Paul Pitman Schubert movements
+
+The 147-card release adds fifteen original solo-piano selections from the 2012 Musopen Kickstarter issue. Each selected FLAC matches its credited publisher track across the full recording. The original CC0 dedication, historical piano scores, Frost's Schubert references, and independent source review are pinned in the release packet. The credits retain 2012 as the issue date. The source catalogue's 2012 composition-year values have been cleared.
+
+The 132 predecessor approvals, unrelated catalogue and credit rows, 27 standalone OAL recordings, and seven standalone MIT recordings retain their approved values. The 20 December calendars and earlier day files are pinned. The rebuilt 21 December through 12 January calendars exchange 46 existing days and two indexes. The actual-media Mac stage and verify precede publication.

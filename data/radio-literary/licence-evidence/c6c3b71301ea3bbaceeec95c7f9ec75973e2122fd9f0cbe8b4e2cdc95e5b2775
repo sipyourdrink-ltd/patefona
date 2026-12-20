@@ -1,0 +1,818 @@
+{
+  "at_utc": "2026-12-20T01:06:52.701628+00:00",
+  "checked_sources": {
+    "rights13-native/musopen-kickstarter/audio/c1409ffda0c-primary.mp3": {
+      "bytes": 20193924,
+      "path": "rights13-native/musopen-kickstarter/audio/c1409ffda0c-primary.mp3",
+      "sha256": "ca4f3e4747ad9757c6adae28bb1c079e9b40eb8e3b895dda59957e1b7eeaaaeb"
+    },
+    "rights13-native/musopen-kickstarter/audio/c1409ffda0c-selected.flac": {
+      "bytes": 27591115,
+      "path": "rights13-native/musopen-kickstarter/audio/c1409ffda0c-selected.flac",
+      "sha256": "a2ae39fd8885172c7ae099f657de2089fb1f6586ae660d97a9e7c1bfbd225020"
+    },
+    "rights13-native/musopen-kickstarter/audio/c3187e70fe8-primary.mp3": {
+      "bytes": 14718660,
+      "path": "rights13-native/musopen-kickstarter/audio/c3187e70fe8-primary.mp3",
+      "sha256": "68ba76d24a22621716c030478bb3f415db233ef21b77718b6726553788ac7b75"
+    },
+    "rights13-native/musopen-kickstarter/audio/c3187e70fe8-selected.flac": {
+      "bytes": 21014756,
+      "path": "rights13-native/musopen-kickstarter/audio/c3187e70fe8-selected.flac",
+      "sha256": "e2548be85279f414713ccc9652376efa5b5cd36bf2241a72ce6f25b652b544ac"
+    },
+    "rights13-native/musopen-kickstarter/audio/c4245227372-primary.mp3": {
+      "bytes": 13234925,
+      "path": "rights13-native/musopen-kickstarter/audio/c4245227372-primary.mp3",
+      "sha256": "84ccc9339ad532ac24f84aa8f12965340cc278e30e4231cae672137ac334eec5"
+    },
+    "rights13-native/musopen-kickstarter/audio/c4245227372-selected.flac": {
+      "bytes": 19098848,
+      "path": "rights13-native/musopen-kickstarter/audio/c4245227372-selected.flac",
+      "sha256": "e8b7025322a047acb6d72afc752360ac264bc601422b74de34314da2c00af5a1"
+    },
+    "rights13-native/musopen-kickstarter/audio/c44b3cb02f5-primary.mp3": {
+      "bytes": 9402205,
+      "path": "rights13-native/musopen-kickstarter/audio/c44b3cb02f5-primary.mp3",
+      "sha256": "1def991fd470fd7ee39c5ea9da7cc124fb6e148861c9349ac138e3376b812947"
+    },
+    "rights13-native/musopen-kickstarter/audio/c44b3cb02f5-selected.flac": {
+      "bytes": 12222732,
+      "path": "rights13-native/musopen-kickstarter/audio/c44b3cb02f5-selected.flac",
+      "sha256": "f9d5687aa3897d2a6973b6e6731bb062104b7f7d18d27c0cadd0fda96c5ea30b"
+    },
+    "rights13-native/musopen-kickstarter/audio/c56f1833378-primary.mp3": {
+      "bytes": 22050699,
+      "path": "rights13-native/musopen-kickstarter/audio/c56f1833378-primary.mp3",
+      "sha256": "ba17011006e82781a2bfa4d9b1f63a280b91c1756c2554f3b3fe2439d723be00"
+    },
+    "rights13-native/musopen-kickstarter/audio/c56f1833378-selected.flac": {
+      "bytes": 29286217,
+      "path": "rights13-native/musopen-kickstarter/audio/c56f1833378-selected.flac",
+      "sha256": "674286fcf1bc0d3b67fa321f67fe744068086c31475c0afe7d2646ab65d1b1be"
+    },
+    "rights13-native/musopen-kickstarter/audio/c5997dbccd8-primary.mp3": {
+      "bytes": 15069747,
+      "path": "rights13-native/musopen-kickstarter/audio/c5997dbccd8-primary.mp3",
+      "sha256": "e63f359b22c4db11be918493fbe8ee34130e3fe24ca9fd6f59def450e10f0a3f"
+    },
+    "rights13-native/musopen-kickstarter/audio/c5997dbccd8-selected.flac": {
+      "bytes": 22322128,
+      "path": "rights13-native/musopen-kickstarter/audio/c5997dbccd8-selected.flac",
+      "sha256": "973b275df87577a320aafa229e4e882e57b5e6fdbe8e9ecb08a20239af9e44d3"
+    },
+    "rights13-native/musopen-kickstarter/audio/c66c359b8ed-primary.mp3": {
+      "bytes": 19236857,
+      "path": "rights13-native/musopen-kickstarter/audio/c66c359b8ed-primary.mp3",
+      "sha256": "20805be67c40b675048548b1f53618b5e918c0157ca21df5d8f5ca013783ea2c"
+    },
+    "rights13-native/musopen-kickstarter/audio/c66c359b8ed-selected.flac": {
+      "bytes": 24853042,
+      "path": "rights13-native/musopen-kickstarter/audio/c66c359b8ed-selected.flac",
+      "sha256": "cde92b9e7d3539506183ff1607474f656117c153c2188b3609f1c331e9d6e8cd"
+    },
+    "rights13-native/musopen-kickstarter/audio/c671c3e1560-primary.mp3": {
+      "bytes": 7996824,
+      "path": "rights13-native/musopen-kickstarter/audio/c671c3e1560-primary.mp3",
+      "sha256": "b087716a957bb031bd0f01049f401b7314bdefdcafee5638f6332ac16be6bcf7"
+    },
+    "rights13-native/musopen-kickstarter/audio/c671c3e1560-selected.flac": {
+      "bytes": 10805637,
+      "path": "rights13-native/musopen-kickstarter/audio/c671c3e1560-selected.flac",
+      "sha256": "8077ecdc73d0d87929f14b190a75521345fdb9cba44179fb58691346f26f2b53"
+    },
+    "rights13-native/musopen-kickstarter/audio/c6ed65a4d11-primary.mp3": {
+      "bytes": 16908759,
+      "path": "rights13-native/musopen-kickstarter/audio/c6ed65a4d11-primary.mp3",
+      "sha256": "61bdb0da5154ab48b2312282338a0e385d594bf4dab89d38d21acc467a35f4f0"
+    },
+    "rights13-native/musopen-kickstarter/audio/c6ed65a4d11-selected.flac": {
+      "bytes": 20534028,
+      "path": "rights13-native/musopen-kickstarter/audio/c6ed65a4d11-selected.flac",
+      "sha256": "65b9e749db5e4dc79c8daadfd6aa2f01da2b53a907eb8d1d1960d9db7c217246"
+    },
+    "rights13-native/musopen-kickstarter/audio/c76358ae9e4-primary.mp3": {
+      "bytes": 12505575,
+      "path": "rights13-native/musopen-kickstarter/audio/c76358ae9e4-primary.mp3",
+      "sha256": "5179bbd6022ba628d84d2bd6eff8614f36a1e4577b78e30d7207d35ee52b7685"
+    },
+    "rights13-native/musopen-kickstarter/audio/c76358ae9e4-selected.flac": {
+      "bytes": 15019468,
+      "path": "rights13-native/musopen-kickstarter/audio/c76358ae9e4-selected.flac",
+      "sha256": "12706249479d58e4cc72756e6abe01510e4b6a30d72f837e36f3eb36fa6073f6"
+    },
+    "rights13-native/musopen-kickstarter/audio/c8f0de52472-primary.mp3": {
+      "bytes": 18858541,
+      "path": "rights13-native/musopen-kickstarter/audio/c8f0de52472-primary.mp3",
+      "sha256": "69393a3da3a14c27996f970b11d1b90fa44d5380acb5ee08268bcab949291353"
+    },
+    "rights13-native/musopen-kickstarter/audio/c8f0de52472-selected.flac": {
+      "bytes": 26756850,
+      "path": "rights13-native/musopen-kickstarter/audio/c8f0de52472-selected.flac",
+      "sha256": "735ea6b5676fe56d74e147aae3d178bb6d1566133aaf02c35bc2e0b1a4fbf74b"
+    },
+    "rights13-native/musopen-kickstarter/audio/c9103c93d62-primary.mp3": {
+      "bytes": 14126185,
+      "path": "rights13-native/musopen-kickstarter/audio/c9103c93d62-primary.mp3",
+      "sha256": "8db9260e116f68f5088c974deabbe9f5e0e358149cc9079d55ed518af7421e65"
+    },
+    "rights13-native/musopen-kickstarter/audio/c9103c93d62-selected.flac": {
+      "bytes": 21142011,
+      "path": "rights13-native/musopen-kickstarter/audio/c9103c93d62-selected.flac",
+      "sha256": "91228d09f75a2da0202ff5ce1624372759e03ee379e260c1b337eb1980851b36"
+    },
+    "rights13-native/musopen-kickstarter/audio/caef3dbdba2-primary.mp3": {
+      "bytes": 11845170,
+      "path": "rights13-native/musopen-kickstarter/audio/caef3dbdba2-primary.mp3",
+      "sha256": "d4ff9c557b51f3455e4e6c4e2ca02a1ac6d28c4ffc419ece66e50693005c5bbd"
+    },
+    "rights13-native/musopen-kickstarter/audio/caef3dbdba2-selected.flac": {
+      "bytes": 15055413,
+      "path": "rights13-native/musopen-kickstarter/audio/caef3dbdba2-selected.flac",
+      "sha256": "bb043879de6339173c31b0549f686ce0961610acc9584eb5eb06c3f3f5ee0040"
+    },
+    "rights13-native/musopen-kickstarter/audio/cd957197363-primary.mp3": {
+      "bytes": 18946286,
+      "path": "rights13-native/musopen-kickstarter/audio/cd957197363-primary.mp3",
+      "sha256": "e12e405fa56451ddd3bead2d6080e7d9cac542715ddfdcdb69ace4d18c16a1ed"
+    },
+    "rights13-native/musopen-kickstarter/audio/cd957197363-selected.flac": {
+      "bytes": 23477591,
+      "path": "rights13-native/musopen-kickstarter/audio/cd957197363-selected.flac",
+      "sha256": "96173e645c664a3cdd2d96dadfa5c570494aeda2c8e48894a45d0cdbb9636c60"
+    },
+    "rights13-native/musopen-kickstarter/audio/cde3ba1e212-primary.mp3": {
+      "bytes": 22454041,
+      "path": "rights13-native/musopen-kickstarter/audio/cde3ba1e212-primary.mp3",
+      "sha256": "3bd624c220460362bd56debc7db06406ca40a2f8bfd1a83da1c9ff6369bb5d36"
+    },
+    "rights13-native/musopen-kickstarter/audio/cde3ba1e212-selected.flac": {
+      "bytes": 28096432,
+      "path": "rights13-native/musopen-kickstarter/audio/cde3ba1e212-selected.flac",
+      "sha256": "c7b76e14fea11c2a2469aedffd18c7a75223eb77a5533b074bc82179da574e4b"
+    },
+    "rights13-native/musopen-kickstarter/first-nine/catalogue-corrections-proposed.json": {
+      "bytes": 11936,
+      "path": "rights13-native/musopen-kickstarter/first-nine/catalogue-corrections-proposed.json",
+      "sha256": "4848dadd3d3fb88268f087f3b492ecd123042384d0e605163f0c9dd7339b98ae"
+    },
+    "rights13-native/musopen-kickstarter/first-nine/issuer-authority-addendum.json": {
+      "bytes": 2737,
+      "path": "rights13-native/musopen-kickstarter/first-nine/issuer-authority-addendum.json",
+      "sha256": "4033c96d3b3a4f66b1af5f2dd2813ae22f6e775b732d280e4437096d346308fd"
+    },
+    "rights13-native/musopen-kickstarter/first-nine/references.json": {
+      "bytes": 58548,
+      "path": "rights13-native/musopen-kickstarter/first-nine/references.json",
+      "sha256": "5fb7301a988b7740c6f8f66df410c6a3988c9ee81a169ef0fe776e2753ea5ffe"
+    },
+    "rights13-native/musopen-kickstarter/first-nine/source-and-version-proof.json": {
+      "bytes": 93196,
+      "path": "rights13-native/musopen-kickstarter/first-nine/source-and-version-proof.json",
+      "sha256": "625e825ed32d07b0e6aaeec80ca53ab998f86390dd2b0e63455d4ba5d1f127ae"
+    },
+    "rights13-native/musopen-kickstarter/schubert-fifteen/catalogue-corrections-proposed.json": {
+      "bytes": 21981,
+      "path": "rights13-native/musopen-kickstarter/schubert-fifteen/catalogue-corrections-proposed.json",
+      "sha256": "a2451131b5faa281aee99ed74115fca36b39d90b652e2e39149d7bc0b411f309"
+    },
+    "rights13-native/musopen-kickstarter/schubert-fifteen/manifest-recordings.json": {
+      "bytes": 4344,
+      "path": "rights13-native/musopen-kickstarter/schubert-fifteen/manifest-recordings.json",
+      "sha256": "158731ea29f2ed2a6650071093a655cb4c468d69499324f57e4cc2a8fd56e0cc"
+    },
+    "rights13-native/musopen-kickstarter/schubert-fifteen/references.json": {
+      "bytes": 75680,
+      "path": "rights13-native/musopen-kickstarter/schubert-fifteen/references.json",
+      "sha256": "69ce3e16cf656a4d065fa92bfc9c04f9d6921bf92ffadfa9e4c5cf7586b01ddd"
+    },
+    "rights13-native/musopen-kickstarter/schubert-fifteen/source-and-version-proof-effective.json": {
+      "bytes": 392987,
+      "path": "rights13-native/musopen-kickstarter/schubert-fifteen/source-and-version-proof-effective.json",
+      "sha256": "463b820b9d39011414020897f76e6c59a3b6fcdd19e9d3498e8b3097e0317cb9"
+    },
+    "rights13-native/musopen-kickstarter/schubert-fifteen/source-and-version-proof.json": {
+      "bytes": 392473,
+      "path": "rights13-native/musopen-kickstarter/schubert-fifteen/source-and-version-proof.json",
+      "sha256": "11d5ca109bbe8fac8e44d8258d93a71dd71b1d501f456cc1c1bd406990bd34e4"
+    },
+    "rights13-native/musopen-kickstarter/sources/additional-23-flac-incipits.json": {
+      "bytes": 1362980,
+      "path": "rights13-native/musopen-kickstarter/sources/additional-23-flac-incipits.json",
+      "sha256": "ff198139838ecda5071f94684120a841fa9c6a088693c400135e84bca407f347"
+    },
+    "rights13-native/musopen-kickstarter/sources/archive-MuscopenCollectionAsFlac.json": {
+      "bytes": 353665,
+      "path": "rights13-native/musopen-kickstarter/sources/archive-MuscopenCollectionAsFlac.json",
+      "sha256": "f62f34999911945903f8568078a51b696bcf7d08b692a87e051e8362085760f5"
+    },
+    "rights13-native/musopen-kickstarter/sources/archive-musopen-dvd.json": {
+      "bytes": 3666,
+      "path": "rights13-native/musopen-kickstarter/sources/archive-musopen-dvd.json",
+      "sha256": "fb8ed9fac0d9dd4dc276157ea3a3bdb19aa53a4f12b8b27ffcd9ac35d5b94dac"
+    },
+    "rights13-native/musopen-kickstarter/sources/campaign-20100913082456-primary.html": {
+      "bytes": 21014,
+      "path": "rights13-native/musopen-kickstarter/sources/campaign-20100913082456-primary.html",
+      "sha256": "fa55c5acae90d08ee813d686f15adc7b7b29129e8a778e7a89b0f23be3981b1b"
+    },
+    "rights13-native/musopen-kickstarter/sources/campaign-20101203161529-primary.html": {
+      "bytes": 25336,
+      "path": "rights13-native/musopen-kickstarter/sources/campaign-20101203161529-primary.html",
+      "sha256": "edf388ad27ef558e2ccb4c2a7a86705ac3bb7f92090fbac2ec49fd74e80dfc30"
+    },
+    "rights13-native/musopen-kickstarter/sources/commons-23-flac-current.json": {
+      "bytes": 72122,
+      "path": "rights13-native/musopen-kickstarter/sources/commons-23-flac-current.json",
+      "sha256": "34c762617194f04ae7c50cc8b7b6ded1669039ccca3253a74394f6a292be909f"
+    },
+    "rights13-native/musopen-kickstarter/sources/creativecommons-cc0-legalcode.html": {
+      "bytes": 33023,
+      "path": "rights13-native/musopen-kickstarter/sources/creativecommons-cc0-legalcode.html",
+      "sha256": "8ee54734cec027a1425096df5f852aec68f4ed0680dbd2dbbe5ae18f0e27b3de"
+    },
+    "rights13-native/musopen-kickstarter/sources/issuer-cc0-confirmation.html": {
+      "bytes": 4371,
+      "path": "rights13-native/musopen-kickstarter/sources/issuer-cc0-confirmation.html",
+      "sha256": "35fc3ab226e5e003d254795fff1fc6fd170dd0f1dc6d7bd86a52f15fbed81588"
+    },
+    "rights13-native/musopen-kickstarter/sources/issuer-project-release.html": {
+      "bytes": 5301,
+      "path": "rights13-native/musopen-kickstarter/sources/issuer-project-release.html",
+      "sha256": "6e4f251373430a177bb8ec3717526da7e812fb602f2533b88a82a32252ed4097"
+    },
+    "rights13-native/musopen-kickstarter/sources/later-flac-stereo-complete-proof.json": {
+      "bytes": 345991,
+      "path": "rights13-native/musopen-kickstarter/sources/later-flac-stereo-complete-proof.json",
+      "sha256": "c6b21478fd2113293cbae20c98fd48006e6531904aaee281f92d79953c56f9fb"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-d568-1888-comparative.pdf": {
+      "bytes": 3022877,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-d568-1888-comparative.pdf",
+      "sha256": "5792af33717b6e14d42b9f3f738ed664087d9d286b0c15470d370426adf49149"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-d664-early-czerny.pdf": {
+      "bytes": 1440440,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-d664-early-czerny.pdf",
+      "sha256": "ef6cd598ba8ca707570bb5ca21eae8aabe5a7f13ded6ae4f1210176d92ea486b"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-d784-1888-comparative.pdf": {
+      "bytes": 2219241,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-d784-1888-comparative.pdf",
+      "sha256": "f19706efcc9ae736bd812282f7f0e36251eeb46a71b977dfc21dc1e59681514b"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-d845-1888-comparative.pdf": {
+      "bytes": 3424833,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-d845-1888-comparative.pdf",
+      "sha256": "916954735ba8e27cf7d68b9cfb21dd27f568984dad38258023e8ba0d3fc0af5d"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-d850-1888-comparative.pdf": {
+      "bytes": 4809785,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-d850-1888-comparative.pdf",
+      "sha256": "b1b22693ebfceb3b92d651c71b54d1f16580a2f442251dc3a7952b4f06c3d23f"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-d958-1888-comparative.pdf": {
+      "bytes": 4049396,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-d958-1888-comparative.pdf",
+      "sha256": "5b304b7b686a033868731a6e6a9d0237938769bed27d660c308a983b17fc79fd"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-d959-1888-comparative.pdf": {
+      "bytes": 4344456,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-d959-1888-comparative.pdf",
+      "sha256": "3ac21cff82a31225b0e351df9ec2102fba1f4ec180d9ec7f5c9371890695ddb2"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-frost-original-biography.txt": {
+      "bytes": 217846,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-frost-original-biography.txt",
+      "sha256": "6b07ad791b93ea66701c3b0c9a5ced3db561d5e11d90047e58d27ac55bb7446e"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-frost-original-djvu.xml": {
+      "bytes": 2855752,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-frost-original-djvu.xml",
+      "sha256": "121727f66448211b8158143268330b31132046ab2371dfce87c823b6b7902240"
+    },
+    "rights13-native/musopen-kickstarter/sources/schubert-frost-original-page-numbers.json": {
+      "bytes": 24604,
+      "path": "rights13-native/musopen-kickstarter/sources/schubert-frost-original-page-numbers.json",
+      "sha256": "dfa8ec1260e914c664bfce65fce1a66ac4f9bb17ebb5907cc6e3b64f7b294d6b"
+    },
+    "rights13-native/musopen-kickstarter/sources/vps-selected-later-37.json": {
+      "bytes": 34302,
+      "path": "rights13-native/musopen-kickstarter/sources/vps-selected-later-37.json",
+      "sha256": "3456abcb45358097154cc40fd58cb598dfd0f5e83ac11f2b70e7474543d49cf0"
+    },
+    "rights15-literary-wave5/musopen-nine-literary/nine-literary-source-review.json": {
+      "bytes": 23147,
+      "path": "rights15-literary-wave5/musopen-nine-literary/nine-literary-source-review.json",
+      "sha256": "dae03ab731d490c1d06cdc18830c4ea83a30c89a6a0ae7060e44110d8140358f"
+    },
+    "rights16-musopen-review/schubert-issuer-completion-web.json": {
+      "bytes": 4450,
+      "path": "rights16-musopen-review/schubert-issuer-completion-web.json",
+      "sha256": "ea3ccb311592263928ad7aea6958a3798c5bb90cb9330378d4854506b4e724e4"
+    }
+  },
+  "completion_repair": {
+    "bytes": 2779,
+    "path": "rights13-native/musopen-kickstarter/schubert-fifteen/issuer-completion-source-addendum.json",
+    "sha256": "8ef09e504573f85c9d5f2206c3a5a63c3c464fc708a5d47d994ef70fbce425f9"
+  },
+  "count": 15,
+  "decision": "APPROVED for strict integration; not a publication receipt",
+  "effective_source_proof": {
+    "bytes": 392987,
+    "path": "rights13-native/musopen-kickstarter/schubert-fifteen/source-and-version-proof-effective.json",
+    "sha256": "463b820b9d39011414020897f76e6c59a3b6fcdd19e9d3498e8b3097e0317cb9"
+  },
+  "grant_review": "Original 2010 issuer campaigns specify acquisition and CC0; founder2013 FAQ identifies its prior recordings as CC0; actual2014 Musopen completion body lists Schubert piano sonatas and links the2012 project. Each exact issued MP3 credits Paul Pitman. Independent complete stereo comparison links that issue to selected current FLAC bytes. The frozen Cloudflare challenge is explicitly excluded as semantic evidence.",
+  "ids": [
+    "c1409ffda0c",
+    "c3187e70fe8",
+    "c4245227372",
+    "c44b3cb02f5",
+    "c56f1833378",
+    "c5997dbccd8",
+    "c66c359b8ed",
+    "c671c3e1560",
+    "c6ed65a4d11",
+    "c76358ae9e4",
+    "c8f0de52472",
+    "c9103c93d62",
+    "caef3dbdba2",
+    "cd957197363",
+    "cde3ba1e212"
+  ],
+  "immutable_original_proof": {
+    "bytes": 392473,
+    "path": "rights13-native/musopen-kickstarter/schubert-fifteen/source-and-version-proof.json",
+    "sha256": "11d5ca109bbe8fac8e44d8258d93a71dd71b1d501f456cc1c1bd406990bd34e4"
+  },
+  "independent_stereo": {
+    "bytes": 557236,
+    "path": "rights16-musopen-review/independent-schubert-fifteen-stereo-comparison.json",
+    "sha256": "e472197cd2449d3a033fb64b079e4aac01d691931f4515f062eb5da82362f869"
+  },
+  "literary_review": "Root read Frost1881 printed62,76,94,117,123 from original DJVU objects73,87,105,128,134. Claims are direct mentions of the whole piano composition, including catalogue mentions. No claim that each movement is independently discussed.",
+  "musical_review": "Root visually read all15 score openings and four lower-page continuations, compared documented spectral samples and original-piano instrumentation. D959 is A major despite source issue tags saying A minor; its slow movement is F-sharp minor. D850 Rondo is the fourth movement despite MP3 title V. Historical score comparison does not identify the physical session edition.",
+  "proposed_corrections": {
+    "bytes": 21981,
+    "path": "rights13-native/musopen-kickstarter/schubert-fifteen/catalogue-corrections-proposed.json",
+    "sha256": "a2451131b5faa281aee99ed74115fca36b39d90b652e2e39149d7bc0b411f309"
+  },
+  "proposed_recordings": {
+    "bytes": 4344,
+    "path": "rights13-native/musopen-kickstarter/schubert-fifteen/manifest-recordings.json",
+    "sha256": "158731ea29f2ed2a6650071093a655cb4c468d69499324f57e4cc2a8fd56e0cc"
+  },
+  "publication_conditions": [
+    "Derive fresh correction stamps from current132 registry; preserve prior provenance and all unrelated rows.",
+    "Use original issuer CC0 grant as basis; Commons and mirror are exact-file provenance, not independent grant authority.",
+    "Keep issue year2012 in credit, do not invent session date, technician or physical edition.",
+    "Fresh live selected-source check and all147 actual-media strict stage/verify before publication.",
+    "Recompute future schedules for the cumulative catalog and preserve loaded day and priorOAL/CC2 boundaries."
+  ],
+  "records": {
+    "c1409ffda0c": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999966611221198,
+        0.9999978707137864
+      ],
+      "issuer_sha256": "ca4f3e4747ad9757c6adae28bb1c079e9b40eb8e3b895dda59957e1b7eeaaaeb",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999886764677213,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "The works catalogue lists the E-flat piano sonata as Op. 122.",
+        "printed_page": 117,
+        "url": "https://archive.org/details/schubert00fros_0/page/117/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 3022877,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 99.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d568-1888-comparative.pdf",
+        "scan_page": 13,
+        "sha256": "5792af33717b6e14d42b9f3f738ed664087d9d286b0c15470d370426adf49149",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/d/d2/IMSLP55374-PMLP02042-Schubert_Werke_Breitkopf_Serie_10_No_99_Op_122.pdf"
+      },
+      "selected_sha256": "a2ae39fd8885172c7ae099f657de2089fb1f6586ae660d97a9e7c1bfbd225020",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — IV. Allegro moderato"
+    },
+    "c3187e70fe8": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999978527004538,
+        0.9999979209577246
+      ],
+      "issuer_sha256": "68ba76d24a22621716c030478bb3f415db233ef21b77718b6726553788ac7b75",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999946410543135,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "The works catalogue identifies the A-minor sonata Op. 42 and gives its 1826 publication.",
+        "printed_page": 123,
+        "url": "https://archive.org/details/schubert00fros_0/page/123/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 3424833,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 101.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d845-1888-comparative.pdf",
+        "scan_page": 17,
+        "sha256": "916954735ba8e27cf7d68b9cfb21dd27f568984dad38258023e8ba0d3fc0af5d",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/9/9f/IMSLP55378-PMLP02036-Schubert_Werke_Breitkopf_Serie_10_No_101_Op_42.pdf"
+      },
+      "selected_sha256": "e2548be85279f414713ccc9652376efa5b5cd36bf2241a72ce6f25b652b544ac",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A minor, D. 845 — IV. Rondo. Allegro vivace"
+    },
+    "c4245227372": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999987560773708,
+        0.9999985650873863
+      ],
+      "issuer_sha256": "84ccc9339ad532ac24f84aa8f12965340cc278e30e4231cae672137ac334eec5",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999785813365293,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost identifies the A-major sonata among the three last piano sonatas and discusses its proportions.",
+        "printed_page": 94,
+        "url": "https://archive.org/details/schubert00fros_0/page/94/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 4344456,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 106.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d959-1888-comparative.pdf",
+        "scan_page": 17,
+        "sha256": "3ac21cff82a31225b0e351df9ec2102fba1f4ec180d9ec7f5c9371890695ddb2",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/c/c3/IMSLP55386-PMLP02037-Schubert_Werke_Breitkopf_Serie_10_No_106_D_959.pdf"
+      },
+      "selected_sha256": "e8b7025322a047acb6d72afc752360ac264bc601422b74de34314da2c00af5a1",
+      "source_title_discrepancy": "The exact MP3 and FLAC tags say A minor. The original sonata is D. 959 in A major. Its third movement begins in A major.",
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A major, D. 959 — III. Scherzo. Allegro vivace"
+    },
+    "c44b3cb02f5": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999982050160452,
+        0.9999981129617722
+      ],
+      "issuer_sha256": "1def991fd470fd7ee39c5ea9da7cc124fb6e148861c9349ac138e3376b812947",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999803644404517,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost discusses the A-minor sonata, Op. 143, and singles out its slow movement.",
+        "printed_page": 62,
+        "url": "https://archive.org/details/schubert00fros_0/page/62/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 2219241,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 100.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d784-1888-comparative.pdf",
+        "scan_page": 8,
+        "sha256": "f19706efcc9ae736bd812282f7f0e36251eeb46a71b977dfc21dc1e59681514b",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/1/15/IMSLP55376-PMLP02035-Schubert_Werke_Breitkopf_Serie_10_No_100_Op_143.pdf"
+      },
+      "selected_sha256": "f9d5687aa3897d2a6973b6e6731bb062104b7f7d18d27c0cadd0fda96c5ea30b",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A minor, D. 784 — II. Andante"
+    },
+    "c56f1833378": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999936407646788,
+        0.9999961127584455
+      ],
+      "issuer_sha256": "ba17011006e82781a2bfa4d9b1f63a280b91c1756c2554f3b3fe2439d723be00",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999613636948692,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost identifies the A-major sonata among the three last piano sonatas and discusses its proportions.",
+        "printed_page": 94,
+        "url": "https://archive.org/details/schubert00fros_0/page/94/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 4344456,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 106.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d959-1888-comparative.pdf",
+        "scan_page": 11,
+        "sha256": "3ac21cff82a31225b0e351df9ec2102fba1f4ec180d9ec7f5c9371890695ddb2",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/c/c3/IMSLP55386-PMLP02037-Schubert_Werke_Breitkopf_Serie_10_No_106_D_959.pdf"
+      },
+      "selected_sha256": "674286fcf1bc0d3b67fa321f67fe744068086c31475c0afe7d2646ab65d1b1be",
+      "source_title_discrepancy": "The exact MP3 and FLAC tags say A minor. The original sonata is D. 959 in A major. Its second movement begins in F-sharp minor.",
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A major, D. 959 — II. Andantino"
+    },
+    "c5997dbccd8": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999964450360951,
+        0.9999974285084631
+      ],
+      "issuer_sha256": "e63f359b22c4db11be918493fbe8ee34130e3fe24ca9fd6f59def450e10f0a3f",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.999977299513485,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost discusses the A-minor sonata, Op. 143, and singles out its slow movement.",
+        "printed_page": 62,
+        "url": "https://archive.org/details/schubert00fros_0/page/62/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 2219241,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 100.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d784-1888-comparative.pdf",
+        "scan_page": 10,
+        "sha256": "f19706efcc9ae736bd812282f7f0e36251eeb46a71b977dfc21dc1e59681514b",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/1/15/IMSLP55376-PMLP02035-Schubert_Werke_Breitkopf_Serie_10_No_100_Op_143.pdf"
+      },
+      "selected_sha256": "973b275df87577a320aafa229e4e882e57b5e6fdbe8e9ecb08a20239af9e44d3",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A minor, D. 784 — III. Allegro vivace"
+    },
+    "c66c359b8ed": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999977616383557,
+        0.9999978984937089
+      ],
+      "issuer_sha256": "20805be67c40b675048548b1f53618b5e918c0157ca21df5d8f5ca013783ea2c",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.999986509711206,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "The works catalogue identifies the A-minor sonata Op. 42 and gives its 1826 publication.",
+        "printed_page": 123,
+        "url": "https://archive.org/details/schubert00fros_0/page/123/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 3424833,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 101.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d845-1888-comparative.pdf",
+        "scan_page": 15,
+        "sha256": "916954735ba8e27cf7d68b9cfb21dd27f568984dad38258023e8ba0d3fc0af5d",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/9/9f/IMSLP55378-PMLP02036-Schubert_Werke_Breitkopf_Serie_10_No_101_Op_42.pdf"
+      },
+      "selected_sha256": "cde92b9e7d3539506183ff1607474f656117c153c2188b3609f1c331e9d6e8cd",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A minor, D. 845 — III. Scherzo. Allegro vivace — Trio. Un poco più lento"
+    },
+    "c671c3e1560": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.999995102384555,
+        0.9999967638501918
+      ],
+      "issuer_sha256": "b087716a957bb031bd0f01049f401b7314bdefdcafee5638f6332ac16be6bcf7",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999791446177786,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost identifies the C-minor sonata among the three last piano sonatas and discusses its opening movements.",
+        "printed_page": 94,
+        "url": "https://archive.org/details/schubert00fros_0/page/94/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 4049396,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 105.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d958-1888-comparative.pdf",
+        "scan_page": 13,
+        "sha256": "5b304b7b686a033868731a6e6a9d0237938769bed27d660c308a983b17fc79fd",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/a/a9/IMSLP55384-PMLP02045-Schubert_Werke_Breitkopf_Serie_10_No_105_D_958.pdf"
+      },
+      "selected_sha256": "8077ecdc73d0d87929f14b190a75521345fdb9cba44179fb58691346f26f2b53",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in C minor, D. 958 — III. Menuetto. Allegro"
+    },
+    "c6ed65a4d11": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999969353525935,
+        0.9999980659488061
+      ],
+      "issuer_sha256": "61bdb0da5154ab48b2312282338a0e385d594bf4dab89d38d21acc467a35f4f0",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999786229768143,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "The works catalogue lists the E-flat piano sonata as Op. 122.",
+        "printed_page": 117,
+        "url": "https://archive.org/details/schubert00fros_0/page/117/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 3022877,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 99.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d568-1888-comparative.pdf",
+        "scan_page": 8,
+        "sha256": "5792af33717b6e14d42b9f3f738ed664087d9d286b0c15470d370426adf49149",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/d/d2/IMSLP55374-PMLP02042-Schubert_Werke_Breitkopf_Serie_10_No_99_Op_122.pdf"
+      },
+      "selected_sha256": "65b9e749db5e4dc79c8daadfd6aa2f01da2b53a907eb8d1d1960d9db7c217246",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — II. Andante molto"
+    },
+    "c76358ae9e4": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999964406561329,
+        0.9999974787058741
+      ],
+      "issuer_sha256": "5179bbd6022ba628d84d2bd6eff8614f36a1e4577b78e30d7207d35ee52b7685",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999686370832165,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "The works catalogue lists the E-flat piano sonata as Op. 122.",
+        "printed_page": 117,
+        "url": "https://archive.org/details/schubert00fros_0/page/117/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 3022877,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 99.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d568-1888-comparative.pdf",
+        "scan_page": 11,
+        "sha256": "5792af33717b6e14d42b9f3f738ed664087d9d286b0c15470d370426adf49149",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/d/d2/IMSLP55374-PMLP02042-Schubert_Werke_Breitkopf_Serie_10_No_99_Op_122.pdf"
+      },
+      "selected_sha256": "12706249479d58e4cc72756e6abe01510e4b6a30d72f837e36f3eb36fa6073f6",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in E-flat major, D. 568 — III. Menuetto. Allegretto"
+    },
+    "c8f0de52472": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999987155857265,
+        0.9999984019159283
+      ],
+      "issuer_sha256": "69393a3da3a14c27996f970b11d1b90fa44d5380acb5ee08268bcab949291353",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999883028031951,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost names the A-major sonata, Op. 120, in his discussion of Schubert’s piano writing.",
+        "printed_page": 76,
+        "url": "https://archive.org/details/schubert00fros_0/page/76/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 1440440,
+        "edition": "Vienna, Joseph Czerny. Early engraved piano edition of Op. 120. Plate J. Cz. 2656.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d664-early-czerny.pdf",
+        "scan_page": 2,
+        "sha256": "ef6cd598ba8ca707570bb5ca21eae8aabe5a7f13ded6ae4f1210176d92ea486b",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/d/d3/IMSLP1057567-PMLP2034-schubert_sonata664_czerny.pdf"
+      },
+      "selected_sha256": "735ea6b5676fe56d74e147aae3d178bb6d1566133aaf02c35bc2e0b1a4fbf74b",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A major, D. 664 — I. Allegro moderato"
+    },
+    "c9103c93d62": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999980644142371,
+        0.9999983118408542
+      ],
+      "issuer_sha256": "8db9260e116f68f5088c974deabbe9f5e0e358149cc9079d55ed518af7421e65",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999856321624858,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost names the A-major sonata, Op. 120, in his discussion of Schubert’s piano writing.",
+        "printed_page": 76,
+        "url": "https://archive.org/details/schubert00fros_0/page/76/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 1440440,
+        "edition": "Vienna, Joseph Czerny. Early engraved piano edition of Op. 120. Plate J. Cz. 2656.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d664-early-czerny.pdf",
+        "scan_page": 10,
+        "sha256": "ef6cd598ba8ca707570bb5ca21eae8aabe5a7f13ded6ae4f1210176d92ea486b",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/d/d3/IMSLP1057567-PMLP2034-schubert_sonata664_czerny.pdf"
+      },
+      "selected_sha256": "91228d09f75a2da0202ff5ce1624372759e03ee379e260c1b337eb1980851b36",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A major, D. 664 — III. Allegro"
+    },
+    "caef3dbdba2": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999988827137851,
+        0.9999982793728578
+      ],
+      "issuer_sha256": "d4ff9c557b51f3455e4e6c4e2ca02a1ac6d28c4ffc419ece66e50693005c5bbd",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999846206645343,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost names the A-major sonata, Op. 120, in his discussion of Schubert’s piano writing.",
+        "printed_page": 76,
+        "url": "https://archive.org/details/schubert00fros_0/page/76/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 1440440,
+        "edition": "Vienna, Joseph Czerny. Early engraved piano edition of Op. 120. Plate J. Cz. 2656.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d664-early-czerny.pdf",
+        "scan_page": 7,
+        "sha256": "ef6cd598ba8ca707570bb5ca21eae8aabe5a7f13ded6ae4f1210176d92ea486b",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/d/d3/IMSLP1057567-PMLP2034-schubert_sonata664_czerny.pdf"
+      },
+      "selected_sha256": "bb043879de6339173c31b0549f686ce0961610acc9584eb5eb06c3f3f5ee0040",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in A major, D. 664 — II. Andante"
+    },
+    "cd957197363": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999962544252321,
+        0.9999974824957112
+      ],
+      "issuer_sha256": "e12e405fa56451ddd3bead2d6080e7d9cac542715ddfdcdb69ace4d18c16a1ed",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999698392253791,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost identifies the C-minor sonata among the three last piano sonatas and discusses its opening movements.",
+        "printed_page": 94,
+        "url": "https://archive.org/details/schubert00fros_0/page/94/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 4049396,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 105.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d958-1888-comparative.pdf",
+        "scan_page": 9,
+        "sha256": "5b304b7b686a033868731a6e6a9d0237938769bed27d660c308a983b17fc79fd",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/a/a9/IMSLP55384-PMLP02045-Schubert_Werke_Breitkopf_Serie_10_No_105_D_958.pdf"
+      },
+      "selected_sha256": "96173e645c664a3cdd2d96dadfa5c570494aeda2c8e48894a45d0cdbb9636c60",
+      "source_title_discrepancy": null,
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in C minor, D. 958 — II. Adagio"
+    },
+    "cde3ba1e212": {
+      "composer": "Franz Schubert",
+      "full_channel_correlations": [
+        0.9999984396557178,
+        0.9999986705152637
+      ],
+      "issuer_sha256": "3bd624c220460362bd56debc7db06406ca40a2f8bfd1a83da1c9ff6369bb5d36",
+      "licence": "CC0 1.0 Universal",
+      "minimum_nonquiet_2s_correlation": 0.9999759637781438,
+      "performer": "Paul Pitman, piano",
+      "reading": {
+        "claim": "Frost names the D-major sonata Op. 53 and discusses it alongside Op. 120.",
+        "printed_page": 76,
+        "url": "https://archive.org/details/schubert00fros_0/page/76/mode/1up"
+      },
+      "recording_issue": "Aaron Dunn / Musopen, 2012; exact project audio",
+      "score": {
+        "bytes": 4809785,
+        "edition": "Leipzig, Breitkopf & Härtel, Franz Schubert’s Werke, series X, 1888. Plate F.S. 103.",
+        "path": "rights13-native/musopen-kickstarter/sources/schubert-d850-1888-comparative.pdf",
+        "scan_page": 23,
+        "sha256": "b1b22693ebfceb3b92d651c71b54d1f16580a2f442251dc3a7952b4f06c3d23f",
+        "url": "https://s9.imslp.org/files/imglnks/usimg/0/09/IMSLP55381-PMLP02040-Schubert_Werke_Breitkopf_Serie_10_No_103_Op_53.pdf"
+      },
+      "selected_sha256": "c7b76e14fea11c2a2469aedffd18c7a75223eb77a5533b074bc82179da574e4b",
+      "source_title_discrepancy": "The exact 2012 MP3 file name and embedded title say V. The score has four movements and puts this Rondo fourth. The selected FLAC title also says IV.",
+      "version_decision": "Original solo-piano movement; historic score and musical opening match. No physical session edition asserted.",
+      "work": "Franz Schubert — Piano Sonata in D major, D. 850 — IV. Rondo. Allegro moderato"
+    }
+  },
+  "references": {
+    "bytes": 75680,
+    "path": "rights13-native/musopen-kickstarter/schubert-fifteen/references.json",
+    "sha256": "69ce3e16cf656a4d065fa92bfc9c04f9d6921bf92ffadfa9e4c5cf7586b01ddd"
+  },
+  "reviewer": "/root",
+  "schema_version": 1
+}

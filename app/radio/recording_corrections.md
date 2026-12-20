@@ -109,3 +109,7 @@ Append seven exact metadata corrections to the272 existing entries. Record the o
 ### 2026-12-20 Musopen project recordings
 
 Eight targeted corrections retain the previous attribution stamps and replace incomplete ensemble credits with the issuer’s exact credits. Six further entries record the Musopen publisher, selected audio provenance and known ensemble credits. The new entries carry their own reviewed date. Rebuilding from original imports or reviewed catalogue bytes yields the same corrected title, attribution, composer fingerprint and prior-stamp history. The year 2012 appears in the source credit as the publication year.
+
+### Paul Pitman Schubert programme
+
+Fifteen original Musopen FLAC selections now credit Paul Pitman as pianist and Franz Schubert as composer. Their exact 2012 issue, original CC0 dedication, and selected bytes are reviewed independently. Each new metadata correction carries a canonical 20 December 2026 review date. Their previous 2012 composition-year value moves to the recording issue credit.

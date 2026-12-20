@@ -113,3 +113,7 @@ Eight targeted corrections retain the previous attribution stamps and replace in
 ### Paul Pitman Schubert programme
 
 Fifteen original Musopen FLAC selections now credit Paul Pitman as pianist and Franz Schubert as composer. Their exact 2012 issue, original CC0 dedication, and selected bytes are reviewed independently. Each new metadata correction carries a canonical 20 December 2026 review date. Their previous 2012 composition-year value moves to the recording issue credit.
+
+### Set Chopin Free and Rimsky-Korsakov
+
+Fourteen exact Set Chopin Free corrections retain their prior metadata stamps in the supersession history. Their originally issued CC0 grants, pianist credits, and historical version limits are bound individually. The Rimsky-Korsakov correction retains the composer’s documented 1908 death year and credits the original orchestra, the 2012 publisher, and the Vorbis converter.

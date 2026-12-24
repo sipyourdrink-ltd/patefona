@@ -51,6 +51,8 @@ const INITIAL_STATE: RadioState = {
 
 const BACKGROUND_PRESETS = { off: "off", my_room: "room", living_room: "living", cafe: "cafe" } as const;
 const RECONNECT_DELAYS = [600, 1500, 3000, 6000, 10000, 15000];
+const SLOW_RECONNECT_MS = 30000;
+const SLOW_RECONNECT_JITTER_MS = 15000;
 const STARTUP_MS = 10000;
 const FREEZE_MS = 8000;
 const AM_SOFT_FAILURE_LIMIT = 2;
@@ -208,6 +210,7 @@ class RadioController {
   private attempts = 0;
   private watchdog?: number;
   private retry?: number;
+  private slowRetryPending = false;
   private suspend?: number;
   private lastProgress = 0;
   private lastTime = 0;
@@ -225,9 +228,9 @@ class RadioController {
     this.audio = this.createAudio();
     this.bindPrimary(this.audio);
     window.addEventListener("online", this.onOnline);
-    window.addEventListener("focus", this.refreshSleep);
-    window.addEventListener("pageshow", this.refreshSleep);
-    document.addEventListener("visibilitychange", this.refreshSleep);
+    window.addEventListener("focus", this.onWake);
+    window.addEventListener("pageshow", this.onWake);
+    document.addEventListener("visibilitychange", this.onWake);
   }
 
   private update(patch: Partial<RadioState>) {
@@ -429,6 +432,7 @@ class RadioController {
   private clearRetry() {
     window.clearTimeout(this.retry);
     this.retry = undefined;
+    this.slowRetryPending = false;
   }
 
   private resetProgress() {
@@ -508,20 +512,33 @@ class RadioController {
         this.update({ lamp: this.lastPlainTone, amFallback: true });
       }
     }
-    if (this.attempts >= RECONNECT_DELAYS.length) {
-      this.stop("off", error);
-      return;
-    }
-    const wait = delay ?? RECONNECT_DELAYS[this.attempts];
+    // The listener never pressed stop: after the fast budget keep trying
+    // slowly, jittered so open tabs do not hit a restarting server together.
+    const slowWait = delay === undefined && this.attempts >= RECONNECT_DELAYS.length;
+    const wait = delay ?? (slowWait
+      ? SLOW_RECONNECT_MS + Math.random() * SLOW_RECONNECT_JITTER_MS
+      : RECONNECT_DELAYS[this.attempts]);
     this.update({ status: "reconnecting", error });
     this.route();
     this.retry = window.setTimeout(() => {
       this.retry = undefined;
+      this.slowRetryPending = false;
       if (!this.intended || navigator.onLine === false) return;
       this.attempts++;
       void this.startStream(true);
     }, wait);
+    this.slowRetryPending = slowWait;
   }
+
+  // Accelerate a pending slow wait once. Do not interrupt an in-flight start
+  // or postpone a wait that has already been accelerated.
+  private onWake = () => {
+    this.refreshSleep();
+    if (!this.intended || this.state.status !== "reconnecting" ||
+        this.retry === undefined || !this.slowRetryPending) return;
+    if (document.visibilityState === "hidden") return;
+    this.scheduleReconnect(this.state.error ?? "Reconnecting after the page returned.", 150);
+  };
 
   private onOnline = () => {
     if (!this.intended || (this.state.status !== "loading" && this.state.status !== "reconnecting")) return;
@@ -757,9 +774,9 @@ class RadioController {
     window.clearTimeout(this.suspend);
     window.clearTimeout(this.sleepTick);
     window.removeEventListener("online", this.onOnline);
-    window.removeEventListener("focus", this.refreshSleep);
-    window.removeEventListener("pageshow", this.refreshSleep);
-    document.removeEventListener("visibilitychange", this.refreshSleep);
+    window.removeEventListener("focus", this.onWake);
+    window.removeEventListener("pageshow", this.onWake);
+    document.removeEventListener("visibilitychange", this.onWake);
     this.abortStandby();
     this.finishFade();
     this.unbindPrimary();

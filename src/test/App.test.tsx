@@ -4,11 +4,16 @@ import { BrowserRouter } from "react-router-dom";
 import { App } from "../App";
 import type { Prefs } from "../lib/usePreferences";
 
+const receiverPreferences: { current?: Prefs } = {};
+
 // Playback itself is exercised by playback.test.tsx and the browser audio test.
 // Isolating it here makes shell, route guards and OS theme events independent of
 // live stream state and detached HTMLAudioElements.
 vi.mock("../views/AirView", () => ({
-  AirView: ({ prefs }: { prefs: Prefs }) => <section data-testid="broadcast" data-channel={prefs.channel}>Broadcast</section>,
+  AirView: ({ prefs }: { prefs: Prefs }) => {
+    receiverPreferences.current = prefs;
+    return <section data-testid="broadcast" data-channel={prefs.channel}>Broadcast</section>;
+  },
 }));
 
 function renderApp() {
@@ -24,6 +29,25 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe("React shell and calm-UI contracts", () => {
+  it("keeps the selected channel when a language change precedes the next router render", () => {
+    window.history.replaceState({}, "", "/air?lang=en&skin=classic&channel=radio#main");
+    renderApp();
+    const controls = receiverPreferences.current!;
+
+    act(() => {
+      controls.setChannel("kids");
+      expect(new URLSearchParams(location.search).get("channel")).toBe("kids");
+      // The address changed, but these controls still belong to the previous render.
+      controls.setLang("ru");
+    });
+
+    expect(new URLSearchParams(location.search).get("channel")).toBe("kids");
+    expect(new URLSearchParams(location.search).get("lang")).toBe("ru");
+    expect(location.hash).toBe("#main");
+    expect(screen.getByTestId("broadcast")).toHaveAttribute("data-channel", "kids");
+    expect(document.documentElement).toHaveAttribute("lang", "ru");
+  });
+
   it("opens a digital deck link passively and saves the selected era without losing the channel or anchor", () => {
     window.history.replaceState({}, "", "/air?lang=en&skin=classic&channel=kids#main");
     renderApp();

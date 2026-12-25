@@ -68,7 +68,8 @@ export function App() {
     setLang(lang: Lang) {
       preferences.setLang(lang);
       if (airActive) {
-        navigate(homeLanguageTarget(lang, location.search, location.hash), { replace: true });
+        // Controls can update history before the router renders their choice.
+        navigate(homeLanguageTarget(lang, window.location.search, window.location.hash), { replace: true });
         return;
       }
       // A manual language switch must survive reloading an explicit locale URL.
